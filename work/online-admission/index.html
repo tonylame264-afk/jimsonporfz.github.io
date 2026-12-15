@@ -1,0 +1,954 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online Admission Management System | Case Study</title>
+<meta name="description" content="Designing a clearer digital admission experience for students and institutions">
+<style>
+:root {
+  color-scheme: light;
+  --ink: #1c2430;
+  --muted: #555e6b;
+  --accent: #554287;
+  --line: #ded8eb;
+  font-family: "Instrument Sans", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: #fff; }
+a { color: var(--accent); text-underline-offset: .2em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.site-bar, footer { max-width: 84rem; margin: auto; padding: 1.4rem clamp(1.2rem, 5vw, 4rem); }
+.site-bar { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--line); }
+.site-bar a { font-size: .9rem; font-weight: 650; text-decoration: none; }
+main { max-width: 84rem; margin: auto; padding: 0 clamp(1.2rem, 5vw, 4rem); }
+.hero { padding: clamp(3rem, 9vw, 7rem) 0 clamp(2rem, 6vw, 4rem); }
+.hero h1 { font-size: clamp(3.3rem, 9vw, 8rem); line-height: .97; letter-spacing: -.075em; margin: 0 0 .28em; }
+.hero h2 { font-size: clamp(1.45rem, 3.7vw, 3rem); max-width: 24ch; color: var(--muted); font-weight: 450; }
+.layout { display: grid; grid-template-columns: minmax(10rem, 15rem) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4.5rem); align-items: start; }
+.layout nav { position: sticky; top: 1.25rem; display: grid; gap: .25rem; padding: 1rem 0; font-size: .9rem; }
+.layout nav a { display: grid; grid-template-columns: 1.6rem 1fr; gap: .4rem; text-decoration: none; padding: .4rem 0; }
+.layout nav span, .chapter-number { color: var(--accent); font-variant-numeric: tabular-nums; }
+section { padding: clamp(1.5rem, 4vw, 3rem) 0; border-top: 1px solid var(--line); }
+section h2 { scroll-margin-top: 1.5rem; font-size: clamp(1.65rem, 3.4vw, 2.65rem); }
+.chapter-number { font-size: .58em; display: block; margin-bottom: .55rem; }
+h2, h3, h4 { line-height: 1.15; letter-spacing: -.032em; margin: 0 0 .7em; text-wrap: balance; }
+h3 { font-size: clamp(1.25rem, 2.5vw, 1.8rem); margin-top: 2rem; }
+h4 { font-size: 1.2rem; margin-top: 1.7rem; }
+p, li, td, th { line-height: 1.65; }
+p, li { max-width: 68ch; }
+p { margin: 0 0 1.05rem; color: var(--muted); }
+strong { color: var(--ink); }
+li + li { margin-top: .32rem; }
+ul, ol { padding-inline-start: 1.4rem; }
+table { width: 100%; border-collapse: collapse; margin: 1.6rem 0; text-align: left; font-size: .92rem; }
+td, th { padding: .75rem; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+th { background: #eee9f6; }
+td:first-child { width: 25%; }
+.eyebrow { color: var(--accent); text-transform: uppercase; font-size: .77rem; letter-spacing: .09em; font-weight: 700; margin-bottom: .6rem; }
+.journey { display: grid; gap: .8rem; }
+.journey { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 1.5rem 0 2.5rem; }
+.journey > div { border: 1px solid var(--line); border-radius: 1rem; background: #ffffffb8; padding: 1rem; overflow-wrap: anywhere; }
+.journey h3 { margin-top: 0; font-size: 1.18rem; }
+.journey li { font-size: .92rem; }
+.journey em { font-size: .8rem; }
+footer { border-top: 1px solid var(--line); }
+@media (max-width: 760px) {
+  .layout { grid-template-columns: 1fr; gap: .75rem; }
+  .layout nav { position: static; }
+}
+@media (max-width: 570px) {
+  .journey { grid-template-columns: 1fr; }
+}
+.callout { border-inline-start: 3px solid #8a73b8; padding: .8rem 1rem; border-radius: 0 .65rem .65rem 0; }
+
+
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 0 0, #e9dafc 0, transparent 56%),
+    radial-gradient(ellipse at 100% 5%, #fbd6e7aa 0, transparent 46%),
+    radial-gradient(ellipse at 8% 100%, #fde0d0a6 0, transparent 49%),
+    radial-gradient(ellipse at 100% 100%, #fbeecbbf 0, transparent 47%);
+}
+body { isolation: isolate; }
+.site-bar, footer { border-color: #1c243018; }
+.hero h1 { font-weight: 650; }
+.hero h2 { margin: 0; }
+.layout nav > .eyebrow { margin-bottom: .45rem; }
+.layout nav a, .layout nav a span { color: #666477; }
+.layout nav a:hover, .layout nav a:focus-visible,
+.layout nav a:hover span, .layout nav a:focus-visible span { color: var(--accent); }
+.layout nav a[aria-current="location"], .layout nav a[aria-current="location"] span { color: var(--accent); font-weight: 700; }
+.layout nav a:focus-visible { outline-offset: -2px; }
+.chapter { margin-bottom: clamp(.4rem, 2vw, 1.35rem); }
+.chapter-number { letter-spacing: .09em; font-size: .48em; }
+.image-slot { margin: 1.25rem 0 2rem; border: 1px solid #55428726; border-radius: 1rem; background: #ffffffa8; overflow: hidden; }
+.image-slot-frame { display: grid; place-items: center; min-height: 6rem; aspect-ratio: 4 / 1; background: linear-gradient(120deg, #e9dafc61, #fbd6e74d 55%, #fbeecb55); }
+.image-slot-frame > span { color: #554287; font-size: .75rem; letter-spacing: .07em; }
+figcaption { padding: .9rem 1rem; }
+figcaption .eyebrow { margin-bottom: .25rem; }
+figcaption > p:last-child { margin: .25rem 0 0; font-size: .9rem; }
+/* Cards and visual walkthroughs */
+.journey, .point-cards, .workflow-steps, .decision-points { list-style: none; padding: 0; }
+.journey { counter-reset: journey; gap: 1.35rem; }
+.journey > li, .point-cards > li {
+  position: relative;
+  margin: 0;
+  max-width: none;
+  padding: clamp(.9rem, 2vw, 1.25rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+.journey > li { counter-increment: journey; }
+.journey > li::before {
+  content: "0" counter(journey);
+  display: grid;
+  place-items: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  margin-bottom: .7rem;
+  border-radius: 50%;
+  background: #eee6f9;
+  color: var(--accent);
+  font-size: .75rem;
+  font-weight: 700;
+}
+.journey > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 2rem;
+  left: 100%;
+  width: 1.35rem;
+  border-top: 1px solid #9c89bc;
+}
+.journey > li > p:last-child { margin-bottom: 0; }
+.point-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+  margin: 1rem 0 1.75rem;
+}
+.point-cards-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.point-cards > li, .workflow-steps > li, .decision-points > li { color: var(--muted); }
+.point-cards > li > strong, .workflow-steps > li > strong { display: block; margin-bottom: .25rem; }
+.decision-card {
+  margin: 1rem 0;
+  padding: clamp(1rem, 3vw, 1.6rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+.decision-card h3 { margin: 0 0 1rem; }
+.decision-points {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .7rem 1.2rem;
+  margin: 0;
+}
+.decision-points > li { margin: 0; }
+.decision-points > li > strong { display: block; }
+.decision-points > .decision-choice { padding: .55rem .7rem; background: #eee6f9a6; border-radius: .55rem; }
+.workflow-steps { counter-reset: workflow; margin: 1.4rem 0; }
+.workflow-steps > li {
+  counter-increment: workflow;
+  position: relative;
+  margin: 0 0 0 .95rem;
+  padding: 0 0 1.35rem 1.8rem;
+  border-inline-start: 1px solid #9c89bc;
+}
+.workflow-steps > li:last-child { border-color: transparent; padding-bottom: 0; }
+.workflow-steps > li::before {
+  content: "0" counter(workflow);
+  position: absolute;
+  inset: 0 auto auto -.95rem;
+  display: grid;
+  place-items: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #f4eefb;
+  color: var(--accent);
+  font-size: .75rem;
+  font-weight: 700;
+}
+@media (max-width: 880px) {
+  .point-cards-three { grid-template-columns: 1fr; }
+}
+@media (max-width: 650px) {
+  .journey, .point-cards, .decision-points { grid-template-columns: 1fr; }
+  .journey > li:not(:last-child)::after {
+    left: 2rem;
+    top: 100%;
+    height: 1.35rem;
+    border-top: 0;
+    border-inline-start: 1px solid #9c89bc;
+  }
+}
+.hero h2 { margin-bottom: 1.5rem; }
+.hero > p:last-child { max-width: 66ch; }
+.layout nav { max-height: calc(100vh - 2.5rem); overflow-y: auto; }
+.layout nav[aria-label="Case study contents"] {
+  scrollbar-width: thin;
+  scrollbar-color: #8c7ba98c transparent;
+}
+@supports not (scrollbar-width: thin) {
+  .layout nav[aria-label="Case study contents"]::-webkit-scrollbar { width: 5px; }
+  .layout nav[aria-label="Case study contents"]::-webkit-scrollbar-track { background: transparent; }
+  .layout nav[aria-label="Case study contents"]::-webkit-scrollbar-thumb { border-radius: 1rem; background: #8c7ba98c; }
+  .layout nav[aria-label="Case study contents"]::-webkit-scrollbar-button { display: none; }
+}
+.chapter > h2 + h2 { font-size: clamp(1.12rem, 2.2vw, 1.55rem); color: var(--muted); font-weight: 500; }
+.case-module { margin-top: 2.25rem; padding-top: clamp(1.5rem, 4vw, 2.5rem); }
+.case-module > h2 { max-width: 28ch; }
+.case-module > hr { display: none; }
+article hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
+.module-decisions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin: 1rem 0 1.6rem; }
+.module-decisions > .decision-card { margin: 0; padding: clamp(.85rem, 2vw, 1.3rem); }
+.module-decisions .decision-card > p:first-child { line-height: 1.35; }
+.module-decisions .decision-card > p:last-child, .narrative-journey > li > p:last-child { margin-bottom: 0; }
+.narrative-journey > li > h3 { margin: 0 0 .55rem; font-size: clamp(1.08rem, 2vw, 1.45rem); text-wrap: initial; }
+@media (max-width: 760px) { .layout nav { max-height: none; overflow: visible; } }
+@media (max-width: 650px) { .module-decisions { grid-template-columns: 1fr; } }
+.case-icon {
+  inline-size: 1.3rem;
+  block-size: 1.3rem;
+  display: inline-block;
+  vertical-align: -.2em;
+  margin-inline-end: .5rem;
+  color: var(--accent);
+}
+.chapter-number { display: flex; align-items: center; gap: .6rem; }
+.chapter-number .case-icon { margin: 0; }
+.editorial-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .85rem;
+  margin-block: 1.35rem 2rem;
+}
+.point-card {
+  padding: clamp(1rem, 2.7vw, 1.5rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+.point-card h3 { margin: 0 0 .7rem; font-size: clamp(1.1rem, 2vw, 1.38rem); text-wrap: initial; }
+.point-card h3 .case-icon { display: block; margin: 0 0 .6rem; }
+.point-card > p:last-child { margin-bottom: 0; }
+.module-decisions .case-icon { inline-size: 1rem; block-size: 1rem; }
+@media (max-width: 650px) { .editorial-cards { grid-template-columns: 1fr; } }
+.legacy-modules .image-slot-frame { display: block; aspect-ratio: auto; padding: clamp(.75rem, 3vw, 1.5rem); }
+.legacy-modules .image-slot-frame { container-type: inline-size; }
+.legacy-module-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .8rem .5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.legacy-module-grid > li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: .55rem;
+  min-width: 0;
+  margin: 0;
+  padding: .65rem .35rem;
+  background: transparent;
+  color: var(--ink);
+  text-align: center;
+  font-size: .9rem;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.legacy-module-grid .case-icon { inline-size: 1.35rem; block-size: 1.35rem; margin: 0; background: transparent; }
+@media (max-width: 800px) { .legacy-module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (width < 36rem) { .legacy-module-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container (width < 25rem) { .legacy-module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.evos-media { display: grid; gap: .9rem; padding: clamp(.65rem, 2vw, 1.25rem); background: linear-gradient(120deg, #e9dafc61, #fbd6e74d 55%, #fbeecb55); }
+.case-module > .evos-media { border: 1px solid var(--line); border-radius: 1rem; margin: 1.5rem 0; }
+.evos-screen { min-width: 0; margin: 0; border: 1px solid var(--line); border-radius: .7rem; overflow: hidden; background: #fff; }
+.evos-screen a { display: block; background: #f7f5fa; }
+.evos-screen a:focus-visible { outline-offset: -3px; }
+.evos-screen img { display: block; width: 100%; height: auto; max-height: 32rem; object-fit: contain; }
+.evos-screen figcaption { padding: .6rem .75rem; font-size: .85rem; color: var(--muted); }
+.evos-gallery, .case-module > .evos-carousel {
+  background: linear-gradient(145deg, #ffffff66, #f6efff36);
+  border-color: #ffffffa6;
+  box-shadow: 0 .45rem 1.4rem #55428712;
+  backdrop-filter: blur(14px) saturate(125%);
+  -webkit-backdrop-filter: blur(14px) saturate(125%);
+}
+.evos-carousel, .evos-carousel .evos-screen, .evos-carousel .evos-screen a { background: transparent; }
+.evos-carousel { display: block; min-width: 0; }
+.evos-carousel-track {
+  display: flex;
+  align-items: flex-start;
+  overflow-y: hidden;
+  min-width: 0;
+  gap: .75rem;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.evos-carousel-track > .evos-screen {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  border: 0;
+  border-radius: 0;
+}
+.evos-carousel-track::-webkit-scrollbar { display: none; }
+.evos-carousel.evos-media { padding: 0; overflow: hidden; }
+.evos-carousel .evos-screen a {
+  display: block;
+  block-size: clamp(12rem, 58vh, 36rem);
+  block-size: clamp(12rem, 58svh, 36rem);
+  overflow-y: auto;
+  overflow-x: hidden;
+  cursor: zoom-in;
+}
+.evos-carousel .evos-screen img { display: block; width: 100%; height: auto; max-height: none; }
+.evos-carousel-controls:not([hidden]) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: clamp(.5rem, 2vw, 1rem);
+  padding: .35rem clamp(.5rem, 2vw, 1rem);
+}
+.evos-carousel-title {
+  min-width: 0;
+  margin: 0;
+  color: var(--ink);
+  font-size: .9rem;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.evos-carousel-navigation {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: .2rem;
+}
+.evos-carousel-count { min-width: 3.25rem; text-align: center; font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.evos-carousel-button {
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  background: transparent;
+  border: 0;
+  border-radius: .35rem;
+  color: var(--accent);
+  cursor: pointer;
+}
+.evos-carousel-button:hover { background: #5542870d; }
+.evos-carousel-button[aria-disabled="true"] { opacity: .42; cursor: default; background: transparent; }
+.evos-carousel-button:focus-visible, .evos-carousel-track:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.evos-hero {
+  display: grid;
+  grid-template-columns: minmax(0, clamp(18rem, 38vw, 33rem)) minmax(0, 1fr);
+  align-items: start;
+  padding-block: clamp(2rem, 5vw, 5rem) clamp(1.2rem, 2.5vw, 1.85rem);
+  column-gap: clamp(2.5rem, 5vw, 5rem);
+}
+.evos-hero-copy { min-width: 0; }
+.evos-hero-copy > p:last-child { margin-bottom: 0; }
+.evos-hero h2 { max-width: 35ch; font-size: clamp(1.35rem, 2.65vw, 2.25rem); line-height: 1.2; }
+.evos-laptop { position: relative; min-width: 0; margin: 0; width: min(92%, 65rem); justify-self: end; }
+@media (min-width: 851px) {
+  .evos-laptop { margin-block-start: 1.85rem; }
+  .evos-hero { margin-inline-end: clamp(-18rem, calc((100% - 100vw) / 2 + clamp(1.25rem, 2vw, 2rem)), 0px); }
+}
+.evos-laptop-lid {
+  position: relative;
+  width: 95%;
+  margin-inline: auto;
+  padding: 2.15% 1.35% 1.35%;
+  background: #191d27;
+  border: 1px solid #666975;
+  border-radius: clamp(.45rem, 1.5vw, 1.05rem) clamp(.45rem, 1.5vw, 1.05rem) .25rem .25rem;
+  box-shadow: 0 1.1rem 2.5rem #26203528;
+}
+.evos-laptop-lid::before {
+  content: "";
+  position: absolute;
+  top: 2.4%;
+  left: 50%;
+  width: clamp(2px, .35vw, 5px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #777d8d;
+  translate: -50% 0;
+}
+.evos-laptop-screen { display: block; aspect-ratio: 1911 / 904; border-radius: .25rem; overflow: clip; }
+.evos-laptop-screen img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.evos-laptop-base {
+  position: relative;
+  height: clamp(.42rem, 1.35vw, .92rem);
+  background: linear-gradient(#e6e7ed 0%, #aaaeba 50%, #646977 100%);
+  border-radius: .15rem .15rem 50% 50% / .15rem .15rem 85% 85%;
+  box-shadow: 0 .55rem 1rem #26203525;
+}
+.evos-laptop-base::before {
+  content: "";
+  display: block;
+  width: 13%;
+  height: 42%;
+  margin-inline: auto;
+  border-radius: 0 0 .3rem .3rem;
+  background: #8b8f9d;
+}
+@media (max-width: 850px) {
+  .evos-hero { grid-template-columns: 1fr; row-gap: 2rem; }
+  .evos-laptop { width: min(100%, 42rem); justify-self: center; }
+}
+.evos-project-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .65rem;
+  margin: 0 0 clamp(1.25rem, 3vw, 2.25rem);
+}
+.evos-project-details > div {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: .7rem;
+  padding: .65rem .75rem;
+  background: transparent;
+}
+.evos-project-details > .span-all { grid-column: 1 / -1; }
+.evos-project-details dt {
+  color: var(--accent);
+  font-size: .74rem;
+  font-weight: 700;
+  margin: 0 0 .25rem;
+}
+.evos-project-details dd {
+  margin: 0;
+  color: var(--ink);
+  font-size: .88rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 1150px) {
+  .evos-project-details { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .evos-project-details > .span-all { grid-column: 1 / -1; }
+}
+@media (max-width: 590px) {
+  .evos-project-details { grid-template-columns: 1fr; }
+  .evos-project-details > .span-all { grid-column: 1 / -1; }
+}
+
+.journey > li,
+.point-cards > li,
+.decision-card,
+.point-card,
+.callout {
+  background: linear-gradient(145deg, #ffffff3d, #f6efff24);
+  box-shadow: inset 0 1px 0 #ffffff8c, 0 .35rem 1.2rem #5542870c;
+  -webkit-backdrop-filter: blur(14px) saturate(125%);
+  backdrop-filter: blur(14px) saturate(125%);
+}
+
+.site-bar {
+  position: sticky;
+  inset-block-start: .5rem;
+  z-index: 10;
+  width: calc(100% - 2 * clamp(.6rem, 5vw, 5rem));
+  max-width: 88rem;
+  padding: .38rem clamp(.65rem, 1.65vw, 1.5rem);
+  border: 1px solid transparent;
+  border-radius: 1rem;
+  transition: transform .28s ease, opacity .24s ease, background-color .24s ease;
+}
+.site-bar.is-scrolled {
+  background: #fdf8ffdc;
+  border-color: #ffffffb8;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 8px 26px #3924470e;
+}
+.site-bar.is-scroll-hidden:not(:has(:focus-visible)) {
+  transform: translateY(calc(-100% - 1rem));
+  opacity: 0;
+  pointer-events: none;
+}
+.site-bar a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--ink); }
+@media (max-width: 480px) {
+  .site-bar { width: calc(100% - .9rem); padding-inline: .55rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-bar { transition: none; }
+}
+.site-bar a:hover, .case-footer a:hover { text-decoration: underline; }
+section h2 { scroll-margin-top: 4.25rem; }
+@media (min-width: 761px) {
+  .layout nav { top: 4.25rem; max-height: calc(100vh - 5.5rem); }
+}
+
+.next-projects { margin-block: 1.5rem clamp(2rem, 5vw, 4rem); }
+.next-project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.next-project-grid[data-project-source="all"],
+html[data-project-source="all"] .next-project-grid[data-project-source="featured"] { display: none; }
+html[data-project-source="all"] .next-project-grid[data-project-source="all"] { display: grid; }
+.next-project {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: #fff9;
+  color: var(--ink);
+  text-decoration: none;
+}
+.next-project:hover { border-color: var(--accent); }
+.next-project img { display: block; width: 100%; height: auto; }
+.next-project > span {
+  display: flex;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .9rem 1.1rem;
+  font-weight: 650;
+}
+.next-project > span > span { color: var(--accent); }
+
+.case-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem clamp(1rem, 3vw, 2.75rem);
+}
+.case-footer-brand { display: inline-flex; }
+.case-footer nav { display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
+.case-footer nav a { color: var(--ink); font-size: .85rem; text-decoration: none; }
+.case-footer-credit { margin-inline-start: auto; font-size: .78rem; text-align: end; }
+.case-footer-credit p { margin: 0; }
+.case-footer-signature { color: #6e3d60; }
+@supports (background-clip: text) {
+  .case-footer-signature {
+    background-image: linear-gradient(110deg, #a94b12, #b02e58 35%, #623671 65%, #076966);
+    background-clip: text;
+    color: transparent;
+  }
+}
+@media (max-width: 600px) {
+  .next-project-grid { grid-template-columns: 1fr; }
+  .case-footer-credit { flex-basis: 100%; margin: 0; text-align: start; }
+}
+</style>
+<style>
+.oams-hero h1 { font-size: clamp(2.7rem, 6.4vw, 6rem); text-wrap: balance; }
+.next-project img { aspect-ratio: 640 / 300; object-fit: cover; object-position: top; }
+.evos-carousel .oams-portrait img { width: min(100%, 26rem); margin-inline: auto; }
+</style>
+<script>
+  if (new URLSearchParams(location.search).get('from') === 'all') {
+    document.documentElement.dataset.projectSource = 'all';
+  }
+</script>
+<style>
+.format-image-slot {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: .84rem;
+  background: linear-gradient(145deg, #f5effd, #fff8f1);
+}
+.format-cover-slot { width: 100%; height: 100%; }
+.format-gallery-slot {
+  min-height: clamp(12rem, 58vh, 36rem);
+  min-height: clamp(12rem, 58svh, 36rem);
+}
+.format-related-slot { width: 100%; aspect-ratio: 640 / 300; }
+.case-footer-brand > span {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  font-weight: 700;
+}
+</style>
+<link rel="icon" type="image/png" sizes="64x64" href="/jimsonporfz.github.io/favicon.png?v=full-logo">
+<style>main article :is(p,li,.case-module > h2){max-width:none}</style>
+<link rel="stylesheet" href="/jimsonporfz.github.io/work/case-study-polish.css?v=reading-layout">
+<link rel="stylesheet" href="/jimsonporfz.github.io/work/case-study-nav.css">
+<link rel="stylesheet" href="../case-study-hero.css?v=4">
+</head>
+<body>
+<div class="site-bar case-study-bar"><a href="/jimsonporfz.github.io/#work" class="case-study-back" aria-label="Back to Work" title="Back to Work"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14"/></svg></a><nav class="site-nav" aria-label="Primary"><a href="/jimsonporfz.github.io/#work" aria-current="page">Work</a><a href="/jimsonporfz.github.io/#about">About</a><a href="https://chatgpt.com/library?file_id=libfile_63afff16f79881919a841af07658d682&amp;account_id=personal">Resume</a><a href="https://jimson-baro-portfolio.freeartichoke16.chatgpt.site/work/#contact">Let’s connect</a><div class="nav-tools"><button class="theme-switch" type="button" aria-label="Change background color" title="Change background color"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.1a1.6 1.6 0 0 0 1.1-2.8 1.4 1.4 0 0 1 1-2.4H17a4 4 0 0 0 4-4c0-4.9-4-8.8-9-8.8Z"/><circle cx="7.5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="9" cy="7.7" r="1" fill="currentColor" stroke="none"/><circle cx="13.4" cy="7" r="1" fill="currentColor" stroke="none"/><circle cx="17" cy="10" r="1" fill="currentColor" stroke="none"/></svg></button><div class="accessibility">
+<button class="theme-switch accessibility-toggle" type="button" aria-label="Accessibility settings" title="Accessibility settings" aria-expanded="false" aria-controls="accessibility-panel">
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.2" r="2"/><path d="M4 9l8 2 8-2M12 11v4m0 0-4 6m4-6 4 6"/></svg>
+</button>
+<div id="accessibility-panel" class="accessibility-panel" role="group" aria-label="Accessibility settings" inert>
+ <div><span class="accessibility-label">Text size</span><div class="accessibility-sizes">
+  <button type="button" data-size="-1" aria-label="Decrease text size">A−</button>
+  <button type="button" data-size="1" aria-label="Increase text size">A+</button>
+ </div><output aria-live="polite">100%</output></div>
+ <div><label class="accessibility-label" for="accessibility-color">Color contrast</label>
+  <select id="accessibility-color">
+   <option value="default">Default</option><option value="contrast">High contrast</option><option value="red">Red sensitivity</option><option value="green">Green sensitivity</option><option value="blue">Blue–yellow sensitivity</option><option value="grayscale">Grayscale</option>
+  </select></div>
+ <button class="accessibility-talk" type="button" aria-pressed="false">Assistive talk <span aria-hidden="true">Off</span></button>
+</div>
+</div></div></nav></div>
+<main class="portfolio-wide-main">
+  <header class="hero evos-hero oams-hero">
+    <div class="evos-hero-copy">
+      <p class="eyebrow">Education · Admission workflows</p>
+      <h1>Online Admission</h1>
+      <h2>Designing a clearer digital admission experience for students and institutions</h2>
+    </div>
+    <figure class="evos-laptop">
+      <div class="evos-laptop-lid">
+        <div class="evos-laptop-screen"><div class="format-image-slot format-cover-slot">Cover image placeholder</div></div>
+      </div>
+      <div class="evos-laptop-base" aria-hidden="true"></div>
+    </figure>
+  </header>
+  <dl class="evos-project-details case-study-details" aria-label="Online Admission Management System project details">
+    <div><dt>Project</dt><dd>Online Admission Management System</dd></div>
+    <div><dt>Product type</dt><dd>Admission application and review platform</dd></div>
+    <div><dt>Domain</dt><dd>Education / Administrative Software</dd></div>
+    <div><dt>Platforms</dt><dd>Applicant experience and administrative interface</dd></div>
+    <div><dt>Documentation stage</dt><dd>Concept-level case study</dd></div>
+    <div><dt>Status</dt><dd>Awaiting original screens and workflow detail</dd></div>
+    <div class="span-all"><dt>Note on scope</dt><dd>This case study documents the design reasoning and experience structure. Specific interface decisions, iterations, and completed workflows should be verified against the original project material before publication.</dd></div>
+  </dl>
+  <div class="layout portfolio-reading-layout">
+    <nav aria-label="Case study contents">
+      <p class="eyebrow">On this page</p>
+      <a href="#project-overview"><span>01</span>Project Overview</a>
+      <a href="#understanding-the-problem"><span>02</span>Understanding the Problem</a>
+      <a href="#understanding-the-users"><span>03</span>Understanding the Users</a>
+      <a href="#experience-architecture"><span>04</span>Experience Architecture</a>
+      <a href="#key-ux-considerations"><span>05</span>Key UX Considerations</a>
+      <a href="#two-sides-of-the-process"><span>06</span>Two Sides of the Process</a>
+      <a href="#design-principles"><span>07</span>Design Principles</a>
+      <a href="#reflection"><span>08</span>Reflection</a>
+    </nav>
+    <article class="portfolio-editorial">
+<section class="chapter portfolio-chapter-overview" aria-labelledby="project-overview"><h2 id="project-overview"><span class="chapter-number">01.</span>Project Overview</h2>
+<h2>Applying to an educational institution involves multiple connected steps</h2>
+<div class="portfolio-chapter-intro">
+<p class="portfolio-editorial-lead">Applying to an educational institution involves understanding eligibility, providing personal and academic information, submitting supporting documents, and completing the admission process.</p>
+<p>For institutions, managing applications introduces a different set of responsibilities — reviewing applicant information, checking documentation, and communicating admission decisions.</p>
+<p>An Online Admission Management System brings these activities into a digital environment.</p>
+</div>
+<div class="callout"><strong>The central design challenge</strong><br>How might we make the admission journey easier for applicants to complete while helping institutions manage application information clearly and efficiently?</div>
+</section>
+<section class="chapter portfolio-chapter-context" aria-labelledby="understanding-the-problem"><h2 id="understanding-the-problem"><span class="chapter-number">02.</span>Understanding the Problem</h2>
+<h2>Admission systems serve people with different goals</h2>
+<p>Applicants want to complete their applications confidently and understand what happens next. Admission administrators need to review submitted information and manage the admission process.</p>
+<p>These needs create several important UX considerations.</p>
+<div class="module-decisions">
+  <div class="decision-card"><p><strong>Form complexity</strong></p><p>How can applicants provide extensive information without becoming overwhelmed?</p></div>
+  <div class="decision-card"><p><strong>Document requirements</strong></p><p>How can the interface make required documents understandable?</p></div>
+  <div class="decision-card"><p><strong>Application progress</strong></p><p>How can applicants recognise completed and remaining steps?</p></div>
+  <div class="decision-card"><p><strong>Review workflows</strong></p><p>How can administrators distinguish applications requiring different actions?</p></div>
+  <div class="decision-card"><p><strong>Status communication</strong></p><p>How can the system make the current stage of an application clear?</p></div>
+  <div class="decision-card"><p><strong>Why these matter together</strong></p><p>Each concern sits on one side of the same workflow. Solving only the applicant's problem leaves the institution's review task unresolved, and the reverse.</p></div>
+</div>
+</section>
+<section class="chapter portfolio-chapter-context" aria-labelledby="understanding-the-users"><h2 id="understanding-the-users"><span class="chapter-number">03.</span>Understanding the Users</h2>
+<h2>Three perspectives on the same application</h2>
+<p class="portfolio-editorial-lead">These perspectives provide a starting point for designing the experience from both sides.</p>
+<div class="editorial-cards">
+  <div class="point-card"><h3>Applicants</h3><p>Their primary goal is to understand the requirements and submit an accurate application.</p></div>
+  <div class="point-card"><h3>Admission administrators</h3><p>Their primary goal is to manage and review application information.</p></div>
+  <div class="point-card"><h3>Institutional decision-makers</h3><p>Their primary goal is to understand the information needed for admission decisions.</p></div>
+  <div class="point-card"><h3>What this implies for structure</h3><p>Each perspective needs a different information hierarchy of the same underlying application record — detailed entry for one, structured review for another, decision-relevant summary for a third.</p></div>
+</div>
+</section>
+<section class="chapter portfolio-chapter-flow" aria-labelledby="experience-architecture"><h2 id="experience-architecture"><span class="chapter-number">04.</span>Experience Architecture</h2>
+<h2>Four connected stages</h2>
+<p class="portfolio-editorial-lead">A potential admission experience can be organised into four connected stages. This structure illustrates the end-to-end experience that should be examined against the actual project.</p>
+<ol class="workflow-steps portfolio-chapter-steps" role="list">
+<li><strong>Discover</strong><p>Understand admission requirements, available programmes, and eligibility.</p></li>
+<li><strong>Apply</strong><p>Complete application details and provide required documentation.</p></li>
+<li><strong>Review</strong><p>Allow the institution to examine submitted information.</p></li>
+<li><strong>Track</strong><p>Communicate application progress and decisions.</p></li>
+</ol>
+<div class="callout"><strong>Why the sequence matters</strong><br>The stages are not independent screens. Each one produces information the next stage depends on — an application cannot be reviewed before it is submitted, and progress cannot be communicated before a decision exists.</div>
+</section>
+<section class="chapter portfolio-chapter-design" aria-labelledby="key-ux-considerations"><h2 id="key-ux-considerations"><span class="chapter-number">05.</span>Key UX Design Considerations</h2>
+<h2>What a complex admission interface needs to handle</h2>
+<div class="module-decisions">
+  <div class="decision-card"><p><strong>Breaking down complex forms</strong></p><p>A lengthy admission form can be organised into meaningful sections, helping applicants understand the information required at each stage.</p></div>
+  <div class="decision-card"><p><strong>Making requirements visible</strong></p><p>Document requirements and form instructions should be accessible where users need them, not only in a separate guidance page.</p></div>
+  <div class="decision-card"><p><strong>Communicating progress</strong></p><p>A clear progression structure can help applicants understand their position in the process.</p></div>
+  <div class="decision-card"><p><strong>Supporting administrative review</strong></p><p>An administrative interface needs an information hierarchy that makes submitted details and relevant actions understandable.</p></div>
+  <div class="decision-card"><p><strong>Designing application states</strong></p><p>Application statuses should use consistent terminology so users can understand what has happened and what happens next.</p></div>
+  <div class="decision-card"><p><strong>Status of this list</strong></p><p>These are considerations for structuring the case study, rather than a record of specific decisions already verified from the project material.</p></div>
+</div>
+</section>
+<section class="chapter portfolio-chapter-flow" aria-labelledby="two-sides-of-the-process"><h2 id="two-sides-of-the-process"><span class="chapter-number">06.</span>Designing for Two Sides of the Process</h2>
+<h2>An admission system is not simply a form submission interface</h2>
+<p class="portfolio-editorial-lead">It is a connected workflow between applicants and the institution.</p>
+<ol class="workflow-steps portfolio-chapter-steps" role="list">
+<li><strong>The applicant provides information</strong><p>Personal, academic, and supporting documentation is submitted through the application.</p></li>
+<li><strong>The institution reviews it</strong><p>Administrators examine the submitted record and check documentation.</p></li>
+<li><strong>The applicant may need to respond</strong><p>Further requirements or corrections can send the application back to the applicant.</p></li>
+<li><strong>The institution communicates a decision</strong><p>The outcome is recorded and made visible to the applicant.</p></li>
+</ol>
+<p>Designing these connected interactions requires considering what information each participant needs and when they need it.</p>
+<div class="callout"><strong>The design implication</strong><br>Because the workflow can move back as well as forward, the interface has to represent an application's current state clearly to both sides — not assume a straight line from submission to decision.</div>
+</section>
+<section class="chapter portfolio-chapter-design" aria-labelledby="design-principles"><h2 id="design-principles"><span class="chapter-number">07.</span>Design Principles</h2>
+<h2>Five principles for a complex administrative process</h2>
+<div class="point-cards">
+  <li><strong>Clarity over complexity</strong>Present the information needed for the current task.</li>
+  <li><strong>Progressive disclosure</strong>Break complex processes into manageable steps.</li>
+  <li><strong>Visible system status</strong>Communicate the current state of an application.</li>
+  <li><strong>Error prevention</strong>Help applicants understand required information before submission.</li>
+  <li><strong>Consistency</strong>Use recognisable interaction patterns across applicant and administrative experiences.</li>
+  <li><strong>How they reinforce each other</strong>Progressive disclosure reduces form complexity; visible status supports error prevention; consistency ties both sides of the workflow together.</li>
+</div>
+</section>
+<section class="chapter portfolio-chapter-reflection" aria-labelledby="reflection"><h2 id="reflection"><span class="chapter-number">08.</span>Reflection</h2>
+<h2>Making a complex administrative process easier to understand</h2>
+<div class="portfolio-reflection-panel">
+<p>An online admission system is an example of how UX design can make a complex administrative process easier to understand.</p>
+<p><strong>Its most important design challenge is connecting the applicant's journey with the institution's operational workflow.</strong></p>
+<div class="callout"><strong>What would strengthen this case study</strong><br>The strongest version will show how the actual product addressed these challenges through specific interface decisions, design iterations, and completed workflows — including the original screens, application states, and review experience.</div>
+</div>
+</section>
+    </article>
+  </div>
+  <section class="next-projects" aria-labelledby="next-projects-title">
+    <h2 id="next-projects-title">Explore next</h2>
+    <div class="next-project-grid" data-project-source="featured">
+      <a class="next-project" href="/jimsonporfz.github.io/work/synthetic-data-classifier/?from=featured">
+  <div class="format-image-slot format-related-slot" aria-hidden="true"></div>
+  <span>Synthetic Data Classifier <span aria-hidden="true">↗</span></span>
+</a>
+      <a class="next-project" href="/jimsonporfz.github.io/work/internin/?from=featured">
+  <div class="format-image-slot format-related-slot" aria-hidden="true"></div>
+  <span>InternIn <span aria-hidden="true">↗</span></span>
+</a>
+    </div>
+    <div class="next-project-grid" data-project-source="all">
+      <a class="next-project" href="/jimsonporfz.github.io/work/adarsha-vidyalaya-sangathan/?from=all"><div class="format-image-slot format-related-slot" aria-hidden="true"></div><span>Adarsha Vidyalaya Sangathan <span aria-hidden="true">↗</span></span></a>
+      <a class="next-project" href="/jimsonporfz.github.io/work/ingage/?from=all"><img src="/jimsonporfz.github.io/work/ingage/cover.png" alt="" loading="lazy"><span>Ingage <span aria-hidden="true">↗</span></span></a>
+    </div>
+  </section>
+</main>
+<footer class="case-footer">
+  <a class="case-footer-brand" href="/jimsonporfz.github.io/#home" aria-label="Jimson Baro home"><img src="/jimsonporfz.github.io/favicon.png" width="40" height="40" alt=""></a>
+  <nav aria-label="Portfolio quick links">
+    <a href="/jimsonporfz.github.io/#home">Home</a>
+    <a href="/jimsonporfz.github.io/#work">Work</a>
+    <a href="/jimsonporfz.github.io/#about">About</a>
+    <a href="https://chatgpt.com/library?file_id=libfile_63afff16f79881919a841af07658d682&amp;account_id=personal">Resume</a>
+    <a href="https://in.linkedin.com/in/jimson-baro-07339016a">Let’s connect</a>
+  </nav>
+  <div class="case-footer-credit">
+    <p><span class="case-footer-signature">Custom design made with Love</span>💖</p>
+    <p>© Jimson Baro 2026</p>
+  </div>
+</footer>
+<script>
+/* ---- Context menu (On this page) : hardened scroll-spy + smooth click ---- */
+(function () {
+  const nav = document.querySelector('nav[aria-label="Case study contents"]');
+  if (!nav) return;
+
+  const links = Array.from(nav.querySelectorAll('a[href^="#"]'));
+  const chapters = links
+    .map(link => {
+      const id = decodeURIComponent(link.getAttribute('href').slice(1));
+      const heading = document.getElementById(id);
+      return heading ? { link, heading } : null;
+    })
+    .filter(Boolean);
+
+  if (!chapters.length) return;
+
+  let current = null;
+  let ticking = false;
+
+  function setActive(entry) {
+    if (!entry || entry === current) return;
+    if (current) current.link.removeAttribute('aria-current');
+    current = entry;
+    current.link.setAttribute('aria-current', 'location');
+
+    if (nav.scrollHeight > nav.clientHeight) {
+      const navBox = nav.getBoundingClientRect();
+      const linkBox = current.link.getBoundingClientRect();
+      if (linkBox.top < navBox.top) {
+        nav.scrollTop += linkBox.top - navBox.top;
+      } else if (linkBox.bottom > navBox.bottom) {
+        nav.scrollTop += linkBox.bottom - navBox.bottom;
+      }
+    }
+  }
+
+  function computeActive() {
+    ticking = false;
+    const readingLine = Math.min(140, window.innerHeight * 0.25);
+    let active = chapters[0];
+    for (const entry of chapters) {
+      if (entry.heading.getBoundingClientRect().top <= readingLine) active = entry;
+      else break;
+    }
+    const page = document.scrollingElement;
+    if (page.scrollTop + page.clientHeight >= page.scrollHeight - 2) {
+      active = chapters[chapters.length - 1];
+    }
+    setActive(active);
+  }
+
+  function schedule() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(computeActive);
+  }
+
+  links.forEach(link => {
+    link.addEventListener('click', event => {
+      const id = decodeURIComponent(link.getAttribute('href').slice(1));
+      const target = document.getElementById(id);
+      if (!target) return;
+      event.preventDefault();
+
+      const offset = 84;
+      const top = target.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+
+      const entry = chapters.find(c => c.link === link);
+      if (entry) setActive(entry);
+
+      history.replaceState(null, '', '#' + id);
+    });
+  });
+
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  window.addEventListener('hashchange', schedule);
+  window.addEventListener('pageshow', schedule);
+  document.fonts && document.fonts.ready && document.fonts.ready.then(schedule);
+  computeActive();
+})();
+
+/* ---- Auto-hiding top site bar ---- */
+(function () {
+  const siteBar = document.querySelector('.site-bar');
+  if (!siteBar) return;
+  let previousScroll = Math.max(0, window.scrollY);
+  let scrollDirection = 0;
+  let scrollDistance = 0;
+  let frame = 0;
+
+  function update() {
+    frame = 0;
+    const y = Math.max(0, window.scrollY);
+    const delta = y - previousScroll;
+    previousScroll = y;
+    siteBar.classList.toggle('is-scrolled', y > 12);
+    if (y <= 12) {
+      scrollDirection = scrollDistance = 0;
+      siteBar.classList.remove('is-scroll-hidden');
+      return;
+    }
+    if (!delta) return;
+    const direction = Math.sign(delta);
+    if (direction !== scrollDirection) scrollDistance = 0;
+    scrollDirection = direction;
+    scrollDistance += Math.abs(delta);
+    if (scrollDistance >= 10) {
+      siteBar.classList.toggle('is-scroll-hidden', direction > 0);
+    }
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!frame) frame = requestAnimationFrame(update);
+  }, { passive: true });
+  window.addEventListener('pageshow', update);
+  siteBar.addEventListener('focusin', event => {
+    if (event.target.matches(':focus-visible')) siteBar.classList.remove('is-scroll-hidden');
+  });
+  update();
+})();
+</script>
+<script>
+/* ---- Carousels ---- */
+for (const carousel of document.querySelectorAll('.evos-carousel')) {
+  const track = carousel.querySelector('.evos-carousel-track');
+  const slides = Array.from(track.children);
+  const captions = slides.map(slide => slide.querySelector('figcaption'));
+  const controls = carousel.querySelector('.evos-carousel-controls');
+  const previous = controls.querySelector('[data-direction="previous"]');
+  const next = controls.querySelector('[data-direction="next"]');
+  const count = controls.querySelector('.evos-carousel-count');
+  const title = document.createElement('p');
+  title.className = 'evos-carousel-title';
+  const navigation = document.createElement('div');
+  navigation.className = 'evos-carousel-navigation';
+  navigation.append(previous, count, next);
+  controls.append(title, navigation);
+  let active = 0;
+  let requested = null;
+  let frame = 0;
+
+  const position = index => slides[index].offsetLeft - slides[0].offsetLeft;
+
+  function updateControls(index) {
+    const caption = captions[index].textContent.trim();
+    if (title.textContent !== caption) title.textContent = caption;
+    previous.setAttribute('aria-disabled', String(index === 0));
+    next.setAttribute('aria-disabled', String(index === slides.length - 1));
+    const label = (index + 1) + ' / ' + slides.length;
+    if (count.textContent !== label) count.textContent = label;
+  }
+
+  function sync() {
+    frame = 0;
+    const left = track.scrollLeft;
+    active = slides.reduce((closest, slide, index) =>
+      Math.abs(position(index) - left) < Math.abs(position(closest) - left) ? index : closest, 0);
+    if (requested !== null && Math.abs(position(requested) - left) < 2) requested = null;
+    updateControls(requested ?? active);
+  }
+
+  function move(direction) {
+    const index = requested ?? active;
+    const target = Math.max(0, Math.min(slides.length - 1, index + direction));
+    if (target === index) return;
+    requested = target;
+    updateControls(target);
+    track.scrollTo({
+      left: position(target),
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+    });
+  }
+
+  track.addEventListener('scroll', () => {
+    if (!frame) frame = requestAnimationFrame(sync);
+  }, { passive: true });
+  const releaseTarget = () => { requested = null; sync(); };
+  track.addEventListener('scrollend', releaseTarget);
+  track.addEventListener('pointerdown', releaseTarget, { passive: true });
+  track.addEventListener('wheel', releaseTarget, { passive: true });
+  track.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    move(event.key === 'ArrowLeft' ? -1 : 1);
+  });
+  previous.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  window.addEventListener('resize', releaseTarget);
+  sync();
+  for (const caption of captions) caption.hidden = true;
+  controls.hidden = false;
+}
+</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="portfolio-color-red" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.85 0.15 0 0 0  0.08 0.80 0.12 0 0  0.22 0 0.78 0 0  0 0 0 1 0"/></filter><filter id="portfolio-color-green" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.79 0.05 0.16 0 0  0.12 0.82 0.06 0 0  0 0.25 0.75 0 0  0 0 0 1 0"/></filter><filter id="portfolio-color-blue" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.76 0 0.24 0 0  0.05 0.90 0.05 0 0  0.12 0.1 0.78 0 0  0 0 0 1 0"/></filter></defs></svg>
+<script src="/jimsonporfz.github.io/work/case-study-nav.js" defer></script>
+</body>
+</html>

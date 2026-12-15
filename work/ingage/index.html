@@ -1,0 +1,1775 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ingage | Jimson Baro</title>
+<meta name="description" content="How Jimson Baro designed the evolution of TAVA and Inimble into Ingage, a connected workplace platform.">
+<link rel="icon" type="image/png" sizes="64x64" href="/jimsonporfz.github.io/favicon.png?v=full-logo">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../evos/case-study.css?v=chapter-scrollbar">
+<style>
+.ingage-hero h1 { font-size: clamp(3rem, 7vw, 6.6rem); text-wrap: balance; }
+.ingage-hero .evos-laptop-screen { aspect-ratio: 1376 / 768; }
+.ingage-map { margin: 1.25rem 0 1.75rem; padding: clamp(1rem, 3vw, 1.5rem); border: 1px solid var(--line); border-radius: 1rem; background: #ffffff65; }
+.ingage-map-header { display: grid; gap: .22rem; margin-bottom: 1rem; }
+.ingage-map-header .eyebrow { margin: 0; }
+.ingage-map-header strong { font-size: clamp(1rem, 2.3vw, 1.45rem); }
+.ingage-stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; padding: 0; margin: 0; list-style: none; }
+.ingage-stages li { display: grid; align-content: start; gap: .15rem; margin: 0; padding: .75rem; border: 1px solid var(--line); border-radius: .55rem; background: #ffffffa0; font-size: .9rem; line-height: 1.35; overflow-wrap: anywhere; }
+.ingage-stages li:last-child { background: #ebe0f7; border-color: #cabcdf; }
+.ingage-stages li .eyebrow { margin: 0; font-size: .8em; }
+.ingage-connected { display: flex; flex-wrap: wrap; gap: .1rem .65rem; margin: .8rem 0 0; font-size: .9rem; }
+@media (max-width: 520px) { .ingage-stages { grid-template-columns: 1fr; } }
+.ingage-label { margin: 1.5rem 0 .25rem; }
+.ingage-journey > li { color: var(--muted); }
+.ingage-journey > li:nth-child(3n)::after { content: none; }
+.next-project img { aspect-ratio: 640 / 300; object-fit: cover; object-position: top; }
+@media (min-width: 591px) {
+  .ingage-details { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ingage-scope { grid-column: span 2; }
+}
+@media (max-width: 590px) {
+  .ingage-scope { grid-column: 1 / -1; }
+}
+
+.tava-canvas-preview{position:relative;margin:1.5rem 0}
+.tava-inline-embed{display:block;box-sizing:border-box;width:100%;height:auto;aspect-ratio:16/9;min-height:240px;border:1px solid rgba(0,0,0,.1);border-radius:12px}
+#open-tava-canvas{position:absolute;right:.5rem;top:.5rem}
+#tava-canvas-dialog{box-sizing:border-box;position:fixed;inset:0;margin:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;border:0;background:#fff;color:#17191d}
+#tava-canvas-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+#tava-canvas-dialog::backdrop{background:#15171c}
+.tava-canvas-toolbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.65rem 1rem;border-bottom:1px solid #d6dbe1}
+.tava-canvas-toolbar small{display:block}
+#tava-canvas-dialog iframe{width:100%;height:100%;border:0}
+#open-tava-canvas,.tava-canvas-toolbar button{width:44px;height:44px;border:1px solid #d6dbe1;border-radius:8px;background:#fff;color:#17191d;font-size:24px;cursor:pointer}
+
+.tava-stage{margin:clamp(1.75rem,4vw,3rem) 0 1.5rem;padding:0;border:1px solid #ffffffbf;border-radius:16px;background:#ffffff48;overflow:hidden}
+.tava-stage .tava-canvas-preview{margin:0}
+.tava-stage figcaption{margin:0;padding:clamp(1rem,2vw,1.5rem) 1rem .55rem;color:#5f468c;font-size:.7rem;font-weight:750;letter-spacing:.075em;text-transform:uppercase;line-height:1.35}
+.tava-stage #tava-stage-title{font-size:clamp(.9rem,1.4vw,1rem);line-height:1.25;font-weight:720;margin:0;padding:0 1rem 1.25rem}
+html:has(#tava-canvas-dialog[open]),body:has(#tava-canvas-dialog[open]){overflow:hidden;overscroll-behavior:none}
+#tava-canvas-dialog{width:100vw;height:100dvh;overflow:hidden}
+.tava-embed-body{position:relative;min-width:0;min-height:0;overflow:hidden}
+#tava-canvas-dialog iframe{display:block}
+.tava-embed-loading{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:.75rem;background:#f8f7fb;color:#262238}
+.tava-embed-loading[hidden]{display:none}
+.tava-embed-spinner{width:24px;height:24px;border:2px solid #ddd8eb;border-top-color:#615388;border-radius:50%;animation:tava-spin .8s linear infinite}
+@keyframes tava-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.tava-embed-spinner{animation:none}}
+.inimble-ui-screens{margin:1.75rem 0}
+.inimble-ui-screens h4{margin:0 0 .75rem}
+.inimble-ui-embed{min-height:250px;border:1px solid rgba(87,74,122,.18);border-radius:16px;overflow:hidden;background:rgba(255,255,255,.4)}
+.inimble-ui-placeholder{display:grid;min-height:250px;place-content:center;text-align:center;padding:1.25rem}
+.inimble-ui-placeholder p{margin:.45rem 0 0;font-size:.875rem}
+.inimble-ui-embed iframe{display:block;width:100%;height:clamp(300px,56vw,650px);border:0}
+.inimble-ui-embed [hidden]{display:none}
+.user-screen-cards{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.user-screen-card-embed{aspect-ratio:40/27;border:0}.user-screen-card-image{display:block;width:100%;height:auto;margin-top:.85rem;border-radius:8px}
+@media(max-width:600px){.user-screen-cards{grid-template-columns:1fr}}
+.architecture-cards{margin:clamp(1.5rem,4vw,2.5rem) 0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.architecture-cards > li{padding:clamp(1rem,2vw,1.5rem)}
+.architecture-card-icon{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);border-radius:10px;color:var(--accent)}
+.architecture-cards :is(h3,h4){margin:.8rem 0 .35rem;color:var(--ink)}
+.architecture-cards p{margin:0}
+@media(max-width:600px){.architecture-cards{grid-template-columns:1fr}}
+.design-decisions{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:clamp(1.5rem,4vw,2.5rem) 0}
+.design-decisions > li{padding:clamp(1rem,2.75vw,1.75rem)}
+.design-decision-label{display:block;color:var(--accent);font-size:.8rem;font-weight:700}
+.design-decisions h3{margin:.55rem 0 .65rem;color:var(--ink)}
+.design-decisions p{margin:0}
+.design-decisions > li > p + p{margin-top:.55rem}
+.design-decision-reason{margin-top:1rem;padding:.85rem 1rem;border-inline-start:2px solid var(--accent);border-radius:0 8px 8px 0;background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.design-decision-reason strong{display:block;margin-bottom:.25rem;color:var(--ink)}
+@media(max-width:740px){.design-decisions{grid-template-columns:1fr}}
+.design-decisions > li:nth-child(even) .design-decision-reason{border-inline-start-color:var(--muted);background:color-mix(in srgb,var(--muted) 8%,transparent)}
+@media(min-width:761px){
+  .ingage-main{max-width:none;padding-inline:clamp(1rem,2vw,2rem)}
+  .ingage-main > :not(.ingage-layout){max-width:76rem;margin-inline:auto}
+  .ingage-layout{grid-template-columns:minmax(10rem,14rem) minmax(0,1fr);gap:clamp(1.25rem,2vw,2.5rem)}
+  .ingage-layout > article{min-width:0}
+}
+@media(min-width:1280px){
+  .ingage-layout{grid-template-columns:minmax(13rem,1fr) minmax(0,min(68rem,calc(100% - 30rem))) minmax(13rem,1fr)}
+  .ingage-layout > nav{width:min(100%,16rem)}
+  .ingage-layout > article{grid-column:2}
+}
+.ingage-layout > article :is(p,li,.case-module > h2){max-width:none}
+/* Reading rhythm and chapter hierarchy */
+.ingage-layout > article {
+  font-size: clamp(1rem, .96rem + .22vw, 1.125rem);
+  overflow-wrap: anywhere;
+}
+.ingage-layout > article :is(p, li) { line-height: 1.7; }
+.ingage-layout .chapter {
+  padding-block: clamp(2rem, 5vw, 4rem);
+  margin-block-end: 0;
+}
+.ingage-layout .chapter > h2:first-child {
+  font-size: clamp(1.65rem, 1.25rem + 1.6vw, 2.65rem);
+  line-height: 1.15;
+  margin-block-end: .45em;
+}
+.ingage-layout .chapter > h2 + h2 {
+  font-size: clamp(1.15rem, 1rem + .65vw, 1.5rem);
+  line-height: 1.4;
+  margin-block-end: 1.35rem;
+}
+.ingage-layout .chapter-number {
+  font-size: .85rem;
+  font-weight: 700;
+  margin-block-end: .6rem;
+}
+.ingage-layout :is(.chapter, .case-module) > :is(h3, h4) {
+  margin-block: clamp(1.5rem, 2.8vw, 2.35rem) .55rem;
+}
+.ingage-layout :is(.chapter, .case-module) > p { margin-block-end: .85em; }
+.ingage-layout :is(.chapter, .case-module) > :last-child { margin-block-end: 0; }
+.ingage-layout .case-module { margin-block-start: clamp(1.5rem, 3vw, 2.5rem); }
+.ingage-layout .point-cards > li + li { margin-block-start: 0; }
+.ingage-layout .design-decisions > li {
+  display: flex;
+  flex-direction: column;
+}
+.ingage-layout .design-decision-reason { margin-block-start: auto; }
+.ingage-layout .design-decisions > li > p:last-of-type { margin-block-end: 1rem; }
+.ingage-layout .callout {
+  padding: 1rem clamp(1rem, 2.5vw, 1.5rem);
+  margin-block: 1.4rem;
+}
+.ingage-layout > nav a {
+  min-height: 2.25rem;
+  padding: .45rem .55rem;
+  border-radius: .5rem;
+  line-height: 1.35;
+}
+.ingage-layout > nav a[aria-current="location"] {
+  background: color-mix(in srgb, var(--accent) 11%, transparent);
+}
+@media (max-width: 760px) {
+  .ingage-layout > nav { border-block-end: 1px solid var(--line); }
+  .ingage-layout > nav a { min-height: 2.75rem; }
+}
+
+.compact-topic-boxes {
+  display:flex;
+  flex-wrap:wrap;
+  gap:.6rem;
+  margin:1rem 0 1.5rem;
+  padding:0;
+  list-style:none;
+}
+.ingage-layout .compact-topic-boxes > li {
+  max-inline-size:100%;
+  margin:0;
+  padding:.45rem .8rem;
+  border:1px solid var(--line);
+  border-radius:.65rem;
+  background:color-mix(in srgb,var(--accent) 5%,transparent);
+  font-size:.925rem;
+  line-height:1.4;
+}
+.ingage-layout .design-reasoning{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.ingage-layout .design-reasoning > :last-child{margin-block-end:0}
+.architecture-cards.health-service-cards,.architecture-cards.adaptive-topic-cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr))}
+.ingage-process {
+  --process-marker: 2.5rem;
+  --process-gap: clamp(.65rem, 2vw, 1.25rem);
+  list-style: none;
+  margin: clamp(1.5rem, 4vw, 2.5rem) 0;
+  padding: 0;
+}
+.ingage-process > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--process-marker) minmax(0, 1fr);
+  gap: var(--process-gap);
+  margin: 0;
+  padding-block-end: 1rem;
+}
+.ingage-process > li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  inset-block: calc(var(--process-marker) / 2) calc(var(--process-marker) / -2);
+  inset-inline-start: calc(var(--process-marker) / 2 - 1px);
+  border-inline-start: 2px solid color-mix(in srgb, var(--accent) 38%, var(--line));
+}
+.ingage-process-marker {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--process-marker);
+  height: var(--process-marker);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--accent);
+  font-size: .8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.ingage-process > li:is(:first-child, :last-child) .ingage-process-marker {
+  background: var(--accent);
+  color: #fff;
+}
+.ingage-process-step {
+  display: grid;
+  gap: .55rem;
+  padding: clamp(.85rem, 2vw, 1.25rem);
+  border: 1px solid var(--line);
+  border-radius: .85rem;
+  background: #ffffffa6;
+}
+.ingage-process-phase {
+  display: block;
+  color: var(--accent);
+  font-size: .85rem;
+  font-weight: 700;
+}
+.ingage-process-step h3 {
+  margin: .3rem 0 0;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  line-height: 1.35;
+  text-wrap: wrap;
+}
+.ingage-process-step p { margin: 0; }
+@media (min-width: 1000px) {
+  .ingage-process-step {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: center;
+    gap: 1.35rem;
+  }
+}
+.architecture-cards.contribution-cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))}
+.contribution-cards > li:last-child{border-color:color-mix(in srgb,var(--accent) 40%,var(--line));background:color-mix(in srgb,var(--accent) 7%,white)}
+.ingage-layout .contribution-significance h3{margin:0 0 .65rem}
+.ingage-layout .contribution-significance p + p{margin-top:.6rem}
+.architecture-cards.learning-takeaways{grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr))}
+.learning-takeaway-number{font-size:.8rem;font-weight:700;font-variant-numeric:tabular-nums}
+.learning-takeaways > li > p + p{margin-block-start:.6rem}
+.reflection-panel {
+  padding:clamp(1.15rem,3.5vw,2.5rem);
+  border:1px solid var(--line);
+  border-radius:1.25rem;
+  background:#ffffffa6;
+}
+.reflection-panel > p:last-child {margin-bottom:0}
+.ingage-layout .reflection-takeaway {
+  margin:clamp(1.25rem,3vw,2rem) 0 1.25rem;
+  padding:clamp(1rem,2.5vw,1.65rem);
+  border-inline-start:3px solid var(--accent);
+  border-radius:0 .85rem .85rem 0;
+  background:color-mix(in srgb,var(--accent) 9%,white);
+  font-size:clamp(1.12rem,1rem + .6vw,1.5rem);
+  line-height:1.45;
+}
+</style>
+<script>
+  if (new URLSearchParams(location.search).get('from') === 'all') {
+    document.documentElement.dataset.projectSource = 'all';
+  }
+</script>
+<style>
+.ingage-overview{display:grid;gap:1rem;margin-block:1.5rem 2rem}
+.ingage-overview p{margin:0}
+.ingage-overview p+p{margin-top:.6rem}
+.ingage-overview-audiences{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.ingage-overview-audiences>div,.ingage-overview-evolution,.ingage-overview-role,.ingage-overview-challenge{padding:clamp(1rem,2.5vw,1.65rem);border:1px solid var(--line);border-radius:.9rem}
+.ingage-overview-audiences h3,.ingage-overview-role h3{margin:0 0 .5rem}
+.ingage-overview-evolution{background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.ingage-overview-evolution a{text-decoration:underline;text-underline-offset:.2em}
+.ingage-overview-challenge{border-inline-start:3px solid var(--accent)}
+@media(max-width:680px){.ingage-overview-audiences{grid-template-columns:1fr}}
+</style>
+<style>
+.ingage-complexity{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-block:1rem 2rem}
+.ingage-complexity-card{min-width:0;padding:clamp(1rem,2.5vw,1.5rem);border:1px solid var(--line);border-radius:1rem}
+.ingage-complexity-card h4{margin:.85rem 0 .5rem}
+.ingage-complexity-card ul{padding-inline-start:1.15rem;margin:0}
+.ingage-complexity-card li+li{margin-top:.4rem}
+.ingage-complexity-art{display:flex;align-items:center;justify-content:center;gap:.55rem;height:4.5rem;border-radius:.65rem;background:color-mix(in srgb,var(--accent) 8%,transparent);color:var(--accent)}
+.ingage-complexity-art i{display:block;width:1.4rem;height:1.4rem;border:1px solid currentColor;border-radius:.3rem}
+.ingage-complexity-art--stages{align-items:end;padding-bottom:.85rem}
+.ingage-complexity-art--stages i:nth-child(2){height:1.9rem}
+.ingage-complexity-art--stages i:nth-child(3){height:2.45rem;background:color-mix(in srgb,currentColor 24%,transparent)}
+.ingage-complexity-art--roles i{border-radius:50%}
+.ingage-complexity-art--roles i:nth-child(2){width:2rem;height:2rem;box-shadow:inset 0 0 0 .3rem color-mix(in srgb,currentColor 16%,transparent)}
+.ingage-complexity-art--modules i{width:1.9rem;height:1.9rem;transform:rotate(45deg);margin-inline:-.15rem}
+.ingage-complexity-art--modules i:nth-child(2){background:color-mix(in srgb,currentColor 22%,transparent)}
+.ingage-complexity-art--rewards i{width:1.8rem;height:1.2rem;border-radius:.65rem}
+.ingage-complexity-art--rewards i:nth-child(2){width:1.1rem;height:1px;border-width:0;background:currentColor}
+.ingage-complexity-art--rewards i:nth-child(3){background:color-mix(in srgb,currentColor 24%,transparent)}
+@media(max-width:680px){.ingage-complexity{grid-template-columns:1fr}}
+</style>
+<style>
+.tava-reading-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.tava-reading-grid>div,.tava-continuity{border:1px solid var(--line);border-radius:.9rem;padding:clamp(1rem,2.5vw,1.65rem)}
+:is(.tava-stage-copy,.inimble-stage-copy) :is(.tava-reading-grid,.tava-continuity) h4{margin:0 0 .65rem}
+:is(.tava-stage-copy,.inimble-stage-copy) :is(.tava-reading-grid,.tava-continuity) p{margin:0;max-width:62ch}
+:is(.tava-stage-copy,.inimble-stage-copy) :is(.tava-reading-grid,.tava-continuity) p+p{margin-top:.65rem}
+.tava-continuity{margin-top:1rem;border-inline-start:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.tava-continuity strong{font-size:clamp(1.125rem,2.1vw,1.55rem);line-height:1.35}
+@media(max-width:680px){.tava-reading-grid{grid-template-columns:1fr}}
+</style>
+<style>
+.inimble-stage-copy{margin-block:1rem 1.5rem}
+.inimble-routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem 1.25rem;margin:0 0 1rem}
+.inimble-routes dt{font-weight:700;margin-bottom:.25rem}
+.inimble-routes dd{margin:0}
+@media(max-width:680px){.inimble-routes{grid-template-columns:1fr}}
+</style>
+
+<style>
+.ingage-layout > article { min-width:0 }
+.ingage-layout > article > .chapter { padding-block:clamp(2rem,4.5vw,3.75rem); border-block-start:1px solid var(--line) }
+.ingage-layout > article > .chapter:first-child { border-block-start:0 }
+.ingage-layout .chapter > h2:first-child { font-size:clamp(1.65rem,1.25rem + 1.35vw,2.45rem); line-height:1.17; text-wrap:balance }
+.ingage-layout .chapter > h2 + h2 { max-inline-size:56ch; margin-block-end:1.5rem }
+.ingage-layout .chapter :is(p,li) { line-height:1.6 }
+.ingage-layout .chapter > p,.ingage-layout .case-module > p,.ingage-layout .reflection-panel > p { max-inline-size:70ch }
+.ingage-layout .case-module > h3:first-child { max-inline-size:42ch; font-size:clamp(1.3rem,1.14rem + .7vw,1.8rem); line-height:1.25; text-wrap:balance }
+.ingage-story-grid,.ingage-stage-services,.ingage-discovery-grid,.ingage-route-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.9rem; margin-block:1.25rem 1.75rem }
+.ingage-stage-services,.ingage-discovery-grid { grid-template-columns:repeat(3,minmax(0,1fr)) }
+:is(.ingage-story-grid,.ingage-stage-services,.ingage-discovery-grid,.ingage-route-grid) > div { padding:clamp(.95rem,2vw,1.45rem); border:1px solid var(--line); border-radius:.9rem; min-width:0 }
+.ingage-story-grid > div:nth-child(2),.ingage-stage-services > div,.ingage-discovery-grid > div { background:color-mix(in srgb,var(--accent) 5%,transparent) }
+.ingage-stage-services > div,.ingage-discovery-grid > div { border-block-start:2px solid color-mix(in srgb,var(--accent) 50%,var(--line)) }
+.ingage-layout :is(.ingage-story-grid,.ingage-discovery-grid,.ingage-route-grid,.ingage-reading-note) :is(h3,h4):first-child { margin-block:0 .6rem }
+.ingage-layout :is(.ingage-story-grid,.ingage-stage-services,.ingage-discovery-grid,.ingage-reading-note) p { margin-block:0 .6rem }
+.ingage-layout :is(.ingage-story-grid,.ingage-stage-services,.ingage-discovery-grid,.ingage-reading-note) :is(p,ul):last-child { margin-block-end:0 }
+.ingage-discovery-grid h3 { font-size:1rem }
+.ingage-discovery-grid h3 + p { font-weight:650 }
+.ingage-reading-note { margin-block:1.45rem 1.85rem; padding:clamp(1rem,2.1vw,1.45rem); border-inline-start:3px solid var(--accent); background:color-mix(in srgb,var(--accent) 7%,transparent); border-radius:0 .85rem .85rem 0 }
+.ingage-reading-note p { max-inline-size:67ch }
+.ingage-layout .ingage-route-grid .ingage-journey { grid-template-columns:1fr; margin:.85rem 0 0; gap:.5rem }
+.ingage-layout .ingage-route-grid .ingage-journey > li::after { content:none }
+.ingage-layout .reflection-panel { padding:clamp(1.25rem,3vw,2.25rem) }
+.ingage-layout [id] { scroll-margin-top:5rem }
+@media(max-width:900px) { .ingage-stage-services,.ingage-discovery-grid { grid-template-columns:1fr } }
+@media(max-width:680px) { .ingage-story-grid,.ingage-route-grid { grid-template-columns:1fr } }
+</style>
+
+<style>
+.ingage-record-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;margin-block:1rem 1.75rem}
+.ingage-record-card{min-width:0;padding:clamp(1rem,2.2vw,1.5rem);border:1px solid var(--line);border-radius:.9rem}
+.ingage-record-card h4{margin:.85rem 0 .4rem}
+.ingage-record-card p{margin:0}
+.ingage-recognition-requirements ul{margin:0;padding-inline-start:1.15rem}
+.ingage-recognition-requirements li+li{margin-top:.35rem}
+.ingage-record-art{display:grid;grid-template-columns:repeat(2,2rem);grid-template-rows:repeat(2,1rem);place-content:center;gap:.35rem;min-height:4.75rem;border-radius:.6rem;background:color-mix(in srgb,var(--accent) 8%,transparent);color:var(--accent)}
+.ingage-record-art span{border:1px solid currentColor;border-radius:.25rem}
+.ingage-record-art--record span:first-child{grid-row:span 2;align-self:center;justify-self:center;width:1.6rem;height:1.6rem;border-radius:50%;background:color-mix(in srgb,currentColor 18%,transparent)}
+.ingage-record-art--record span:last-child{display:none}
+.ingage-record-art--groups span:nth-child(odd){background:color-mix(in srgb,currentColor 16%,transparent)}
+.ingage-record-art--status{grid-template-columns:.75rem 3.25rem;align-items:center}
+.ingage-record-art--status span:nth-child(odd){width:.65rem;height:.65rem;border-radius:50%}
+.ingage-record-art--status span:first-child{background:currentColor}
+.ingage-record-art--status span:nth-child(even){height:.35rem;border-radius:1rem}
+.ingage-record-art--controls{grid-template-columns:1.2rem 2.8rem;align-items:center}
+.ingage-record-art--controls span:nth-child(even){height:.9rem;border-radius:1rem}
+.ingage-record-art--controls span:nth-child(2){background:color-mix(in srgb,currentColor 22%,transparent)}
+.ingage-record-art--controls span:nth-child(4){border-style:dashed}
+@media(max-width:680px){.ingage-record-grid{grid-template-columns:1fr}}
+</style>
+
+<style>
+.ingage-layout .recognition-process{list-style:none;counter-reset:recognition-step;margin:1.5rem 0 2rem;padding:0;max-inline-size:76ch}
+.ingage-layout .recognition-process>li{position:relative;counter-increment:recognition-step;margin:0;padding:0 0 1.5rem 3rem}
+.recognition-process>li:not(:last-child)::after{content:"";position:absolute;inset-block:2.15rem .3rem;inset-inline-start:1.02rem;border-inline-start:1px solid var(--line)}
+.recognition-process>li::before{content:counter(recognition-step);position:absolute;inset:0 auto auto 0;display:grid;place-items:center;inline-size:2.1rem;block-size:2.1rem;border:1px solid var(--line);border-radius:50%;color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,transparent);font-weight:700}
+.ingage-layout .recognition-process h4{margin:0 0 .5rem;padding-block-start:.15rem;font-size:clamp(1.12rem,1rem + .45vw,1.4rem);line-height:1.3}
+.ingage-layout .recognition-process p{margin:0;max-inline-size:66ch}
+.ingage-layout .recognition-process p+p{margin-block-start:.5rem}
+.recognition-rationale{margin-block-start:.8rem;padding:.85rem 1rem;border-inline-start:2px solid var(--accent);border-radius:0 .55rem .55rem 0;background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.recognition-rationale h5{font:inherit;font-weight:700;margin:0 0 .4rem}
+@media(max-width:520px){.ingage-layout .recognition-process>li{padding-inline-start:2.6rem}.recognition-rationale{padding-inline:.75rem}}
+</style>
+
+<style>
+.reward-design h5{font:inherit;font-weight:700;margin:.65rem 0 .4rem}
+.reward-budget{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:1.2rem;padding:clamp(1rem,2.4vw,1.65rem);margin-block:1.5rem 2rem;border:1px solid var(--line);border-radius:.9rem;background:color-mix(in srgb,var(--accent) 5%,transparent)}
+.reward-budget h4,.reward-budget dl,.reward-budget dd{margin:0}
+.reward-budget p{margin:.5rem 0 0}
+.reward-budget dl{display:grid;gap:.6rem;align-content:center}
+.reward-budget dt{font-weight:650;font-size:.9rem}
+.reward-illustration{display:flex;justify-content:center;align-items:center;gap:.32rem;min-height:3.8rem;border-radius:.55rem;color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.reward-illustration span{display:block;width:1.1rem;height:1.1rem;border:1px solid currentColor;border-radius:.22rem}
+.reward-illustration--message span:first-child{width:2.45rem;border-radius:.45rem;background:color-mix(in srgb,currentColor 17%,transparent)}
+.reward-illustration--message span:nth-child(2){border-radius:50%;width:.75rem;height:.75rem}
+.reward-illustration--message span:last-child{display:none}
+.reward-illustration--budget span{border-radius:50%}
+.reward-illustration--budget span:nth-child(2){background:color-mix(in srgb,currentColor 24%,transparent)}
+.reward-illustration--allocated,.reward-illustration--remaining{justify-content:start;min-height:.8rem;margin-top:.25rem;padding:.2rem}
+.reward-illustration--allocated span,.reward-illustration--remaining span{width:1.6rem;height:.4rem;border-radius:1rem}
+.reward-illustration--allocated span,.reward-illustration--remaining span:first-child{background:currentColor}
+.reward-illustration--equal,.reward-illustration--individual{align-items:end;padding-bottom:.8rem}
+.reward-illustration--equal span,.reward-illustration--individual span{background:color-mix(in srgb,currentColor 24%,transparent)}
+.reward-illustration--individual span:nth-child(2){height:1.55rem}
+.reward-illustration--individual span:nth-child(3){height:2rem}
+@media(max-width:680px){.reward-budget{grid-template-columns:1fr}}
+</style>
+
+<style>
+.approval-design h5{font:inherit;font-weight:700;margin:0 0 .6rem}
+.approval-lifecycle{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;padding:0;margin:1rem 0 1.75rem}
+.approval-lifecycle>li{min-width:0;border:1px solid var(--line);border-radius:.75rem;padding:clamp(.85rem,2vw,1.25rem)}
+.approval-lifecycle>li{display:grid;gap:.25rem;align-content:start;background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.approval-lifecycle>li::before{content:"";inline-size:2.5rem;block-size:.45rem;background:var(--accent);border-radius:1rem;margin-bottom:.4rem}
+.approval-lifecycle>li:nth-child(2)::before{background:repeating-linear-gradient(90deg,var(--accent) 0 .65rem,transparent .65rem .9rem)}
+.approval-lifecycle>li:nth-child(3)::before{background:none;border:1px solid var(--accent)}
+@media(max-width:850px){.approval-lifecycle{grid-template-columns:1fr}}
+</style>
+
+<style>
+
+.approval-flow-viewport{overflow-x:auto;padding:.15rem .15rem .8rem;scroll-padding-inline:.15rem;overscroll-behavior-inline:contain}
+.approval-flow-viewport:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:.5rem}
+.ingage-layout .approval-flow{display:grid;grid-template-columns:repeat(8,minmax(7rem,1fr));list-style:none;counter-reset:approval-step;margin:0;padding:0;min-width:56rem}
+.ingage-layout .approval-flow>li{position:relative;display:grid;grid-template-rows:1.3rem 2rem 1fr;align-items:start;gap:.4rem;counter-increment:approval-step;margin:0;padding:0 .42rem 0 0;min-width:0}
+.approval-flow>li::before{content:counter(approval-step);grid-row:2;display:grid;place-items:center;inline-size:1.85rem;block-size:1.85rem;border-radius:50%;border:1px solid var(--accent);color:var(--accent);font-weight:700;line-height:1}
+.approval-flow>li:not(:last-child)::after{content:"";position:absolute;inset-block-start:2.62rem;inset-inline:2.1rem .38rem;border-block-start:1px solid var(--accent);opacity:.52}
+.approval-flow-phase{grid-row:1;font-size:.72rem;color:var(--accent);font-weight:700;line-height:1.2}
+.approval-flow-action{grid-row:3;align-self:stretch;display:block;padding:.55rem;border:1px solid var(--line);border-radius:.55rem;font-size:.875rem;line-height:1.35}
+.approval-flow>li:has(.approval-flow-phase) .approval-flow-action{background:color-mix(in srgb,var(--accent) 6%,transparent)}
+</style>
+
+<style>
+.recognition-insights h5{font:inherit;font-weight:700;margin:.2rem 0 .55rem}
+.recognition-insights .insight-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+.insight-metrics ul{padding-inline-start:1.1rem;margin:0}
+.insight-metrics li+li{margin-top:.35rem}
+.insight-decision{padding:clamp(1rem,2.4vw,1.65rem);border:1px solid var(--line);border-radius:1rem;background:color-mix(in srgb,var(--accent) 5%,transparent)}
+.insight-decision h4{margin:0}
+.insight-decision .ingage-story-grid{margin:1rem 0 0}
+.insight-art{height:4rem;display:grid;place-content:center;gap:.35rem;margin-bottom:.75rem;border-radius:.5rem;color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,transparent)}
+.insight-art span{display:block;border:1px solid currentColor}
+.insight-art--activity{grid-template-columns:repeat(6,.48rem);align-items:end}
+.insight-art--activity span{height:1.25rem;border-radius:.15rem;background:color-mix(in srgb,currentColor 25%,transparent)}
+.insight-art--activity span:nth-child(2n){height:1.8rem}
+.insight-art--activity span:nth-child(3n){height:2.15rem}
+.insight-art--coverage{grid-template-columns:repeat(3,.65rem)}
+.insight-art--coverage span{height:.65rem;border-radius:50%;background:currentColor}
+.insight-art--coverage span:nth-child(3n){background:transparent}
+@media(max-width:850px){.recognition-insights .insight-metrics{grid-template-columns:1fr}}
+</style>
+
+<style>
+.ingage-section-pair h5{font:inherit;font-weight:700;margin:.2rem 0 .55rem}
+.ingage-section-pair ul{margin:0;padding-inline-start:1.15rem}
+.ingage-section-pair li+li{margin-top:.3rem}
+.ingage-section-art{display:flex;align-items:center;justify-content:center;gap:.4rem;min-height:4.2rem;margin-bottom:.85rem;border-radius:.55rem;color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.ingage-section-art span{inline-size:1.25rem;block-size:1.25rem;border:1px solid currentColor;border-radius:.2rem}
+.ingage-section-art--summary{align-items:end;padding-bottom:.85rem}
+.ingage-section-art--summary span{background:color-mix(in srgb,currentColor 22%,transparent)}
+.ingage-section-art--summary span:nth-child(2){block-size:1.65rem}
+.ingage-section-art--summary span:nth-child(3){block-size:2rem}
+.ingage-section-art--actions span,.ingage-section-art--browse span{inline-size:1.75rem;block-size:.85rem;border-radius:1rem}
+.ingage-section-art--actions span:nth-child(2),.ingage-section-art--browse span:first-child{background:currentColor}
+.ingage-section-art--milestone span{transform:rotate(45deg);inline-size:.95rem;block-size:.95rem}
+.ingage-section-art--milestone span:nth-child(2){inline-size:1.25rem;block-size:1.25rem;background:color-mix(in srgb,currentColor 22%,transparent)}
+.ingage-section-art--library span{inline-size:.85rem;block-size:1.75rem}
+.ingage-section-art--library span:nth-child(2){background:color-mix(in srgb,currentColor 22%,transparent)}
+.ingage-section-art--categories span:nth-child(2){border-radius:50%}
+.ingage-section-art--categories span:nth-child(3){transform:rotate(45deg);inline-size:1rem;block-size:1rem}
+</style>
+
+<style>
+.marketplace-art{display:flex;align-items:center;justify-content:center;gap:.4rem;min-height:4.1rem;margin-bottom:.8rem;border-radius:.55rem;color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.marketplace-art span{display:block;inline-size:1.25rem;block-size:1.25rem;border:1px solid currentColor;border-radius:.2rem}
+.marketplace-art--detail{display:grid;grid-template-columns:1.5rem 2rem;grid-template-rows:.5rem .5rem;align-content:center}
+.marketplace-art--detail span{inline-size:100%;block-size:100%}
+.marketplace-art--detail span:first-child{grid-row:span 2;background:color-mix(in srgb,currentColor 25%,transparent)}
+.marketplace-art--selection span:nth-child(2),.marketplace-art--browse span:first-child{background:currentColor}
+.marketplace-art--voucher span:first-child{inline-size:2.85rem;border-style:dashed;border-radius:.35rem}
+.marketplace-art--voucher span:nth-child(2){inline-size:.75rem;border-radius:50%}
+.marketplace-art--voucher span:last-child,.marketplace-art--copy span:last-child{display:none}
+.marketplace-art--copy span+span{margin-inline-start:-.95rem;transform:translateY(-.25rem);background:color-mix(in srgb,var(--accent) 16%,white)}
+.marketplace-art--history{display:grid;grid-template-columns:3rem;gap:.3rem}
+.marketplace-art--history span{inline-size:100%;block-size:.35rem;border-radius:1rem}
+.marketplace-art--history span:first-child{background:currentColor}
+</style>
+
+<style>
+.health-overview{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:stretch;gap:clamp(1rem,3vw,2.5rem);padding:clamp(1rem,2.5vw,1.75rem);margin-block:1.25rem 1.75rem;border:1px solid var(--line);border-radius:1rem;background:color-mix(in srgb,var(--accent) 5%,transparent)}
+.health-overview-copy{align-self:center}
+.health-overview-copy p{margin:0}
+.health-overview-copy p+p{margin-top:.65rem}
+.health-overview-art{display:grid;grid-template-columns:3.3rem 2.35rem;grid-template-rows:2.15rem 2.35rem;place-content:center;gap:.45rem;min-height:7rem;border-radius:.65rem;color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.health-overview-art span{display:block;border:1px solid currentColor;border-radius:.45rem}
+.health-overview-art span:first-child{background:color-mix(in srgb,currentColor 25%,transparent)}
+.health-overview-art span:nth-child(2){border-radius:50%;width:2.15rem;justify-self:center}
+.health-overview-art span:nth-child(3){border-radius:1.2rem}
+.health-overview-art span:last-child{background:repeating-linear-gradient(135deg,transparent 0 5px,color-mix(in srgb,currentColor 18%,transparent) 5px 6px)}
+.ingage-layout .health-scope-title{margin:0 0 .65rem}
+.ingage-layout .health-service-cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.65rem;margin-top:0}
+.ingage-layout .health-service-cards>li{display:flex;align-items:center;gap:.65rem;padding:.7rem .8rem}
+.health-service-cards .architecture-card-icon{flex:0 0 2.2rem;width:2.2rem;height:2.2rem}
+.ingage-layout .health-service-cards h4{margin:0;line-height:1.3}
+@media(max-width:680px){.health-overview{grid-template-columns:1fr}}
+</style>
+
+<style>
+.wellness-art{display:flex;align-items:center;justify-content:center;gap:.45rem;min-height:4rem;margin-bottom:.75rem;border-radius:.55rem;color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.wellness-art span{display:block;width:1.15rem;height:1.15rem;border:1px solid currentColor;border-radius:.22rem}
+.wellness-art--dashboard span:nth-child(2),.wellness-art--review span:nth-child(2){background:color-mix(in srgb,currentColor 24%,transparent)}
+.wellness-art--task{flex-direction:column;gap:.28rem}
+.wellness-art--task span{width:3.1rem;height:.38rem;border-radius:1rem}
+.wellness-art--task span:last-child{background:currentColor}
+.wellness-art--request span:first-child{width:.8rem;height:.8rem;border-radius:50%}
+.wellness-art--request span:nth-child(2){width:2rem;border-style:dashed}
+.wellness-art--request span:last-child{display:none}
+.wellness-art--review span:first-child{border-radius:50%}
+.wellness-booking-states{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin-top:.9rem}
+.wellness-booking-states>div{display:grid;gap:.2rem;padding:.75rem .85rem;border:1px dashed var(--accent);border-radius:.65rem}
+.wellness-booking-states>div:last-child{border-style:solid;background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.wellness-booking-states span{font-size:.9rem}
+@media(max-width:680px){.wellness-booking-states{grid-template-columns:1fr}}
+</style>
+
+<style>
+.safespace-challenge h5{margin-block:0}
+.wellness-art--schedule{display:grid;grid-template-columns:1.3rem 1.3rem;grid-template-rows:.5rem 1.25rem;place-content:center;gap:.3rem}
+.wellness-art--schedule span{width:100%;height:100%}
+.wellness-art--schedule span:first-child{grid-column:1/-1;background:color-mix(in srgb,currentColor 24%,transparent)}
+.wellness-art--schedule span:last-child{border-style:dashed}
+</style>
+
+<style>
+.ingage-layout .wellness-kit-stages{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wellness-art--media span{width:1.55rem;height:1.05rem}
+.wellness-art--media span:nth-child(2){width:2rem;height:1.35rem;background:color-mix(in srgb,currentColor 24%,transparent)}
+.wellness-art--forum span{border-radius:.65rem}
+.wellness-art--forum span:nth-child(2){transform:translateY(-.35rem);background:color-mix(in srgb,currentColor 24%,transparent)}
+.wellness-art--connected span:nth-child(2){width:1.7rem;height:1px;border-width:0;background:currentColor}
+.wellness-art--connected span:last-child{border-style:dashed}
+@media(max-width:850px){.ingage-layout .wellness-kit-stages{grid-template-columns:1fr}}
+</style>
+<link rel="stylesheet" href="/jimsonporfz.github.io/work/case-study-reading.css">
+<link rel="stylesheet" href="/jimsonporfz.github.io/work/case-study-nav.css">
+<link rel="stylesheet" href="ingage-editorial.css?v=shared-hero">
+<link rel="stylesheet" href="../case-study-hero.css?v=4">
+</head>
+<body class="ingage-case">
+<div class="site-bar case-study-bar"><a href="/jimsonporfz.github.io/#work" class="case-study-back" aria-label="Back to Work" title="Back to Work"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14"/></svg></a><nav class="site-nav" aria-label="Primary"><a href="/jimsonporfz.github.io/#work" aria-current="page">Work</a><a href="/jimsonporfz.github.io/#about">About</a><a href="https://chatgpt.com/library?file_id=libfile_63afff16f79881919a841af07658d682&amp;account_id=personal">Resume</a><a href="https://jimson-baro-portfolio.freeartichoke16.chatgpt.site/work/#contact">Let’s connect</a><div class="nav-tools"><button class="theme-switch" type="button" aria-label="Change background color" title="Change background color"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.1a1.6 1.6 0 0 0 1.1-2.8 1.4 1.4 0 0 1 1-2.4H17a4 4 0 0 0 4-4c0-4.9-4-8.8-9-8.8Z"/><circle cx="7.5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="9" cy="7.7" r="1" fill="currentColor" stroke="none"/><circle cx="13.4" cy="7" r="1" fill="currentColor" stroke="none"/><circle cx="17" cy="10" r="1" fill="currentColor" stroke="none"/></svg></button><div class="accessibility">
+<button class="theme-switch accessibility-toggle" type="button" aria-label="Accessibility settings" title="Accessibility settings" aria-expanded="false" aria-controls="accessibility-panel">
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.2" r="2"/><path d="M4 9l8 2 8-2M12 11v4m0 0-4 6m4-6 4 6"/></svg>
+</button>
+<div id="accessibility-panel" class="accessibility-panel" role="group" aria-label="Accessibility settings" inert>
+ <div><span class="accessibility-label">Text size</span><div class="accessibility-sizes">
+  <button type="button" data-size="-1" aria-label="Decrease text size">A−</button>
+  <button type="button" data-size="1" aria-label="Increase text size">A+</button>
+ </div><output aria-live="polite">100%</output></div>
+ <div><label class="accessibility-label" for="accessibility-color">Color contrast</label>
+  <select id="accessibility-color">
+   <option value="default">Default</option><option value="contrast">High contrast</option><option value="red">Red sensitivity</option><option value="green">Green sensitivity</option><option value="blue">Blue–yellow sensitivity</option><option value="grayscale">Grayscale</option>
+  </select></div>
+ <button class="accessibility-talk" type="button" aria-pressed="false">Assistive talk <span aria-hidden="true">Off</span></button>
+</div>
+</div></div></nav></div>
+<main class="ingage-main">
+  <header class="hero evos-hero ingage-hero">
+    <div class="evos-hero-copy">
+      <p class="eyebrow">Employee experience · Cloud First Computing</p>
+      <h1>Ingage</h1>
+      <h2>Designing the evolution of an employee engagement platform into a connected workplace ecosystem</h2>
+    </div>
+    <figure class="evos-laptop" aria-label="Inimble product cover">
+      <div class="evos-laptop-lid">
+        <div class="evos-laptop-screen"><img src="cover.png" width="1376" height="768" fetchpriority="high" alt="Inimble Employee Engagement cover with web analytics and a mobile dashboard"></div>
+      </div>
+      <div class="evos-laptop-base" aria-hidden="true"></div>
+    </figure>
+  </header>
+  <dl class="evos-project-details case-study-details ingage-details" aria-label="Ingage project details">
+    <div><dt>Product evolution</dt><dd>TAVA → Inimble → Ingage</dd></div>
+    <div><dt>Company</dt><dd>Cloud First Computing</dd></div>
+    <div><dt>Role</dt><dd>Senior UX/UI Designer</dd></div>
+    <div><dt>Tenure</dt><dd>November 2023 – July 2025</dd></div>
+    <div><dt>Domain</dt><dd>Employee Experience, HRTech, Learning, Recognition &amp; Rewards, Health &amp; Wellness</dd></div>
+    <div><dt>Platforms</dt><dd>Web and mobile experiences</dd></div>
+    <div class="ingage-scope"><dt>Scope</dt><dd>Employee onboarding, HR administration, engagement, events, learning, recognition, rewards, marketplace, Health Plus, and Track+</dd></div>
+  </dl>
+  <div class="layout ingage-layout">
+    <nav aria-label="Case study contents">
+      <p class="eyebrow">On this page</p>
+      <a href="#project-overview"><span>01</span>Project Overview</a>
+      <a href="#the-product-evolution"><span>02</span>The Product Evolution</a>
+      <a href="#understanding-the-users"><span>03</span>Understanding the Users</a>
+      <a href="#discovery-and-product-understanding"><span>04</span>Discovery and Product Understanding</a>
+      <a href="#experience-architecture"><span>05</span>Experience Architecture</a>
+      <a href="#employee-onboarding-and-profile-management"><span>06</span>Employee Onboarding and Profile Management</a>
+      <a href="#employee-home-and-engagement"><span>07</span>Employee Home and Engagement</a>
+      <a href="#events-management"><span>08</span>Events Management</a>
+      <a href="#learning-and-development"><span>09</span>Learning and Development</a>
+      <a href="#employee-records-and-hr-administration"><span>10</span>Employee Records and HR Administration</a>
+      <a href="#recognition-and-rewards"><span>11</span>Recognition and Rewards</a>
+      <a href="#marketplus-benefits-and-redemption"><span>12</span>MarketPlus — Benefits and Redemption</a>
+      <a href="#health-plus-designing-workplace-wellness-services"><span>13</span>Health Plus — Designing Workplace Wellness Services</a>
+      <a href="#track-a-connected-product-experience"><span>14</span>Track+ — A Connected Product Experience</a>
+      <a href="#design-decisions-across-the-ecosystem"><span>15</span>Design Decisions Across the Ecosystem</a>
+      <a href="#my-design-process"><span>16</span>My Design Process</a>
+      <a href="#outcomes-and-contribution"><span>17</span>Outcomes and Contribution</a>
+      <a href="#what-i-learned"><span>18</span>What I Learned</a>
+      <a href="#final-reflection"><span>19</span>Final Reflection</a>
+    </nav>
+    <article>
+<section class="chapter" aria-labelledby="project-overview"><h2 id="project-overview"><span class="chapter-number">01.</span>Project Overview</h2>
+<h2>One platform. Multiple workplace experiences. Three stages of evolution.</h2>
+<div class="ingage-overview">
+  <p>Employee engagement is not a single activity.</p>
+  <div class="ingage-overview-audiences">
+    <div><h3>Employees</h3><p>Employees participate in company events, connect with colleagues, complete training, receive recognition, access benefits, and use workplace wellness services.</p></div>
+    <div><h3>HR teams and administrators</h3><p>HR teams and administrators, meanwhile, need to manage the information, content, approvals, and resources that make those experiences possible.</p></div>
+  </div>
+  <div class="ingage-overview-evolution">
+    <p>At Cloud First Computing, I worked on the evolution of an employee engagement platform that progressed through three product identities: </p>
+    <a class="ingage-overview-progression" href="#the-product-evolution" aria-label="Explore the product evolution from TAVA to Inimble to Ingage">
+      <span>TAVA</span><span aria-hidden="true">&rarr;</span><span>Inimble</span><span aria-hidden="true">&rarr;</span><span>Ingage</span>
+    </a>
+    <p>TAVA was the existing employee engagement foundation. As the product evolved into Inimble and later Ingage, its experience expanded to accommodate more workplace functions, specialized services, and administrative workflows.</p>
+  </div>
+  <div class="ingage-overview-role">
+    <h3>My role</h3>
+    <p>My role involved shaping the UX/UI across this evolving product ecosystem, including employee registration, HR dashboards, events, learning, engagement, employee administration, Health Plus, recognition and rewards, and marketplace experiences.</p>
+  </div>
+  <div class="ingage-overview-challenge">
+    <p>The challenge was not simply to add more features.</p>
+    <p>It was to make an increasingly capable platform understandable for different users without allowing its modules to become disconnected experiences.</p>
+  </div>
+</div>
+<h3>The central challenge</h3>
+<p class="callout"><strong>How might I evolve an employee engagement platform into a connected workplace ecosystem that supports employees, HR teams, managers, and administrators—while keeping everyday interactions clear and manageable?</strong></p>
+<h3>What made this project complex</h3>
+<div class="ingage-complexity">
+<div class="ingage-complexity-card">
+  <div class="ingage-complexity-art ingage-complexity-art--stages" aria-hidden="true"><i></i><i></i><i></i></div>
+  <h4>Product evolution</h4>
+  <ul><li>The product evolved across three stages rather than being designed once.</li><li>The product needed a consistent experience as its scope expanded.</li></ul>
+</div>
+<div class="ingage-complexity-card">
+  <div class="ingage-complexity-art ingage-complexity-art--roles" aria-hidden="true"><i></i><i></i><i></i></div>
+  <h4>Roles and approvals</h4>
+  <ul><li>Employee and administrative users needed different experiences.</li><li>Some workflows involved approvals, scheduling, or role-based permissions.</li></ul>
+</div>
+<div class="ingage-complexity-card">
+  <div class="ingage-complexity-art ingage-complexity-art--modules" aria-hidden="true"><i></i><i></i><i></i></div>
+  <h4>Shared data and specialized services</h4>
+  <ul><li>Multiple modules shared information but supported different tasks.</li><li>Health Plus introduced specialized wellness services and additional user roles.</li></ul>
+</div>
+<div class="ingage-complexity-card">
+  <div class="ingage-complexity-art ingage-complexity-art--rewards" aria-hidden="true"><i></i><i></i><i></i></div>
+  <h4>Budgets and redemption</h4>
+  <ul><li>Recognition and rewards introduced financial budgets and authorization.</li><li>Marketplace experiences connected rewards and benefits with redemption.</li></ul>
+</div>
+</div>
+</section>
+<section class="chapter" aria-labelledby="the-product-evolution"><h2 id="the-product-evolution"><span class="chapter-number">02.</span>The Product Evolution</h2>
+<h2>From TAVA to Inimble to Ingage</h2>
+<div class="ingage-map">
+<div class="ingage-map-header"><span class="eyebrow">Product evolution</span><strong>Three stages, one workplace platform</strong></div>
+      <ol class="ingage-stages">
+        <li><span class="eyebrow">01</span><strong>TAVA</strong><span>Employee engagement</span></li>
+        <li><span class="eyebrow">02</span><strong>Inimble</strong><span>Onboarding, learning and HR</span></li>
+        <li><span class="eyebrow">03</span><strong>Ingage</strong><span>Recognition, benefits and wellbeing</span></li>
+      </ol>
+      <p class="ingage-connected"><span>Connected products</span><strong>Health Plus</strong><strong>Track+</strong></p>
+</div>
+<section class="tava-stage" aria-labelledby="tava-stage-title">
+<figure class="tava-canvas-preview">
+  <iframe class="tava-inline-embed" title="TAVA first-draft Figma canvas" width="800" height="450" src="https://embed.figma.com/design/jyWhlF9JE88yLifWkgx5nO/Inimble-Portfolio-UI?node-id=0-1&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <button type="button" id="open-tava-canvas" aria-label="Expand TAVA draft canvas" title="Expand TAVA draft canvas" aria-haspopup="dialog">⛶</button>
+  <figcaption>TAVA first-draft design canvas</figcaption>
+</figure>
+<h3 id="tava-stage-title">Stage 01 — TAVA: Understanding the existing foundation</h3>
+</section>
+<div class="tava-stage-copy">
+  <div class="tava-reading-grid">
+    <div><h4>The starting point</h4><p>TAVA was the starting point.</p>
+
+<p>It provided an existing employee engagement environment, with established concepts and workflows that formed the basis for subsequent design work.</p></div>
+    <div><h4>What I needed to understand</h4><p>Working with an existing product required a different mindset from creating a new application.</p>
+<p>I needed to understand the existing structure, recognize which functions were still relevant, and consider how the experience could support additional requirements.</p></div>
+  </div>
+  <div class="tava-continuity">
+    <h4>The design question</h4>
+    <p><strong>How can the experience evolve without forcing users to relearn everything?</strong></p>
+    <p>This established the need to think about continuity as well as redesign.</p>
+  </div>
+</div>
+
+<dialog id="tava-canvas-dialog" aria-labelledby="tava-canvas-title">
+  <div class="tava-canvas-toolbar">
+    <div><strong id="tava-canvas-title">TAVA first-draft design canvas</strong><small>Drag to pan and use Figma’s zoom controls.</small></div>
+    <form method="dialog"><button type="submit" aria-label="Close canvas" autofocus>×</button></form>
+  </div>
+  <div class="tava-embed-body">
+    <iframe title="TAVA first-draft Figma canvas" data-src="https://embed.figma.com/design/jyWhlF9JE88yLifWkgx5nO/Inimble-Portfolio-UI?node-id=0-1&amp;embed-host=share" allowfullscreen></iframe>
+    <div class="tava-embed-loading" role="status" hidden>
+      <span class="tava-embed-spinner" aria-hidden="true"></span>
+      <span>Loading Figma canvas&hellip;</span>
+    </div>
+  </div>
+</dialog>
+<h3 id="inimble-stage-title">Stage 02 — Inimble: Expanding and restructuring the experience</h3>
+<div class="inimble-stage-copy">
+  <div class="tava-reading-grid">
+    <div><h4>What expanded</h4><p>As the product developed into Inimble, the scope extended across a broader set of employee and HR functions.</p><p>The experience included onboarding, employee records, dashboards, events, learning, engagement content, and health-related services.</p></div>
+    <div><h4>The navigation challenge</h4><p>This expansion created a more substantial information architecture challenge.</p><p>A growing number of features can make navigation difficult if they are organized only according to implementation or business categories.</p><p>I considered the relationships between the modules and the different reasons users would enter the platform.</p></div>
+  </div>
+  <div class="tava-continuity">
+    <h4>Different routes through the same platform</h4>
+    <dl class="inimble-routes">
+      <div><dt>Employee</dt><dd><p>An employee might want to join an event or complete training.</p></dd></div>
+      <div><dt>HR administrator</dt><dd><p>An HR administrator might need to create that event, assign the training, or review employee information.</p></dd></div>
+    </dl>
+    <p>The same platform therefore needed different routes through related functionality.</p>
+  </div>
+</div>
+<section class="inimble-ui-screens" aria-labelledby="inimble-ui-screens-title">
+  <h4 id="inimble-ui-screens-title">Inimble UI Screens</h4>
+  <div class="inimble-ui-embed">
+    <div class="inimble-ui-placeholder">
+      <strong>Figma canvas</strong>
+      <p>Suggested screens: employee onboarding, home and engagement, events, learning, and HR administration.</p>
+    </div>
+    <iframe title="Inimble UI Screens in Figma" data-embed-url="https://embed.figma.com/design/jyWhlF9JE88yLifWkgx5nO/Inimble-Portfolio-UI?node-id=36-10595&amp;embed-host=share" loading="lazy" allowfullscreen hidden></iframe>
+  </div>
+</section>
+<h3>Stage 03 — Ingage: Designing a broader workplace ecosystem</h3><p>Ingage represented the more developed product direction, bringing together engagement, workplace services, recognition, rewards, and marketplace experiences.</p><p>The design challenge became increasingly systemic.</p><div class="ingage-stage-services"><div><h4>Recognition and rewards</h4><p>Features such as recognition were no longer just social interactions. Monetary rewards introduced budgets, approvals, and reporting.</p></div><div><h4>Marketplace</h4><p>Marketplace offerings introduced browsing, redemption, vouchers, and transaction history.</p></div><div><h4>Health Plus</h4><p>Health Plus introduced consultations, specialist availability, and wellness administration.</p></div></div><div class="ingage-reading-note"><p>The product needed to support these different interaction models while maintaining a coherent identity.</p></div>
+<section class="inimble-ui-screens" aria-labelledby="ingage-ui-screens-title">
+  <h4 id="ingage-ui-screens-title">Ingage UI Screens</h4>
+  <div class="inimble-ui-embed">
+    <iframe title="Ingage UI Screens in Figma" width="800" height="450" src="https://embed.figma.com/design/jyWhlF9JE88yLifWkgx5nO/Inimble-Portfolio-UI?node-id=47-24966&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  </div>
+</section>
+<div class="ingage-reading-note ingage-learning-note">
+<h3>What the evolution taught me</h3>
+<p>A product redesign is not always a replacement of the old experience.</p>
+<p>Sometimes the most important design work is understanding how existing workflows, new requirements, and different user responsibilities can coexist.</p>
+</div>
+</section>
+<section class="chapter" aria-labelledby="understanding-the-users"><h2 id="understanding-the-users"><span class="chapter-number">03.</span>Understanding the Users</h2>
+<h2>Designing for different responsibilities within the same workplace</h2>
+<p>I approached the product through its primary user perspectives.</p>
+<h3>Employees</h3>
+<p>Employees needed an accessible way to participate in workplace activities and services.</p>
+<p>Their journeys included:</p>
+<ul class="point-cards user-screen-cards"><li><strong>Registration and profile setup.</strong><img class="user-screen-card-image" src="/jimsonporfz.github.io/work/ingage/employee-registration.png" width="1400" height="945" loading="lazy" alt="Inimble employee registration and profile setup screen"></li><li><strong>Discovering company events.</strong><img class="user-screen-card-image" src="/jimsonporfz.github.io/work/ingage/employee-events.png" width="1200" height="810" loading="lazy" alt="Inimble company events screen"></li><li><strong>Participating in posts, polls, and surveys.</strong><img class="user-screen-card-image" src="/jimsonporfz.github.io/work/ingage/employee-engagement.png" width="1200" height="810" loading="lazy" alt="Inimble employee engagement feed"></li><li><strong>Accessing training and learning content.</strong><img class="user-screen-card-image" src="/jimsonporfz.github.io/work/ingage/employee-learning.png" width="1200" height="810" loading="lazy" alt="Inimble learning and training screen"></li><li><strong>Receiving and giving recognition.</strong><img class="user-screen-card-image" src="/jimsonporfz.github.io/work/ingage/employee-recognition.png" width="1200" height="810" loading="lazy" alt="Inimble employee recognition screen"></li><li><strong>Exploring rewards and marketplace offerings.</strong><img class="user-screen-card-image" src="/jimsonporfz.github.io/work/ingage/employee-marketplace.png" width="1200" height="810" loading="lazy" alt="Inimble rewards marketplace screen"></li><li><strong>Accessing health and wellness services.</strong><iframe class="user-screen-card-image user-screen-card-embed" title="Inimble health and wellness screen in Figma" src="https://embed.figma.com/design/jyWhlF9JE88yLifWkgx5nO/Inimble-Portfolio-UI?node-id=92-45536&amp;embed-host=share" width="1200" height="810" loading="lazy" allowfullscreen></iframe></li></ul>
+<h3 id="hr-teams">HR Teams</h3>
+<p>HR users needed tools to manage workplace programs and employee-related information.</p>
+<p>Their responsibilities included:</p>
+<ul class="point-cards user-screen-cards">
+  <li><strong>Employee administration.</strong><iframe class="user-screen-card-image user-screen-card-embed" title="Employee administration in Figma" src="https://embed.figma.com/design/jyWhlF9JE88yLifWkgx5nO/Inimble-Portfolio-UI?node-id=104-2432&amp;embed-host=share" width="1200" height="810" loading="lazy" allowfullscreen></iframe></li>
+  <li><strong>Event management.</strong><iframe class="user-screen-card-image user-screen-card-embed" title="Event management in Figma" src="https://embed.figma.com/design/jyWhlF9JE88yLifWkgx5nO/Inimble-Portfolio-UI?node-id=104-3490&amp;embed-host=share" width="1200" height="810" loading="lazy" allowfullscreen></iframe></li>
+  <li><strong>Learning content and assignments.</strong><iframe class="user-screen-card-image user-screen-card-embed" title="Learning content and assignments in Figma" src="https://embed.figma.com/design/jyWhlF9JE88yLifWkgx5nO/Inimble-Portfolio-UI?node-id=104-3978&amp;embed-host=share" width="1200" height="810" loading="lazy" allowfullscreen></iframe></li>
+  <li><strong>Engagement activities.</strong><iframe class="user-screen-card-image user-screen-card-embed" title="Engagement activities in Figma" src="https://embed.figma.com/design/jyWhlF9JE88yLifWkgx5nO/Inimble-Portfolio-UI?node-id=104-4355&amp;embed-host=share" width="1200" height="810" loading="lazy" allowfullscreen></iframe></li>
+  <li><strong>Recognition administration.</strong><iframe class="user-screen-card-image user-screen-card-embed" title="Recognition administration in Figma" src="https://embed.figma.com/design/jyWhlF9JE88yLifWkgx5nO/Inimble-Portfolio-UI?node-id=104-5893&amp;embed-host=share" width="1200" height="810" loading="lazy" allowfullscreen></iframe></li>
+  <li><strong>Wellness program coordination.</strong><iframe class="user-screen-card-image user-screen-card-embed" title="Wellness program coordination in Figma" src="https://embed.figma.com/design/jyWhlF9JE88yLifWkgx5nO/Inimble-Portfolio-UI?node-id=104-6603&amp;embed-host=share" width="1200" height="810" loading="lazy" allowfullscreen></iframe></li>
+</ul>
+<h3>Managers</h3>
+<p>Managers needed to perform team-oriented actions, including recognition and related approval or budget workflows where authorized.</p>
+<h3>Administrators</h3>
+<p>Administrators needed broader management capabilities.</p>
+<p>These included budget allocation, recognition requests, analytics, content resources, and configuration of certain administrative responsibilities.</p>
+<h3>Health Administrators and Specialists</h3>
+<p>Health Plus introduced additional workflows involving consultation availability, booking requests, participant management, and wellness activities.</p>
+<h3>My design principle</h3>
+<p class="callout ingage-role-principle"><strong>A role-based experience should make the user's responsibilities clear without creating unnecessary complexity in the overall product architecture.</strong></p>
+</section>
+<section class="chapter" aria-labelledby="discovery-and-product-understanding"><h2 id="discovery-and-product-understanding"><span class="chapter-number">04.</span>Discovery and Product Understanding</h2>
+<h2>Translating an expanding product scope into understandable journeys</h2>
+<p>My work involved understanding requirements, exploring workflows, and refining designs through discussions and feedback, including input from business analysts and leadership.</p>
+<p>For Health Plus, stakeholder discussions and card sorting helped inform how different services should be grouped and accessed.</p>
+<p>Across the broader platform, I considered three layers of product understanding.</p>
+<div class="ingage-discovery-grid"><div><h3>Layer 01 — The user's intention</h3>
+<p>What is the person trying to accomplish?</p>
+<p>Examples include registering, joining an event, completing training, booking a consultation, or recognizing a colleague.</p>
+</div><div><h3>Layer 02 — The workflow</h3>
+<p>What information and decisions are required to complete the task?</p>
+<p>For example, recognizing an employee with a monetary reward involves more than writing a message. It may require selecting recipients, checking budgets, entering an amount, providing justification, and obtaining approval.</p>
+</div><div><h3>Layer 03 — The operational handoff</h3>
+<p>Who needs to act after the user completes their step?</p>
+<p>Examples include HR reviewing employee information, an administrator approving a budget request, or a specialist accepting a consultation booking.</p>
+</div></div>
+<h3>My approach</h3>
+<p>I used these layers to reason about the different modules.</p>
+<p>Instead of treating each requirement as a separate screen, I considered the sequence of decisions and the people involved.</p>
+<p>This helped make the workflows more understandable and connected.</p>
+</section>
+<section class="chapter" aria-labelledby="experience-architecture"><h2 id="experience-architecture"><span class="chapter-number">05.</span>Experience Architecture</h2>
+<h2>Organizing the product around recognizable workplace activities</h2>
+<p>As the platform expanded, its information architecture needed to accommodate multiple domains.</p>
+<p>The broad experience could be understood through the following groups:</p>
+<ul class="point-cards architecture-cards">
+  <li>
+    <span class="architecture-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H9l-5 4V4Zm4 5h8m-8 3h5"/></svg></span>
+    <h3>Workplace engagement</h3>
+    <p>Posts, announcements, polls, surveys, and employee interaction.</p>
+  </li>
+  <li>
+    <span class="architecture-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v14H4zM8 3v6m8-6v6M4 11h16m-12 4h2m4 0h2"/></svg></span>
+    <h3>Events and activities</h3>
+    <p>Event discovery, participation, creation, and administration.</p>
+  </li>
+  <li>
+    <span class="architecture-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5c4-1 7 0 9 2 2-2 5-3 9-2v14c-4-1-7 0-9 2-2-2-5-3-9-2V5Zm9 2v14"/></svg></span>
+    <h3>Learning and development</h3>
+    <p>Courses, content management, assignments, and learning progress.</p>
+  </li>
+  <li>
+    <span class="architecture-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5zM8 17c0-4 8-4 8 0M12 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"/></svg></span>
+    <h3>Employee administration</h3>
+    <p>Registration, profiles, documents, records, and HR management.</p>
+  </li>
+  <li>
+    <span class="architecture-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg></span>
+    <h3>Recognition and rewards</h3>
+    <p>Recognition, monetary and non-monetary rewards, budgets, approvals, and insights.</p>
+  </li>
+  <li>
+    <span class="architecture-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l1 12H4L5 8Zm4 1V6a3 3 0 0 1 6 0v3"/></svg></span>
+    <h3>Marketplace and benefits</h3>
+    <p>Products, courses, medicine, consultations, travel, vouchers, and transaction history.</p>
+  </li>
+  <li>
+    <span class="architecture-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20 4.5 12.5a4.5 4.5 0 0 1 6.4-6.4L12 7.2l1.1-1.1a4.5 4.5 0 0 1 6.4 6.4L12 20Zm-4-8h2l1-2 2 4 1-2h2"/></svg></span>
+    <h3>Health and wellness</h3>
+    <p>Health Plus services, consultations, HealthFlix, SafeSpace, Health Kits, and offline activities.</p>
+  </li>
+  <li>
+    <span class="architecture-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 15l-1 1a3.5 3.5 0 0 1-5-5l4-4a3.5 3.5 0 0 1 5 0m2 10a3.5 3.5 0 0 0 5 0l4-4a3.5 3.5 0 0 0-5-5l-1 1m-8 7 8-8"/></svg></span>
+    <h3>Connected experiences</h3>
+    <p>Track+ and related tracking capabilities within the broader product family.</p>
+  </li>
+</ul>
+<h3>The architectural challenge</h3>
+<p>These modules differ in purpose.</p>
+<p>A social post, a training assignment, a medical consultation, and a budget approval should not use identical interaction patterns.</p>
+<p>However, they still need shared conventions for navigation, feedback, typography, and action hierarchy.</p>
+<h3>My design reasoning</h3>
+<div class="callout design-reasoning">
+<p>I focused on balancing two needs:</p>
+<p class="ingage-label"><strong>Consistency across the ecosystem</strong></p>
+<p>Users should recognize the overall product experience.</p>
+<p class="ingage-label"><strong>Specialization within each module</strong></p>
+<p>Individual workflows should reflect the information and decisions required for their specific task.</p>
+</div>
+</section>
+<section class="chapter" aria-labelledby="employee-onboarding-and-profile-management"><h2 id="employee-onboarding-and-profile-management"><span class="chapter-number">06.</span>Employee Onboarding and Profile Management</h2>
+<h2>Helping employees enter the platform with a clear starting point</h2>
+<div class="ingage-story-grid"><div><h3>The problem</h3>
+<p>Employee registration is the beginning of the product experience.</p>
+<p>The platform needs to capture relevant information while helping users understand their next steps.</p>
+</div><div><h3>My work</h3>
+<p>I worked on employee registration, interest selection, profiles, document-related experiences, and verified and unverified states.</p>
+</div></div>
+<ul class="point-cards design-decisions" aria-label="Onboarding design decisions">
+  <li>
+    <span class="design-decision-label">Design decision 01</span>
+    <h3>Separate essential registration from supporting profile information</h3>
+    <p>The onboarding experience needs to distinguish the information required to establish an account from the information that enriches the employee profile.</p>
+    <div class="design-decision-reason"><strong>Reasoning</strong><p>Registration should feel like a manageable sequence rather than a single overwhelming collection of fields.</p></div>
+  </li>
+  <li>
+    <span class="design-decision-label">Design decision 02</span>
+    <h3>Make verification states understandable</h3>
+    <p>Verified and unverified states affect how a user understands their profile.</p>
+    <div class="design-decision-reason"><strong>Reasoning</strong><p>Status information should communicate the current condition of the record and help users understand whether additional action is required.</p></div>
+  </li>
+  <li>
+    <span class="design-decision-label">Design decision 03</span>
+    <h3>Treat interests as part of personalization</h3>
+    <p>Interest selection gives the product a way to understand what an employee may want to engage with.</p>
+    <div class="design-decision-reason"><strong>Reasoning</strong><p>The interface should make selecting interests straightforward and understandable.</p></div>
+  </li>
+</ul>
+<h3>Employee journey</h3>
+<ol class="journey ingage-journey" role="list"><li>Registration</li><li>Employee information</li><li>Interest selection</li><li>Profile setup</li><li>Relevant account or verification state</li><li>Access to workplace experiences</li></ol>
+<div class="ingage-reading-note ingage-learning-note"><h3>What I learned</h3>
+<p>Onboarding is not only about collecting information.</p>
+<p>It establishes the user's understanding of the product and their relationship with it.</p>
+</div>
+</section>
+<section class="chapter" aria-labelledby="employee-home-and-engagement"><h2 id="employee-home-and-engagement"><span class="chapter-number">07.</span>Employee Home and Engagement</h2>
+<h2>Creating an accessible entry point to workplace activities</h2>
+<div class="ingage-story-grid"><div><h3>The problem</h3>
+<p>Employees may use the platform for many different purposes.</p>
+<p>A home experience needs to help them discover relevant content without making every available feature compete for attention.</p>
+</div><div><h3>My work</h3>
+<p>I worked across engagement experiences involving posts, announcements, polls, surveys, and employee interaction.</p>
+</div></div>
+<div class="inimble-ui-embed" style="margin-block:clamp(1.5rem,4vw,2.5rem)">
+  <iframe title="Employee Home and Engagement in Figma" width="800" height="450" src="https://embed.figma.com/design/jyWhlF9JE88yLifWkgx5nO/Inimble-Portfolio-UI?node-id=104-6847&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</div>
+
+<ul class="point-cards design-decisions" aria-label="Engagement design decisions">
+  <li>
+    <span class="design-decision-label">Design decision 01</span>
+    <h3>Differentiate content types</h3>
+    <p>Announcements, social posts, polls, and surveys serve different purposes.</p>
+    <div class="design-decision-reason"><strong>Reasoning</strong><p>Users should be able to recognize the type of content and understand the interaction expected from them.</p></div>
+  </li>
+  <li>
+    <span class="design-decision-label">Design decision 02</span>
+    <h3>Maintain a clear action hierarchy</h3>
+    <p>A post may invite interaction, while a survey requires a more structured response.</p>
+    <div class="design-decision-reason"><strong>Reasoning</strong><p>The interface should communicate the primary action for each content type.</p></div>
+  </li>
+  <li>
+    <span class="design-decision-label">Design decision 03</span>
+    <h3>Keep the engagement experience connected to other modules</h3>
+    <p>Employee engagement can overlap with events, recognition, and workplace updates.</p>
+    <div class="design-decision-reason"><strong>Reasoning</strong><p>The home experience should act as a useful entry point without replacing the more specialized workflows.</p></div>
+  </li>
+</ul>
+<div class="ingage-reading-note ingage-learning-note"><h3>What I learned</h3>
+<p>An engagement feed becomes more valuable when it helps employees identify meaningful activities rather than simply presenting a continuous stream of content.</p>
+</div>
+</section>
+<section class="chapter" aria-labelledby="events-management"><h2 id="events-management"><span class="chapter-number">08.</span>Events Management</h2>
+<h2>Designing both participation and administration</h2>
+<div class="ingage-story-grid"><div><h3>The problem</h3>
+<p>An event has different meanings depending on the user.</p>
+<p>For an employee, it is something to discover and attend.</p>
+<p>For an administrator, it is something to create, configure, publish, and manage.</p>
+</div><div><h3>My work</h3>
+<p>I worked on event experiences covering:</p>
+<ul><li>Public and private events.</li><li>Online and in-person events.</li><li>Upcoming and past events.</li><li>Event discovery and details.</li><li>Event creation and management.</li></ul>
+</div></div>
+<div class="inimble-ui-embed" style="margin-block:clamp(1.5rem,4vw,2.5rem)">
+  <iframe title="Events Management in Figma" width="800" height="450" src="https://embed.figma.com/design/jyWhlF9JE88yLifWkgx5nO/Inimble-Portfolio-UI?node-id=104-32313&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</div>
+<ul class="point-cards design-decisions" aria-label="Event management design decisions">
+  <li>
+    <span class="design-decision-label">Design decision 01</span>
+    <h3>Distinguish event visibility from event format</h3>
+    <p>A public or private event describes who can access it.</p>
+    <p>An online or in-person event describes how participation happens.</p>
+    <div class="design-decision-reason"><strong>Reasoning</strong><p>These are different dimensions of the event and should be communicated independently.</p></div>
+  </li>
+  <li>
+    <span class="design-decision-label">Design decision 02</span>
+    <h3>Organize events by time-related state</h3>
+    <p>Upcoming and past events support different user intentions.</p>
+    <div class="design-decision-reason"><strong>Reasoning</strong><p>Employees need to distinguish events they can still attend from events that have already taken place.</p></div>
+  </li>
+  <li>
+    <span class="design-decision-label">Design decision 03</span>
+    <h3>Separate attendee and organizer workflows</h3>
+    <p>Attendees need clear event information.</p>
+    <p>Organizers need additional controls for configuration and management.</p>
+    <div class="design-decision-reason"><strong>Reasoning</strong><p>The interface should reflect the responsibilities of each role.</p></div>
+  </li>
+</ul>
+<div class="ingage-route-grid"><div><h3>Employee journey</h3>
+<ol class="journey ingage-journey" role="list"><li>Explore events</li><li>Select an event</li><li>Review details</li><li>Participate through the relevant event action</li></ol>
+</div><div><h3>Administrator journey</h3>
+<ol class="journey ingage-journey" role="list"><li>Create event</li><li>Configure visibility and format</li><li>Add event details</li><li>Publish or manage the event</li></ol></div></div>
+
+<div class="ingage-reading-note ingage-learning-note"><h3>What I learned</h3>
+<p>Designing both sides of a workflow helps reveal information that might otherwise be overlooked.</p>
+<p>An employee's participation depends on the clarity of the event information created by the administrator.</p>
+</div>
+</section>
+<section class="chapter" aria-labelledby="learning-and-development"><h2 id="learning-and-development"><span class="chapter-number">09.</span>Learning and Development</h2>
+<h2>Supporting the complete lifecycle of workplace learning</h2>
+<div class="ingage-story-grid"><div><h3>The problem</h3>
+<p>A learning module is not simply a library of courses.</p>
+<p>Employees need to find and complete learning activities.</p>
+<p>Administrators need to create, manage, publish, and assign content.</p>
+</div><div><h3>My work</h3>
+<p>I worked on learning experiences involving:</p>
+<ul><li>Course creation and authoring.</li><li>Draft and published states.</li><li>Training assignments.</li><li>Employee learning progress.</li><li>Multiple learning assets and uploads.</li><li>Course management.</li></ul>
+</div></div>
+<div class="inimble-ui-embed" style="margin-block:clamp(1.5rem,4vw,2.5rem)">
+  <iframe title="Learning and Development in Figma" width="800" height="450" src="https://embed.figma.com/design/jyWhlF9JE88yLifWkgx5nO/Inimble-Portfolio-UI?node-id=104-35462&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</div>
+<ul class="point-cards design-decisions" aria-label="Learning design decisions">
+<li>
+<span class="design-decision-label">Design decision 01</span>
+<h3>Distinguish content creation from content consumption</h3>
+<p>The person creating a course has different needs from the person taking it.</p>
+<div class="design-decision-reason"><strong>Reasoning</strong><p>Authoring requires structured input and content management, while learning requires clear presentation and progress awareness.</p></div>
+</li>
+<li>
+<span class="design-decision-label">Design decision 02</span>
+<h3>Make content states recognizable</h3>
+<p>Draft and published courses represent different stages of readiness.</p>
+<div class="design-decision-reason"><strong>Reasoning</strong><p>Administrators need to understand which content is being prepared and which is available to employees.</p></div>
+</li>
+<li>
+<span class="design-decision-label">Design decision 03</span>
+<h3>Support multiple learning resources</h3>
+<p>Training may include more than one content asset.</p>
+<div class="design-decision-reason"><strong>Reasoning</strong><p>The authoring experience should help administrators organize supporting materials coherently.</p></div>
+</li>
+<li>
+<span class="design-decision-label">Design decision 04</span>
+<h3>Make assignments and progress understandable</h3>
+<p>Employees and HR teams need different views of training activity.</p>
+<div class="design-decision-reason"><strong>Reasoning</strong><p>Employees need to understand their learning responsibilities, while administrators need information relevant to management.</p></div>
+</li>
+</ul>
+<div class="ingage-reading-note ingage-learning-note"><h3>What I learned</h3>
+<p>Learning platforms need to support a content lifecycle, not just individual course pages.</p>
+</div>
+</section>
+<section class="chapter" aria-labelledby="employee-records-and-hr-administration"><h2 id="employee-records-and-hr-administration"><span class="chapter-number">10.</span>Employee Records and HR Administration</h2>
+<h2>Designing information-heavy workflows for operational users</h2>
+<div class="ingage-story-grid"><div><h3>The problem</h3>
+<p>HR teams need access to employee information, records, and administrative actions.</p>
+<p>These workflows require greater information density than typical employee-facing experiences.</p>
+</div><div><h3>My work</h3>
+<p>I worked across employee records, profiles, documents, and HR-oriented dashboards.</p>
+</div></div>
+<div class="inimble-ui-embed" style="margin-block:clamp(1.5rem,4vw,2.5rem)">
+  <iframe title="Employee Records and HR Administration in Figma" width="800" height="450" src="https://embed.figma.com/design/jyWhlF9JE88yLifWkgx5nO/Inimble-Portfolio-UI?node-id=105-42594&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</div>
+<h3>My design reasoning</h3>
+<div class="callout design-reasoning">
+<p>I considered the difference between viewing personal information and managing information across an employee population.</p>
+<p>The interface needs to support record identification, clear status presentation, and structured detail views.</p>
+</div>
+<h3>Key design considerations</h3>
+<div class="ingage-record-grid">
+  <div class="ingage-record-card">
+    <div class="ingage-record-art ingage-record-art--record" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <h4>Record clarity</h4>
+    <p>Employee information should be easy to identify.</p>
+  </div>
+  <div class="ingage-record-card">
+    <div class="ingage-record-art ingage-record-art--groups" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <h4>Information grouping</h4>
+    <p>Related details should be organized into meaningful sections.</p>
+  </div>
+  <div class="ingage-record-card">
+    <div class="ingage-record-art ingage-record-art--status" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <h4>Status visibility</h4>
+    <p>Verification and other record states should be recognizable.</p>
+  </div>
+  <div class="ingage-record-card">
+    <div class="ingage-record-art ingage-record-art--controls" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <h4>Role-appropriate controls</h4>
+    <p>Administrative actions should be presented in the context of the user's responsibilities.</p>
+  </div>
+</div>
+<div class="ingage-reading-note ingage-learning-note"><h3>What I learned</h3>
+<p>A good administrative interface is not necessarily minimal.</p>
+<p>It is structured so that detailed information remains understandable and usable.</p>
+</div>
+</section>
+<section class="chapter" aria-labelledby="recognition-and-rewards"><h2 id="recognition-and-rewards"><span class="chapter-number">11.</span>Recognition and Rewards</h2>
+<h2>Transforming appreciation into a structured, manageable workflow</h2>
+<div class="inimble-ui-embed" style="margin-block:clamp(1.5rem,4vw,2.5rem)">
+  <iframe title="Recognition and Rewards in Figma" width="800" height="450" src="https://embed.figma.com/design/jyWhlF9JE88yLifWkgx5nO/Inimble-Portfolio-UI?node-id=47-24966&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</div>
+<p>Recognition and Rewards was a particularly complex area of Ingage because it connected social engagement with financial and administrative responsibilities.</p>
+<h3>The problem</h3>
+<p>Recognizing a colleague can be as simple as writing an appreciative message.</p>
+<p>However, a workplace recognition system may also need to support:</p>
+<div class="ingage-record-grid ingage-recognition-requirements">
+  <div class="ingage-record-card">
+    <div class="ingage-record-art ingage-record-art--record" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <h4>Recipients</h4>
+    <ul><li>Multiple recipients.</li><li>Department-wide recognition.</li></ul>
+  </div>
+  <div class="ingage-record-card">
+    <div class="ingage-record-art ingage-record-art--groups" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <h4>Rewards and budgets</h4>
+    <ul><li>Monetary and non-monetary rewards.</li><li>Budget allocation and remaining balances.</li></ul>
+  </div>
+  <div class="ingage-record-card">
+    <div class="ingage-record-art ingage-record-art--controls" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <h4>Approvals and scheduling</h4>
+    <ul><li>Approval requests.</li><li>Recognition scheduling.</li></ul>
+  </div>
+  <div class="ingage-record-card">
+    <div class="ingage-record-art ingage-record-art--status" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <h4>History and reporting</h4>
+    <ul><li>Recognition history.</li><li>Reporting and analytics.</li></ul>
+  </div>
+</div>
+<div class="ingage-reading-note"><p>The challenge was to keep the act of recognition approachable while supporting the controls required by the organization.</p></div>
+<section class="case-module" aria-labelledby="ingage-module-11-1-recognition-creation">
+<h3 id="ingage-module-11-1-recognition-creation">11.1 Recognition creation</h3>
+<div class="inimble-ui-embed" style="margin-block:clamp(1.5rem,4vw,2.5rem)">
+  <iframe title="Recognition creation in Figma" width="800" height="450" src="https://embed.figma.com/design/jyWhlF9JE88yLifWkgx5nO/Inimble-Portfolio-UI?node-id=301-126625&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</div>
+<ol class="recognition-process" role="list">
+  <li><h4>Start from a post</h4><p>The recognition workflow introduced a Recognition action within the posting experience.</p><p>This created a familiar entry point for employees or authorized users.</p></li>
+  <li><h4>Choose recipients</h4><p>The flow supported identifying recipients through employee-related attributes, including department, employee identity, ID, and designation.</p><p>It also supported recognizing an entire department.</p><div class="recognition-rationale"><h5>My design reasoning</h5><p>Recipient selection needed to accommodate both individual appreciation and larger team recognition.</p><p>A single-recipient flow should remain straightforward, while multi-recipient recognition needed a clear way to manage the selection.</p></div></li>
+  <li><h4>Choose the recognition type and presentation</h4><p>The experience included recognition types and image-based presentation, including AI-generated or playful image options.</p><div class="recognition-rationale"><h5>My design reasoning</h5><p>Recognition is partly an emotional interaction.</p><p>The interface needed to support personalization without distracting users from the recipient, message, and reward decisions.</p></div></li>
+</ol>
+</section>
+<section class="case-module" aria-labelledby="ingage-module-11-2-monetary-and-non-monetary-recognition">
+<h3 id="ingage-module-11-2-monetary-and-non-monetary-recognition">11.2 Monetary and non-monetary recognition</h3>
+<div class="inimble-ui-embed" style="margin-block:clamp(1.5rem,4vw,2.5rem)">
+  <iframe title="Monetary and non-monetary recognition in Figma" width="800" height="450" src="https://embed.figma.com/design/jyWhlF9JE88yLifWkgx5nO/Inimble-Portfolio-UI?node-id=67-71408&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</div>
+
+<div class="reward-design">
+  <div class="ingage-reading-note ingage-context-note">
+    <h4>The challenge</h4>
+    <p>Not every recognition requires money.</p><p>A monetary reward, however, introduces additional decisions and responsibilities.</p>
+  </div>
+  <h4>My design reasoning</h4>
+  <p>I considered monetary and non-monetary recognition as related but different workflows.</p>
+  <div class="ingage-story-grid">
+    <div><div class="reward-illustration reward-illustration--message" aria-hidden="true"><span></span><span></span><span></span></div><h5>Non-monetary recognition</h5><p>Non-monetary recognition can focus on the message and acknowledgment.</p></div>
+    <div><div class="reward-illustration reward-illustration--budget" aria-hidden="true"><span></span><span></span><span></span></div><h5>Monetary recognition</h5><p>Monetary recognition needs additional financial context.</p></div>
+  </div>
+  <div class="reward-budget">
+    <div><h4>Budget visibility</h4><p>The monetary flow included allocated and remaining budget information.</p><p>This helped users understand the financial context of the reward.</p></div>
+    <dl><div><dt>Allocated budget</dt><dd><div class="reward-illustration reward-illustration--allocated" aria-hidden="true"><span></span><span></span><span></span></div></dd></div><div><dt>Remaining budget</dt><dd><div class="reward-illustration reward-illustration--remaining" aria-hidden="true"><span></span><span></span><span></span></div></dd></div></dl>
+  </div>
+  <h4>Multiple recipients and reward amounts</h4>
+  <p>The experience supported assigning individual amounts or applying equal amounts to multiple recipients.</p>
+  <h4>Why this decision mattered</h4>
+  <div class="ingage-story-grid">
+    <div><div class="reward-illustration reward-illustration--equal" aria-hidden="true"><span></span><span></span><span></span></div><h5>Equal allocation</h5><p>Equal allocation provides a simpler interaction when several employees should receive the same reward.</p></div>
+    <div><div class="reward-illustration reward-illustration--individual" aria-hidden="true"><span></span><span></span><span></span></div><h5>Individual allocation</h5><p>Individual allocation provides flexibility when amounts need to differ.</p></div>
+  </div>
+  <div class="ingage-reading-note"><p>Supporting both options avoids forcing every recognition scenario into one distribution model.</p></div>
+</div>
+</section>
+<section class="case-module" aria-labelledby="ingage-module-11-3-recognition-approval-workflow">
+<h3 id="ingage-module-11-3-recognition-approval-workflow">11.3 Recognition approval workflow</h3>
+
+<div class="approval-design">
+  <div class="ingage-reading-note ingage-context-note"><h4>The challenge</h4><p>A monetary reward may require authorization from someone with higher approval responsibility.</p><p>The system needs to communicate the request, its justification, and its current state.</p></div>
+  <h4>Approval information</h4>
+  <p>The experience included approval and rejection states, comments, justification, and information about the approver.</p>
+  <ul class="approval-lifecycle" aria-label="Information preserved across the decision lifecycle">
+    <li><strong>Request</strong><span>Justification</span></li>
+    <li><strong>Decision</strong><span>Approval or rejection</span></li>
+    <li><strong>Explanation</strong><span>Comments and approver details</span></li>
+  </ul>
+  <h4>My design reasoning</h4>
+  <p>An approval is not simply a yes-or-no interaction.</p>
+  <div class="ingage-story-grid">
+    <div><h5>Requester</h5><p>The requester needs to understand what happened.</p></div>
+    <div><h5>Approver</h5><p>The approver needs enough context to make a decision.</p></div>
+  </div>
+  <p>The system needs to preserve the relationship between the request, decision, and explanation.</p>
+  <div class="ingage-reading-note ingage-learning-note"><h4>What I learned</h4><p>Approval workflows become clearer when the interface communicates the complete decision lifecycle.</p></div>
+  <h4>Workflow</h4>
+  <div class="approval-flow-viewport" role="region" aria-label="Recognition approval workflow" tabindex="0"><ol class="approval-flow" role="list" aria-label="Recognition approval steps">
+<li><strong class="approval-flow-phase">Set up the reward</strong><span class="approval-flow-action">Select recipients</span></li>
+<li><span class="approval-flow-action">Choose monetary recognition</span></li>
+<li><span class="approval-flow-action">Review available budget</span></li>
+<li><span class="approval-flow-action">Assign amounts</span></li>
+<li><strong class="approval-flow-phase">Prepare the request</strong><span class="approval-flow-action">Provide justification</span></li>
+<li><span class="approval-flow-action">Preview</span></li>
+<li><strong class="approval-flow-phase">Authorize and publish</strong><span class="approval-flow-action">Submit for approval or proceed according to authorization</span></li>
+<li><span class="approval-flow-action">Publish or schedule as applicable</span></li>
+</ol></div>
+</div>
+</section>
+<section class="case-module" aria-labelledby="ingage-module-11-4-recognition-insights">
+<h3 id="ingage-module-11-4-recognition-insights">11.4 Recognition insights</h3>
+<div class="inimble-ui-embed" style="margin-block:clamp(1.5rem,4vw,2.5rem)">
+  <iframe title="Recognition insights in Figma" width="800" height="450" src="https://embed.figma.com/design/jyWhlF9JE88yLifWkgx5nO/Inimble-Portfolio-UI?node-id=301-126626&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</div>
+
+<div class="recognition-insights">
+  <div class="ingage-reading-note ingage-context-note"><h4>The challenge</h4><p>HR and administrators need to understand recognition activity across the organization.</p><p>The information extends beyond individual posts.</p></div>
+  <h4>My work</h4>
+  <p>The recognition analytics experience covered:</p>
+  <div class="ingage-story-grid insight-metrics">
+    <div><h5>Activity and trends</h5><ul><li>Monetary and non-monetary recognition trends.</li><li>Recognition received and given.</li><li>Badge usage.</li></ul></div>
+    <div><h5>Tracking and reporting</h5><ul><li>Recognition requests.</li><li>Budget information.</li><li>Department filtering.</li><li>Data export.</li></ul></div>
+    <div><h5>Recognition coverage</h5><ul><li>Employees who had not received recognition over selected periods.</li></ul></div>
+  </div>
+  <h4>My design reasoning</h4>
+  <p>I considered analytics as a way to make recognition activity understandable from different perspectives.</p>
+  <div class="ingage-story-grid">
+    <div><h5>Manager</h5><p>A manager may want to review team activity.</p></div>
+    <div><h5>HR administrator</h5><p>An HR administrator may need a broader organizational view.</p></div>
+  </div>
+  <div class="insight-decision">
+    <h4>Key decision &mdash; Distinguish recognition activity from recognition coverage</h4>
+    <div class="ingage-story-grid">
+      <div><div class="insight-art insight-art--activity" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div><h5>Activity</h5><p>Total recognition activity does not necessarily explain how widely recognition is distributed.</p></div>
+      <div><div class="insight-art insight-art--coverage" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div><h5>Coverage</h5><p>Showing employees who have not been recognized adds another perspective to the data.</p></div>
+    </div>
+  </div>
+  <div class="ingage-reading-note ingage-learning-note"><h4>What I learned</h4><p>Analytics design requires choosing which questions the interface should help answer, not simply displaying every available metric.</p></div>
+</div>
+</section>
+<section class="case-module" aria-labelledby="ingage-module-11-5-budget-management">
+<h3 id="ingage-module-11-5-budget-management">11.5 Budget management</h3>
+<div class="inimble-ui-embed" style="margin-block:clamp(1.5rem,4vw,2.5rem)">
+  <iframe title="Budget management in Figma" width="800" height="450" src="https://embed.figma.com/design/jyWhlF9JE88yLifWkgx5nO/Inimble-Portfolio-UI?node-id=301-126628&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</div>
+<div class="ingage-reading-note ingage-context-note"><h4>The challenge</h4><p>Monetary recognition needs an administrative structure for allocating and monitoring funds.</p></div><h4>My work</h4><p>The budget experience included:</p><div class="ingage-story-grid ingage-section-pair"><div><div class="ingage-section-art ingage-section-art--summary" aria-hidden="true"><span></span><span></span><span></span></div><h5>Budget overview and monitoring</h5><ul><li>Budget overview.</li><li>Allocations.</li><li>Available and remaining balances.</li><li>Spending information.</li><li>Department-level context.</li></ul></div><div><div class="ingage-section-art ingage-section-art--actions" aria-hidden="true"><span></span><span></span><span></span></div><h5>Requests and approvals</h5><ul><li>Budget requests.</li><li>Approvals.</li></ul></div></div><h4>My design reasoning</h4><p>I considered the difference between understanding a budget and acting on it.</p><div class="ingage-story-grid ingage-section-pair"><div><h5>Understand the budget</h5><p>A summary helps users recognize the current financial position.</p></div><div><h5>Act on the budget</h5><p>Requests and approvals support the operational decisions that follow.</p></div></div><div class="ingage-reading-note ingage-learning-note"><h4>What I learned</h4><p>Financial information and administrative actions should be connected through clear context.</p></div>
+</section>
+<section class="case-module" aria-labelledby="ingage-module-11-6-service-milestones-and-resource-library">
+<h3 id="ingage-module-11-6-service-milestones-and-resource-library">11.6 Service Milestones and Resource Library</h3>
+<div class="inimble-ui-embed" style="margin-block:clamp(1.5rem,4vw,2.5rem)">
+  <iframe title="Service Milestones and Resource Library in Figma" width="800" height="450" src="https://embed.figma.com/design/jyWhlF9JE88yLifWkgx5nO/Inimble-Portfolio-UI?node-id=301-126629&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</div>
+<div class="ingage-story-grid ingage-section-pair"><div><div class="ingage-section-art ingage-section-art--milestone" aria-hidden="true"><span></span><span></span><span></span></div><h4>Service Milestones</h4><p>The recognition ecosystem also included service milestone experiences.</p><p>These created a distinct context for acknowledging employee achievements and service-related occasions.</p></div><div><div class="ingage-section-art ingage-section-art--library" aria-hidden="true"><span></span><span></span><span></span></div><h4>Resource Library</h4><p>The Resource Library provided a separate area for recognition-related resources.</p></div></div><div class="ingage-reading-note"><h4>Design principle</h4><p>Not every recognition activity needs to begin with a manually composed post.</p><p>The product architecture should accommodate different recognition occasions and supporting resources.</p></div>
+</section>
+</section>
+<section class="chapter" aria-labelledby="marketplus-benefits-and-redemption"><h2 id="marketplus-benefits-and-redemption"><span class="chapter-number">12.</span>MarketPlus — Benefits and Redemption</h2>
+<h2>Connecting workplace rewards with practical employee benefits</h2>
+<div class="inimble-ui-embed" style="margin-block:clamp(1.5rem,4vw,2.5rem)">
+  <iframe title="MarketPlus Benefits and Redemption in Figma" width="800" height="450" src="https://embed.figma.com/design/jyWhlF9JE88yLifWkgx5nO/Inimble-Portfolio-UI?node-id=301-126630&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</div>
+<p>MarketPlus extended the workplace experience beyond recognition into the exploration and redemption of different offerings.</p>
+<h3>The marketplace structure</h3>
+<p>The experience covered six primary areas:</p>
+<ul class="point-cards architecture-cards" aria-label="MarketPlus categories">
+  <li>
+    <span class="architecture-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l8-4 8 4v10l-8 4-8-4V7Zm0 0 8 4 8-4m-8 4v10"/></svg></span>
+    <h4>Products</h4>
+    <p>Browse and review available products.</p>
+  </li>
+  <li>
+    <span class="architecture-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5c4-1 7 0 9 2 2-2 5-3 9-2v14c-4-1-7 0-9 2-2-2-5-3-9-2V5Zm9 2v14"/></svg></span>
+    <h4>Courses</h4>
+    <p>Explore learning-related offerings.</p>
+  </li>
+  <li>
+    <span class="architecture-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17a4 4 0 0 1 0-6l4-4a4.25 4.25 0 0 1 6 6l-4 4a4 4 0 0 1-6 0Zm2-8 6 6"/></svg></span>
+    <h4>Medicine</h4>
+    <p>Access medicine-related marketplace options.</p>
+  </li>
+  <li>
+    <span class="architecture-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H9l-5 4V4Zm5 6h6m-3-3v6"/></svg></span>
+    <h4>Consultation</h4>
+    <p>Explore consultation-related services.</p>
+  </li>
+  <li>
+    <span class="architecture-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7V5h8v2M4 7h16v13H4zm4 0v13m8-13v13"/></svg></span>
+    <h4>Travel</h4>
+    <p>Access travel-related offerings.</p>
+  </li>
+  <li>
+    <span class="architecture-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 1 2 5m-2-5V7m0 5h5m3-4v4l3 2"/></svg></span>
+    <h4>History</h4>
+    <p>Review previous marketplace and redemption activity.</p>
+  </li>
+</ul>
+<h3>The central design challenge</h3>
+<p class="callout"><strong>How can different types of offerings be presented within one marketplace without making their individual purchasing or redemption requirements confusing?</strong></p>
+<section class="case-module" aria-labelledby="ingage-module-12-1-marketplace-discovery">
+<h3 id="ingage-module-12-1-marketplace-discovery">12.1 Marketplace discovery</h3>
+<div class="inimble-ui-embed" style="margin-block:clamp(1.5rem,4vw,2.5rem)">
+  <iframe title="Marketplace discovery in Figma" width="800" height="450" src="https://embed.figma.com/design/jyWhlF9JE88yLifWkgx5nO/Inimble-Portfolio-UI?node-id=77-109441&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</div>
+<div class="ingage-story-grid ingage-section-pair"><div><div class="ingage-section-art ingage-section-art--categories" aria-hidden="true"><span></span><span></span><span></span></div><h4>The problem</h4><p>The marketplace contains different categories of offerings.</p><p>Users need to understand what is available and where to find it.</p></div><div><div class="ingage-section-art ingage-section-art--browse" aria-hidden="true"><span></span><span></span><span></span></div><h4>My design reasoning</h4><p>I considered category-based exploration as a foundation for the marketplace.</p><p>The interface needed recognizable destinations while preserving a consistent browsing experience.</p></div></div>
+<h4>Design considerations</h4>
+<ul class="point-cards architecture-cards" aria-label="Marketplace discovery design considerations">
+  <li><span class="architecture-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 0h6v6h-6z"/></svg></span><h4>Category navigation.</h4></li>
+  <li><span class="architecture-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></span><h4>Product and service listings.</h4></li>
+  <li><span class="architecture-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8v5l-4 2v-7z"/></svg></span><h4>Filters.</h4></li>
+  <li><span class="architecture-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></svg></span><h4>New releases.</h4></li>
+  <li><span class="architecture-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h8l10 10-7 7L3 10zM7 8h.01"/></svg></span><h4>Product type and plan-related distinctions.</h4></li>
+  <li><span class="architecture-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6zm8 0v5h5M9 12h7m-7 4h7"/></svg></span><h4>Recognizable item details.</h4></li>
+</ul>
+<div class="ingage-reading-note ingage-learning-note"><h4>What I learned</h4>
+<p>A marketplace can contain different kinds of offerings while maintaining a shared discovery structure.</p>
+</div>
+</section>
+<section class="case-module" aria-labelledby="ingage-module-12-2-product-details-and-redemption">
+<h3 id="ingage-module-12-2-product-details-and-redemption">12.2 Product details and redemption</h3>
+<div class="inimble-ui-embed" style="margin-block:clamp(1.5rem,4vw,2.5rem)">
+  <iframe title="Product details and redemption in Figma" width="800" height="450" src="https://embed.figma.com/design/jyWhlF9JE88yLifWkgx5nO/Inimble-Portfolio-UI?node-id=77-108366&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</div>
+<div class="ingage-story-grid ingage-section-pair"><div><div class="marketplace-art marketplace-art--detail" aria-hidden="true"><span></span><span></span><span></span></div><h4>The problem</h4><p>Users need more information before selecting or redeeming an offering.</p></div><div><div class="marketplace-art marketplace-art--selection" aria-hidden="true"><span></span><span></span><span></span></div><h4>My work</h4><p>The experience included product details, multi-product selection, discount or voucher-related information, and redemption interactions.</p></div></div><div class="ingage-reading-note"><h4>My design reasoning</h4><p>The interface should help users understand what they are choosing and the relevant action associated with that offering.</p><p>A product may have a different completion path from a consultation or travel-related benefit.</p></div><div class="ingage-reading-note ingage-learning-note"><h4>What I learned</h4><p>A shared marketplace interface should preserve the specific interaction requirements of different offering types.</p></div>
+</section>
+<section class="case-module" aria-labelledby="ingage-module-12-3-vouchers-and-discount-codes">
+<h3 id="ingage-module-12-3-vouchers-and-discount-codes">12.3 Vouchers and discount codes</h3>
+<div class="inimble-ui-embed" style="margin-block:clamp(1.5rem,4vw,2.5rem)">
+  <iframe title="Vouchers and discount codes in Figma" width="800" height="450" src="https://embed.figma.com/design/jyWhlF9JE88yLifWkgx5nO/Inimble-Portfolio-UI?node-id=77-108545&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</div>
+<div class="ingage-reading-note ingage-context-note"><h4>The problem</h4><p>Some benefits involve codes that users need to access or use elsewhere.</p></div><div class="ingage-story-grid ingage-section-pair"><div><div class="marketplace-art marketplace-art--voucher" aria-hidden="true"><span></span><span></span><span></span></div><h4>My work</h4><p>The marketplace included voucher and discount-code interactions, including the ability to copy a code.</p></div><div><div class="marketplace-art marketplace-art--copy" aria-hidden="true"><span></span><span></span><span></span></div><h4>My design reasoning</h4><p>A voucher should be presented as an actionable benefit.</p><p>The code needs to be recognizable and easy to use.</p></div></div><div class="ingage-reading-note ingage-learning-note"><h4>What I learned</h4><p>Small interactions can have an important effect on usability when they remove unnecessary manual steps.</p></div>
+</section>
+<section class="case-module" aria-labelledby="ingage-module-12-4-marketplace-history">
+<h3 id="ingage-module-12-4-marketplace-history">12.4 Marketplace history</h3>
+<div class="inimble-ui-embed" style="margin-block:clamp(1.5rem,4vw,2.5rem)">
+  <iframe title="Marketplace history in Figma" width="800" height="450" src="https://embed.figma.com/design/jyWhlF9JE88yLifWkgx5nO/Inimble-Portfolio-UI?node-id=77-109488&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</div>
+<div class="ingage-reading-note ingage-context-note"><h4>The problem</h4><p>Users need a way to revisit previous marketplace activity.</p></div><h4>My design reasoning</h4><p>I considered history as a separate experience from discovery.</p><div class="ingage-story-grid ingage-section-pair"><div><div class="marketplace-art marketplace-art--browse" aria-hidden="true"><span></span><span></span><span></span></div><h5>Browsing</h5><p>Browsing focuses on available opportunities.</p></div><div><div class="marketplace-art marketplace-art--history" aria-hidden="true"><span></span><span></span><span></span></div><h5>History</h5><p>History focuses on what the user has already selected or redeemed.</p></div></div><div class="ingage-reading-note ingage-learning-note"><h4>What I learned</h4><p>Transactional experiences need to support both the action itself and the user's ability to understand past activity.</p></div>
+</section>
+</section>
+<section class="chapter" aria-labelledby="health-plus-designing-workplace-wellness-services"><h2 id="health-plus-designing-workplace-wellness-services"><span class="chapter-number">13.</span>Health Plus — Designing Workplace Wellness Services</h2>
+<h2>Bringing specialized health experiences into the employee ecosystem</h2>
+<div class="health-overview">
+  <div class="health-overview-copy"><p>Health Plus, previously associated with TAVA Health, introduced a more specialized product area.</p><p>It covered employee wellness content, consultations, activities, and administrative workflows.</p></div>
+  <div class="health-overview-art" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+  </div>
+</div>
+<h3 class="health-scope-title">Health Plus services</h3>
+<ul class="point-cards architecture-cards health-service-cards" aria-label="Health Plus services">
+  <li><span class="architecture-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8m-2-2v11H5V9m4 11v-6h6v6"/></svg></span><h4>Home</h4></li>
+  <li><span class="architecture-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H9l-5 4V4Zm4 5h8m-8 3h5"/></svg></span><h4>Live Forums</h4></li>
+  <li><span class="architecture-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM10 9l5 3-5 3z"/></svg></span><h4>HealthFlix</h4></li>
+  <li><span class="architecture-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4-3 7-7 10-4-3-7-6-7-10V6zM9 12l2 2 4-4"/></svg></span><h4>SafeSpace</h4></li>
+  <li><span class="architecture-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h13v14H3zM16 10l5-3v10l-5-3M7 12h5m-2.5-2.5v5"/></svg></span><h4>One-to-One Consultation</h4></li>
+  <li><span class="architecture-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16v13H4zm5 0V4h6v3m-6 7h6m-3-3v6"/></svg></span><h4>Health Kits</h4></li>
+  <li><span class="architecture-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v14H4zM8 3v6m8-6v6M4 11h16m-11 4 2 2 4-4"/></svg></span><h4>Offline Activities</h4></li>
+</ul>
+<div class="inimble-ui-embed" style="margin-block:clamp(1.5rem,4vw,2.5rem)">
+  <iframe title="Health Plus workplace wellness services in Figma" width="800" height="450" src="https://embed.figma.com/design/jyWhlF9JE88yLifWkgx5nO/Inimble-Portfolio-UI?node-id=105-76197&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</div>
+<p>The challenge was to make these different services accessible through a coherent wellness experience.</p>
+<section class="case-module" aria-labelledby="ingage-module-13-1-health-plus-information-architecture">
+<h3 id="ingage-module-13-1-health-plus-information-architecture">13.1 Health Plus information architecture</h3>
+<div class="ingage-reading-note ingage-context-note"><h4>The challenge</h4><p>Health Plus included multiple services with different interaction models.</p><p>Some focused on content.</p><p>Others involved booking, scheduling, participation, or product inquiry.</p></div><h4>My approach</h4><p>I used stakeholder discussions and card sorting to explore how the services should be organized.</p><p>One of the architectural considerations was deciding what belonged on the main dashboard and what needed a separate destination.</p><h4>My reasoning</h4><p>I considered the distinction between service discovery and service completion.</p><div class="ingage-story-grid ingage-section-pair"><div><div class="wellness-art wellness-art--dashboard" aria-hidden="true"><span></span><span></span><span></span></div><h5>Discover services</h5><p>A dashboard can help users discover services.</p></div><div><div class="wellness-art wellness-art--task" aria-hidden="true"><span></span><span></span><span></span></div><h5>Complete the service</h5><p>However, detailed workflows need enough space to support their own tasks.</p></div></div><div class="ingage-reading-note ingage-learning-note"><h4>What I learned</h4><p>A useful dashboard should orient users toward services without trying to contain every step of every service.</p></div>
+</section>
+<section class="case-module" aria-labelledby="ingage-module-13-2-one-to-one-consultation">
+<h3 id="ingage-module-13-2-one-to-one-consultation">13.2 One-to-One Consultation</h3>
+<div class="ingage-reading-note"><h4>The challenge</h4><p>Employees needed a way to discover specialists and request consultations.</p><p>Specialists or administrators needed workflows to manage the resulting requests.</p></div>
+<h4>Employee journey</h4>
+<ol class="journey ingage-journey" role="list"><li>Discover specialists</li><li>Review specialist profile</li><li>Examine availability</li><li>Select an appropriate consultation option</li><li>Submit booking request</li><li>Receive booking status or next-step information</li></ol>
+<div class="inimble-ui-embed" style="margin-block:clamp(1.5rem,4vw,2.5rem)">
+  <iframe title="One-to-One Consultation employee journey in Figma" width="800" height="450" src="https://embed.figma.com/design/jyWhlF9JE88yLifWkgx5nO/Inimble-Portfolio-UI?node-id=301-126631&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</div>
+<h4>Administrative and specialist workflow</h4>
+<ol class="journey ingage-journey" role="list"><li>Review consultation requests</li><li>Examine relevant booking details</li><li>Accept or reject</li><li>Provide the appropriate response or explanation</li><li>Make joining information available when applicable</li></ol>
+<div class="inimble-ui-embed" style="margin-block:clamp(1.5rem,4vw,2.5rem)">
+  <iframe title="Administrative and specialist consultation workflow in Figma" width="800" height="450" src="https://embed.figma.com/design/jyWhlF9JE88yLifWkgx5nO/Inimble-Portfolio-UI?node-id=79-353578&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</div>
+<h4>My design reasoning</h4><p>A booking request is a two-sided workflow.</p><div class="ingage-story-grid ingage-section-pair"><div><div class="wellness-art wellness-art--request" aria-hidden="true"><span></span><span></span><span></span></div><h5>Employee</h5><p>The employee needs clarity about availability and request status.</p></div><div><div class="wellness-art wellness-art--review" aria-hidden="true"><span></span><span></span><span></span></div><h5>Specialist</h5><p>The specialist needs enough information to respond.</p></div></div><div class="ingage-reading-note"><h4>Key decision &mdash; Make booking states understandable</h4><p>A submitted request is different from an accepted appointment.</p><p>The interface needs to communicate that distinction.</p><div class="wellness-booking-states"><div><strong>Request submitted</strong><span>Awaiting a response</span></div><div><strong>Appointment accepted</strong><span>Booking confirmed</span></div></div></div><div class="ingage-reading-note"><h4>What I learned</h4><p>Designing the complete booking lifecycle is more important than designing only the appointment-selection screen.</p></div>
+</section>
+<section class="case-module" aria-labelledby="ingage-module-13-3-safespace">
+<h3 id="ingage-module-13-3-safespace">13.3 SafeSpace</h3>
+<div class="ingage-reading-note"><h4>The challenge</h4>
+<p>SafeSpace involved wellness sessions and participation management.</p>
+<p>The experience needed to support both employee discovery and administrative scheduling.</p></div>
+<div class="ingage-story-grid ingage-section-pair safespace-challenge"><div><div class="wellness-art wellness-art--dashboard" aria-hidden="true"><span></span><span></span><span></span></div><h5>Employee discovery</h5></div><div><div class="wellness-art wellness-art--schedule" aria-hidden="true"><span></span><span></span><span></span></div><h5>Administrative scheduling</h5></div></div>
+<h4>Employee-facing areas</h4>
+<ul class="point-cards architecture-cards adaptive-topic-cards" aria-label="SafeSpace employee-facing areas">
+  <li><span class="architecture-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 0h6v6h-6z"/></svg></span><h4>Session catalogue</h4></li>
+  <li><span class="architecture-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v14H4zM8 3v6m8-6v6M4 11h16m5 4h-6m3-3 3 3-3 3"/></svg></span><h4>Upcoming sessions</h4></li>
+  <li><span class="architecture-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 1 2 5m-2-5V7m0 5h5m3-4v4l3 2"/></svg></span><h4>Past sessions</h4></li>
+  <li><span class="architecture-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6zm8 0v5h5M9 12h7m-7 4h7"/></svg></span><h4>Booking information</h4></li>
+</ul>
+<div class="inimble-ui-embed" style="margin-block:clamp(1.5rem,4vw,2.5rem)">
+  <iframe title="SafeSpace employee-facing areas in Figma" width="800" height="450" src="https://embed.figma.com/design/jyWhlF9JE88yLifWkgx5nO/Inimble-Portfolio-UI?node-id=301-126632&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</div>
+<h4>Administrative areas</h4>
+<ul class="point-cards architecture-cards adaptive-topic-cards" aria-label="SafeSpace administrative areas">
+  <li><span class="architecture-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h8v8H4zm0 12h8v4H4zm13-7v8m-4-4h8"/></svg></span><h4>Adding catalogue entries</h4></li>
+  <li><span class="architecture-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v14H4zM8 3v6m8-6v6M4 11h16m-11 4 2 2 4-4"/></svg></span><h4>Scheduling sessions</h4></li>
+  <li><span class="architecture-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 4v5l3 2"/></svg></span><h4>Selecting dates and times</h4></li>
+  <li><span class="architecture-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4h9v16m0-11h7v11M2 20h20M7 8h2m-2 4h2m7 1h1"/></svg></span><h4>Selecting departments or employees</h4></li>
+  <li><span class="architecture-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20v-2c0-4 10-4 10 0v2m5 0v-2c0-2-1-3-3-3M9 6a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm7 0a3 3 0 0 1 0 6"/></svg></span><h4>Managing participants</h4></li>
+  <li><span class="architecture-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zm0 5h18M3 15h18M9 10v9m6-9v9"/></svg></span><h4>Reviewing booking tables</h4></li>
+  <li><span class="architecture-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8v5l-4 2v-7z"/></svg></span><h4>Using filters</h4></li>
+  <li><span class="architecture-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zm9 5h4m-4 4h4M8 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm-2 8c0-3 4-3 4 0"/></svg></span><h4>Accessing participant information</h4></li>
+</ul>
+<div class="inimble-ui-embed" style="margin-block:clamp(1.5rem,4vw,2.5rem)">
+  <iframe title="SafeSpace administrative areas in Figma" width="800" height="450" src="https://embed.figma.com/design/jyWhlF9JE88yLifWkgx5nO/Inimble-Portfolio-UI?node-id=79-385749&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</div>
+<h4>My design reasoning</h4><p>I considered the difference between discovering a session and organizing one.</p><div class="ingage-story-grid ingage-section-pair "><div><h5>Employee discovery</h5><p>Employees need a clear view of available activities.</p></div><div><h5>Administrative scheduling</h5><p>Administrators need the tools to configure sessions and understand participation.</p></div></div><h4>Key decision &mdash; Separate catalogue content from scheduled activity</h4><div class="ingage-story-grid ingage-section-pair "><div><div class="wellness-art wellness-art--dashboard" aria-hidden="true"><span></span><span></span><span></span></div><h5>Session catalogue</h5><p>A catalogue describes an available type of session.</p></div><div><div class="wellness-art wellness-art--schedule" aria-hidden="true"><span></span><span></span><span></span></div><h5>Scheduled activity</h5><p>A scheduled activity describes a particular occurrence with a date, time, and participants.</p></div></div><div class="ingage-reading-note"><h4>What I learned</h4><p>Content and scheduling are related but distinct concepts.</p><p>Separating them creates a clearer structure for both discovery and administration.</p></div>
+</section>
+<section class="case-module" aria-labelledby="ingage-module-13-4-healthflix">
+<h3 id="ingage-module-13-4-healthflix">13.4 HealthFlix</h3>
+<div class="inimble-ui-embed" style="margin-block:clamp(1.5rem,4vw,2.5rem)">
+  <iframe title="HealthFlix in Figma" width="800" height="450" src="https://embed.figma.com/design/jyWhlF9JE88yLifWkgx5nO/Inimble-Portfolio-UI?node-id=301-126633&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</div>
+<div class="ingage-story-grid ingage-section-pair "><div><div class="wellness-art wellness-art--dashboard" aria-hidden="true"><span></span><span></span><span></span></div><h4>The challenge</h4><p>HealthFlix provided a wellness-content experience.</p><p>Users needed a way to discover and access relevant content.</p></div><div><div class="wellness-art wellness-art--media" aria-hidden="true"><span></span><span></span><span></span></div><h4>My design reasoning</h4><p>I considered content discovery and visual organization as important aspects of this module.</p><p>A content-oriented experience should communicate what is available and help users select relevant material.</p></div></div><div class="ingage-reading-note"><h4>What I learned</h4><p>Different modules within the same product may need different presentation patterns.</p><p>A media-content experience should not be designed exactly like a booking or administrative workflow.</p></div>
+</section>
+<section class="case-module" aria-labelledby="ingage-module-13-5-health-kits">
+<h3 id="ingage-module-13-5-health-kits">13.5 Health Kits</h3>
+<div class="inimble-ui-embed" style="margin-block:clamp(1.5rem,4vw,2.5rem)">
+  <iframe title="Health Kits in Figma" width="800" height="450" src="https://embed.figma.com/design/jyWhlF9JE88yLifWkgx5nO/Inimble-Portfolio-UI?node-id=301-126634&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</div>
+<h4>The challenge</h4><p>Health Kits introduced a product-discovery experience within the wellness ecosystem.</p><h4>My work</h4><p>I explored different catalogue layouts, product detail presentations, and inquiry-related flows.</p><h4>My design reasoning</h4><div class="ingage-story-grid ingage-section-pair wellness-kit-stages"><div><div class="wellness-art wellness-art--dashboard" aria-hidden="true"><span></span><span></span><span></span></div><h5>Browse the catalogue</h5><p>The catalogue needed to make available kits understandable.</p></div><div><div class="wellness-art wellness-art--task" aria-hidden="true"><span></span><span></span><span></span></div><h5>Review kit details</h5><p>The detail view needed to provide relevant information.</p></div><div><div class="wellness-art wellness-art--request" aria-hidden="true"><span></span><span></span><span></span></div><h5>Make an inquiry</h5><p>The inquiry action needed to establish the next step for an interested user.</p></div></div><div class="ingage-reading-note"><h4>Key design consideration</h4><p>I explored how different product layouts affected the clarity of the catalogue.</p></div><div class="ingage-reading-note"><h4>What I learned</h4><p>A catalogue should help users compare and understand offerings before asking them to take action.</p></div>
+</section>
+<section class="case-module" aria-labelledby="ingage-module-13-6-live-forums-and-offline-activities">
+<h3 id="ingage-module-13-6-live-forums-and-offline-activities">13.6 Live Forums and Offline Activities</h3>
+<div class="inimble-ui-embed" style="margin-block:clamp(1.5rem,4vw,2.5rem)">
+  <iframe title="Live Forums and Offline Activities in Figma" width="800" height="450" src="https://embed.figma.com/design/jyWhlF9JE88yLifWkgx5nO/Inimble-Portfolio-UI?node-id=301-126635&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</div>
+<p>These modules extended Health Plus beyond individual consultations and content.</p><div class="ingage-story-grid ingage-section-pair "><div><div class="wellness-art wellness-art--forum" aria-hidden="true"><span></span><span></span><span></span></div><h4>Live Forums</h4><p>Live Forums supported interactive wellness-oriented experiences.</p></div><div><div class="wellness-art wellness-art--schedule" aria-hidden="true"><span></span><span></span><span></span></div><h4>Offline Activities</h4><p>Offline Activities supported participation in activities outside the purely digital environment.</p></div></div><h4>My design perspective</h4><p>I considered how these experiences could remain recognizable parts of Health Plus while reflecting their different participation models.</p><div class="ingage-reading-note"><h4>What I learned</h4><p>A multi-service platform needs shared navigation conventions without forcing every service into the same interaction pattern.</p></div>
+</section>
+</section>
+<section class="chapter" aria-labelledby="track-a-connected-product-experience"><h2 id="track-a-connected-product-experience"><span class="chapter-number">14.</span>Track+ — A Connected Product Experience</h2>
+<h2>Extending the ecosystem beyond its core engagement modules</h2>
+<div class="ingage-story-grid ingage-section-pair "><div><div class="wellness-art wellness-art--dashboard" aria-hidden="true"><span></span><span></span><span></span></div><h3>The Ingage product family</h3><p>Track+ formed part of the broader Ingage product family.</p><p>Its presence introduced another specialized experience alongside employee engagement and wellness services.</p></div><div><div class="wellness-art wellness-art--connected" aria-hidden="true"><span></span><span></span><span></span></div><h3>The design challenge</h3><p>A growing product ecosystem needs to distinguish its core experience from connected products that serve more specialized needs.</p></div></div>
+
+<div class="inimble-ui-embed" style="margin-block:clamp(1.5rem,4vw,2.5rem)">
+  <iframe title="Track+ connected product experience in Figma" width="800" height="450" src="https://embed.figma.com/design/jyWhlF9JE88yLifWkgx5nO/Inimble-Portfolio-UI?node-id=106-98712&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</div>
+<div class="ingage-story-grid ingage-section-pair "><div><h3>My design perspective</h3><p>I considered Track+ within the broader relationship between TAVA, Inimble, and Ingage.</p><p>The architectural challenge was to preserve a recognizable product family while allowing specialized workflows to retain their own purpose.</p></div><div><h3>What I learned</h3><p>Connected products do not always need identical structures.</p><p>The important consideration is helping users understand the relationship between the experiences and how to access the one relevant to their task.</p></div></div>
+</section>
+<section class="chapter" aria-labelledby="design-decisions-across-the-ecosystem"><h2 id="design-decisions-across-the-ecosystem"><span class="chapter-number">15.</span>Design Decisions Across the Ecosystem</h2>
+<ul class="point-cards design-decisions" aria-label="Ecosystem design decisions">
+<li>
+<span class="design-decision-label">Decision 01</span>
+<h3>Design around responsibilities rather than feature count</h3>
+<p>As the product expanded, the number of modules increased.</p>
+<p>I focused on understanding what employees, HR teams, managers, and administrators needed to accomplish.</p>
+<div class="design-decision-reason"><strong>Lesson</strong><p>Navigation should reflect meaningful tasks and user responsibilities.</p></div>
+</li>
+<li>
+<span class="design-decision-label">Decision 02</span>
+<h3>Preserve familiar patterns while evolving the product</h3>
+<p>TAVA, Inimble, and Ingage represented an evolving product rather than three unrelated applications.</p>
+<p>I considered continuity alongside new functionality.</p>
+<div class="design-decision-reason"><strong>Lesson</strong><p>Product evolution needs to balance familiarity with improvement.</p></div>
+</li>
+<li>
+<span class="design-decision-label">Decision 03</span>
+<h3>Separate discovery from management</h3>
+<p>Events, learning, Health Plus, and marketplace offerings all involved discovery.</p>
+<p>Their administrative workflows required different controls.</p>
+<div class="design-decision-reason"><strong>Lesson</strong><p>Employee-facing and administrator-facing experiences should share context without sharing unnecessary complexity.</p></div>
+</li>
+<li>
+<span class="design-decision-label">Decision 04</span>
+<h3>Treat status as part of the experience</h3>
+<p>Registration verification, course publication, consultation bookings, and recognition approvals all involved meaningful states.</p>
+<div class="design-decision-reason"><strong>Lesson</strong><p>Users need to know what has happened and what remains to be done.</p></div>
+</li>
+<li>
+<span class="design-decision-label">Decision 05</span>
+<h3>Make financial workflows transparent</h3>
+<p>Monetary recognition introduced amounts, allocations, budgets, and approvals.</p>
+<div class="design-decision-reason"><strong>Lesson</strong><p>Financial decisions need clear context and predictable interactions.</p></div>
+</li>
+<li>
+<span class="design-decision-label">Decision 06</span>
+<h3>Preserve meaningful differences between services</h3>
+<p>HealthFlix, consultations, Health Kits, and SafeSpace support different activities.</p>
+<div class="design-decision-reason"><strong>Lesson</strong><p>A consistent ecosystem does not require identical module designs.</p></div>
+</li>
+<li>
+<span class="design-decision-label">Decision 07</span>
+<h3>Design the operational handoff</h3>
+<p>Many workflows continued after an employee submitted information.</p>
+<div class="design-decision-reason"><strong>Lesson</strong><p>Good UX accounts for the next person who needs to act.</p></div>
+</li>
+<li>
+<span class="design-decision-label">Decision 08</span>
+<h3>Give analytical information a purpose</h3>
+<p>Recognition insights included activity trends, budgets, badges, and recognition coverage.</p>
+<div class="design-decision-reason"><strong>Lesson</strong><p>Analytics should help users answer meaningful questions.</p></div>
+</li>
+</ul>
+</section>
+<section class="chapter" aria-labelledby="my-design-process"><h2 id="my-design-process"><span class="chapter-number">16.</span>My Design Process</h2>
+<h2>Designing through an evolving product lifecycle</h2>
+<ol class="ingage-process" aria-label="Design process from Discover to Evolve">
+  <li>
+    <span class="ingage-process-marker" aria-hidden="true">01</span>
+    <div class="ingage-process-step">
+      <div><span class="ingage-process-phase">Discover</span><h3>Understand the existing experience</h3></div>
+      <p>I worked from the existing TAVA foundation and the expanding product requirements.</p>
+    </div>
+  </li>
+  <li>
+    <span class="ingage-process-marker" aria-hidden="true">02</span>
+    <div class="ingage-process-step">
+      <div><span class="ingage-process-phase">Research</span><h3>Understand user needs and service groupings</h3></div>
+      <p>I used stakeholder discussions and, for Health Plus, card sorting to inform the organization of services.</p>
+    </div>
+  </li>
+  <li>
+    <span class="ingage-process-marker" aria-hidden="true">03</span>
+    <div class="ingage-process-step">
+      <div><span class="ingage-process-phase">Define</span><h3>Clarify user responsibilities</h3></div>
+      <p>I distinguished employee, HR, manager, administrator, and specialist workflows.</p>
+    </div>
+  </li>
+  <li>
+    <span class="ingage-process-marker" aria-hidden="true">04</span>
+    <div class="ingage-process-step">
+      <div><span class="ingage-process-phase">Strategise</span><h3>Establish the experience direction</h3></div>
+      <p>I considered how the product could support new capabilities without becoming fragmented.</p>
+    </div>
+  </li>
+  <li>
+    <span class="ingage-process-marker" aria-hidden="true">05</span>
+    <div class="ingage-process-step">
+      <div><span class="ingage-process-phase">Architect</span><h3>Organize modules and journeys</h3></div>
+      <p>I worked through navigation, functional grouping, and the relationships between different experiences.</p>
+    </div>
+  </li>
+  <li>
+    <span class="ingage-process-marker" aria-hidden="true">06</span>
+    <div class="ingage-process-step">
+      <div><span class="ingage-process-phase">Explore</span><h3>Examine interface alternatives</h3></div>
+      <p>My work included exploring layouts and interaction approaches, including Health Kits catalogue presentations and different service structures.</p>
+    </div>
+  </li>
+  <li>
+    <span class="ingage-process-marker" aria-hidden="true">07</span>
+    <div class="ingage-process-step">
+      <div><span class="ingage-process-phase">Design</span><h3>Translate workflows into interfaces</h3></div>
+      <p>I worked across registration, engagement, events, learning, HR administration, wellness, recognition, and marketplace experiences.</p>
+    </div>
+  </li>
+  <li>
+    <span class="ingage-process-marker" aria-hidden="true">08</span>
+    <div class="ingage-process-step">
+      <div><span class="ingage-process-phase">Validate</span><h3>Refine through discussions and feedback</h3></div>
+      <p>Design directions evolved through reviews and input from business analysts and leadership.</p>
+    </div>
+  </li>
+  <li>
+    <span class="ingage-process-marker" aria-hidden="true">09</span>
+    <div class="ingage-process-step">
+      <div><span class="ingage-process-phase">Deliver</span><h3>Support the evolving product design</h3></div>
+      <p>My contribution spanned multiple product stages and modules rather than a single isolated design task.</p>
+    </div>
+  </li>
+  <li>
+    <span class="ingage-process-marker" aria-hidden="true">10</span>
+    <div class="ingage-process-step">
+      <div><span class="ingage-process-phase">Evolve</span><h3>Adapt the experience to new requirements</h3></div>
+      <p>As the platform progressed from TAVA through Inimble to Ingage, I continued working on the expanding experience.</p>
+    </div>
+  </li>
+</ol>
+</section>
+<section class="chapter" aria-labelledby="outcomes-and-contribution"><h2 id="outcomes-and-contribution"><span class="chapter-number">17.</span>Outcomes and Contribution</h2>
+<h2>Shaping a multi-module employee experience ecosystem</h2>
+<p>My work contributed to the UX/UI evolution of a product covering several connected workplace domains.</p>
+<ul class="point-cards architecture-cards contribution-cards" aria-label="Areas of contribution">
+  <li>
+    <span class="architecture-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H9l-5 4V4Zm4 5h8m-8 3h5"/></svg></span>
+    <h3>Employee experience</h3>
+    <p>Registration, profiles, interests, engagement, events, and learning.</p>
+  </li>
+  <li>
+    <span class="architecture-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5zM8 17c0-4 8-4 8 0M12 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"/></svg></span>
+    <h3>HR and administration</h3>
+    <p>Employee records, management dashboards, content administration, and operational workflows.</p>
+  </li>
+  <li>
+    <span class="architecture-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg></span>
+    <h3>Recognition and rewards</h3>
+    <p>Recognition creation, monetary and non-monetary awards, budget management, approval workflows, analytics, service milestones, and resources.</p>
+  </li>
+  <li>
+    <span class="architecture-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l1 12H4L5 8Zm4 1V6a3 3 0 0 1 6 0v3"/></svg></span>
+    <h3>Marketplace</h3>
+    <p>Product and service discovery, vouchers, redemption-related interactions, and history.</p>
+  </li>
+  <li>
+    <span class="architecture-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20 4.5 12.5a4.5 4.5 0 0 1 6.4-6.4L12 7.2l1.1-1.1a4.5 4.5 0 0 1 6.4 6.4L12 20Zm-4-8h2l1-2 2 4 1-2h2"/></svg></span>
+    <h3>Health Plus</h3>
+    <p>Wellness discovery, consultations, SafeSpace scheduling, HealthFlix, Health Kits, Live Forums, and Offline Activities.</p>
+  </li>
+  <li>
+    <span class="architecture-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 15l-1 1a3.5 3.5 0 0 1-5-5l4-4a3.5 3.5 0 0 1 5 0m2 10a3.5 3.5 0 0 0 5 0l4-4a3.5 3.5 0 0 0-5-5l-1 1m-8 7 8-8"/></svg></span>
+    <h3>Connected product ecosystem</h3>
+    <p>Product evolution across TAVA, Inimble, and Ingage, with Health Plus and Track+ as specialized experiences.</p>
+  </li>
+</ul>
+<div class="callout design-reasoning contribution-significance">
+<h3>The significance of the work</h3>
+<p>This project strengthened my experience designing across multiple roles, modules, and product stages.</p>
+<p>It required me to connect individual workflows with broader product architecture and consider how different employee services fit into one ecosystem.</p>
+</div>
+</section>
+<section class="chapter" aria-labelledby="what-i-learned"><h2 id="what-i-learned"><span class="chapter-number">18.</span>What I Learned</h2>
+<h2>Designing a product ecosystem changed how I think about UX</h2>
+<ol class="point-cards architecture-cards learning-takeaways" aria-label="Ingage design takeaways">
+  <li>
+    <span class="architecture-card-icon learning-takeaway-number" aria-hidden="true">01</span>
+    <h3>Product evolution requires continuity</h3>
+    <p>Working across TAVA, Inimble, and Ingage taught me to consider the relationship between existing experiences and new requirements.</p>
+    <p>A redesign needs to improve the product without losing the logic users already understand.</p>
+  </li>
+  <li>
+    <span class="architecture-card-icon learning-takeaway-number" aria-hidden="true">02</span>
+    <h3>Information architecture becomes more important as a product grows</h3>
+    <p>A platform with onboarding, events, learning, wellness, recognition, and marketplace services can become difficult to navigate.</p>
+    <p>I learned to think about the architecture as a system of user responsibilities.</p>
+  </li>
+  <li>
+    <span class="architecture-card-icon learning-takeaway-number" aria-hidden="true">03</span>
+    <h3>Designing for multiple roles means understanding different decisions</h3>
+    <p>Employees, managers, HR teams, administrators, and specialists interact with related information for different reasons.</p>
+    <p>I learned to design around those differences.</p>
+  </li>
+  <li>
+    <span class="architecture-card-icon learning-takeaway-number" aria-hidden="true">04</span>
+    <h3>A submitted action is often only the beginning of a workflow</h3>
+    <p>Consultation requests, recognition approvals, and budget requests involve other people.</p>
+    <p>I learned to follow the interaction beyond the initial submission.</p>
+  </li>
+  <li>
+    <span class="architecture-card-icon learning-takeaway-number" aria-hidden="true">05</span>
+    <h3>Status communication is essential</h3>
+    <p>Users need to distinguish pending, approved, rejected, published, and other meaningful states.</p>
+    <p>This strengthened my attention to feedback and workflow visibility.</p>
+  </li>
+  <li>
+    <span class="architecture-card-icon learning-takeaway-number" aria-hidden="true">06</span>
+    <h3>Financial workflows require a different level of precision</h3>
+    <p>Monetary recognition introduced budgets, individual and equal allocations, and authorization.</p>
+    <p>I learned to consider the financial consequences of interaction decisions.</p>
+  </li>
+  <li>
+    <span class="architecture-card-icon learning-takeaway-number" aria-hidden="true">07</span>
+    <h3>Employee recognition combines emotional and operational UX</h3>
+    <p>Recognition should feel personal and positive.</p>
+    <p>At the same time, the system needs administrative controls and reporting.</p>
+    <p>I learned to balance those needs.</p>
+  </li>
+  <li>
+    <span class="architecture-card-icon learning-takeaway-number" aria-hidden="true">08</span>
+    <h3>Analytics should support interpretation</h3>
+    <p>Recognition insights needed to communicate more than total activity.</p>
+    <p>I learned to consider distribution, trends, and different administrative questions.</p>
+  </li>
+  <li>
+    <span class="architecture-card-icon learning-takeaway-number" aria-hidden="true">09</span>
+    <h3>Content management is a complete workflow</h3>
+    <p>Learning experiences required authoring, draft states, publication, assignments, and progress.</p>
+    <p>I learned to consider the entire lifecycle of content.</p>
+  </li>
+  <li>
+    <span class="architecture-card-icon learning-takeaway-number" aria-hidden="true">10</span>
+    <h3>Service discovery and service completion are different tasks</h3>
+    <p>Health Plus made this distinction especially clear.</p>
+    <p>A dashboard can introduce services, while specialized destinations support detailed actions.</p>
+  </li>
+  <li>
+    <span class="architecture-card-icon learning-takeaway-number" aria-hidden="true">11</span>
+    <h3>Scheduling requires careful information relationships</h3>
+    <p>SafeSpace and consultation workflows involved dates, availability, participants, and booking states.</p>
+    <p>I learned how strongly these relationships influence usability.</p>
+  </li>
+  <li>
+    <span class="architecture-card-icon learning-takeaway-number" aria-hidden="true">12</span>
+    <h3>Consistency should not erase functional differences</h3>
+    <p>A marketplace, wellness catalogue, engagement feed, and HR dashboard need different structures.</p>
+    <p>I learned to preserve the purpose of each experience within a shared design language.</p>
+  </li>
+  <li>
+    <span class="architecture-card-icon learning-takeaway-number" aria-hidden="true">13</span>
+    <h3>Forms and selections are decision-making interfaces</h3>
+    <p>Registration, course creation, recognition, and budget requests all involve structured input.</p>
+    <p>I learned to think about how users understand and complete those decisions.</p>
+  </li>
+  <li>
+    <span class="architecture-card-icon learning-takeaway-number" aria-hidden="true">14</span>
+    <h3>Designing for administrators changes the way you design for employees</h3>
+    <p>The information an administrator creates or manages often becomes the experience an employee consumes.</p>
+    <p>I learned to consider both perspectives together.</p>
+  </li>
+  <li>
+    <span class="architecture-card-icon learning-takeaway-number" aria-hidden="true">15</span>
+    <h3>Small interaction decisions can make complex workflows easier</h3>
+    <p>Equal reward allocation, visible approval comments, voucher-code copying, and recognizable booking states are examples of how specific interactions support broader tasks.</p>
+  </li>
+  <li>
+    <span class="architecture-card-icon learning-takeaway-number" aria-hidden="true">16</span>
+    <h3>Product thinking extends beyond individual screens</h3>
+    <p>I learned to evaluate how one module influences the experience of another.</p>
+    <p>The goal is not simply to design good screens but to create a coherent product.</p>
+  </li>
+  <li>
+    <span class="architecture-card-icon learning-takeaway-number" aria-hidden="true">17</span>
+    <h3>Feedback and iteration are part of product evolution</h3>
+    <p>Working with changing requirements and leadership input helped me develop a more adaptable design approach.</p>
+  </li>
+  <li>
+    <span class="architecture-card-icon learning-takeaway-number" aria-hidden="true">18</span>
+    <h3>The most important design decisions often involve structure</h3>
+    <p>Choosing how to organize services, separate roles, present states, or connect workflows can have greater impact on usability than a purely visual change.</p>
+  </li>
+</ol>
+</section>
+<section class="chapter" aria-labelledby="final-reflection"><h2 id="final-reflection"><span class="chapter-number">19.</span>Final Reflection</h2>
+<h2>From designing features to shaping an evolving ecosystem</h2>
+<div class="reflection-panel">
+<div class="case-reading-sequence">
+<p class="case-reading-opening">Ingage was an important project in my growth as a product designer because it required me to work across the evolution of an existing platform.</p>
+<div class="case-reading-group">
+<p>I contributed to the experience as TAVA developed into Inimble and later Ingage, working across employee engagement, HR administration, learning, events, recognition, marketplace, and health-related services.</p>
+<p>The project challenged me to think about different user roles, interconnected workflows, information architecture, and the operational decisions behind everyday interactions.</p>
+</div>
+<div class="case-reading-group">
+<p>Some experiences were designed for quick employee participation.</p>
+<p>Others involved complex administrative processes, financial information, scheduling, and approvals.</p>
+</div>
+<div class="case-reading-group">
+<p>Bringing these different needs into a coherent product required more than visual consistency.</p>
+<p>It required understanding how people, information, and responsibilities connect.</p>
+</div>
+</div>
+<p class="reflection-takeaway"><strong>My biggest learning was that designing a product ecosystem is about making many different experiences feel connected without losing the clarity and purpose of each one.</strong></p>
+<p>That thinking continues to shape how I approach enterprise platforms, multi-role applications, and products that evolve through multiple stages of development.</p>
+</div>
+</section>
+    </article>
+  </div>
+
+  <section class="next-projects" aria-labelledby="next-projects-title">
+    <h2 id="next-projects-title">Explore next</h2>
+    <div class="next-project-grid" data-project-source="featured">
+      <a class="next-project" href="/jimsonporfz.github.io/work/evos/?from=featured">
+  <img src="../evos/screens/evos-live-vision-dashboard.png" width="640" height="300" alt="" loading="lazy">
+  <span>EVOS <span aria-hidden="true">↗</span></span>
+</a>
+      <a class="next-project" href="/jimsonporfz.github.io/work/adeia/?from=featured">
+  <img src="../adeia/screens/returning-dashboard.png" width="640" height="300" alt="" loading="lazy">
+  <span>Adeia Relevance AI <span aria-hidden="true">↗</span></span>
+</a>
+    </div>
+    <div class="next-project-grid" data-project-source="all">
+      <a class="next-project" href="/jimsonporfz.github.io/work/icici-bank/?from=all"><img src="/jimsonporfz.github.io/work/icici-bank/cover.png" alt="" loading="lazy"><span>ICICI Bank CIB <span aria-hidden="true">↗</span></span></a>
+      <a class="next-project" href="/jimsonporfz.github.io/work/adeia/?from=all"><img src="/jimsonporfz.github.io/work/adeia/screens/returning-dashboard.png" alt="" loading="lazy"><span>Adeia Relevance AI <span aria-hidden="true">↗</span></span></a>
+    </div>
+  </section>
+</main>
+<footer class="case-footer">
+  <a class="case-footer-brand" href="/jimsonporfz.github.io/#home" aria-label="Jimson Baro home"><img src="/jimsonporfz.github.io/favicon.png" width="40" height="40" alt=""></a>
+  <nav aria-label="Portfolio quick links">
+    <a href="/jimsonporfz.github.io/#home">Home</a>
+    <a href="/jimsonporfz.github.io/#work">Work</a>
+    <a href="/jimsonporfz.github.io/#about">About</a>
+    <a href="https://chatgpt.com/library?file_id=libfile_63afff16f79881919a841af07658d682&amp;account_id=personal">Resume</a>
+    <a href="https://in.linkedin.com/in/jimson-baro-07339016a">Let’s connect</a>
+  </nav>
+  <div class="case-footer-credit">
+    <p><span class="case-footer-signature">Custom design made with Love</span>💖</p>
+    <p>© Jimson Baro 2026</p>
+  </div>
+</footer>
+<script src="../evos/chapter-nav.js?v=scroll-navigation" defer></script>
+
+<script>
+{
+  const open = document.getElementById('open-tava-canvas');
+  const dialog = document.getElementById('tava-canvas-dialog');
+  const frame = dialog.querySelector('iframe');
+  const loading = dialog.querySelector('.tava-embed-loading');
+  frame.addEventListener('load', () => {
+    if (frame.hasAttribute('src')) loading.hidden = true;
+  });
+  open.addEventListener('click', () => {
+    if (!frame.hasAttribute('src')) {
+      loading.hidden = false;
+      frame.src = frame.dataset.src;
+    }
+    dialog.showModal();
+  });
+  dialog.addEventListener('close', () => open.focus());
+}
+</script>
+<script>
+{
+  const screens = document.querySelector('.inimble-ui-embed');
+  const frame = screens.querySelector('iframe');
+  const source = frame.dataset.embedUrl.trim();
+  if (source.startsWith('https://embed.figma.com/')) {
+    frame.src = source;
+    frame.hidden = false;
+    screens.querySelector('.inimble-ui-placeholder').hidden = true;
+  }
+}
+</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="portfolio-color-red" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.85 0.15 0 0 0  0.08 0.80 0.12 0 0  0.22 0 0.78 0 0  0 0 0 1 0"/></filter><filter id="portfolio-color-green" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.79 0.05 0.16 0 0  0.12 0.82 0.06 0 0  0 0.25 0.75 0 0  0 0 0 1 0"/></filter><filter id="portfolio-color-blue" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.76 0 0.24 0 0  0.05 0.90 0.05 0 0  0.12 0.1 0.78 0 0  0 0 0 1 0"/></filter></defs></svg>
+<script src="/jimsonporfz.github.io/work/case-study-nav.js" defer></script>
+</body>
+</html>

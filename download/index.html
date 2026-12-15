@@ -94,7 +94,7 @@ button.addEventListener('click', async () => {
     const entries = [];
     for (let index = 0; index < files.length; index += 8) {
       const batch = await Promise.all(files.slice(index, index + 8).map(async path => {
-        const response = await fetch('/jimsonporfz.github.io/' + path.split('/jimsonporfz.github.io/').map(encodeURIComponent).join('/jimsonporfz.github.io/'));
+        const response = await fetch('/jimsonporfz.github.io/' + path.split('/').map(encodeURIComponent).join('/'));
         const type = response.headers.get('content-type') || '';
         if (!response.ok || (type.includes('text/html') && !path.endsWith('.html'))) {
           throw new Error('Could not get ' + path);

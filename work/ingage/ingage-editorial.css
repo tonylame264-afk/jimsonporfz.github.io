@@ -1,0 +1,360 @@
+/* Ingage case study: reading surfaces and editorial hierarchy. */
+body.ingage-case {
+  --ingage-paper: #fff;
+  --ingage-line: #dedbe4;
+  --ingage-lavender: #f5f1fa;
+  --ingage-mint: #f0f6f2;
+  --ingage-warm: #faf4ec;
+  --ingage-purple: #745e91;
+}
+.ingage-case:not([data-case-background]),
+.ingage-case[data-case-background="default"] {
+  background: #fcfbfd;
+}
+.ingage-layout > article > .chapter {
+  padding-block: clamp(2.75rem, 5vw, 4.75rem);
+  border-block-start-color: var(--ingage-line);
+}
+.ingage-layout .chapter > h2:first-child {
+  max-inline-size: 35ch;
+  margin-block-end: 1rem;
+}
+.ingage-layout .chapter > h2 + h2 {
+  margin-block-start: 0;
+  margin-block-end: clamp(1.15rem, 2.25vw, 1.75rem);
+}
+.ingage-layout .chapter-number {
+  color: var(--ingage-purple);
+}
+.ingage-layout .case-module > h3:first-child {
+  max-inline-size: 52ch;
+}
+.ingage-layout :is(.ingage-story-grid, .ingage-stage-services, .ingage-discovery-grid, .ingage-route-grid) > div,
+.ingage-layout .architecture-cards > li,
+.ingage-layout .design-decisions > li,
+.ingage-layout .ingage-record-card {
+  background: var(--ingage-paper);
+  border-color: var(--ingage-line);
+  box-shadow: none;
+}
+.ingage-layout :is(.ingage-story-grid, .ingage-stage-services, .ingage-discovery-grid, .ingage-route-grid) > div,
+.ingage-layout :is(.architecture-cards, .design-decisions) > li {
+  border-radius: .8rem;
+}
+.ingage-layout :is(.ingage-route-grid, .ingage-discovery-grid) > div:nth-child(odd) {
+  background: var(--ingage-lavender);
+}
+.ingage-layout :is(.ingage-route-grid, .ingage-discovery-grid) > div:nth-child(even) {
+  background: var(--ingage-mint);
+}
+.ingage-layout .design-decisions > li {
+  border-block-start: 2px solid #b39ec8;
+}
+.ingage-layout .design-decisions > li:nth-child(even) {
+  border-block-start-color: #90b29e;
+}
+.ingage-layout .design-decisions .design-decision-reason {
+  background: var(--ingage-lavender);
+  border-inline-start-color: #b39ec8;
+}
+.ingage-layout .design-decisions > li:nth-child(even) .design-decision-reason {
+  background: var(--ingage-mint);
+  border-inline-start-color: #90b29e;
+}
+.ingage-layout .ingage-reading-note {
+  background: var(--ingage-lavender);
+  border-inline-start-color: #b39ec8;
+}
+.ingage-layout .ingage-reading-note:has(> :is(h3,h4)) {
+  background: var(--ingage-warm);
+  border-inline-start-color: #bd9b74;
+}
+.ingage-layout .design-reasoning {
+  background: var(--ingage-mint);
+}
+.ingage-layout .ingage-journey > li {
+  background: var(--ingage-paper);
+  color: var(--ink);
+  border-color: var(--ingage-line);
+}
+.ingage-layout .ingage-journey > li::before {
+  color: var(--ingage-purple);
+}
+.ingage-layout .ingage-journey > li:last-child {
+  background: var(--ingage-lavender);
+}
+.ingage-layout .reflection-panel {
+  background: var(--ingage-warm);
+  border-color: #e4d6c6;
+}
+@media (max-width: 680px) {
+  .ingage-layout > article > .chapter {
+    padding-block: 2.5rem;
+  }
+}
+
+.ingage-layout .ingage-overview-audiences > div:first-child { background: var(--ingage-lavender); }
+.ingage-layout .ingage-overview-audiences > div:last-child { background: var(--ingage-mint); }
+.ingage-layout .ingage-overview-audiences > div { border-color: var(--ingage-line); }
+.ingage-layout .ingage-overview-evolution {
+  background: var(--ingage-paper);
+  border-color: var(--ingage-line);
+}
+.ingage-overview-progression {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: clamp(.35rem, 1vw, .8rem);
+  width: fit-content;
+  margin-block: .75rem 1rem;
+  color: var(--ingage-purple);
+  text-decoration: none;
+}
+.ingage-overview-progression > span:not([aria-hidden]) {
+  padding: .35rem .75rem;
+  border: 1px solid var(--ingage-line);
+  border-radius: .5rem;
+  background: var(--ingage-paper);
+  color: var(--ink);
+  font-weight: 650;
+}
+.ingage-overview-progression > span:last-child { background: var(--ingage-lavender); }
+.ingage-overview-progression:hover > span:last-child,
+.ingage-overview-progression:focus-visible > span:last-child { text-decoration: underline; }
+.ingage-layout .ingage-overview-role { background: var(--ingage-paper); }
+.ingage-layout .ingage-overview-challenge {
+  background: var(--ingage-warm);
+  border-color: #e4d6c6;
+  border-inline-start-color: #bd9b74;
+}
+
+.ingage-layout .ingage-complexity {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .85rem;
+  margin-block: 1.15rem 1.5rem;
+}
+.ingage-layout .ingage-complexity-card {
+  min-height: 0;
+  padding: clamp(1rem, 2.25vw, 1.4rem);
+  border: 1px solid var(--ingage-line);
+  border-inline-start: 3px solid #b39ec8;
+  border-radius: .75rem;
+  background: var(--ingage-paper);
+  box-shadow: none;
+}
+.ingage-layout .ingage-complexity-card:nth-child(even) {
+  border-inline-start-color: #90b29e;
+}
+.ingage-layout .ingage-complexity-card h4 {
+  margin: clamp(1rem, 2vw, 1.4rem) 0 .75rem;
+}
+.ingage-layout .ingage-complexity-card ul {
+  display: grid;
+  gap: .55rem;
+  margin: 0;
+  padding-inline-start: 1.15rem;
+  list-style: disc;
+}
+.ingage-layout .ingage-complexity-card li {
+  margin: 0;
+  padding: 0;
+}
+.ingage-layout .ingage-complexity-card li::before { content: none; }
+@media(max-width: 680px) {
+  .ingage-layout .ingage-complexity { grid-template-columns: minmax(0, 1fr); }
+}
+
+.ingage-layout .ingage-map {
+  padding: clamp(1rem, 2.8vw, 1.75rem);
+  border-color: var(--ingage-line);
+  background: var(--ingage-paper);
+}
+.ingage-layout .ingage-map-header {
+  gap: .35rem;
+  margin-block-end: 1.15rem;
+}
+.ingage-layout .ingage-stages { gap: .8rem; }
+.ingage-layout .ingage-stages > li {
+  gap: .35rem;
+  padding: clamp(.85rem, 2vw, 1.25rem);
+  border-color: var(--ingage-line);
+  border-radius: .75rem;
+  background: var(--ingage-paper);
+}
+.ingage-layout .ingage-stages > li > .eyebrow {
+  margin-block-end: .35rem;
+  color: var(--ingage-purple);
+}
+.ingage-layout .ingage-stages > li > strong {
+  font-size: clamp(1.1rem, 1.75vw, 1.35rem);
+  line-height: 1.2;
+}
+.ingage-layout .ingage-stages > li:last-child {
+  background: var(--ingage-lavender);
+  border-color: #d9cde5;
+}
+.ingage-layout .ingage-connected {
+  align-items: center;
+  gap: .5rem .65rem;
+  margin-block-start: 1.15rem;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--ingage-line);
+}
+.ingage-layout .ingage-connected > strong {
+  padding: .25rem .65rem;
+  border: 1px solid #d5e3da;
+  border-radius: .5rem;
+  background: var(--ingage-mint);
+}
+@media (max-width: 620px) {
+  .ingage-layout .ingage-stages { grid-template-columns: 1fr; }
+  .ingage-layout .ingage-connected > span { flex-basis: 100%; }
+}
+
+.ingage-layout :is(.tava-stage-copy, .inimble-stage-copy) { margin-block: 1.5rem 2.25rem; }
+.ingage-layout :is(.tava-stage-copy, .inimble-stage-copy) .tava-reading-grid { gap: 1rem; }
+.ingage-layout :is(.tava-stage-copy, .inimble-stage-copy) .tava-reading-grid > div {
+  padding: clamp(1rem, 2.4vw, 1.5rem);
+  border: 1px solid var(--ingage-line);
+  border-radius: .8rem;
+  background: var(--ingage-paper);
+}
+.ingage-layout :is(.tava-stage-copy, .inimble-stage-copy) .tava-reading-grid h4 { margin: 0 0 .7rem; }
+.ingage-layout :is(.tava-stage-copy, .inimble-stage-copy) .tava-reading-grid p + p { margin-block-start: .75rem; }
+.ingage-layout .tava-stage-copy .tava-continuity {
+  margin-block-start: 1.2rem;
+  padding: clamp(1rem, 3vw, 1.6rem);
+  border-inline-start: 3px solid #bd9b74;
+  background: var(--ingage-warm);
+}
+.ingage-layout .tava-stage-copy .tava-continuity strong { font-size: clamp(1.1rem, 1rem + .6vw, 1.4rem); }
+.ingage-layout .inimble-stage-copy .tava-continuity {
+  margin-block-start: 1.35rem;
+  padding-inline: 0;
+  border: 0;
+  background: transparent;
+}
+.ingage-layout .inimble-routes { gap: .9rem; margin-block: .8rem 1rem; }
+.ingage-layout .inimble-routes > div {
+  padding: clamp(.9rem, 2vw, 1.25rem);
+  border: 1px solid var(--ingage-line);
+  border-radius: .75rem;
+  background: var(--ingage-lavender);
+}
+.ingage-layout .inimble-routes > div + div { background: var(--ingage-mint); }
+.ingage-layout .inimble-routes dt { margin-block-end: .55rem; }
+.ingage-layout .inimble-routes dd, .ingage-layout .inimble-routes dd > p { margin: 0; }
+@media (max-width: 680px) {
+  .ingage-layout :is(.tava-reading-grid, .inimble-routes) { grid-template-columns: minmax(0, 1fr); }
+}
+
+.ingage-layout .ingage-stage-services {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+  margin-block: 1.25rem 1.5rem;
+}
+.ingage-layout .ingage-stage-services > div {
+  padding: clamp(1rem, 2.4vw, 1.45rem);
+  border-block-start: 3px solid #b39ec8;
+}
+.ingage-layout .ingage-stage-services > div:nth-child(2) { border-block-start-color: #bd9b74; }
+.ingage-layout .ingage-stage-services > div:nth-child(3) { border-block-start-color: #90b29e; }
+.ingage-layout .ingage-stage-services h4 { margin: 0 0 .65rem; }
+
+/* Reading rhythm for the platform workflows and service comparisons. */
+.ingage-layout .chapter > h3:not(:first-child),
+.ingage-layout .case-module > h4:not(:first-child) {
+  margin-block-start: clamp(1.4rem, 3vw, 2.25rem);
+  margin-block-end: .65rem;
+}
+.ingage-layout .ingage-context-note:has(> :is(h3,h4)) {
+  background: var(--ingage-paper);
+  border-inline-start-color: #b39ec8;
+}
+.ingage-layout :is(.ingage-learning-note, .ingage-role-principle) {
+  padding: clamp(1rem, 2.5vw, 1.55rem);
+  border-inline-start: 3px solid #bd9b74;
+  background: var(--ingage-warm);
+}
+.ingage-layout :is(.ingage-learning-note, .ingage-context-note) > p + p {
+  margin-block-start: .7rem;
+}
+.ingage-layout .ingage-discovery-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+}
+.ingage-layout :is(.ingage-story-grid, .ingage-record-grid, .ingage-route-grid, .user-screen-cards) { gap: 1rem; }
+.ingage-layout :is(.ingage-record-art, .ingage-section-art, .reward-illustration, .insight-art) + :is(h3,h4,h5) {
+  margin-block-start: clamp(.95rem, 2vw, 1.35rem);
+  margin-block-end: .6rem;
+}
+.ingage-layout :is(.reward-design, .approval-design, .recognition-insights) .ingage-story-grid > div:nth-child(even) {
+  background: var(--ingage-mint);
+}
+.ingage-layout :is(.ingage-record-card, .ingage-discovery-grid > div) > ul > li + li {
+  margin-block-start: .35rem;
+}
+.ingage-layout .ingage-route-grid .ingage-journey { gap: .65rem; }
+.ingage-layout .recognition-process > li { padding-block-end: 1.8rem; }
+.ingage-layout .recognition-process > li::before {
+  content: counter(recognition-step, decimal-leading-zero);
+  color: var(--ingage-purple);
+  background: var(--ingage-lavender);
+}
+.ingage-layout .recognition-rationale { margin-block-start: .9rem; }
+.ingage-layout .architecture-cards:is([aria-label="MarketPlus categories"], [aria-label="Marketplace discovery design considerations"]) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .8rem;
+}
+
+/* Let the closing reflection read as prose, with one prominent takeaway. */
+.ingage-layout [aria-labelledby="final-reflection"] .reflection-panel {
+  padding: clamp(1rem, 3vw, 2.25rem);
+  background: var(--ingage-paper);
+  border-color: var(--ingage-line);
+}
+.ingage-layout [aria-labelledby="final-reflection"] .case-reading-sequence {
+  gap: 1.25rem;
+  max-inline-size: 72ch;
+}
+.ingage-layout [aria-labelledby="final-reflection"] .case-reading-opening {
+  font-size: clamp(1.1rem, 1rem + .55vw, 1.4rem);
+  line-height: 1.45;
+}
+.ingage-layout [aria-labelledby="final-reflection"] .reflection-takeaway {
+  max-inline-size: none;
+  margin-block: clamp(1.35rem, 3vw, 2rem) 1.25rem;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  border-inline-start: 3px solid #bd9b74;
+  border-radius: .75rem;
+  background: var(--ingage-warm);
+  font-size: clamp(1.05rem, .98rem + .5vw, 1.3rem);
+  line-height: 1.5;
+}
+
+/* Align the hero and reading layout to the same page gutters. */
+@media (min-width: 761px) {
+  .ingage-case .ingage-main {
+    max-width: 104rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 2vw, 2rem);
+    box-sizing: border-box;
+  }
+  .ingage-case .ingage-main > .ingage-hero {
+    width: 100%;
+    max-width: none;
+    margin-inline: 0;
+  }
+}
+
+@media (min-width: 761px) {
+  .ingage-case .ingage-main > .ingage-details {
+    width: 100%;
+    max-width: none;
+    margin-inline: 0;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    text-align: start;
+  }
+  .ingage-case .ingage-details > .ingage-scope { grid-column: span 2; }
+}

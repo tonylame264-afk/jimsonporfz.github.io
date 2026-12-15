@@ -1,0 +1,1463 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maithil Connect | Jimson Baro</title>
+<meta name="description" content="Maithil Connect case study by Jimson Baro, a community platform designed for participation, relationships, and shared opportunities.">
+<link rel="icon" type="image/png" sizes="64x64" href="/jimsonporfz.github.io/favicon.png?v=full-logo">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../evos/case-study.css?v=chapter-scrollbar">
+<style>
+.maithil-hero h1 { font-size: clamp(3rem, 7vw, 6.6rem); text-wrap: balance; }
+.maithil-screen { display: grid; align-content: center; aspect-ratio: 1306 / 816; container-type: inline-size; background: linear-gradient(135deg, #f0e6f8, #ffefe4); }
+.maithil-screen-content { padding: 6cqi; }
+.maithil-screen-content .eyebrow { margin: 0 0 .35em; font-size: clamp(.55rem, 2.5cqi, .9rem); }
+.maithil-screen-title { margin: 0 0 .7em; font-size: clamp(.95rem, 5.5cqi, 2.3rem); line-height: 1.12; }
+.maithil-destinations { display: flex; flex-wrap: wrap; gap: 1.5cqi; list-style: none; margin: 0; padding: 0; }
+.maithil-destinations li { margin: 0; padding: 1.65cqi 2.2cqi; border: 1px solid #cebadd; border-radius: .45rem; background: #ffffffb5; font-size: clamp(.57rem, 2.8cqi, 1rem); line-height: 1.3; }
+.maithil-destinations li:last-child { background: #e8d9f1; }
+.maithil-services { margin: 3cqi 0 0; font-size: clamp(.57rem, 2.65cqi, .95rem); }
+.maithil-label { margin: 1.5rem 0 .25rem; }
+.maithil-decision-label { margin-bottom: .5rem; }
+.decision-card > :last-child { margin-bottom: 0; }
+.maithil-journey > li:nth-child(3n)::after { content: none; }
+.next-project img { aspect-ratio: 640 / 300; object-fit: cover; object-position: top; }
+@media (min-width: 850px) { .maithil-details { grid-template-columns: minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr) minmax(0,2.15fr); } }
+@media (max-width: 849px) { .maithil-details { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+</style>
+<script>
+  if (new URLSearchParams(location.search).get('from') === 'all') {
+    document.documentElement.dataset.projectSource = 'all';
+  }
+</script>
+<style>main article :is(p,li,.case-module > h2){max-width:none}</style>
+<link rel="stylesheet" href="/jimsonporfz.github.io/work/case-study-polish.css">
+<style>
+@media(min-width:761px){
+  .maithil-main{max-width:none;padding-inline:clamp(1rem,2vw,2rem)}
+  .maithil-main > :not(.maithil-layout){max-width:76rem;margin-inline:auto}
+  .maithil-layout{grid-template-columns:minmax(10rem,14rem) minmax(0,1fr);gap:clamp(1.25rem,2vw,2.5rem)}
+  .maithil-layout > article{min-width:0}
+}
+@media(min-width:1280px){
+  .maithil-layout{grid-template-columns:minmax(13rem,1fr) minmax(0,min(68rem,calc(100% - 30rem))) minmax(13rem,1fr)}
+  .maithil-layout > nav{width:min(100%,16rem)}
+  .maithil-layout > article{grid-column:2}
+}
+.maithil-layout > article :is(p,li,.case-module > h2){max-width:none}
+.maithil-layout > nav a {
+  min-height: 2.25rem;
+  padding: .45rem .55rem;
+  border-radius: .5rem;
+  line-height: 1.35;
+}
+.maithil-layout > nav a[aria-current="location"] {
+  background: color-mix(in srgb, var(--accent) 11%, transparent);
+}
+@media (max-width: 760px) {
+  .maithil-layout > nav { border-block-end: 1px solid var(--line); }
+  .maithil-layout > nav a { min-height: 2.75rem; }
+}
+</style>
+<style>
+.maithil-overview-intro h2 { max-inline-size:30ch; font-size:clamp(1.55rem,1.15rem + 1.5vw,2.6rem); line-height:1.16; text-wrap:balance; }
+.maithil-overview-intro p,.maithil-overview-scope p,.maithil-overview-contribution p { max-inline-size:72ch; }
+.maithil-overview-scope,.maithil-overview-contribution,.maithil-overview-challenge { margin-block:1.25rem; padding:clamp(1rem,3vw,1.65rem); border:1px solid var(--line); border-radius:.85rem; }
+.maithil-overview-intro p:first-of-type { font-size:clamp(1.08rem,1rem + .5vw,1.35rem); line-height:1.55; }
+.maithil-overview-scope { display:grid; grid-template-columns:minmax(0,1.8fr) minmax(0,1fr); gap:.85rem; padding:0; border:0; }
+.maithil-overview-platform,.maithil-overview-white-label { padding:clamp(1rem,2.5vw,1.5rem); border:1px solid var(--line); border-radius:.85rem; background:#fff; }
+.maithil-overview-platform { border-block-start:3px solid var(--accent); }
+.maithil-overview-platform p:first-child,.maithil-overview-white-label p:first-child { margin-block-start:0; font-weight:650; }
+.maithil-overview-white-label { background:color-mix(in srgb,var(--accent) 7%,white); }
+@media(max-width:800px) { .maithil-overview-scope { grid-template-columns:1fr; } }
+.maithil-overview-contribution { background:#fff; border-block-start:2px solid color-mix(in srgb,var(--accent) 45%,var(--line)); }
+.maithil-contribution-delivery { margin-block-start:1rem; padding:.85rem 1rem; border:1px solid color-mix(in srgb,var(--accent) 15%,var(--line)); border-radius:.6rem; background:color-mix(in srgb,var(--accent) 5%,white); }
+.maithil-contribution-delivery p { margin:0; }
+.maithil-contribution-delivery p + p { margin-block-start:.45rem; }
+.maithil-overview-challenge { border-inline-start:3px solid var(--accent); background:color-mix(in srgb,var(--accent) 9%,white); }
+.maithil-overview-contribution h3,.maithil-overview-challenge h3 { margin:0 0 .65rem; }
+.maithil-overview-scope p:last-child,.maithil-overview-contribution p:last-child { margin-block-end:0; }
+.maithil-overview-challenge .callout { margin:0; padding:0; border:0; background:none; max-inline-size:60ch; font-size:clamp(1.05rem,.95rem + .55vw,1.35rem); line-height:1.45; }
+</style>
+<style>
+.maithil-intent-grid,.maithil-problem-grid,.maithil-system-links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; margin-block:1rem; }
+.maithil-intent-grid > p,.maithil-system-links > p,.maithil-problem-card { margin:0; padding:clamp(.85rem,2vw,1.2rem); border:1px solid var(--line); border-radius:.7rem; background:#fff; }
+.maithil-intent-grid > p { border-inline-start:2px solid var(--accent); background:color-mix(in srgb,var(--accent) 4%,white); }
+.maithil-problem-card .maithil-label { margin:0 0 .55rem; }
+.maithil-problem-card > p:last-child { margin-block-end:0; }
+.maithil-system-thinking { margin-block:1.5rem; padding:clamp(1rem,3vw,1.6rem); border:1px solid var(--line); border-radius:.85rem; background:color-mix(in srgb,var(--accent) 6%,white); }
+.maithil-system-thinking > :first-child { margin-block-start:0; }
+.maithil-system-thinking > :last-child { margin-block-end:0; }
+.maithil-intent-grid > p,.maithil-system-links > p { background:var(--card-pastel,#f1e8fb); border-color:var(--card-edge,#cdb5e6); border-inline-start:3px solid var(--card-edge,#cdb5e6); color:#302534; }
+.maithil-intent-grid > p:nth-child(2),.maithil-system-links > p:nth-child(2) { --card-pastel:#e1f3ea; --card-edge:#9ccab4; }
+.maithil-intent-grid > p:nth-child(3),.maithil-system-links > p:nth-child(3) { --card-pastel:#fce8ee; --card-edge:#e1aec0; }
+.maithil-intent-grid > p:nth-child(4),.maithil-system-links > p:nth-child(4) { --card-pastel:#ffeadb; --card-edge:#e7b89c; }
+.maithil-intent-grid > p:nth-child(5),.maithil-system-links > p:nth-child(5) { --card-pastel:#e4effb; --card-edge:#a5c4e5; }
+.maithil-intent-grid > p:nth-child(6),.maithil-system-links > p:nth-child(6) { --card-pastel:#fff3d3; --card-edge:#d9c07d; }
+.maithil-system-thinking { background:#fbf7fd; border-color:#e6d8ee; }
+@media(max-width:680px) { .maithil-intent-grid,.maithil-problem-grid,.maithil-system-links { grid-template-columns:1fr; } }
+</style>
+<style>
+.maithil-architecture-strategy,.maithil-architecture-option,.maithil-architecture-decision,.maithil-architecture-white-label { padding:clamp(1rem,2.5vw,1.55rem); border:1px solid var(--line); border-radius:.85rem; background:#fff; }
+.maithil-architecture-strategy,.maithil-architecture-decision,.maithil-architecture-white-label { margin-block:1rem; }
+.maithil-architecture-strategy h3,.maithil-architecture-white-label h3,.maithil-architecture-option p:first-child,.maithil-architecture-decision p:first-child { margin-block-start:0; }
+.maithil-architecture-strategy p:last-child,.maithil-architecture-option p:last-child,.maithil-architecture-decision p:last-child,.maithil-architecture-white-label p:last-child { margin-block-end:0; }
+.maithil-architecture-nav { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:.45rem; list-style:none; margin:1rem 0; padding:0; }
+.maithil-architecture-nav li { margin:0; padding:.65rem .4rem; text-align:center; border-radius:.55rem; background:#f1e8fb; color:#302534; font-weight:700; }
+.maithil-architecture-nav li:nth-child(2) { background:#e1f3ea; }
+.maithil-architecture-nav li:nth-child(3) { background:#fce8ee; }
+.maithil-architecture-nav li:nth-child(4) { background:#ffeadb; }
+.maithil-architecture-nav li:nth-child(5) { background:#e4effb; }
+.maithil-architecture-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem; }
+.maithil-architecture-option p:first-child,.maithil-architecture-decision p:first-child { font-weight:700; }
+.maithil-architecture-decision { background:#f1f8f4; border-inline-start:3px solid #85b4a0; }
+.maithil-architecture-white-label { background:#faf5fc; }
+@media(max-width:650px) { .maithil-architecture-nav { grid-template-columns:repeat(auto-fit,minmax(5rem,1fr)); } .maithil-architecture-options { grid-template-columns:1fr; } }
+</style>
+<style>
+.maithil-module-context,.maithil-module-decisions,.maithil-module-summary,.maithil-module-journey { display:grid; gap:.8rem; margin-block:1rem 1.4rem; }
+.maithil-module-decisions,.maithil-module-summary { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.maithil-module-panel,.maithil-module-decisions > .decision-card,.maithil-module-journey > li { margin:0; padding:clamp(.95rem,2.5vw,1.5rem); border:1px solid var(--line); border-radius:.8rem; background:#fff; }
+.maithil-module-context > .maithil-module-panel:nth-child(2),.maithil-module-summary > .maithil-module-panel:nth-child(2) { background:#f7f0fb; }
+.maithil-module-summary > .maithil-module-panel:first-child { background:#eff7f2; }
+.maithil-module-panel h4 { margin:0 0 .55rem; }
+.maithil-module-panel p { max-inline-size:68ch; }
+.maithil-module-panel p:last-child,.maithil-module-decisions p:last-child { margin-block-end:0; }
+.maithil-module-journey { grid-template-columns:repeat(var(--maithil-step-columns,3),minmax(0,1fr)); padding:0; list-style:none; counter-reset:maithil-step; }
+.maithil-module-journey > li { position:relative; counter-increment:maithil-step; background:#f7f0fb; }
+.maithil-module-journey > li::before { content:counter(maithil-step); display:grid; place-items:center; width:1.65rem; height:1.65rem; margin-block-end:.55rem; border-radius:50%; background:#eadbf4; color:#463452; font-weight:700; }
+.maithil-module-journey > li:not(:last-child)::after { content:""; position:absolute; inset-inline-start:100%; inset-block-start:1.75rem; width:.8rem; border-block-start:2px solid var(--accent); }
+@media(max-width:760px) {
+  .maithil-module-decisions,.maithil-module-summary,.maithil-module-journey { grid-template-columns:1fr; }
+  .maithil-module-journey > li:not(:last-child)::after { inset-inline-start:1.75rem; inset-block-start:100%; width:0; height:.8rem; border-block-start:0; border-inline-start:2px solid var(--accent); }
+}
+</style>
+<style>
+.maithil-cross-journey { margin-block:1rem; padding:clamp(.95rem,2vw,1.35rem); border:1px solid var(--line); border-radius:.85rem; background:#fff; }
+.maithil-cross-journey h3,.maithil-cross-journey > p { margin:0; }
+.maithil-cross-journey:nth-of-type(even) .maithil-module-journey > li { background:#eef7f2; }
+.maithil-cross-journey .maithil-module-journey > li { padding:.65rem; overflow-wrap:anywhere; }
+@media(max-width:1050px) {
+ .maithil-cross-journey .maithil-module-journey { grid-template-columns:1fr; }
+ .maithil-cross-journey .maithil-module-journey > li:not(:last-child)::after { inset-block-start:100%; inset-inline-start:1.45rem; width:0; height:.8rem; border-block-start:0; border-inline-start:2px solid var(--accent); }
+}
+</style>
+<style>
+.maithil-timeline,.maithil-deliverables { display:grid; gap:.85rem; margin-block:1.15rem; }
+.maithil-timeline { margin-inline-start:.4rem; padding-inline-start:1.35rem; border-inline-start:2px solid #d9c7e7; }
+.maithil-timeline > div { position:relative; background:#faf6fc; }
+.maithil-timeline > div:nth-child(2) { background:#f0f8f4; }
+.maithil-timeline > div:nth-child(3) { background:#fff6ed; }
+.maithil-timeline > div::before { content:""; position:absolute; inset-inline-start:-1.8rem; inset-block-start:1.4rem; width:.65rem; height:.65rem; border:2px solid #8063a0; border-radius:50%; background:white; }
+.maithil-timeline h3,.maithil-deliverables .maithil-label { margin:0 0 .6rem; }
+.maithil-deliverables { grid-template-columns:repeat(2,minmax(0,1fr)); }
+@media(max-width:680px) { .maithil-deliverables { grid-template-columns:1fr; } }
+</style>
+<style>
+.maithil-reflection { margin-block:1rem; }
+.maithil-reflection h2 { max-inline-size:35ch; font-size:clamp(1.5rem,1.16rem + 1.3vw,2.4rem); line-height:1.2; text-wrap:balance; }
+.maithil-reflection p { max-inline-size:68ch; }
+.maithil-reflection-development { margin-block:1.25rem; padding:clamp(1rem,2.5vw,1.5rem); border:1px solid #d7e6dd; border-radius:.8rem; background:#f0f8f4; }
+.maithil-reflection-development p:last-child { margin-block-end:0; }
+.maithil-reflection p.maithil-reflection-lesson { max-inline-size:none; margin-block:1.25rem; padding:clamp(1.15rem,3vw,1.85rem); border-inline-start:3px solid #8a70a5; border-radius:0 .85rem .85rem 0; background:#f5eefa; color:#40334e; }
+.maithil-reflection-lesson strong { display:block; max-inline-size:52ch; font-size:clamp(1.1rem,1rem + .6vw,1.5rem); line-height:1.45; text-wrap:pretty; }
+</style>
+<link rel="stylesheet" href="/jimsonporfz.github.io/work/case-study-reading.css">
+<link rel="stylesheet" href="/jimsonporfz.github.io/work/case-study-nav.css">
+<link rel="stylesheet" href="../case-study-hero.css?v=4">
+</head>
+<body>
+<div class="site-bar case-study-bar"><a href="/jimsonporfz.github.io/#work" class="case-study-back" aria-label="Back to Work" title="Back to Work"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14"/></svg></a><nav class="site-nav" aria-label="Primary"><a href="/jimsonporfz.github.io/#work" aria-current="page">Work</a><a href="/jimsonporfz.github.io/#about">About</a><a href="https://chatgpt.com/library?file_id=libfile_63afff16f79881919a841af07658d682&amp;account_id=personal">Resume</a><a href="https://jimson-baro-portfolio.freeartichoke16.chatgpt.site/work/#contact">Let’s connect</a><div class="nav-tools"><button class="theme-switch" type="button" aria-label="Change background color" title="Change background color"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.1a1.6 1.6 0 0 0 1.1-2.8 1.4 1.4 0 0 1 1-2.4H17a4 4 0 0 0 4-4c0-4.9-4-8.8-9-8.8Z"/><circle cx="7.5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="9" cy="7.7" r="1" fill="currentColor" stroke="none"/><circle cx="13.4" cy="7" r="1" fill="currentColor" stroke="none"/><circle cx="17" cy="10" r="1" fill="currentColor" stroke="none"/></svg></button><div class="accessibility">
+<button class="theme-switch accessibility-toggle" type="button" aria-label="Accessibility settings" title="Accessibility settings" aria-expanded="false" aria-controls="accessibility-panel">
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.2" r="2"/><path d="M4 9l8 2 8-2M12 11v4m0 0-4 6m4-6 4 6"/></svg>
+</button>
+<div id="accessibility-panel" class="accessibility-panel" role="group" aria-label="Accessibility settings" inert>
+ <div><span class="accessibility-label">Text size</span><div class="accessibility-sizes">
+  <button type="button" data-size="-1" aria-label="Decrease text size">A−</button>
+  <button type="button" data-size="1" aria-label="Increase text size">A+</button>
+ </div><output aria-live="polite">100%</output></div>
+ <div><label class="accessibility-label" for="accessibility-color">Color contrast</label>
+  <select id="accessibility-color">
+   <option value="default">Default</option><option value="contrast">High contrast</option><option value="red">Red sensitivity</option><option value="green">Green sensitivity</option><option value="blue">Blue–yellow sensitivity</option><option value="grayscale">Grayscale</option>
+  </select></div>
+ <button class="accessibility-talk" type="button" aria-pressed="false">Assistive talk <span aria-hidden="true">Off</span></button>
+</div>
+</div></div></nav></div>
+<main class="maithil-main">
+  <header class="hero evos-hero maithil-hero">
+    <div class="evos-hero-copy">
+      <p class="eyebrow">Community platform · Cloud First Computing</p>
+      <h1>Maithil Connect</h1>
+      <h2>Building a digital home for community, connections, and shared opportunities</h2>
+    </div>
+    <figure class="evos-laptop" aria-label="Maithil Connect product architecture">
+      <div class="evos-laptop-lid">
+        <div class="evos-laptop-screen maithil-screen">
+          <div class="maithil-screen-content">
+            <p class="eyebrow">Product architecture</p>
+            <p class="maithil-screen-title"><strong>Maithil Connect</strong></p>
+            <ul class="maithil-destinations" role="list">
+              <li><strong>Social</strong></li><li><strong>Members</strong></li><li><strong>News</strong></li>
+              <li><strong>Events</strong></li><li><strong>More</strong></li>
+            </ul>
+            <p class="maithil-services">Matrimony · Fundraising · Business listings · Digital library</p>
+          </div>
+        </div>
+      </div>
+      <div class="evos-laptop-base" aria-hidden="true"></div>
+    </figure>
+  </header>
+  <dl class="evos-project-details case-study-details maithil-details" aria-label="Maithil Connect project details">
+    <div><dt>Company</dt><dd>Cloud First Computing</dd></div>
+    <div><dt>Project</dt><dd>Maithil Connect — portfolio name for a Nepal-focused community platform</dd></div>
+    <div><dt>Role</dt><dd>Senior UX/UI Designer</dd></div>
+    <div><dt>Scope</dt><dd>Stakeholder discovery, product research, brand strategy, information architecture, UX/UI design, interaction design, reusable design standards, multiple design iterations, and client presentations.</dd></div>
+  </dl>
+  <div class="layout maithil-layout">
+    <nav aria-label="Case study contents">
+      <p class="eyebrow">On this page</p>
+      <a href="#project-overview"><span>01</span>Project Overview</a>
+      <a href="#understanding-the-problem"><span>02</span>Understanding the Problem</a>
+      <a href="#research-strategy-and-product-architecture"><span>03</span>Research, Strategy, and Product Architecture</a>
+      <a href="#designing-the-core-experience"><span>04</span>Designing the Core Experience</a>
+      <a href="#connecting-the-user-journeys"><span>05</span>Connecting the User Journeys</a>
+      <a href="#collaboration-iterations-and-design-evolution"><span>06</span>Collaboration, Iterations, and Design Evolution</a>
+      <a href="#results-and-impact"><span>07</span>Results and Impact</a>
+      <a href="#what-i-learned"><span>08</span>What I Learned</a>
+      <a href="#final-reflection"><span>09</span>Final Reflection</a>
+    </nav>
+    <article>
+<section class="chapter" aria-labelledby="project-overview"><h2 id="project-overview"><span class="chapter-number">01.</span>Project Overview</h2>
+<div class="maithil-overview-intro">
+<h2>More than a social network. A connected community ecosystem.</h2>
+<p>A community is built through relationships, shared experiences, cultural identity, and the opportunities people create for one another.</p>
+<p>But maintaining these connections becomes difficult when members live in different locations and rely on separate channels for communication, events, business opportunities, family relationships, and community support.</p>
+</div>
+<div class="maithil-overview-scope">
+<div class="maithil-overview-platform">
+<div class="case-reading-sequence">
+<p class="case-reading-opening">Maithil Connect was conceived as a digital community platform for Nepal that could bring these activities into one connected experience.</p>
+<div class="case-reading-group">
+<p>The product was designed to support everyday social interaction alongside more specialized community needs.</p>
+<p>Members could discover and connect with other members, join groups, share updates, communicate privately, follow community news, organize events, explore matrimony listings, support fundraising initiatives, promote businesses, and access a digital library.</p>
+</div>
+</div>
+</div>
+
+<div class="maithil-overview-white-label">
+<p>The platform was also intended to be adaptable for different community organizations through a white-label approach.</p>
+<p>That meant the experience needed to be recognizable and consistent while allowing branding to change for different clients.</p>
+</div>
+
+</div>
+<div class="maithil-overview-contribution">
+<h3>My contribution</h3>
+<p>I worked on the project from early stakeholder discussions through product research, branding, information architecture, user experience design, interface development, design refinement, and client presentations.</p>
+<p>I helped translate the requirements into an application structure, designed the individual modules and their connected journeys, and developed the visual standards needed to support the product's broad functionality.</p>
+<div class="maithil-contribution-delivery">
+<p>The design evolved through three iterations before the final experience was presented to the client.</p>
+<p>The product was subsequently purchased and used by the client in Nepal.</p>
+</div>
+</div>
+<div class="maithil-overview-challenge">
+<h3>The challenge in one sentence</h3>
+<p class="callout"><strong>How might I create a digital community platform that supports social connections, cultural relationships, and practical community services without overwhelming members with its breadth of functionality?</strong></p>
+</div>
+</section>
+<section class="chapter" aria-labelledby="understanding-the-problem"><h2 id="understanding-the-problem"><span class="chapter-number">02.</span>Understanding the Problem</h2>
+<h2>One community. Many different reasons to participate.</h2>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">The project began with conversations involving stakeholders in Nepal.</p>
+<div class="case-reading-group">
+<p>I wanted to understand what they expected from a community platform, which features mattered to their audience, and how members would use the application.</p>
+<p>The discussions revealed that the product needed to do more than provide a conventional social feed.</p>
+</div>
+<div class="case-reading-group">
+<p>It needed to support different types of relationships and activities.</p>
+</div>
+</div>
+<div class="maithil-intent-grid">
+<p>A member might open the application to read community updates.</p>
+<p>Another might want to find someone living nearby.</p>
+<p>A family might want to publish a matrimony listing.</p>
+<p>A business owner might want to introduce their services.</p>
+<p>A community organizer might want to create an event.</p>
+<p>Someone else might want to contribute to a fundraising initiative or access community resources.</p>
+</div>
+<p>These activities were connected by the same community, but they involved different user intentions.</p>
+<h3>The problems I identified</h3>
+<div class="maithil-problem-grid">
+<div class="maithil-problem-card">
+<p class="maithil-label"><strong>Fragmented community interactions</strong></p>
+<p>Community activities could easily become scattered across messaging apps, social networks, and separate services.</p>
+<p>The product needed to provide a recognizable place for these interactions.</p>
+</div>
+<div class="maithil-problem-card">
+<p class="maithil-label"><strong>Different types of relationships</strong></p>
+<p>The platform needed to distinguish between general members, personal connections, family relationships, group membership, and matrimony requests.</p>
+</div>
+<div class="maithil-problem-card">
+<p class="maithil-label"><strong>A large number of features</strong></p>
+<p>The requirements included social feeds, member discovery, news, events, messaging, matrimony, business listings, fundraising, and a library.</p>
+<p>Displaying all these features with equal importance would make navigation difficult.</p>
+</div>
+<div class="maithil-problem-card">
+<p class="maithil-label"><strong>Sensitive personal and cultural information</strong></p>
+<p>Some member profiles included family relationships, marital status, caste, Gotra, location, and other personal details.</p>
+<p>The design needed to organize these fields clearly and support appropriate user control.</p>
+</div>
+<div class="maithil-problem-card">
+<p class="maithil-label"><strong>Community-led participation</strong></p>
+<p>Members needed to create posts, groups, events, listings, and other content.</p>
+<p>The application therefore required creation journeys, not just content-consumption screens.</p>
+</div>
+<div class="maithil-problem-card">
+<p class="maithil-label"><strong>White-label adaptability</strong></p>
+<p>The product needed a consistent structure that could support different branding and client identities.</p>
+</div>
+</div>
+<div class="maithil-system-thinking">
+<h3>My initial thinking</h3>
+<p>I realized that designing each feature separately would not solve the larger problem.</p>
+<p>Even if every module worked well on its own, the overall experience could still feel fragmented.</p>
+<p>I started thinking about the platform as a connected community system.</p>
+<div class="maithil-system-links">
+<p>The social feed would support everyday engagement.</p>
+<p>Member discovery would help people form relationships.</p>
+<p>Events would bring members together around activities.</p>
+<p>Matrimony would support family and relationship-related needs.</p>
+<p>Business listings and fundraising would help members support one another.</p>
+<p>The library would provide access to shared resources.</p>
+</div>
+<p>This helped me define the product around the relationships between modules rather than treating every feature as an isolated destination.</p>
+</div>
+</section>
+<section class="chapter" aria-labelledby="research-strategy-and-product-architecture"><h2 id="research-strategy-and-product-architecture"><span class="chapter-number">03.</span>Research, Strategy, and Product Architecture</h2>
+<h2>Turning broad requirements into a navigable product</h2>
+<p>After gathering requirements and discussing constraints with the stakeholders, I researched community applications and familiar social interaction patterns.</p>
+<p>I examined how users typically discover content, interact with members, participate in groups, and move between social and utility-based features.</p>
+<p>The goal was to understand which interaction patterns would already be familiar and where Maithil Connect required a more specialized approach.</p>
+<div class="maithil-architecture-strategy">
+<h3>My design strategy</h3>
+<p>I organized the product around five primary navigation destinations:</p>
+<ul class="maithil-architecture-nav" role="list" aria-label="Primary navigation destinations"><li>Social</li><li>Members</li><li>News</li><li>Events</li><li>More</li></ul>
+<p>This structure became an important foundation for the experience.</p>
+<p>Social, Members, News, and Events represented activities that members could reasonably access frequently.</p>
+<p>More provided a place for specialized functions such as Matrimony, Jobs, Library, Support, Business, Donate, Awards, and Store.</p>
+</div>
+<h3>Why this structure mattered</h3>
+<div class="maithil-architecture-options">
+<div class="maithil-architecture-option">
+<p>One possible approach was to expose every feature in the primary navigation.</p>
+<p>That would make the application appear feature-rich, but it would also increase the number of competing choices.</p>
+</div>
+<div class="maithil-architecture-option">
+<p>Another approach was to focus only on the social feed and place everything else behind secondary navigation.</p>
+<p>That would make the first screen simple but could hide important community functions.</p>
+</div>
+</div>
+<div class="maithil-architecture-decision">
+<p>I chose a middle ground.</p>
+<p>The primary navigation emphasized the main ways people participate in the community, while More provided access to the broader ecosystem.</p>
+<p>This allowed the application to grow without requiring every feature to compete for the same navigation space.</p>
+</div>
+<div class="maithil-architecture-white-label">
+<h3>White-label design thinking</h3>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">Because the product was intended to support different client identities, I also worked on branding and interface guidelines.</p>
+<div class="case-reading-group">
+<p>I approached the visual system as a reusable foundation.</p>
+<p>The core navigation, forms, cards, content layouts, and interaction patterns needed to remain consistent even when the branding changed.</p>
+</div>
+<div class="case-reading-group">
+<p>This helped separate the product's usability from the visual identity of a particular community.</p>
+</div>
+</div>
+</div>
+<iframe title="Maithil Connect portfolio designs in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);margin-bottom:1.5rem;border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/KEbIbRhqi3ABhZV2vGtoAr/Maithil-Portfolio-UI?node-id=0-1&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</section>
+<section class="chapter" aria-labelledby="designing-the-core-experience"><h2 id="designing-the-core-experience"><span class="chapter-number">04.</span>Designing the Core Experience</h2>
+<section class="case-module" aria-labelledby="module-01-authentication-and-interest-based-onboarding"><h3 id="module-01-authentication-and-interest-based-onboarding">Module 01 — Authentication and Interest-Based Onboarding</h3>
+<div class="maithil-module-context">
+<div class="maithil-module-panel">
+<h4>The problem</h4>
+<p>New members needed a straightforward way to join the platform and begin discovering relevant community content.</p>
+<p>The application also needed to collect essential account information without making registration unnecessarily complicated.</p>
+</div>
+<div class="maithil-module-panel">
+<h4>My thinking</h4>
+<p>I wanted onboarding to feel familiar.</p>
+<p>People joining a community should be able to recognize the registration process and understand what information they need to provide.</p>
+<p>I also wanted to introduce personalization early enough to make the first experience relevant.</p>
+</div>
+</div>
+<h4>Design decisions</h4><div class="maithil-module-decisions">
+<div class="decision-card"><p class="maithil-decision-label"><strong>1. Provide multiple sign-in options.</strong></p>
+<p>I designed authentication using email or user ID, with Google and Facebook sign-in alternatives.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>2. Keep registration structured.</strong></p>
+<p>The account creation journey collected information such as first name, last name, gender, mobile number, and other required details.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>3. Include verification and password setup.</strong></p>
+<p>The experience included verification-code entry and password confirmation.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>4. Introduce interest selection.</strong></p>
+<p>Members could select interests that helped establish a starting point for the community experience.</p>
+</div>
+</div>
+<h4>The user journey</h4><ol class="maithil-module-journey">
+  <li>A new member registers or signs in using an available method.</li>
+  <li>They complete the required verification and account setup.</li>
+  <li>They select relevant interests and enter the community experience.</li>
+</ol>
+<iframe title="Maithil Connect authentication and interest-based onboarding designs in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);margin-bottom:1.5rem;border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/KEbIbRhqi3ABhZV2vGtoAr/Maithil-Portfolio-UI?node-id=1-3053&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+<div class="maithil-module-summary">
+<div class="maithil-module-panel">
+<h4>Result</h4>
+<p>The onboarding journey created a recognizable entry point and connected account creation with personalized community exploration.</p>
+</div>
+<div class="maithil-module-panel">
+<h4>What I learned</h4>
+<p>The first experience should help people reach the community quickly while gathering the information needed to make the product relevant.</p>
+</div>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-02-social-feed-and-community-engagement"><h3 id="module-02-social-feed-and-community-engagement">Module 02 — Social Feed and Community Engagement</h3>
+<div class="maithil-module-context">
+<div class="maithil-module-panel">
+<h4>The problem</h4>
+<p>The social feed needed to support everyday participation across a community with multiple groups and interests.</p>
+<p>Members needed to share content, respond to others, and understand where their posts would appear.</p>
+</div>
+<div class="maithil-module-panel">
+<h4>My thinking</h4>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">I looked at familiar social applications, including Instagram, for interaction references.</p>
+<div class="case-reading-group">
+<p>I wanted Maithil Connect to benefit from familiar behaviors without losing its own community-focused identity.</p>
+<p>A major consideration was that members could participate in different groups.</p>
+</div>
+<div class="case-reading-group">
+<p>Posting was therefore not only about creating content; it was also about selecting the correct audience.</p>
+</div>
+</div>
+</div>
+</div>
+<h4>Design decisions</h4><div class="maithil-module-decisions">
+<div class="decision-card"><p class="maithil-decision-label"><strong>1. Use familiar content cards.</strong></p>
+<p>I designed posts around recognizable information: member identity, images, descriptions, likes, and comments.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>2. Make group selection part of posting.</strong></p>
+<p>Members could select the group in which they wanted to publish.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>3. Support group-specific feeds.</strong></p>
+<p>The experience allowed users to switch between available communities or groups.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>4. Include engagement interactions.</strong></p>
+<p>I designed liking, commenting, viewing engagement, and creating posts.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>5. Support rich content.</strong></p>
+<p>Members could attach images and other supported files to their posts.</p>
+</div>
+</div>
+<h4>The user journey</h4><ol class="maithil-module-journey" style="--maithil-step-columns:2">
+  <li>A member enters Social, browses posts, and interacts with community content.</li>
+  <li>When creating a post, they select the intended group, add content and attachments, and confirm the publishing destination.</li>
+</ol>
+<iframe title="Maithil Connect social feed and group posting designs in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);margin-bottom:1.5rem;border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/KEbIbRhqi3ABhZV2vGtoAr/Maithil-Portfolio-UI?node-id=1-3521&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+<div class="maithil-module-summary">
+<div class="maithil-module-panel">
+<h4>Result</h4>
+<p>The social experience provided a familiar foundation for community engagement while respecting the platform's group-based structure.</p>
+</div>
+<div class="maithil-module-panel">
+<h4>What I learned</h4>
+<p>Familiar social interactions reduce learning effort, but group-based products need additional clarity about the audience receiving each post.</p>
+</div>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-03-groups-membership-and-moderation"><h3 id="module-03-groups-membership-and-moderation">Module 03 — Groups, Membership, and Moderation</h3>
+<div class="maithil-module-context">
+<div class="maithil-module-panel">
+<h4>The problem</h4>
+<p>Community members needed to create and participate in smaller groups.</p>
+<p>Group creators also needed ways to invite people and manage inappropriate content.</p>
+</div>
+<div class="maithil-module-panel">
+<h4>My thinking</h4>
+<p>I treated a group as a small community within the larger platform.</p>
+<p>Creating a group was only the beginning.</p>
+<p>The experience also needed to support member selection, invitations, administrative responsibilities, and ongoing participation.</p>
+</div>
+</div>
+<h4>Design decisions</h4><div class="maithil-module-decisions">
+<div class="decision-card"><p class="maithil-decision-label"><strong>1. Design a dedicated group-creation flow.</strong></p>
+<p>The form included a group name, description, and relevant setup information.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>2. Support member invitations.</strong></p>
+<p>I designed searchable member selection so creators could invite people without manually entering each person's details.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>3. Allow administrators to be assigned.</strong></p>
+<p>Group creators could select members with administrative responsibilities.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>4. Include moderation controls.</strong></p>
+<p>Administrators could remove posts that were unsuitable for the group.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>5. Connect group management with posting.</strong></p>
+<p>Members could move between groups and publish content within the appropriate group context.</p>
+</div>
+</div>
+<h4>The user journey</h4><ol class="maithil-module-journey" style="--maithil-step-columns:3">
+  <li>A member creates a group, enters its details, searches for members, sends invitations, and assigns administrators.</li>
+  <li>Group members participate through posts and comments.</li>
+  <li>Administrators manage content when moderation is required.</li>
+</ol>
+<iframe title="Maithil Connect groups and moderation designs in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);margin-bottom:1.5rem;border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/KEbIbRhqi3ABhZV2vGtoAr/Maithil-Portfolio-UI?node-id=1-6412&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+<div class="maithil-module-summary">
+<div class="maithil-module-panel">
+<h4>Result</h4>
+<p>The group experience supported smaller community spaces and gave organizers practical tools to manage participation.</p>
+</div>
+<div class="maithil-module-panel">
+<h4>What I learned</h4>
+<p>Community features need governance as well as engagement. Designing moderation and membership responsibilities early helps make group interactions manageable.</p>
+</div>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-04-post-creation-recognition-and-ai-assisted-writing"><h3 id="module-04-post-creation-recognition-and-ai-assisted-writing">Module 04 — Post Creation, Recognition, and AI-Assisted Writing</h3>
+<div class="maithil-module-context">
+<div class="maithil-module-panel">
+<h4>The problem</h4>
+<p>Members needed a flexible way to create posts, acknowledge others, and communicate their ideas.</p>
+<p>The application also included AI-assisted writing functionality.</p>
+</div>
+<div class="maithil-module-panel">
+<h4>My thinking</h4>
+<p>I wanted the post composer to support several related actions without forcing users through different creation experiences.</p>
+<p>A member might want to write an update, attach an image, recognize someone, or use AI assistance to improve the wording.</p>
+<p>These capabilities needed to remain secondary to the central task of creating a post.</p>
+</div>
+</div>
+<h4>Design decisions</h4><div class="maithil-module-decisions">
+<div class="decision-card"><p class="maithil-decision-label"><strong>1. Keep post creation centered on the content.</strong></p>
+<p>The composer supported writing and attaching relevant media.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>2. Add group destination selection.</strong></p>
+<p>Members could choose where their content would be published.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>3. Support member recognition.</strong></p>
+<p>I designed a flow for searching, selecting, and recognizing other members.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>4. Integrate AI writing assistance.</strong></p>
+<p>The product included AI-supported writing functionality within the content-creation experience.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>5. Confirm the selected posting context.</strong></p>
+<p>The user could review the group destination before publishing.</p>
+</div>
+</div>
+<h4>The user journey</h4><ol class="maithil-module-journey" style="--maithil-step-columns:2">
+  <li>A member starts a post, writes their content, optionally uses AI writing assistance, attaches media, and selects people to recognize.</li>
+  <li>They choose the publishing group and complete the post.</li>
+</ol>
+<iframe title="Maithil Connect post creation and publishing designs in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);margin-bottom:1.5rem;border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/KEbIbRhqi3ABhZV2vGtoAr/Maithil-Portfolio-UI?node-id=14-4916&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+<div class="maithil-module-summary">
+<div class="maithil-module-panel">
+<h4>Result</h4>
+<p>The composer brought different content-creation capabilities into one connected experience.</p>
+</div>
+<div class="maithil-module-panel">
+<h4>What I learned</h4>
+<p>AI features work best when they support a recognizable user task rather than becoming a separate destination that interrupts the workflow.</p>
+</div>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-05-stories-and-temporary-visual-sharing"><h3 id="module-05-stories-and-temporary-visual-sharing">Module 05 — Stories and Temporary Visual Sharing</h3>
+<div class="maithil-module-context">
+<div class="maithil-module-panel">
+<h4>The problem</h4>
+<p>The community needed a lightweight way for members to share visual updates without creating a conventional feed post.</p>
+</div>
+<div class="maithil-module-panel">
+<h4>My thinking</h4>
+<p>I used the familiar Stories pattern because it allowed members to recognize the interaction immediately.</p>
+<p>The design challenge was to make creating a story simple enough for casual participation.</p>
+</div>
+</div>
+<h4>Design decisions</h4><div class="maithil-module-decisions">
+<div class="decision-card"><p class="maithil-decision-label"><strong>1. Place Stories within the social experience.</strong></p>
+<p>Members could discover visual updates alongside everyday community activity.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>2. Provide camera and gallery entry points.</strong></p>
+<p>Users could capture an image or select one from their device.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>3. Include a full-screen preview.</strong></p>
+<p>The selected image could be reviewed before posting.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>4. Keep publishing direct.</strong></p>
+<p>The creation experience focused on selecting, previewing, and sharing the content.</p>
+</div>
+</div>
+<h4>The user journey</h4><ol class="maithil-module-journey" style="--maithil-step-columns:4">
+  <li>A member selects Create Story.</li>
+  <li>Chooses the camera or image library.</li>
+  <li>Previews the image.</li>
+  <li>Publishes it.</li>
+</ol>
+<iframe title="Maithil Connect Stories creation designs in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);margin-bottom:1.5rem;border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/KEbIbRhqi3ABhZV2vGtoAr/Maithil-Portfolio-UI?node-id=14-5116&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+<div class="maithil-module-summary">
+<div class="maithil-module-panel">
+<h4>Result</h4>
+<p>Stories introduced a more immediate, visual form of community participation.</p>
+</div>
+<div class="maithil-module-panel">
+<h4>What I learned</h4>
+<p>Not every contribution needs the same creation experience. Lightweight sharing benefits from fewer steps and familiar interactions.</p>
+</div>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-06-member-profiles-and-personal-identity"><h3 id="module-06-member-profiles-and-personal-identity">Module 06 — Member Profiles and Personal Identity</h3>
+<div class="maithil-module-context">
+<div class="maithil-module-panel">
+<h4>The problem</h4>
+<p>Maithil Connect profiles needed to represent more than a name and profile picture.</p>
+<p>Members could maintain personal details, interests, education, profession, family relationships, community activity, businesses, and matrimony information.</p>
+<p>Presenting all this information on one screen would create a dense and difficult experience.</p>
+</div>
+<div class="maithil-module-panel">
+<h4>My thinking</h4>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">I approached the profile as a structured representation of a member's identity within the community.</p>
+<div class="case-reading-group">
+<p>Different information served different purposes.</p>
+<p>A person's introduction helped others recognize them.</p>
+</div>
+<div class="case-reading-group">
+<p>Education and profession helped explain their background.</p>
+<p>Family relationships supported community and matrimony functions.</p>
+</div>
+<div class="case-reading-group">
+<p>Activity reflected participation.</p>
+<p>Business information connected members with economic opportunities.</p>
+</div>
+<div class="case-reading-group">
+<p>These details needed to be organized so members could understand their profile without reading every field.</p>
+</div>
+</div>
+</div>
+</div>
+<h4>Design decisions</h4><div class="maithil-module-decisions">
+<div class="decision-card"><p class="maithil-decision-label"><strong>1. Establish a recognizable profile header.</strong></p>
+<p>The profile included a cover image, profile picture, name, and essential details.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>2. Organize information into sections.</strong></p>
+<p>I designed profile, About, Activity, Donate, Matrimony, Members, Business, and Library areas.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>3. Use progressive disclosure.</strong></p>
+<p>The profile provided summaries with routes to more detailed information.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>4. Support editable personal information.</strong></p>
+<p>Members could update information such as name, interests, birthday, marital status, caste, Gotra, contact information, education, profession, and addresses.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>5. Introduce profile completion.</strong></p>
+<p>The editing experience displayed completion progress to help members understand what information they had added.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>6. Support family relationships.</strong></p>
+<p>Members could add or connect relevant family members within the platform.</p>
+</div>
+</div>
+<h4>The user journey</h4><ol class="maithil-module-journey" style="--maithil-step-columns:3">
+  <li>A member opens their profile, reviews the available information, and enters Edit Profile.</li>
+  <li>They complete or update the relevant sections, including personal details, education, profession, family relationships, and addresses.</li>
+  <li>The profile then provides a structured representation of their community identity.</li>
+</ol>
+<iframe title="Maithil Connect profile journey designs in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);margin-bottom:1.5rem;border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/KEbIbRhqi3ABhZV2vGtoAr/Maithil-Portfolio-UI?node-id=1-6412&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+<div class="maithil-module-summary">
+<div class="maithil-module-panel">
+<h4>Result</h4>
+<p>The profile experience brought a large amount of member information into an organized, editable structure.</p>
+</div>
+<div class="maithil-module-panel">
+<h4>What I learned</h4>
+<p>A profile can serve multiple purposes. The important design decision is to organize information around how people use it rather than simply displaying every available field.</p>
+</div>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-07-activity-history-and-personal-records"><h3 id="module-07-activity-history-and-personal-records">Module 07 — Activity History and Personal Records</h3>
+<div class="maithil-module-context">
+<div class="maithil-module-panel">
+<h4>The problem</h4>
+<p>Members could participate in many different activities across the application.</p>
+<p>They might create posts, connect with other members, send matrimony requests, contribute to fundraising, or publish business information.</p>
+<p>They needed a way to understand their own activity.</p>
+</div>
+<div class="maithil-module-panel">
+<h4>My thinking</h4>
+<p>I treated activity history as a personal record rather than another public social feed.</p>
+<p>The user needed to recognize what they had done across the product.</p>
+</div>
+</div>
+<h4>Design decisions</h4><div class="maithil-module-decisions">
+<div class="decision-card"><p class="maithil-decision-label"><strong>1. Create a dedicated Activity section.</strong></p>
+<p>This separated personal activity history from public profile information.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>2. Include different activity types.</strong></p>
+<p>The experience could represent posts, connections, requests, donations, and other actions.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>3. Keep the activity history personal.</strong></p>
+<p>The described design made this area visible to the account owner.</p>
+</div>
+</div>
+<h4>The user journey</h4><ol class="maithil-module-journey" style="--maithil-step-columns:3">
+  <li>A member opens their profile.</li>
+  <li>Selects Activity.</li>
+  <li>Reviews their actions across the platform.</li>
+</ol>
+<iframe title="Maithil Connect activity history designs in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);margin-bottom:1.5rem;border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/KEbIbRhqi3ABhZV2vGtoAr/Maithil-Portfolio-UI?node-id=14-5118&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+<div class="maithil-module-summary">
+<div class="maithil-module-panel">
+<h4>Result</h4>
+<p>Activity history provided a connected view of personal participation across different modules.</p>
+</div>
+<div class="maithil-module-panel">
+<h4>What I learned</h4>
+<p>When a product supports many activities, a personal history can help users understand their own participation without requiring them to revisit every module separately.</p>
+</div>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-08-member-discovery-connections-and-requests"><h3 id="module-08-member-discovery-connections-and-requests">Module 08 — Member Discovery, Connections, and Requests</h3>
+<div class="maithil-module-context">
+<div class="maithil-module-panel">
+<h4>The problem</h4>
+<p>Helping members find one another was a central purpose of Maithil Connect.</p>
+<p>Users needed to discover members, establish connections, manage requests, and return to people they had already connected with.</p>
+</div>
+<div class="maithil-module-panel">
+<h4>My thinking</h4>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">I separated member discovery from relationship management.</p>
+<div class="case-reading-group">
+<p>Finding someone is different from managing an existing connection.</p>
+<p>Similarly, sending a request is different from responding to one.</p>
+</div>
+<div class="case-reading-group">
+<p>This distinction influenced the organization of the Members experience.</p>
+</div>
+</div>
+</div>
+</div>
+<h4>Design decisions</h4><div class="maithil-module-decisions">
+<div class="decision-card"><p class="maithil-decision-label"><strong>1. Provide a dedicated Members destination.</strong></p>
+<p>Member discovery was important enough to appear in the primary navigation.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>2. Separate My Connections and Requests.</strong></p>
+<p>Users could distinguish established relationships from pending actions.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>3. Design complete request states.</strong></p>
+<p>I included Request, Cancel, Accept, and Reject interactions.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>4. Support sorting.</strong></p>
+<p>Members could organize connections using criteria such as favorites and distance.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>5. Connect discovery with profiles.</strong></p>
+<p>Users could open another member's profile before deciding to connect.</p>
+</div>
+</div>
+<h4>The user journey</h4><ol class="maithil-module-journey" style="--maithil-step-columns:5">
+  <li>A member browses the Members area and discovers another person.</li>
+  <li>They review the person's profile and send a connection request.</li>
+  <li>The recipient can accept or reject the request.</li>
+  <li>The sender can cancel a pending request.</li>
+  <li>Once connected, the relationship appears within My Connections.</li>
+</ol>
+<iframe title="Maithil Connect member discovery and connections designs in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);margin-bottom:1.5rem;border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/KEbIbRhqi3ABhZV2vGtoAr/Maithil-Portfolio-UI?node-id=1-10627&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+<div class="maithil-module-summary">
+<div class="maithil-module-panel">
+<h4>Result</h4>
+<p>The Members experience supported both discovering new people and managing existing relationships.</p>
+</div>
+<div class="maithil-module-panel">
+<h4>What I learned</h4>
+<p>A connection is not a single button. It is a relationship with different states and responsibilities for the sender and recipient.</p>
+</div>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-09-map-based-member-discovery"><h3 id="module-09-map-based-member-discovery">Module 09 — Map-Based Member Discovery</h3>
+<div class="maithil-module-context">
+<div class="maithil-module-panel">
+<h4>The problem</h4>
+<p>The community included members living in different locations.</p>
+<p>Users needed a way to discover nearby members while retaining control over location sharing.</p>
+</div>
+<div class="maithil-module-panel">
+<h4>My thinking</h4>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">I considered the difference between geographical exploration and detailed member comparison.</p>
+<div class="case-reading-group">
+<p>A map helps people understand where others are located.</p>
+<p>A list helps them review individual members more systematically.</p>
+</div>
+<div class="case-reading-group">
+<p>Both views serve the same discovery goal but support different ways of exploring information.</p>
+</div>
+</div>
+</div>
+</div>
+<h4>Design decisions</h4><div class="maithil-module-decisions">
+<div class="decision-card"><p class="maithil-decision-label"><strong>1. Provide map and list views.</strong></p>
+<p>Members could switch between geographical and list-based discovery.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>2. Support distance filtering.</strong></p>
+<p>Users could adjust the discovery radius and apply the selected range.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>3. Include location-sharing control.</strong></p>
+<p>Members could toggle location sharing.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>4. Connect discovery with relationship actions.</strong></p>
+<p>Users could view member information and send connection requests from the discovery experience.</p>
+</div>
+</div>
+<h4>The user journey</h4><ol class="maithil-module-journey" style="--maithil-step-columns:4">
+  <li>A member opens Find Members and selects the map or list view.</li>
+  <li>They adjust the distance filter and review the results.</li>
+  <li>They can open a member profile and send a connection request.</li>
+  <li>They can also manage location sharing through the available control.</li>
+</ol>
+<iframe title="Maithil Connect nearby member discovery and location sharing designs in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);margin-bottom:1.5rem;border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/KEbIbRhqi3ABhZV2vGtoAr/Maithil-Portfolio-UI?node-id=14-5119&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+<div class="maithil-module-summary">
+<div class="maithil-module-panel">
+<h4>Result</h4>
+<p>The experience offered two complementary approaches to finding community members while including an explicit location-sharing setting.</p>
+</div>
+<div class="maithil-module-panel">
+<h4>What I learned</h4>
+<p>Different representations of the same information can support different user intentions. A map is useful for spatial awareness, while a list can make detailed exploration easier.</p>
+</div>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-10-messaging-and-group-conversations"><h3 id="module-10-messaging-and-group-conversations">Module 10 — Messaging and Group Conversations</h3>
+<div class="maithil-module-context">
+<div class="maithil-module-panel">
+<h4>The problem</h4>
+<p>After discovering other members, users needed ways to communicate.</p>
+<p>The product supported both individual conversations and group messaging.</p>
+</div>
+<div class="maithil-module-panel">
+<h4>My thinking</h4>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">I wanted communication to follow naturally from the relationships members established elsewhere in the application.</p>
+<div class="case-reading-group">
+<p>A user might discover someone through the Members section, open their profile, and start a conversation.</p>
+<p>They might also join a group and communicate with multiple people.</p>
+</div>
+<div class="case-reading-group">
+<p>The messaging experience needed to support both situations.</p>
+</div>
+</div>
+</div>
+</div>
+<h4>Design decisions</h4><div class="maithil-module-decisions">
+<div class="decision-card"><p class="maithil-decision-label"><strong>1. Support individual and group conversations.</strong></p>
+<p>The interface accommodated both communication types.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>2. Include member search.</strong></p>
+<p>Users could search for someone and begin a conversation.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>3. Connect messaging with member information.</strong></p>
+<p>The conversation experience provided access to relevant profile details.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>4. Include communication controls.</strong></p>
+<p>Users could mute notifications or block another member.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>5. Support group invitations.</strong></p>
+<p>Group creation included selecting and inviting members.</p>
+</div>
+</div>
+<h4>The user journey</h4><ol class="maithil-module-journey" style="--maithil-step-columns:3">
+  <li>A member searches for another user or opens a conversation from an existing relationship.</li>
+  <li>They exchange messages, review relevant member information, and manage conversation settings.</li>
+  <li>For groups, they can select and invite participants.</li>
+</ol>
+<iframe title="Maithil Connect messaging and group invitations in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);margin-bottom:1.5rem;border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/KEbIbRhqi3ABhZV2vGtoAr/Maithil-Portfolio-UI?node-id=1-12947&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+<div class="maithil-module-summary">
+<div class="maithil-module-panel">
+<h4>Result</h4>
+<p>Messaging connected community discovery and group participation with ongoing communication.</p>
+</div>
+<div class="maithil-module-panel">
+<h4>What I learned</h4>
+<p>Communication becomes more useful when it is connected to the context in which a relationship begins.</p>
+</div>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-11-community-news"><h3 id="module-11-community-news">Module 11 — Community News</h3>
+<div class="maithil-module-context">
+<div class="maithil-module-panel">
+<h4>The problem</h4>
+<p>Members needed access to news and updates relevant to their community.</p>
+</div>
+<div class="maithil-module-panel">
+<h4>My thinking</h4>
+<p>I treated News differently from the social feed.</p>
+<p>The feed was designed for member participation and discussion.</p>
+<p>News was designed for discovering and reading information.</p>
+<p>This distinction helped define the role of each destination.</p>
+</div>
+</div>
+<h4>Design decisions</h4><div class="maithil-module-decisions">
+<div class="decision-card"><p class="maithil-decision-label"><strong>1. Provide a dedicated News tab.</strong></p>
+<p>Community updates had a recognizable location in the primary navigation.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>2. Separate discovery from reading.</strong></p>
+<p>Users could browse available news items and open the content they wanted to read.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>3. Maintain consistent content presentation.</strong></p>
+<p>News needed to feel part of the same application while serving a more information-focused purpose.</p>
+</div>
+</div>
+<h4>The user journey</h4><ol class="maithil-module-journey" style="--maithil-step-columns:3">
+  <li>A member opens News.</li>
+  <li>Browses available updates.</li>
+  <li>Selects an item to read.</li>
+</ol>
+<iframe title="Maithil Connect community news designs in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);margin-bottom:1.5rem;border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/KEbIbRhqi3ABhZV2vGtoAr/Maithil-Portfolio-UI?node-id=1-13893&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+<div class="maithil-module-summary">
+<div class="maithil-module-panel">
+<h4>Result</h4>
+<p>News provided a dedicated information channel alongside social participation.</p>
+</div>
+<div class="maithil-module-panel">
+<h4>What I learned</h4>
+<p>Two modules can both contain content while supporting different user intentions. Their structure should reflect those differences.</p>
+</div>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-12-events-and-community-participation"><h3 id="module-12-events-and-community-participation">Module 12 — Events and Community Participation</h3>
+<div class="maithil-module-context">
+<div class="maithil-module-panel">
+<h4>The problem</h4>
+<p>Community events create opportunities for people to meet, participate, and organize activities.</p>
+<p>Members needed to discover relevant events, understand their details, register, and create events of their own.</p>
+</div>
+<div class="maithil-module-panel">
+<h4>My thinking</h4>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">I approached events through two journeys.</p>
+<div class="case-reading-group">
+<p>The first was attending an event.</p>
+<p>The second was organizing one.</p>
+</div>
+<div class="case-reading-group">
+<p>An attendee needs enough information to decide whether an event is relevant.</p>
+<p>An organizer needs a structured way to publish the information others require.</p>
+</div>
+</div>
+</div>
+</div>
+<h4>Design decisions</h4><div class="maithil-module-decisions">
+<div class="decision-card"><p class="maithil-decision-label"><strong>1. Create a dedicated Events destination.</strong></p>
+<p>Events were included in the primary navigation.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>2. Support event filtering.</strong></p>
+<p>Members could filter by location, date, category, past events, and joined events.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>3. Provide detailed event pages.</strong></p>
+<p>The design included the event name, organizer, category, location, date, time, description, and participants.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>4. Support registration.</strong></p>
+<p>Members could register for events.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>5. Design event creation.</strong></p>
+<p>Organizers could enter the event name, organizer details, category, schedule, location, and description.</p>
+</div>
+</div>
+<h4>The user journey</h4><h5>Attending an event</h5>
+<ol class="maithil-module-journey" style="--maithil-step-columns:4">
+  <li>A member opens Events.</li>
+  <li>Browses or filters the available activities.</li>
+  <li>Reviews event details.</li>
+  <li>Registers.</li>
+</ol>
+<h5>Organizing an event</h5>
+<ol class="maithil-module-journey" style="--maithil-step-columns:3">
+  <li>An organizer selects Create Event.</li>
+  <li>Enters the required information.</li>
+  <li>Proceeds through the publishing flow.</li>
+</ol>
+<iframe title="Maithil Connect events and publishing designs in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);margin-bottom:1.5rem;border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/KEbIbRhqi3ABhZV2vGtoAr/Maithil-Portfolio-UI?node-id=14-5120&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+<div class="maithil-module-summary">
+<div class="maithil-module-panel">
+<h4>Result</h4>
+<p>The Events module connected community discovery with participation and organization.</p>
+</div>
+<div class="maithil-module-panel">
+<h4>What I learned</h4>
+<p>Event experiences need to serve both the people attending and the people responsible for creating and managing the activity.</p>
+</div>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-13-matrimony-and-family-based-listings"><h3 id="module-13-matrimony-and-family-based-listings">Module 13 — Matrimony and Family-Based Listings</h3>
+<div class="maithil-module-context">
+<div class="maithil-module-panel">
+<h4>The problem</h4>
+<p>Matrimony was an important specialized function within Maithil Connect.</p>
+<p>The experience needed to support discovering profiles, reviewing personal information, sending requests, and publishing listings.</p>
+<p>A distinctive requirement was that members could create listings for themselves or on behalf of connected family members.</p>
+</div>
+<div class="maithil-module-panel">
+<h4>My thinking</h4>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">I approached matrimony as a relationship-based workflow rather than a conventional content feed.</p>
+<div class="case-reading-group">
+<p>The person viewing a listing needed relevant information before expressing interest.</p>
+<p>The person publishing a listing needed to understand whose profile they were representing.</p>
+</div>
+<div class="case-reading-group">
+<p>The request process also needed to distinguish between interest that had been expressed and a request that had been accepted.</p>
+</div>
+</div>
+</div>
+</div>
+<h4>Design decisions</h4><div class="maithil-module-decisions">
+<div class="decision-card"><p class="maithil-decision-label"><strong>1. Organize the module into Listings, Requests, and My Listings.</strong></p>
+<p>These represented three different tasks: discovering profiles, managing expressions of interest, and managing published listings.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>2. Provide relevant profile information.</strong></p>
+<p>Listings included details such as name, description, birthday, marital status, caste, and Gotra.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>3. Support filters.</strong></p>
+<p>Users could narrow listings by criteria such as location, age group, marital status, caste, and Gotra.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>4. Design request management.</strong></p>
+<p>Members could send requests, view requested profiles, and cancel pending requests.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>5. Support family-managed listings.</strong></p>
+<p>Users could create a listing on behalf of a connected family member, such as a sibling or child.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>6. Connect matrimony with member profiles and family relationships.</strong></p>
+<p>The experience drew on the broader profile and relationship structure rather than treating every listing as an isolated record.</p>
+</div>
+</div>
+<h4>The user journey</h4><h5>Finding a match and managing requests</h5>
+<ol class="maithil-module-journey" style="--maithil-step-columns:5">
+  <li>A member opens Matrimony.</li>
+  <li>Browses listings.</li>
+  <li>Applies filters.</li>
+  <li>Reviews a profile.</li>
+  <li>They can send a request and later review or cancel it.</li>
+</ol>
+<h5>Publishing a listing</h5>
+<ol class="maithil-module-journey" style="--maithil-step-columns:2">
+  <li>To publish a listing, they open My Listings.</li>
+  <li>They select the appropriate person, including a connected family member where applicable.</li>
+</ol>
+<iframe title="Maithil Connect matrimony and family-based listing designs in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);margin-bottom:1.5rem;border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/KEbIbRhqi3ABhZV2vGtoAr/Maithil-Portfolio-UI?node-id=1-14951&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+<div class="maithil-module-summary">
+<div class="maithil-module-panel">
+<h4>Result</h4>
+<p>The module supported both individual and family-mediated matrimony participation within the broader community platform.</p>
+</div>
+<div class="maithil-module-panel">
+<h4>What I learned</h4>
+<p>Culturally specific workflows require understanding who is acting, whom they represent, and how relationships influence the journey. A familiar interface pattern is not always enough to address these distinctions.</p>
+</div>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-14-fundraising-and-donations"><h3 id="module-14-fundraising-and-donations">Module 14 — Fundraising and Donations</h3>
+<div class="maithil-module-context">
+<div class="maithil-module-panel">
+<h4>The problem</h4>
+<p>Community members needed ways to request support and contribute to fundraising initiatives.</p>
+<p>The product also needed to represent donation activity within the member experience.</p>
+</div>
+<div class="maithil-module-panel">
+<h4>My thinking</h4>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">I treated fundraising as a community-support workflow.</p>
+<div class="case-reading-group">
+<p>A member requesting assistance needed a way to communicate the purpose of the request.</p>
+<p>A potential donor needed enough information to understand the initiative.</p>
+</div>
+<div class="case-reading-group">
+<p>The experience also needed to distinguish between requests a member created and contributions they made.</p>
+</div>
+</div>
+</div>
+</div>
+<h4>Design decisions</h4><div class="maithil-module-decisions">
+<div class="decision-card"><p class="maithil-decision-label"><strong>1. Provide donation-related activity within profiles.</strong></p>
+<p>Members could access relevant donation information through the profile experience.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>2. Support fundraising requests.</strong></p>
+<p>The product allowed members to publish requests for financial support.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>3. Connect donations with member activity.</strong></p>
+<p>Donation actions could appear within the user's personal activity history.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>4. Support donor-amount privacy in the designed experience.</strong></p>
+<p>The project included handling for donor amounts that were not publicly displayed.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>5. Organize donation information for review.</strong></p>
+<p>The experience included ways to browse and sort relevant fundraising information.</p>
+</div>
+</div>
+<h4>The user journey</h4><ol class="maithil-module-journey" style="--maithil-step-columns:4">
+  <li>A member discovers a fundraising request and reviews the available information.</li>
+  <li>They can contribute through the supported donation experience.</li>
+  <li>A member seeking support can publish a fundraising request.</li>
+  <li>Relevant activity can be accessed through the member's profile.</li>
+</ol>
+<iframe title="Maithil Connect fundraising and donation designs in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);margin-bottom:1.5rem;border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/KEbIbRhqi3ABhZV2vGtoAr/Maithil-Portfolio-UI?node-id=1-18432&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+<div class="maithil-module-summary">
+<div class="maithil-module-panel">
+<h4>Result</h4>
+<p>Fundraising extended the platform from social connection into practical community support.</p>
+</div>
+<div class="maithil-module-panel">
+<h4>What I learned</h4>
+<p>Community-support features require thoughtful handling of information visibility, because the people requesting help and the people contributing may have different expectations.</p>
+</div>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-15-business-listings-and-community-opportunities"><h3 id="module-15-business-listings-and-community-opportunities">Module 15 — Business Listings and Community Opportunities</h3>
+<div class="maithil-module-context">
+<div class="maithil-module-panel">
+<h4>The problem</h4>
+<p>The community included members who operated businesses.</p>
+<p>They needed a way to present their businesses to other members.</p>
+</div>
+<div class="maithil-module-panel">
+<h4>My thinking</h4>
+<p>I saw business listings as an extension of member identity.</p>
+<p>A business owner was already part of the community, so their business information could be connected to their profile.</p>
+<p>This provided a natural route from personal relationships to professional discovery.</p>
+</div>
+</div>
+<h4>Design decisions</h4><div class="maithil-module-decisions">
+<div class="decision-card"><p class="maithil-decision-label"><strong>1. Connect business listings with member profiles.</strong></p>
+<p>Users could access their business information through their account.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>2. Provide structured business details.</strong></p>
+<p>The form supported information such as owner name, contact details, and business description.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>3. Support business presentation.</strong></p>
+<p>Members could add and showcase their businesses within the platform.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>4. Maintain consistent form patterns.</strong></p>
+<p>The creation experience followed the product's broader approach to structured information entry.</p>
+</div>
+</div>
+<h4>The user journey</h4><ol class="maithil-module-journey" style="--maithil-step-columns:4">
+  <li>A member opens the Business section.</li>
+  <li>Enters their business details.</li>
+  <li>Saves the listing.</li>
+  <li>Other members can discover the business through the community experience.</li>
+</ol>
+<iframe title="Maithil Connect business listing designs in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);margin-bottom:1.5rem;border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/KEbIbRhqi3ABhZV2vGtoAr/Maithil-Portfolio-UI?node-id=1-20719&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+<div class="maithil-module-summary">
+<div class="maithil-module-panel">
+<h4>Result</h4>
+<p>Business listings introduced a way for community members to showcase economic activity alongside social participation.</p>
+</div>
+<div class="maithil-module-panel">
+<h4>What I learned</h4>
+<p>A community platform can create value beyond conversation by helping members discover opportunities connected to people they already recognize.</p>
+</div>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-16-digital-library-and-community-resources"><h3 id="module-16-digital-library-and-community-resources">Module 16 — Digital Library and Community Resources</h3>
+<div class="maithil-module-context">
+<div class="maithil-module-panel">
+<h4>The problem</h4>
+<p>The platform also needed a place for books, information, and other shared resources.</p>
+</div>
+<div class="maithil-module-panel">
+<h4>My thinking</h4>
+<p>I approached the Library as a resource-discovery experience rather than another social feed.</p>
+<p>Members should be able to access useful information through a dedicated destination without confusing it with conversations or community posts.</p>
+</div>
+</div>
+<h4>Design decisions</h4><div class="maithil-module-decisions">
+<div class="decision-card"><p class="maithil-decision-label"><strong>1. Provide a distinct Library function.</strong></p>
+<p>The Library was accessible through the broader application structure.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>2. Connect resources with member profiles.</strong></p>
+<p>The profile architecture included a Library area.</p>
+</div>
+<div class="decision-card"><p class="maithil-decision-label"><strong>3. Maintain consistent content organization.</strong></p>
+<p>The resource experience needed to feel connected to the rest of the platform while serving a different purpose.</p>
+</div>
+</div>
+<h4>The user journey</h4><ol class="maithil-module-journey" style="--maithil-step-columns:2">
+  <li>A member opens the Library.</li>
+  <li>Explores the available books or informational resources.</li>
+</ol>
+<iframe title="Maithil Connect digital library designs in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);margin-bottom:1.5rem;border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/KEbIbRhqi3ABhZV2vGtoAr/Maithil-Portfolio-UI?node-id=1-21151&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+<div class="maithil-module-summary">
+<div class="maithil-module-panel">
+<h4>Result</h4>
+<p>The Library expanded the platform's role from social interaction to knowledge and resource sharing.</p>
+</div>
+<div class="maithil-module-panel">
+<h4>What I learned</h4>
+<p>Not every community feature needs to encourage conversation. Some features create value by helping members find and use information.</p>
+</div>
+</div>
+</section>
+</section>
+<section class="chapter" aria-labelledby="connecting-the-user-journeys"><h2 id="connecting-the-user-journeys"><span class="chapter-number">05.</span>Connecting the User Journeys</h2>
+<h2>Designing the relationships between modules</h2>
+<p>The most important design challenge was ensuring that the individual modules worked together as a community ecosystem.</p>
+<div class="maithil-cross-journey">
+<h3>Journey 1 — From joining the platform to becoming an active member</h3>
+<ol class="maithil-module-journey" style="--maithil-step-columns:6"><li>Registration</li><li>Interest selection</li><li>Social feed</li><li>Group participation</li><li>Posting and recognition</li><li>Member connections</li></ol>
+<p>This journey supported the transition from a new account to everyday community participation.</p>
+</div>
+<div class="maithil-cross-journey">
+<h3>Journey 2 — From discovering a member to building a relationship</h3>
+<ol class="maithil-module-journey" style="--maithil-step-columns:6"><li>Members</li><li>Map or list discovery</li><li>Profile review</li><li>Connection request</li><li>Acceptance</li><li>Messaging</li></ol>
+<p>This journey connected discovery with relationship management and communication.</p>
+</div>
+<div class="maithil-cross-journey">
+<h3>Journey 3 — From community identity to family-based matrimony</h3>
+<ol class="maithil-module-journey" style="--maithil-step-columns:6"><li>Profile</li><li>Family relationships</li><li>Matrimony</li><li>Listing creation</li><li>Profile discovery</li><li>Request management</li></ol>
+<p>This journey connected personal identity, family relationships, and matrimony activity.</p>
+</div>
+<div class="maithil-cross-journey">
+<h3>Journey 4 — From community information to real-world participation</h3>
+<ol class="maithil-module-journey" style="--maithil-step-columns:5"><li>News or Events</li><li>Event discovery</li><li>Event details</li><li>Registration</li><li>Community participation</li></ol>
+<p>This journey connected digital information with opportunities to participate in community activities.</p>
+</div>
+<div class="maithil-cross-journey">
+<h3>Journey 5 — From member participation to community support</h3>
+<ol class="maithil-module-journey" style="--maithil-step-columns:5"><li>Member profile</li><li>Fundraising or Business</li><li>Request or listing</li><li>Community discovery</li><li>Contribution or connection</li></ol>
+<p>This journey connected social membership with practical support and economic opportunities.</p>
+</div>
+<div class="maithil-system-thinking">
+<h3>The broader design principle</h3>
+<p class="callout"><strong>Every module needed a clear purpose, but the real value came from how members could move between them.</strong></p>
+<div class="maithil-system-links">
+<p>A profile could lead to a conversation.</p>
+<p>A group could lead to a new connection.</p>
+<p>A connection could lead to family or professional opportunities.</p>
+<p>An event could create further community engagement.</p>
+</div>
+<p>This relationship between features shaped the overall product architecture.</p>
+</div>
+</section>
+<section class="chapter" aria-labelledby="collaboration-iterations-and-design-evolution"><h2 id="collaboration-iterations-and-design-evolution"><span class="chapter-number">06.</span>Collaboration, Iterations, and Design Evolution</h2>
+<h2>From stakeholder requirements to a client-adopted product</h2>
+<p>The project developed through stakeholder discussions, research, design exploration, and three iterations.</p>
+<div class="maithil-timeline">
+<div class="maithil-module-panel">
+<h3>Stage 1 — Understanding the community and establishing the structure</h3>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">I began by speaking with stakeholders in Nepal to understand their expectations, intended audience, and required functionality.</p>
+<div class="case-reading-group">
+<p>I researched relevant product patterns and translated the requirements into the initial application structure.</p>
+<p>This stage focused on identifying the major modules and defining how members would navigate between them.</p>
+</div>
+<div class="case-reading-group">
+<p>I also began developing the product's branding approach, interface layout, and visual standards.</p>
+</div>
+</div>
+</div>
+<div class="maithil-module-panel">
+<h3>Stage 2 — Expanding the journeys and refining interactions</h3>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">As the product became more detailed, I worked through the individual journeys.</p>
+<div class="case-reading-group">
+<p>The design needed to account for different states and responsibilities.</p>
+<p>A connection request could be sent, accepted, rejected, or cancelled.</p>
+</div>
+<div class="case-reading-group">
+<p>A matrimony listing could represent the account owner or a connected family member.</p>
+<p>A group could have administrators responsible for moderation.</p>
+</div>
+<div class="case-reading-group">
+<p>A member could be discovered through a map or list.</p>
+<p>A post could include recognition and AI-assisted writing.</p>
+</div>
+<div class="case-reading-group">
+<p>These details influenced the forms, navigation, content structures, and interaction patterns.</p>
+</div>
+</div>
+</div>
+<div class="maithil-module-panel">
+<h3>Stage 3 — Consolidating the final experience</h3>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">The later design stage focused on bringing the modules together through consistent patterns and a refined visual language.</p>
+<div class="case-reading-group">
+<p>I worked on making the application feel coherent despite the number of available features.</p>
+<p>The reusable branding approach also supported the product's white-label direction.</p>
+</div>
+<div class="case-reading-group">
+<p>The design was presented to the client, and the product was subsequently purchased and used in Nepal.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="maithil-system-thinking">
+<h3>What the iterations reinforced</h3>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">I learned that a large community platform cannot be designed successfully by completing one screen at a time without considering its relationships with other modules.</p>
+<div class="case-reading-group">
+<p>A change in the profile structure could affect matrimony, business listings, family relationships, and member discovery.</p>
+<p>A change in group management could affect posting, invitations, and messaging.</p>
+</div>
+<div class="case-reading-group">
+<p>Thinking about these dependencies helped me refine the product as a connected system.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="chapter" aria-labelledby="results-and-impact"><h2 id="results-and-impact"><span class="chapter-number">07.</span>Results and Impact</h2>
+<h2>Creating a reusable community platform with connected member experiences</h2>
+<p>The completed Maithil Connect design brought together everyday social interaction and specialized community services.</p>
+<h3>What I delivered</h3>
+<div class="maithil-deliverables">
+<div class="maithil-module-panel">
+<p class="maithil-label"><strong>A structured community application</strong></p>
+<p>A five-part navigation system connected Social, Members, News, Events, and additional services.</p>
+</div>
+<div class="maithil-module-panel">
+<p class="maithil-label"><strong>A comprehensive social experience</strong></p>
+<p>Members could share posts, create Stories, participate in groups, recognize others, and use AI-assisted writing.</p>
+</div>
+<div class="maithil-module-panel">
+<p class="maithil-label"><strong>Connected member relationships</strong></p>
+<p>The design supported member discovery, map and list views, connection requests, family relationships, and messaging.</p>
+</div>
+<div class="maithil-module-panel">
+<p class="maithil-label"><strong>Community participation tools</strong></p>
+<p>Members could discover and create events, follow news, and manage group participation.</p>
+</div>
+<div class="maithil-module-panel">
+<p class="maithil-label"><strong>Specialized community services</strong></p>
+<p>Matrimony, fundraising, business listings, and a digital library extended the platform beyond conventional social networking.</p>
+</div>
+<div class="maithil-module-panel">
+<p class="maithil-label"><strong>Reusable design standards</strong></p>
+<p>The branding and interface approach supported the product's white-label direction.</p>
+</div>
+</div>
+<div class="maithil-system-thinking">
+<h3>The outcome</h3>
+<p>The project moved from stakeholder requirements through research, design strategy, detailed UX/UI development, multiple iterations, and client presentation.</p>
+<p>The completed product was purchased and used by the client in Nepal.</p>
+<p>My contribution was to turn a broad set of community requirements into a connected digital experience that supported relationships, participation, and practical community needs.</p>
+</div>
+</section>
+<section class="chapter" aria-labelledby="what-i-learned"><h2 id="what-i-learned"><span class="chapter-number">08.</span>What I Learned</h2>
+<h2>Designing a community means understanding relationships, not just features</h2>
+<ul class="portfolio-summary-grid">
+<li><h3>1. Community products are ecosystems of connected actions</h3>
+<p>Maithil Connect taught me that a community platform is not simply a feed, a directory, or a messaging application.</p>
+<p>The experience becomes meaningful when these activities support one another.</p>
+<p>A member profile connects to discovery.</p>
+<p>Discovery connects to requests.</p>
+<p>Requests connect to communication.</p>
+<p>Family relationships connect to matrimony.</p>
+<p>Community participation connects to events and fundraising.</p>
+<p>I learned to design these relationships deliberately.</p></li>
+<li><h3>2. Information architecture becomes a product strategy decision</h3>
+<p>The product contained many functions that could have competed for attention.</p>
+<p>Organizing them into Social, Members, News, Events, and More helped establish a clearer hierarchy.</p>
+<p>I learned that navigation is not only about where features appear. It communicates what the product considers most important.</p></li>
+<li><h3>3. Different relationships require different interaction states</h3>
+<p>Connecting with a member, joining a group, and sending a matrimony request may appear similar, but they represent different intentions.</p>
+<p>Designing Request, Cancel, Accept, and Reject states helped me think more carefully about the responsibilities of each participant.</p></li>
+<li><h3>4. Cultural context can change how familiar workflows operate</h3>
+<p>Matrimony was one of the most distinctive parts of the project.</p>
+<p>The ability to publish listings on behalf of connected family members meant the experience needed to represent relationships and responsibilities beyond a single individual account.</p>
+<p>This strengthened my understanding of how cultural and social context influences product design.</p></li>
+<li><h3>5. A profile can become the foundation of an entire ecosystem</h3>
+<p>The member profile connected identity, family relationships, activity, matrimony, business information, and other community functions.</p>
+<p>I learned that profile architecture deserves careful attention when several modules depend on the same information.</p></li>
+<li><h3>6. Progressive disclosure helps make feature-rich products approachable</h3>
+<p>The platform contained a substantial amount of personal and community information.</p>
+<p>Using sections, summaries, detailed views, and structured forms helped organize that information into manageable experiences.</p></li>
+<li><h3>7. Map and list views support different ways of discovering people</h3>
+<p>The Members experience showed me how the same information can be presented differently depending on the user's goal.</p>
+<p>A map communicates location and proximity.</p>
+<p>A list supports more direct comparison and browsing.</p>
+<p>Both can be useful when connected to the same discovery workflow.</p></li>
+<li><h3>8. Community engagement needs moderation and control</h3>
+<p>Designing group administrators, content removal, blocking, and notification controls reinforced the importance of considering how members manage their participation.</p>
+<p>A community needs mechanisms for maintaining a usable environment, not only tools for generating engagement.</p></li>
+<li><h3>9. AI should support an existing task</h3>
+<p>AI-assisted writing was part of the post-creation experience.</p>
+<p>It reinforced the value of introducing intelligent assistance within a task users already understand.</p>
+<p>The technology should help users express themselves without replacing their control over the final content.</p></li>
+<li><h3>10. White-label design requires separating identity from interaction</h3>
+<p>Because the platform could support different clients, I needed to think about which design elements should remain consistent and which could adapt to a different brand.</p>
+<p>This strengthened my understanding of reusable design systems and scalable interface patterns.</p></li>
+<li><h3>11. Designing complete journeys is more valuable than designing isolated screens</h3>
+<p>The most important decisions often happened between screens.</p>
+<p>What happens after sending a connection request?</p>
+<p>How does someone create a listing for a family member?</p>
+<p>How does a group administrator manage content?</p>
+<p>How does a member move from discovery to communication?</p>
+<p>Working through these questions helped me design more complete experiences.</p></li>
+<li><h3>12. Product value comes from supporting the community's real activities</h3>
+<p>The project expanded beyond conventional social networking because the stakeholders needed the platform to support different aspects of community life.</p>
+<p>This taught me to evaluate features through the activities they enable, rather than treating the number of available features as the measure of product quality.</p></li>
+</ul>
+</section>
+<section class="chapter" aria-labelledby="final-reflection"><h2 id="final-reflection"><span class="chapter-number">09.</span>Final Reflection</h2>
+<div class="maithil-reflection">
+<h2>From a collection of community features to a connected digital experience</h2>
+<p>Maithil Connect challenged me to design a product that supported many different forms of community participation.</p>
+<p>The work began with stakeholder conversations in Nepal and an exploration of what the community needed from the platform.</p>
+<div class="maithil-reflection-development">
+<div class="case-reading-sequence">
+<p class="case-reading-opening">I translated those requirements into a product structure, developed the interface standards, and designed the journeys across social interaction, member discovery, groups, messaging, events, matrimony, fundraising, businesses, and shared resources.</p>
+<div class="case-reading-group">
+<p>As the design evolved, I focused on making these capabilities feel like parts of one coherent product.</p>
+<p>The final experience brought together familiar social interactions and specialized community services within a reusable white-label platform.</p>
+</div>
+</div>
+</div>
+<p>The project strengthened my ability to design information-rich products, understand relationships between modules, and turn broad stakeholder requirements into connected user experiences.</p>
+<p class="maithil-reflection-lesson"><strong>My biggest takeaway was that designing for a community means designing for the relationships between people, the responsibilities they share, and the opportunities that emerge when those connections become easier to maintain.</strong></p>
+</div>
+</section>
+    </article>
+  </div>
+  <section class="next-projects" aria-labelledby="next-projects-title">
+    <h2 id="next-projects-title">Explore next</h2>
+    <div class="next-project-grid" data-project-source="featured">
+      <a class="next-project" href="/jimsonporfz.github.io/work/icici-bank/?from=featured">
+  <img src="../icici-bank/cover.png" width="640" height="300" alt="" loading="lazy">
+  <span>ICICI Bank CIB <span aria-hidden="true">↗</span></span>
+</a>
+      <a class="next-project" href="/jimsonporfz.github.io/work/adeia/?from=featured">
+  <img src="../adeia/screens/returning-dashboard.png" width="640" height="300" alt="" loading="lazy">
+  <span>Adeia Relevance AI <span aria-hidden="true">↗</span></span>
+</a>
+    </div>
+    <div class="next-project-grid" data-project-source="all">
+      <a class="next-project" href="/jimsonporfz.github.io/work/parking-space/?from=all"><div class="format-image-slot format-related-slot" aria-hidden="true"></div><span>Parking Space <span aria-hidden="true">↗</span></span></a>
+      <a class="next-project" href="/jimsonporfz.github.io/work/sanyog/?from=all"><div class="format-image-slot format-related-slot" aria-hidden="true"></div><span>SANYOG <span aria-hidden="true">↗</span></span></a>
+    </div>
+  </section>
+</main>
+<footer class="case-footer">
+  <a class="case-footer-brand" href="/jimsonporfz.github.io/#home" aria-label="Jimson Baro home"><img src="/jimsonporfz.github.io/favicon.png" width="40" height="40" alt=""></a>
+  <nav aria-label="Portfolio quick links">
+    <a href="/jimsonporfz.github.io/#home">Home</a>
+    <a href="/jimsonporfz.github.io/#work">Work</a>
+    <a href="/jimsonporfz.github.io/#about">About</a>
+    <a href="https://chatgpt.com/library?file_id=libfile_63afff16f79881919a841af07658d682&amp;account_id=personal">Resume</a>
+    <a href="https://in.linkedin.com/in/jimson-baro-07339016a">Let’s connect</a>
+  </nav>
+  <div class="case-footer-credit">
+    <p><span class="case-footer-signature">Custom design made with Love</span>💖</p>
+    <p>© Jimson Baro 2026</p>
+  </div>
+</footer>
+<script src="../evos/chapter-nav.js?v=scroll-navigation" defer></script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="portfolio-color-red" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.85 0.15 0 0 0  0.08 0.80 0.12 0 0  0.22 0 0.78 0 0  0 0 0 1 0"/></filter><filter id="portfolio-color-green" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.79 0.05 0.16 0 0  0.12 0.82 0.06 0 0  0 0.25 0.75 0 0  0 0 0 1 0"/></filter><filter id="portfolio-color-blue" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.76 0 0.24 0 0  0.05 0.90 0.05 0 0  0.12 0.1 0.78 0 0  0 0 0 1 0"/></filter></defs></svg>
+<script src="/jimsonporfz.github.io/work/case-study-nav.js" defer></script>
+</body>
+</html>

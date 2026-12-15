@@ -1,0 +1,1350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InternIn | Case Study</title>
+<meta name="description" content="Designing a connected internship ecosystem for students, colleges, and recruiters">
+<style>
+:root {
+  color-scheme: light;
+  --ink: #1c2430;
+  --muted: #555e6b;
+  --accent: #554287;
+  --line: #ded8eb;
+  font-family: "Instrument Sans", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: #fff; }
+a { color: var(--accent); text-underline-offset: .2em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.site-bar, footer { max-width: 84rem; margin: auto; padding: 1.4rem clamp(1.2rem, 5vw, 4rem); }
+.site-bar { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--line); }
+.site-bar a { font-size: .9rem; font-weight: 650; text-decoration: none; }
+main { max-width: 84rem; margin: auto; padding: 0 clamp(1.2rem, 5vw, 4rem); }
+.hero { padding: clamp(3rem, 9vw, 7rem) 0 clamp(2rem, 6vw, 4rem); }
+.hero h1 { font-size: clamp(3.3rem, 9vw, 8rem); line-height: .97; letter-spacing: -.075em; margin: 0 0 .28em; }
+.hero h2 { font-size: clamp(1.45rem, 3.7vw, 3rem); max-width: 24ch; color: var(--muted); font-weight: 450; }
+.layout { display: grid; grid-template-columns: minmax(10rem, 15rem) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4.5rem); align-items: start; }
+.layout nav { position: sticky; top: 1.25rem; display: grid; gap: .25rem; padding: 1rem 0; font-size: .9rem; }
+.layout nav a { display: grid; grid-template-columns: 1.6rem 1fr; gap: .4rem; text-decoration: none; padding: .4rem 0; }
+.layout nav span, .chapter-number { color: var(--accent); font-variant-numeric: tabular-nums; }
+section { padding: clamp(1.5rem, 4vw, 3rem) 0; border-top: 1px solid var(--line); }
+section h2 { scroll-margin-top: 1.5rem; font-size: clamp(1.65rem, 3.4vw, 2.65rem); }
+.chapter-number { font-size: .58em; display: block; margin-bottom: .55rem; }
+h2, h3, h4 { line-height: 1.15; letter-spacing: -.032em; margin: 0 0 .7em; text-wrap: balance; }
+h3 { font-size: clamp(1.25rem, 2.5vw, 1.8rem); margin-top: 2rem; }
+h4 { font-size: 1.2rem; margin-top: 1.7rem; }
+p, li, td, th { line-height: 1.65; }
+p, li { max-width: 68ch; }
+p { margin: 0 0 1.05rem; color: var(--muted); }
+strong { color: var(--ink); }
+li + li { margin-top: .32rem; }
+ul, ol { padding-inline-start: 1.4rem; }
+table { width: 100%; border-collapse: collapse; margin: 1.6rem 0; text-align: left; font-size: .92rem; }
+td, th { padding: .75rem; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+th { background: #eee9f6; }
+td:first-child { width: 25%; }
+.eyebrow { color: var(--accent); text-transform: uppercase; font-size: .77rem; letter-spacing: .09em; font-weight: 700; margin-bottom: .6rem; }
+.journey { display: grid; gap: .8rem; }
+.journey { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 1.5rem 0 2.5rem; }
+.journey > div { border: 1px solid var(--line); border-radius: 1rem; background: #ffffffb8; padding: 1rem; overflow-wrap: anywhere; }
+.journey h3 { margin-top: 0; font-size: 1.18rem; }
+.journey li { font-size: .92rem; }
+.journey em { font-size: .8rem; }
+footer { border-top: 1px solid var(--line); }
+@media (max-width: 760px) {
+  .layout { grid-template-columns: 1fr; gap: .75rem; }
+  .layout nav { position: static; }
+}
+@media (max-width: 570px) {
+  .journey { grid-template-columns: 1fr; }
+}
+.callout { border-inline-start: 3px solid #8a73b8; padding: .8rem 1rem; border-radius: 0 .65rem .65rem 0; }
+
+
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 0 0, #e9dafc 0, transparent 56%),
+    radial-gradient(ellipse at 100% 5%, #fbd6e7aa 0, transparent 46%),
+    radial-gradient(ellipse at 8% 100%, #fde0d0a6 0, transparent 49%),
+    radial-gradient(ellipse at 100% 100%, #fbeecbbf 0, transparent 47%);
+}
+body { isolation: isolate; }
+.site-bar, footer { border-color: #1c243018; }
+.hero h1 { font-weight: 650; }
+.hero h2 { margin: 0; }
+.layout nav > .eyebrow { margin-bottom: .45rem; }
+.layout nav a, .layout nav a span { color: #666477; }
+.layout nav a:hover, .layout nav a:focus-visible,
+.layout nav a:hover span, .layout nav a:focus-visible span { color: var(--accent); }
+.layout nav a[aria-current="location"], .layout nav a[aria-current="location"] span { color: var(--accent); font-weight: 700; }
+.layout nav a:focus-visible { outline-offset: -2px; }
+.chapter { margin-bottom: clamp(.4rem, 2vw, 1.35rem); }
+.chapter-number { letter-spacing: .09em; font-size: .48em; }
+.image-slot { margin: 1.25rem 0 2rem; border: 1px solid #55428726; border-radius: 1rem; background: #ffffffa8; overflow: hidden; }
+.image-slot-frame { display: grid; place-items: center; min-height: 6rem; aspect-ratio: 4 / 1; background: linear-gradient(120deg, #e9dafc61, #fbd6e74d 55%, #fbeecb55); }
+.image-slot-frame > span { color: #554287; font-size: .75rem; letter-spacing: .07em; }
+figcaption { padding: .9rem 1rem; }
+figcaption .eyebrow { margin-bottom: .25rem; }
+figcaption > p:last-child { margin: .25rem 0 0; font-size: .9rem; }
+/* Cards and visual walkthroughs */
+.journey, .point-cards, .workflow-steps, .decision-points { list-style: none; padding: 0; }
+.journey { counter-reset: journey; gap: 1.35rem; }
+.journey > li, .point-cards > li {
+  position: relative;
+  margin: 0;
+  max-width: none;
+  padding: clamp(.9rem, 2vw, 1.25rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+.journey > li { counter-increment: journey; }
+.journey > li::before {
+  content: "0" counter(journey);
+  display: grid;
+  place-items: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  margin-bottom: .7rem;
+  border-radius: 50%;
+  background: #eee6f9;
+  color: var(--accent);
+  font-size: .75rem;
+  font-weight: 700;
+}
+.journey > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 2rem;
+  left: 100%;
+  width: 1.35rem;
+  border-top: 1px solid #9c89bc;
+}
+.journey > li > p:last-child { margin-bottom: 0; }
+.point-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+  margin: 1rem 0 1.75rem;
+}
+.point-cards-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.point-cards > li, .workflow-steps > li, .decision-points > li { color: var(--muted); }
+.point-cards > li > strong, .workflow-steps > li > strong { display: block; margin-bottom: .25rem; }
+.decision-card {
+  margin: 1rem 0;
+  padding: clamp(1rem, 3vw, 1.6rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+.decision-card h3 { margin: 0 0 1rem; }
+.decision-points {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .7rem 1.2rem;
+  margin: 0;
+}
+.decision-points > li { margin: 0; }
+.decision-points > li > strong { display: block; }
+.decision-points > .decision-choice { padding: .55rem .7rem; background: #eee6f9a6; border-radius: .55rem; }
+.workflow-steps { counter-reset: workflow; margin: 1.4rem 0; }
+.workflow-steps > li {
+  counter-increment: workflow;
+  position: relative;
+  margin: 0 0 0 .95rem;
+  padding: 0 0 1.35rem 1.8rem;
+  border-inline-start: 1px solid #9c89bc;
+}
+.workflow-steps > li:last-child { border-color: transparent; padding-bottom: 0; }
+.workflow-steps > li::before {
+  content: "0" counter(workflow);
+  position: absolute;
+  inset: 0 auto auto -.95rem;
+  display: grid;
+  place-items: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #f4eefb;
+  color: var(--accent);
+  font-size: .75rem;
+  font-weight: 700;
+}
+@media (max-width: 880px) {
+  .point-cards-three { grid-template-columns: 1fr; }
+}
+@media (max-width: 650px) {
+  .journey, .point-cards, .decision-points { grid-template-columns: 1fr; }
+  .journey > li:not(:last-child)::after {
+    left: 2rem;
+    top: 100%;
+    height: 1.35rem;
+    border-top: 0;
+    border-inline-start: 1px solid #9c89bc;
+  }
+}
+.hero h2 { margin-bottom: 1.5rem; }
+.hero > p:last-child { max-width: 66ch; }
+.layout nav { max-height: calc(100vh - 2.5rem); overflow-y: auto; }
+.layout nav[aria-label="Case study contents"] {
+  scrollbar-width: thin;
+  scrollbar-color: #8c7ba98c transparent;
+}
+@supports not (scrollbar-width: thin) {
+  .layout nav[aria-label="Case study contents"]::-webkit-scrollbar { width: 5px; }
+  .layout nav[aria-label="Case study contents"]::-webkit-scrollbar-track { background: transparent; }
+  .layout nav[aria-label="Case study contents"]::-webkit-scrollbar-thumb { border-radius: 1rem; background: #8c7ba98c; }
+  .layout nav[aria-label="Case study contents"]::-webkit-scrollbar-button { display: none; }
+}
+.chapter > h2 + h2 { font-size: clamp(1.12rem, 2.2vw, 1.55rem); color: var(--muted); font-weight: 500; }
+.case-module { margin-top: 2.25rem; padding-top: clamp(1.5rem, 4vw, 2.5rem); }
+.case-module > h2 { max-width: 28ch; }
+.case-module > hr { display: none; }
+article hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
+.module-decisions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin: 1rem 0 1.6rem; }
+.module-decisions > .decision-card { margin: 0; padding: clamp(.85rem, 2vw, 1.3rem); }
+.module-decisions .decision-card > p:first-child { line-height: 1.35; }
+.module-decisions .decision-card > p:last-child, .narrative-journey > li > p:last-child { margin-bottom: 0; }
+.narrative-journey > li > h3 { margin: 0 0 .55rem; font-size: clamp(1.08rem, 2vw, 1.45rem); text-wrap: initial; }
+@media (max-width: 760px) { .layout nav { max-height: none; overflow: visible; } }
+@media (max-width: 650px) { .module-decisions { grid-template-columns: 1fr; } }
+.case-icon {
+  inline-size: 1.3rem;
+  block-size: 1.3rem;
+  display: inline-block;
+  vertical-align: -.2em;
+  margin-inline-end: .5rem;
+  color: var(--accent);
+}
+.chapter-number { display: flex; align-items: center; gap: .6rem; }
+.chapter-number .case-icon { margin: 0; }
+.editorial-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .85rem;
+  margin-block: 1.35rem 2rem;
+}
+.point-card {
+  padding: clamp(1rem, 2.7vw, 1.5rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+.point-card h3 { margin: 0 0 .7rem; font-size: clamp(1.1rem, 2vw, 1.38rem); text-wrap: initial; }
+.point-card h3 .case-icon { display: block; margin: 0 0 .6rem; }
+.point-card > p:last-child { margin-bottom: 0; }
+.module-decisions .case-icon { inline-size: 1rem; block-size: 1rem; }
+@media (max-width: 650px) { .editorial-cards { grid-template-columns: 1fr; } }
+.legacy-modules .image-slot-frame { display: block; aspect-ratio: auto; padding: clamp(.75rem, 3vw, 1.5rem); }
+.legacy-modules .image-slot-frame { container-type: inline-size; }
+.legacy-module-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .8rem .5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.legacy-module-grid > li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: .55rem;
+  min-width: 0;
+  margin: 0;
+  padding: .65rem .35rem;
+  background: transparent;
+  color: var(--ink);
+  text-align: center;
+  font-size: .9rem;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.legacy-module-grid .case-icon { inline-size: 1.35rem; block-size: 1.35rem; margin: 0; background: transparent; }
+@media (max-width: 800px) { .legacy-module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (width < 36rem) { .legacy-module-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container (width < 25rem) { .legacy-module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.evos-media { display: grid; gap: .9rem; padding: clamp(.65rem, 2vw, 1.25rem); background: linear-gradient(120deg, #e9dafc61, #fbd6e74d 55%, #fbeecb55); }
+.case-module > .evos-media { border: 1px solid var(--line); border-radius: 1rem; margin: 1.5rem 0; }
+.evos-screen { min-width: 0; margin: 0; border: 1px solid var(--line); border-radius: .7rem; overflow: hidden; background: #fff; }
+.evos-screen a { display: block; background: #f7f5fa; }
+.evos-screen a:focus-visible { outline-offset: -3px; }
+.evos-screen img { display: block; width: 100%; height: auto; max-height: 32rem; object-fit: contain; }
+.evos-screen figcaption { padding: .6rem .75rem; font-size: .85rem; color: var(--muted); }
+.evos-gallery, .case-module > .evos-carousel {
+  background: linear-gradient(145deg, #ffffff66, #f6efff36);
+  border-color: #ffffffa6;
+  box-shadow: 0 .45rem 1.4rem #55428712;
+  backdrop-filter: blur(14px) saturate(125%);
+  -webkit-backdrop-filter: blur(14px) saturate(125%);
+}
+.evos-carousel, .evos-carousel .evos-screen, .evos-carousel .evos-screen a { background: transparent; }
+.evos-carousel { display: block; min-width: 0; }
+.evos-carousel-track {
+  display: flex;
+  align-items: flex-start;
+  overflow-y: hidden;
+  min-width: 0;
+  gap: .75rem;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.evos-carousel-track > .evos-screen {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  border: 0;
+  border-radius: 0;
+}
+.evos-carousel-track::-webkit-scrollbar { display: none; }
+.evos-carousel.evos-media { padding: 0; overflow: hidden; }
+.evos-carousel .evos-screen a {
+  display: block;
+  block-size: clamp(12rem, 58vh, 36rem);
+  block-size: clamp(12rem, 58svh, 36rem);
+  overflow-y: auto;
+  overflow-x: hidden;
+  cursor: zoom-in;
+}
+.evos-carousel .evos-screen img { display: block; width: 100%; height: auto; max-height: none; }
+.evos-carousel-controls:not([hidden]) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: clamp(.5rem, 2vw, 1rem);
+  padding: .35rem clamp(.5rem, 2vw, 1rem);
+}
+.evos-carousel-title {
+  min-width: 0;
+  margin: 0;
+  color: var(--ink);
+  font-size: .9rem;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.evos-carousel-navigation {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: .2rem;
+}
+.evos-carousel-count { min-width: 3.25rem; text-align: center; font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.evos-carousel-button {
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  background: transparent;
+  border: 0;
+  border-radius: .35rem;
+  color: var(--accent);
+  cursor: pointer;
+}
+.evos-carousel-button:hover { background: #5542870d; }
+.evos-carousel-button[aria-disabled="true"] { opacity: .42; cursor: default; background: transparent; }
+.evos-carousel-button:focus-visible, .evos-carousel-track:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.evos-hero {
+  display: grid;
+  grid-template-columns: minmax(0, clamp(18rem, 38vw, 33rem)) minmax(0, 1fr);
+  align-items: start;
+  padding-block: clamp(2rem, 5vw, 5rem) clamp(1.2rem, 2.5vw, 1.85rem);
+  column-gap: clamp(2.5rem, 5vw, 5rem);
+}
+.evos-hero-copy { min-width: 0; }
+.evos-hero-copy > p:last-child { margin-bottom: 0; }
+.evos-hero h2 { max-width: 35ch; font-size: clamp(1.35rem, 2.65vw, 2.25rem); line-height: 1.2; }
+.evos-laptop { position: relative; min-width: 0; margin: 0; width: min(92%, 65rem); justify-self: end; }
+@media (min-width: 851px) {
+  .evos-laptop { margin-block-start: 1.85rem; }
+  .evos-hero { margin-inline-end: clamp(-18rem, calc((100% - 100vw) / 2 + clamp(1.25rem, 2vw, 2rem)), 0px); }
+}
+.evos-laptop-lid {
+  position: relative;
+  width: 95%;
+  margin-inline: auto;
+  padding: 2.15% 1.35% 1.35%;
+  background: #191d27;
+  border: 1px solid #666975;
+  border-radius: clamp(.45rem, 1.5vw, 1.05rem) clamp(.45rem, 1.5vw, 1.05rem) .25rem .25rem;
+  box-shadow: 0 1.1rem 2.5rem #26203528;
+}
+.evos-laptop-lid::before {
+  content: "";
+  position: absolute;
+  top: 2.4%;
+  left: 50%;
+  width: clamp(2px, .35vw, 5px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #777d8d;
+  translate: -50% 0;
+}
+.evos-laptop-screen { display: block; aspect-ratio: 1911 / 904; border-radius: .25rem; overflow: clip; }
+.evos-laptop-screen img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.evos-laptop-base {
+  position: relative;
+  height: clamp(.42rem, 1.35vw, .92rem);
+  background: linear-gradient(#e6e7ed 0%, #aaaeba 50%, #646977 100%);
+  border-radius: .15rem .15rem 50% 50% / .15rem .15rem 85% 85%;
+  box-shadow: 0 .55rem 1rem #26203525;
+}
+.evos-laptop-base::before {
+  content: "";
+  display: block;
+  width: 13%;
+  height: 42%;
+  margin-inline: auto;
+  border-radius: 0 0 .3rem .3rem;
+  background: #8b8f9d;
+}
+@media (max-width: 850px) {
+  .evos-hero { grid-template-columns: 1fr; row-gap: 2rem; }
+  .evos-laptop { width: min(100%, 42rem); justify-self: center; }
+}
+.evos-project-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .65rem;
+  margin: 0 0 clamp(1.25rem, 3vw, 2.25rem);
+}
+.evos-project-details > div {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: .7rem;
+  padding: .65rem .75rem;
+  background: transparent;
+}
+.evos-project-details > .span-all { grid-column: 1 / -1; }
+.evos-project-details dt {
+  color: var(--accent);
+  font-size: .74rem;
+  font-weight: 700;
+  margin: 0 0 .25rem;
+}
+.evos-project-details dd {
+  margin: 0;
+  color: var(--ink);
+  font-size: .88rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 1150px) {
+  .evos-project-details { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .evos-project-details > .span-all { grid-column: 1 / -1; }
+}
+@media (max-width: 590px) {
+  .evos-project-details { grid-template-columns: 1fr; }
+  .evos-project-details > .span-all { grid-column: 1 / -1; }
+}
+
+.journey > li,
+.point-cards > li,
+.decision-card,
+.point-card,
+.callout {
+  background: linear-gradient(145deg, #ffffff3d, #f6efff24);
+  box-shadow: inset 0 1px 0 #ffffff8c, 0 .35rem 1.2rem #5542870c;
+  -webkit-backdrop-filter: blur(14px) saturate(125%);
+  backdrop-filter: blur(14px) saturate(125%);
+}
+
+.site-bar {
+  position: sticky;
+  inset-block-start: .5rem;
+  z-index: 10;
+  width: calc(100% - 2 * clamp(.6rem, 5vw, 5rem));
+  max-width: 88rem;
+  padding: .38rem clamp(.65rem, 1.65vw, 1.5rem);
+  border: 1px solid transparent;
+  border-radius: 1rem;
+  transition: transform .28s ease, opacity .24s ease, background-color .24s ease;
+}
+.site-bar.is-scrolled {
+  background: #fdf8ffdc;
+  border-color: #ffffffb8;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 8px 26px #3924470e;
+}
+.site-bar.is-scroll-hidden:not(:has(:focus-visible)) {
+  transform: translateY(calc(-100% - 1rem));
+  opacity: 0;
+  pointer-events: none;
+}
+.site-bar a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--ink); }
+@media (max-width: 480px) {
+  .site-bar { width: calc(100% - .9rem); padding-inline: .55rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-bar { transition: none; }
+}
+.site-bar a:hover, .case-footer a:hover { text-decoration: underline; }
+section h2 { scroll-margin-top: 4.25rem; }
+@media (min-width: 761px) {
+  .layout nav { top: 4.25rem; max-height: calc(100vh - 5.5rem); }
+}
+
+.next-projects { margin-block: 1.5rem clamp(2rem, 5vw, 4rem); }
+.next-project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.next-project-grid[data-project-source="all"],
+html[data-project-source="all"] .next-project-grid[data-project-source="featured"] { display: none; }
+html[data-project-source="all"] .next-project-grid[data-project-source="all"] { display: grid; }
+.next-project {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: #fff9;
+  color: var(--ink);
+  text-decoration: none;
+}
+.next-project:hover { border-color: var(--accent); }
+.next-project img { display: block; width: 100%; height: auto; }
+.next-project > span {
+  display: flex;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .9rem 1.1rem;
+  font-weight: 650;
+}
+.next-project > span > span { color: var(--accent); }
+
+.case-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem clamp(1rem, 3vw, 2.75rem);
+}
+.case-footer-brand { display: inline-flex; }
+.case-footer nav { display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
+.case-footer nav a { color: var(--ink); font-size: .85rem; text-decoration: none; }
+.case-footer-credit { margin-inline-start: auto; font-size: .78rem; text-align: end; }
+.case-footer-credit p { margin: 0; }
+.case-footer-signature { color: #6e3d60; }
+@supports (background-clip: text) {
+  .case-footer-signature {
+    background-image: linear-gradient(110deg, #a94b12, #b02e58 35%, #623671 65%, #076966);
+    background-clip: text;
+    color: transparent;
+  }
+}
+@media (max-width: 600px) {
+  .next-project-grid { grid-template-columns: 1fr; }
+  .case-footer-credit { flex-basis: 100%; margin: 0; text-align: start; }
+}
+</style>
+<style>
+.internin-hero h1 { font-size: clamp(3rem, 7vw, 6.6rem); text-wrap: balance; }
+.next-project img { aspect-ratio: 640 / 300; object-fit: cover; object-position: top; }
+.evos-carousel .internin-portrait img { width: min(100%, 26rem); margin-inline: auto; }
+</style>
+<script>
+  if (new URLSearchParams(location.search).get('from') === 'all') {
+    document.documentElement.dataset.projectSource = 'all';
+  }
+</script>
+<style>
+.format-image-slot {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: .84rem;
+  background: linear-gradient(145deg, #f5effd, #fff8f1);
+}
+.format-cover-slot { width: 100%; height: 100%; }
+.format-gallery-slot {
+  min-height: clamp(12rem, 58vh, 36rem);
+  min-height: clamp(12rem, 58svh, 36rem);
+}
+.format-related-slot { width: 100%; aspect-ratio: 640 / 300; }
+.case-footer-brand > span {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  font-weight: 700;
+}
+</style>
+<link rel="icon" type="image/png" sizes="64x64" href="/jimsonporfz.github.io/favicon.png?v=full-logo">
+<style>main article :is(p,li,.case-module > h2){max-width:none}</style>
+<link rel="stylesheet" href="/jimsonporfz.github.io/work/case-study-polish.css?v=reading-layout">
+<link rel="stylesheet" href="/jimsonporfz.github.io/work/case-study-reading.css">
+<style id="internin-overview-design">
+.internin-overview { display: grid; gap: .9rem; margin-block: 1rem; }
+.internin-overview :is(.internin-overview-audiences,.internin-overview-context) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,16rem),1fr));
+  gap: .8rem;
+  margin: 0;
+}
+.internin-overview-audiences { list-style: none; padding: 0; }
+.internin-overview :is(.internin-overview-lead,.internin-overview-audiences > li,.internin-overview-context > div) {
+  margin: 0;
+  padding: clamp(.9rem,2.3vw,1.3rem);
+  border: 1px solid #e0e6e2;
+  border-radius: .7rem;
+  background: #fff;
+}
+.internin-overview .internin-overview-lead { background: #edf5f0; border-inline-start: 3px solid #91ae9c; }
+.internin-overview-lead strong { color: #345344; font-weight: 600; }
+.internin-overview .internin-overview-audiences > li:first-child { border-block-start: 2px solid #92ad9d; }
+.internin-overview .internin-overview-audiences > li:nth-child(2) { border-block-start: 2px solid #9aacc4; }
+.internin-overview .internin-overview-audiences > li:last-child { border-block-start: 2px solid #af9cc0; }
+.internin-overview .internin-overview-challenge { background: #f4eff8; border-color: #e4dbea; border-inline-start: 3px solid #af9cc0; }
+.internin-overview-challenge strong { font-weight: 550; }
+.internin-overview-note { padding: .3rem .8rem; border-inline-start: 2px solid #a9bbb0; }
+.internin-overview h3 { margin: 0 0 .45rem; }
+.internin-overview p { margin: 0; }
+.internin-overview p + p { margin-block-start: .6rem; }
+.internin-audience-context .internin-audience-goal {
+  color: #455c50;
+  font-weight: 600;
+  line-height: 1.4;
+}
+</style>
+<style id="internin-research-accents">
+.portfolio-editorial .internin-research-focus.decision-card {
+  border-block-start: 1px solid var(--line);
+  border-inline-start: 3px solid #92ad9d;
+}
+.portfolio-editorial .internin-research-focus.decision-card:nth-child(2) { border-inline-start-color: #9aacc4; }
+.portfolio-editorial .internin-research-focus.decision-card:nth-child(3) { border-inline-start-color: #af9cc0; }
+.internin-research-intro .internin-overview-lead > h2 { margin: 0 0 .6rem; color: #345344; }
+.internin-research-lesson {
+  margin-block: 1rem;
+  padding: clamp(.9rem,2.3vw,1.3rem);
+  border-radius: .7rem;
+  border: 1px solid #e4dbea;
+  border-inline-start: 3px solid #af9cc0;
+  background: #f4eff8;
+}
+.internin-research-lesson > h3 { margin: 0 0 .45rem; }
+.internin-research-lesson > p { margin: 0; }
+</style>
+<style id="internin-mvp-design">
+.internin-mvp-strategy .internin-overview-audiences { margin-block-start: .75rem; }
+.internin-mvp-strategy h4 { margin: 0 0 .4rem; font-size: 1rem; }
+.internin-mvp-loop {
+  padding: clamp(.85rem,2vw,1.2rem);
+  border: 1px solid #dce6e0;
+  border-radius: .7rem;
+  background: #f1f6f3;
+}
+.internin-mvp-steps {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(10rem,1fr);
+  gap: .65rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #91ae9c transparent;
+  list-style: none;
+  margin: .75rem 0;
+  padding: .15rem 0 .45rem;
+}
+.internin-mvp-steps > li { position: relative; display: grid; grid-template-rows: 2rem 1fr; gap: .5rem; margin: 0; }
+.internin-mvp-steps > li > span {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid #91ae9c;
+  border-radius: 50%;
+  background: #fff;
+  color: #345344;
+  font-weight: 700;
+  font-size: .78rem;
+}
+.internin-mvp-steps > li:last-child > span { background: #345344; color: #fff; }
+.internin-mvp-steps > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 1rem;
+  inset-inline: 2.1rem -.65rem;
+  border-block-start: 1px solid #91ae9c;
+}
+.internin-mvp-steps > li > div { padding: .65rem; border: 1px solid #dce6e0; border-radius: .5rem; background: #fff; }
+.internin-audience-journey h4 { margin: 0 0 .5rem; }
+.internin-audience-journey .internin-overview-challenge ul { margin: 0; padding-inline-start: 1.2rem; }
+</style>
+<style id="internin-wireframes-design">
+.internin-wireframe-stages .internin-mvp-steps { grid-auto-columns: minmax(12rem,1fr); margin: 0; }
+.internin-wireframe-stages .internin-mvp-steps h3 { font-size: 1rem; }
+.internin-wireframe-stages .internin-research-lesson { margin: 0; }
+</style>
+<style id="internin-experience-design">
+.internin-experience-area h4 { margin: 0 0 .45rem; }
+.internin-experience-area .internin-experience-problem { border-block-start: 2px solid #bc9b83; }
+.internin-experience-area .internin-experience-perspective { border-block-start: 2px solid #9aacc4; background: #f1f6fb; }
+.internin-experience-takeaway {
+  padding: .75rem 1rem;
+  border-inline-start: 3px solid #91ae9c;
+  border-radius: .55rem;
+  background: #edf5f0;
+}
+</style>
+<style id="internin-deliverables-design">
+.internin-overview .internin-deliverables { grid-template-columns: repeat(auto-fit,minmax(min(100%,20rem),1fr)); list-style: none; padding: 0; }
+.internin-deliverables > li { display: grid; grid-template-columns: 1.6rem minmax(0,1fr); gap: .65rem; }
+.internin-deliverables > li > span { color: #49665a; font-size: .8rem; font-weight: 700; }
+.internin-deliverables h4 { margin: 0 0 .35rem; font-size: 1rem; }
+</style>
+<link rel="stylesheet" href="/jimsonporfz.github.io/work/case-study-nav.css">
+<link rel="stylesheet" href="../case-study-hero.css?v=4">
+</head>
+<body>
+<div class="site-bar case-study-bar"><a href="/jimsonporfz.github.io/#work" class="case-study-back" aria-label="Back to Work" title="Back to Work"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14"/></svg></a><nav class="site-nav" aria-label="Primary"><a href="/jimsonporfz.github.io/#work" aria-current="page">Work</a><a href="/jimsonporfz.github.io/#about">About</a><a href="https://chatgpt.com/library?file_id=libfile_63afff16f79881919a841af07658d682&amp;account_id=personal">Resume</a><a href="https://jimson-baro-portfolio.freeartichoke16.chatgpt.site/work/#contact">Let’s connect</a><div class="nav-tools"><button class="theme-switch" type="button" aria-label="Change background color" title="Change background color"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.1a1.6 1.6 0 0 0 1.1-2.8 1.4 1.4 0 0 1 1-2.4H17a4 4 0 0 0 4-4c0-4.9-4-8.8-9-8.8Z"/><circle cx="7.5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="9" cy="7.7" r="1" fill="currentColor" stroke="none"/><circle cx="13.4" cy="7" r="1" fill="currentColor" stroke="none"/><circle cx="17" cy="10" r="1" fill="currentColor" stroke="none"/></svg></button><div class="accessibility">
+<button class="theme-switch accessibility-toggle" type="button" aria-label="Accessibility settings" title="Accessibility settings" aria-expanded="false" aria-controls="accessibility-panel">
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.2" r="2"/><path d="M4 9l8 2 8-2M12 11v4m0 0-4 6m4-6 4 6"/></svg>
+</button>
+<div id="accessibility-panel" class="accessibility-panel" role="group" aria-label="Accessibility settings" inert>
+ <div><span class="accessibility-label">Text size</span><div class="accessibility-sizes">
+  <button type="button" data-size="-1" aria-label="Decrease text size">A−</button>
+  <button type="button" data-size="1" aria-label="Increase text size">A+</button>
+ </div><output aria-live="polite">100%</output></div>
+ <div><label class="accessibility-label" for="accessibility-color">Color contrast</label>
+  <select id="accessibility-color">
+   <option value="default">Default</option><option value="contrast">High contrast</option><option value="red">Red sensitivity</option><option value="green">Green sensitivity</option><option value="blue">Blue–yellow sensitivity</option><option value="grayscale">Grayscale</option>
+  </select></div>
+ <button class="accessibility-talk" type="button" aria-pressed="false">Assistive talk <span aria-hidden="true">Off</span></button>
+</div>
+</div></div></nav></div>
+<main class="portfolio-wide-main">
+  <header class="hero evos-hero internin-hero">
+    <div class="evos-hero-copy">
+      <p class="eyebrow">EdTech / Recruitment · Belong Education</p>
+      <h1>InternIn</h1>
+      <h2>Designing a connected internship ecosystem for students, colleges, and recruiters</h2>
+    </div>
+    <figure class="evos-laptop">
+      <div class="evos-laptop-lid">
+        <div class="evos-laptop-screen"><div class="format-image-slot format-cover-slot">Cover image placeholder</div></div>
+      </div>
+      <div class="evos-laptop-base" aria-hidden="true"></div>
+    </figure>
+  </header>
+  <dl class="evos-project-details case-study-details" aria-label="InternIn project details">
+    <div><dt>Company</dt><dd>InternIn / Belong Education</dd></div>
+    <div><dt>Role</dt><dd>Senior UX/UI Designer &amp; Product Manager</dd></div>
+    <div><dt>Tenure</dt><dd>March – August 2021</dd></div>
+    <div><dt>Industry</dt><dd>Education Technology / Recruitment Technology</dd></div>
+    <div><dt>Product</dt><dd>Internship discovery and recruitment platform</dd></div>
+    <div><dt>Stage</dt><dd>Early-stage startup — concept to MVP direction</dd></div>
+    <div class="span-all"><dt>Scope</dt><dd>UX research, product strategy, market-gap analysis, stakeholder collaboration, user journeys, product roadmap, MVP definition, wireframes, high-fidelity UI, and interactive prototypes.</dd></div>
+  </dl>
+  <div class="layout portfolio-reading-layout">
+    <nav aria-label="Case study contents">
+      <p class="eyebrow">On this page</p>
+      <a href="#project-overview"><span>01</span>Project Overview</a>
+      <a href="#understanding-the-problem"><span>02</span>Understanding the Problem</a>
+      <a href="#discovery-and-research"><span>03</span>Discovery and Research</a>
+      <a href="#product-strategy"><span>04</span>Defining the Product Strategy</a>
+      <a href="#mapping-the-experience"><span>05</span>Mapping the Experience</a>
+      <a href="#experience-architecture"><span>06</span>Experience Architecture</a>
+      <a href="#wireframes"><span>07</span>Exploring Through Wireframes</a>
+      <a href="#core-experience-areas"><span>08</span>Core Experience Areas</a>
+      <a href="#roadmap-and-mvp"><span>09</span>Roadmap and MVP Planning</a>
+      <a href="#working-with-leadership"><span>10</span>Working With Leadership</a>
+      <a href="#key-design-decisions"><span>11</span>Key Design Decisions</a>
+      <a href="#results-and-outcomes"><span>12</span>Results and Outcomes</a>
+      <a href="#what-i-learned"><span>13</span>What I Learned</a>
+      <a href="#final-reflection"><span>14</span>Final Reflection</a>
+    </nav>
+    <article class="portfolio-editorial">
+<section class="chapter portfolio-chapter-overview" aria-labelledby="project-overview"><h2 id="project-overview"><span class="chapter-number">01.</span>Project Overview</h2>
+<h2>Making the journey from education to professional opportunity more connected</h2>
+<div class="internin-overview">
+  <div class="internin-overview-lead"><p><strong>Finding an internship is an important step in a student's transition from education to professional experience.</strong></p><p>But the process involves more than a student searching for an opportunity.</p></div>
+  <ul class="internin-overview-audiences" role="list" aria-label="InternIn audiences">
+    <li><h3>Students</h3><p>Find internship opportunities and gain professional experience.</p></li>
+    <li><h3>Recruiters</h3><p>Recruiters need to communicate requirements and identify suitable candidates.</p></li>
+    <li><h3>Colleges</h3><p>Colleges want to support their students' career development and connect them with relevant opportunities.</p></li>
+  </ul>
+  <div class="internin-overview-note"><p>These three audiences participate in the same ecosystem, but each approaches it with different responsibilities and expectations.</p></div>
+  <div class="internin-overview-context">
+    <div><h3>The platform</h3><p>InternIn was a startup initiative under Belong Education, focused on connecting students, colleges, recruiters, and internship opportunities through a digital platform.</p></div>
+    <div><h3>My role</h3><p>I joined as a Senior UX/UI Designer and Product Manager, working on research, product strategy, experience architecture, and product design.</p><p>My responsibility was to help turn an early-stage business concept into a structured product direction. I worked with leadership to understand customer problems, identify market gaps, establish the product's direction, and translate that understanding into an MVP roadmap, workflows, wireframes, and prototypes.</p></div>
+  </div>
+  <div class="internin-overview-context">
+    <div class="internin-overview-difference"><h3>What made this project different</h3><p>Unlike a conventional website project, InternIn required me to think about a multi-sided platform. A decision made for one audience could influence the experience of another.</p><p>The product needed to support individual user journeys while creating value through their connections.</p></div>
+    <div class="internin-overview-challenge"><h3>The central challenge</h3><p><strong>How might we create an internship platform that helps students discover opportunities, enables recruiters to connect with candidates, and gives colleges a meaningful role in the internship ecosystem?</strong></p></div>
+  </div>
+</div>
+</section>
+<section class="chapter portfolio-chapter-context" aria-labelledby="understanding-the-problem"><h2 id="understanding-the-problem"><span class="chapter-number">02.</span>Understanding the Problem</h2>
+<h2>Three audiences. Different problems. One shared outcome.</h2>
+<figure class="image-slot evos-gallery">
+  <iframe title="InternIn platform connecting students, recruiters, and colleges in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/W8PAOnvIXwHFdq7LNFeBTl/InternIn-Portfolio-UI?node-id=1-2&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">Not a job board</p><strong>A platform connecting three audiences whose goals depend on one another</strong></figcaption>
+</figure>
+<div class="internin-overview internin-audience-context" id="internin-audience-context">
+  <div class="internin-overview-lead"><p>The first challenge was understanding that InternIn was not simply a job-listing website. The platform connected three audiences whose goals depended on one another.</p></div>
+  <ul class="internin-overview-audiences" role="list" aria-label="Audience needs"><li><h3>Students</h3><p class="internin-audience-goal">Finding a way into the professional world</p><p>Students need opportunities that relate to their interests, education, and career aspirations. They also need to understand what an internship involves before deciding whether to apply.</p></li>
+<li><h3>Recruiters</h3><p class="internin-audience-goal">Finding suitable emerging talent</p><p>Recruiters need to communicate internship requirements and identify potential candidates. Their workflow is different from the student's.</p></li>
+<li><h3>Colleges</h3><p class="internin-audience-goal">Supporting student career development</p><p>Colleges play a role in connecting education with professional opportunities. Their perspective is broader than an individual application.</p></li></ul>
+  <div class="internin-overview-context">
+    <div class="internin-overview-challenge"><h3>The underlying product problem</h3><p>Each audience has its own goals, but the platform's value comes from the relationships between them. A student needs an opportunity. A recruiter needs candidates. A college wants students to access professional experience.</p></div>
+  </div>
+</div>
+<h3>The design questions per audience</h3>
+<div class="module-decisions">
+  <div class="decision-card"><p><strong>Students</strong></p><p>How can students discover relevant opportunities? How should internship information be organized? What information helps students decide whether an opportunity is suitable? How can the application journey remain understandable?</p></div>
+  <div class="decision-card"><p><strong>Recruiters</strong></p><p>How should recruiters describe an opportunity? What candidate information is important? How can recruiters understand the applicants associated with an opportunity? What does an efficient recruitment workflow look like?</p></div>
+  <div class="decision-card"><p><strong>Colleges</strong></p><p>How might colleges participate in the internship ecosystem? What information would help them support students? How should the platform distinguish institutional responsibilities from student and recruiter tasks?</p></div>
+  <div class="decision-card"><p><strong>The connecting requirement</strong></p><p>The product needed to connect these needs without making every user navigate the same experience.</p></div>
+</div>
+</section>
+<section class="chapter portfolio-chapter-context" aria-labelledby="discovery-and-research"><h2 id="discovery-and-research"><span class="chapter-number">03.</span>Discovery and Product Research</h2>
+<div class="internin-overview internin-research-intro"><div class="internin-overview-lead"><h2>Understanding the opportunity before defining the solution</h2><p>I led UX/UI research and product strategy to help establish InternIn's direction. The work involved understanding customer problems, examining market gaps, and collaborating with leadership to shape the product.</p></div></div>
+<div class="module-decisions">
+  <div class="decision-card internin-research-focus"><p><strong>Research focus 01 — Customer problems</strong></p><p>I separated the needs of students, recruiters, and colleges. This helped prevent the product from being designed exclusively around the most visible audience. A student-facing discovery experience could be useful, but the platform would also need to account for how internship opportunities reached students in the first place.</p></div>
+  <div class="decision-card internin-research-focus"><p><strong>Research focus 02 — Market gaps</strong></p><p>I examined the internship and recruitment problem space to help identify opportunities for the product. The objective was to understand where InternIn could offer value and how its positioning could influence the experience.</p></div>
+  <div class="decision-card internin-research-focus"><p><strong>Research focus 03 — Business and product direction</strong></p><p>I worked with leadership to connect customer needs with the startup's product objectives. This helped establish a direction for the MVP rather than treating every possible feature as an immediate requirement.</p></div>
+  <div class="decision-card"><p><strong>The transition that mattered</strong></p><p>Moving from broad questions about internships and recruitment toward specific product journeys — identifying who would use the platform, what each audience would try to accomplish, and which interactions created value between audiences.</p></div>
+</div>
+<figure class="image-slot evos-gallery" id="internin-research-board">
+  <iframe title="InternIn research and product journeys in Miro" width="768" height="496" style="display:block;width:100%;height:auto;aspect-ratio:768/496;border:1px solid var(--line);border-radius:.8rem" src="https://miro.com/app/live-embed/o9J_lNRIEwQ=/?focusWidget=3458764524400917363&amp;embedMode=view_only_without_ui&amp;embedId=647440952285" loading="lazy" allow="fullscreen; clipboard-read; clipboard-write" allowfullscreen></iframe>
+</figure>
+<div class="internin-research-lesson" aria-labelledby="internin-research-lesson"><h3 id="internin-research-lesson">What I learned</h3><p>Research for an early-stage startup is not only about improving an existing interface. It helps determine which problems the product should solve in the first place.</p></div>
+</section>
+<section class="chapter portfolio-chapter-flow" aria-labelledby="product-strategy"><h2 id="product-strategy"><span class="chapter-number">04.</span>Defining the Product Strategy</h2>
+<div class="internin-overview internin-research-intro"><div class="internin-overview-lead"><h2>Turning a broad platform idea into a focused MVP</h2><p>One of my key responsibilities was helping translate the product concept into an MVP roadmap. A platform connecting students, colleges, and recruiters can grow into a large ecosystem. However, the early product direction needed to focus on the interactions that made the concept meaningful.</p></div></div>
+<figure class="image-slot evos-gallery">
+  <iframe title="InternIn roadmap, core loop, and MVP flows in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/W8PAOnvIXwHFdq7LNFeBTl/InternIn-Portfolio-UI?node-id=14-101&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">Strategy artifacts</p><strong>Roadmap, core loop, and MVP flows</strong></figcaption>
+</figure>
+<div class="internin-overview internin-mvp-strategy">
+  <section aria-labelledby="internin-strategic-thinking"><h3 id="internin-strategic-thinking">My strategic thinking</h3><p>I considered the platform through three connected questions.</p>
+    <ul class="internin-overview-audiences" role="list"><li><h4>What creates value for students?</h4><p>Access to understandable internship opportunities and a clear path toward applying.</p></li>
+<li><h4>What creates value for recruiters?</h4><p>A way to communicate opportunities and connect with relevant candidates.</p></li>
+<li><h4>What creates value for colleges?</h4><p>A meaningful connection between students and professional opportunities.</p></li></ul>
+  </section>
+  <section class="internin-mvp-loop" aria-labelledby="internin-core-product-loop">
+    <h3 id="internin-core-product-loop">Defining the core product loop</h3>
+    <ol class="internin-mvp-steps" role="list" tabindex="0" aria-labelledby="internin-core-product-loop"><li><span aria-hidden="true">01</span><div><h4>Recruiter communicates an opportunity</h4><p>The opportunity enters the ecosystem with its requirements attached.</p></div></li>
+<li><span aria-hidden="true">02</span><div><h4>Student discovers the opportunity</h4><p>The student encounters it through the discovery experience.</p></div></li>
+<li><span aria-hidden="true">03</span><div><h4>Student expresses interest or applies</h4><p>The student moves from evaluation into an application.</p></div></li>
+<li><span aria-hidden="true">04</span><div><h4>Recruiter evaluates the candidate</h4><p>The recruiter reviews applicants in the context of the opportunity.</p></div></li></ol>
+    <div class="internin-overview-note"><p>Colleges form an additional institutional connection within the ecosystem. This loop helped explain why the product required multiple experiences.</p></div>
+  </section>
+  <div class="internin-overview-context">
+    <div><h3>MVP prioritisation</h3><p>I developed product roadmaps and MVP flows to organise the product direction. The key consideration was identifying the essential journeys before expanding into supporting capabilities. The roadmap helped connect product strategy with the work required for design and implementation.</p></div>
+    <div class="internin-overview-challenge"><h3>What I learned</h3><p>An MVP is not simply a smaller version of a large product. It should preserve the interactions that make the product valuable.</p></div>
+  </div>
+</div>
+</section>
+<section class="chapter portfolio-chapter-design" aria-labelledby="mapping-the-experience"><h2 id="mapping-the-experience"><span class="chapter-number">05.</span>Mapping the Multi-sided Experience</h2>
+<h2>One platform, three distinct user journeys</h2>
+<p class="portfolio-editorial-lead">I developed journey maps and workflows to understand how the different audiences would interact with InternIn. The journeys needed to be designed individually while remaining connected at important handoff points.</p>
+<section class="case-module" aria-labelledby="journey-01-student"><h3 id="journey-01-student">Journey 01 — Student Experience</h3>
+<div class="internin-overview internin-audience-journey">
+  <div class="internin-overview-lead"><h4>Goal</h4><p>Discover an internship opportunity and progress toward applying.</p></div>
+  <div class="internin-mvp-loop"><h4 id="internin-student-concept">The conceptual journey</h4>
+    <ol class="internin-mvp-steps" role="list" tabindex="0" aria-labelledby="internin-student-concept"><li><span aria-hidden="true">01</span><div><p>Discover InternIn</p></div></li>
+<li><span aria-hidden="true">02</span><div><p>Explore internship opportunities</p></div></li>
+<li><span aria-hidden="true">03</span><div><p>Review opportunity information</p></div></li>
+<li><span aria-hidden="true">04</span><div><p>Understand requirements</p></div></li>
+<li><span aria-hidden="true">05</span><div><p>Begin an application</p></div></li></ol>
+  </div>
+  <div class="internin-overview-context">
+    <div><h4>My design reasoning</h4>
+<p>I considered the student's experience around discovery and decision-making. The interface needed to help students recognise opportunities and understand whether they were relevant.</p>
+<p>A useful internship experience should answer questions about the role before asking students to take action.</p>
+</div>
+    <div class="internin-overview-challenge"><h4>Important UX considerations</h4><ul>
+<li>Clear internship information.</li>
+<li>Understandable opportunity categories.</li>
+<li>Recognisable application actions.</li>
+<li>Consistent navigation.</li>
+<li>A progression from exploration to focused evaluation.</li>
+</ul></div>
+  </div>
+</div>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>A student-facing platform needs to support confidence, especially when users are entering an unfamiliar professional process.</p>
+</div>
+</section>
+<section class="case-module" aria-labelledby="journey-02-recruiter"><h3 id="journey-02-recruiter">Journey 02 — Recruiter Experience</h3>
+<div class="internin-overview internin-audience-journey">
+  <div class="internin-overview-lead"><h4>Goal</h4><p>Communicate internship opportunities and connect with candidates.</p></div>
+  <div class="internin-mvp-loop"><h4 id="internin-recruiter-concept">The conceptual journey</h4>
+    <ol class="internin-mvp-steps" role="list" tabindex="0" aria-labelledby="internin-recruiter-concept"><li><span aria-hidden="true">01</span><div><p>Enter recruiter experience</p></div></li>
+<li><span aria-hidden="true">02</span><div><p>Define an internship opportunity</p></div></li>
+<li><span aria-hidden="true">03</span><div><p>Communicate requirements</p></div></li>
+<li><span aria-hidden="true">04</span><div><p>Review interested candidates</p></div></li>
+<li><span aria-hidden="true">05</span><div><p>Progress through recruitment activities</p></div></li></ol>
+  </div>
+  <div class="internin-overview-context">
+    <div><h4>My design reasoning</h4>
+<p>Recruiters approach the platform with an operational goal. They need to communicate what they are looking for and work with candidate information.</p>
+<p>This creates a different information hierarchy from the student experience.</p>
+</div>
+    <div class="internin-overview-challenge"><h4>Important UX considerations</h4><ul>
+<li>Structured internship requirements.</li>
+<li>Clear opportunity information.</li>
+<li>Candidate-related context.</li>
+<li>Recognisable recruitment actions.</li>
+<li>Efficient movement between opportunities and applicants.</li>
+</ul></div>
+  </div>
+</div>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>The same product can require an exploratory experience for one audience and a task-oriented workspace for another.</p>
+</div>
+</section>
+<section class="case-module" aria-labelledby="journey-03-college"><h3 id="journey-03-college">Journey 03 — College Experience</h3>
+<div class="internin-overview internin-audience-journey">
+  <div class="internin-overview-lead"><h4>Goal</h4><p>Participate in connecting students with internship opportunities.</p></div>
+  <div class="internin-mvp-loop"><h4 id="internin-college-concept">The conceptual journey</h4>
+    <ol class="internin-mvp-steps" role="list" tabindex="0" aria-labelledby="internin-college-concept"><li><span aria-hidden="true">01</span><div><p>Institutional access</p></div></li>
+<li><span aria-hidden="true">02</span><div><p>Relevant student or opportunity information</p></div></li>
+<li><span aria-hidden="true">03</span><div><p>Internship-related activities</p></div></li>
+<li><span aria-hidden="true">04</span><div><p>Support for student career development</p></div></li></ol>
+  </div>
+  <div class="internin-overview-context">
+    <div><h4>My design reasoning</h4>
+<p>The college perspective required me to think beyond individual users. An institution may be interested in how students connect with opportunities rather than only one student's application.</p>
+<p>This introduced a third layer of product thinking.</p>
+</div>
+    <div class="internin-overview-challenge"><h4>Important UX considerations</h4><ul>
+<li>Clear institutional responsibilities.</li>
+<li>Relevant student and opportunity information.</li>
+<li>Separation of college and individual student tasks.</li>
+<li>Navigation appropriate to institutional users.</li>
+</ul></div>
+  </div>
+</div>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>Adding an institutional audience changes the product architecture. It requires understanding not only individual actions but also how organisations participate in the experience.</p>
+</div>
+</section>
+</section>
+<section class="chapter portfolio-chapter-flow" aria-labelledby="experience-architecture"><h2 id="experience-architecture"><span class="chapter-number">06.</span>Experience Architecture</h2>
+<h2>Organizing the product around user intent</h2>
+<p class="portfolio-editorial-lead">After defining the audience journeys, I worked on translating them into workflows and interface structures. The design challenge was balancing consistency with role-specific functionality.</p>
+<div class="decision-card"><h3>Design decision 01 — Separate audience responsibilities</h3>
+<p>Students, colleges, and recruiters should not have to interpret interfaces dominated by tasks intended for other audiences. I considered the user role when organising the experience.</p>
+<p><strong>Reasoning:</strong> Navigation becomes easier to understand when it reflects what a person is trying to accomplish.</p>
+</div>
+<div class="decision-card"><h3>Design decision 02 — Connect related workflows</h3>
+<p>Although the audiences need different experiences, their activities are related. An opportunity communicated by a recruiter needs to become understandable to a student. The product architecture therefore needs to consider how information moves between audiences.</p>
+<p><strong>Reasoning:</strong> A multi-sided platform succeeds through the connections between its journeys.</p>
+</div>
+<div class="decision-card"><h3>Design decision 03 — Keep the initial product focused</h3>
+<p>I worked on MVP flows and roadmap definition to help organise product priorities.</p>
+<p><strong>Reasoning:</strong> An early-stage platform benefits from a clear core experience rather than a collection of disconnected capabilities.</p>
+</div>
+<div class="decision-card"><h3>Design decision 04 — Use recognisable interaction patterns</h3>
+<p>The product needed a coherent design direction across different user experiences.</p>
+<p><strong>Reasoning:</strong> Shared patterns reduce the learning effort as the platform expands.</p>
+</div>
+</section>
+<section class="chapter portfolio-chapter-design" aria-labelledby="wireframes"><h2 id="wireframes"><span class="chapter-number">07.</span>Exploring the Product Through Wireframes</h2>
+<h2>From product strategy to tangible interfaces</h2>
+<div class="internin-overview internin-wireframe-stages">
+  <div class="internin-overview-lead"><p>I created low-fidelity and high-fidelity wireframes and prototypes to communicate the product direction. These artifacts helped translate abstract requirements into more concrete experiences.</p></div>
+  <div class="internin-mvp-loop">
+    <ol class="internin-mvp-steps" role="list" tabindex="0" aria-label="Wireframe and prototype stages"><li><span aria-hidden="true">01</span><div><h3>Low-fidelity exploration</h3><p>The early design work focused on the organisation of information, user actions, and page relationships. Low-fidelity wireframes provided a way to explore different approaches without committing immediately to detailed visual styling.</p></div></li>
+<li><span aria-hidden="true">02</span><div><h3>Workflow refinement</h3><p>The user journeys informed how screens should connect. I considered the progression from one action to another, particularly where different audiences interacted with related information.</p></div></li>
+<li><span aria-hidden="true">03</span><div><h3>High-fidelity design</h3><p>I developed high-fidelity designs to communicate the intended experience more clearly. This involved establishing interface hierarchy, content presentation, and visual consistency.</p></div></li>
+<li><span aria-hidden="true">04</span><div><h3>Interactive prototypes</h3><p>Prototypes helped communicate how the product was intended to work, not only how individual screens would appear.</p></div></li></ol>
+  </div>
+  <div class="internin-research-lesson"><h3>What I learned</h3><p>Prototyping is particularly valuable in startup environments because it makes an emerging product concept easier for stakeholders to understand and discuss.</p></div>
+</div>
+</section>
+<section class="chapter portfolio-chapter-design" aria-labelledby="core-experience-areas"><h2 id="core-experience-areas"><span class="chapter-number">08.</span>Core Product Experience Areas</h2>
+<h2>Translating the platform strategy into user-facing concepts</h2>
+<p class="portfolio-editorial-lead">The following experience areas explain the interaction design considerations behind the InternIn concept. They provide a framework for presenting the original screens and prototypes.</p>
+<section class="case-module" aria-labelledby="area-01-student-onboarding"><h3 id="area-01-student-onboarding">Experience Area 01 — Student Onboarding and Profile</h3><div class="internin-overview internin-experience-area"><div class="internin-overview-context"><div class="internin-experience-problem"><h4>Design problem</h4>
+<p>A student-focused platform needs enough information to make the experience meaningful without turning entry into an unnecessarily demanding process.</p></div><div class="internin-experience-perspective"><h4>My design perspective</h4><p>I considered the relationship between personal information, educational context, and internship discovery. The experience should make the purpose of requested information understandable.</p></div></div><div class="internin-experience-takeaway"><h4>Key takeaway</h4>
+<p>Onboarding should establish a useful starting point rather than become a barrier to accessing the product.</p></div></div>
+</section>
+<section class="case-module" aria-labelledby="area-02-internship-discovery"><h3 id="area-02-internship-discovery">Experience Area 02 — Internship Discovery</h3><div class="internin-overview internin-experience-area"><div class="internin-overview-context"><div class="internin-experience-problem"><h4>Design problem</h4>
+<p>Students may need to explore opportunities without knowing exactly which role they want.</p></div><div class="internin-experience-perspective"><h4>My design perspective</h4><p>I considered how opportunity information could be structured to support scanning and exploration.</p></div></div><div class="internin-experience-takeaway"><h4>Key takeaway</h4>
+<p>Discovery experiences should help users move from a broad set of options toward a relevant opportunity.</p></div></div>
+</section>
+<section class="case-module" aria-labelledby="area-03-internship-details"><h3 id="area-03-internship-details">Experience Area 03 — Internship Details</h3><div class="internin-overview internin-experience-area"><div class="internin-overview-context"><div class="internin-experience-problem"><h4>Design problem</h4>
+<p>Students need enough information to evaluate an opportunity.</p></div><div class="internin-experience-perspective"><h4>My design perspective</h4><p>I considered how role descriptions, requirements, and relevant opportunity details could be organised into a readable hierarchy.</p></div></div><div class="internin-experience-takeaway"><h4>Key takeaway</h4>
+<p>The detail experience should help students make an informed decision before applying.</p></div></div>
+</section>
+<section class="case-module" aria-labelledby="area-04-application"><h3 id="area-04-application">Experience Area 04 — Application Journey</h3><div class="internin-overview internin-experience-area"><div class="internin-overview-context"><div class="internin-experience-problem"><h4>Design problem</h4>
+<p>Moving from interest to an application is an important transition.</p></div><div class="internin-experience-perspective"><h4>My design perspective</h4><p>I considered how the process could communicate required information, actions, and progression.</p></div></div><div class="internin-experience-takeaway"><h4>Key takeaway</h4>
+<p>Application experiences should help users understand what is expected and what happens next.</p></div></div>
+</section>
+<section class="case-module" aria-labelledby="area-05-recruiter-opportunities"><h3 id="area-05-recruiter-opportunities">Experience Area 05 — Recruiter Opportunity Management</h3><div class="internin-overview internin-experience-area"><div class="internin-overview-context"><div class="internin-experience-problem"><h4>Design problem</h4>
+<p>Recruiters need a way to communicate internship requirements and manage related activities.</p></div><div class="internin-experience-perspective"><h4>My design perspective</h4><p>I considered the difference between creating an opportunity and reviewing the people associated with it.</p></div></div><div class="internin-experience-takeaway"><h4>Key takeaway</h4>
+<p>Operational workflows benefit from clear separation between information entry, record review, and decision-making.</p></div></div>
+</section>
+<section class="case-module" aria-labelledby="area-06-candidate-review"><h3 id="area-06-candidate-review">Experience Area 06 — Candidate Review</h3><div class="internin-overview internin-experience-area"><div class="internin-overview-context"><div class="internin-experience-problem"><h4>Design problem</h4>
+<p>Recruiters need to understand relevant candidate information in the context of an opportunity.</p></div><div class="internin-experience-perspective"><h4>My design perspective</h4><p>I considered how candidate information could be organised for comparison and focused review.</p></div></div><div class="internin-experience-takeaway"><h4>Key takeaway</h4>
+<p>Recruitment interfaces should support decisions rather than simply display profiles.</p></div></div>
+</section>
+<section class="case-module" aria-labelledby="area-07-college"><h3 id="area-07-college">Experience Area 07 — College Participation</h3><div class="internin-overview internin-experience-area"><div class="internin-overview-context"><div class="internin-experience-problem"><h4>Design problem</h4>
+<p>Colleges have different responsibilities from students and recruiters.</p></div><div class="internin-experience-perspective"><h4>My design perspective</h4><p>I considered how the institutional experience could support the broader connection between education and internship opportunities.</p></div></div><div class="internin-experience-takeaway"><h4>Key takeaway</h4>
+<p>Multi-sided platforms need to accommodate organisational users without making the experience unnecessarily complex for individuals.</p></div></div>
+</section>
+</section>
+<section class="chapter portfolio-chapter-design" aria-labelledby="roadmap-and-mvp"><h2 id="roadmap-and-mvp"><span class="chapter-number">09.</span>Product Roadmap and MVP Planning</h2>
+<div class="internin-overview internin-research-intro"><div class="internin-overview-lead"><h2>Balancing ambition with a practical product direction</h2><p>The InternIn concept could support many possible features. But a startup needs to establish which interactions matter first.</p><p>I worked on product roadmaps and MVP flows to help align the product's direction with its core audience journeys.</p></div></div>
+<h3>The prioritisation challenge</h3>
+<div class="module-decisions">
+  <div class="decision-card"><p><strong>A student experience without opportunities</strong></p><p>Would have limited value.</p></div>
+  <div class="decision-card"><p><strong>A recruiter experience without candidates</strong></p><p>Would face a similar problem.</p></div>
+  <div class="decision-card"><p><strong>A college experience</strong></p><p>Would need to connect meaningfully to the platform's broader purpose.</p></div>
+  <div class="decision-card"><p><strong>How this shaped priorities</strong></p><p>These relationships influenced how I thought about product priorities — the core journeys had to be considered as interconnected rather than competing feature lists.</p></div>
+</div>
+<div class="internin-overview"><div class="internin-overview-context"><div class="internin-overview-challenge"><h3>The design trade-off</h3>
+<p>Building more functionality could create a richer product concept, but it could also increase complexity before the central experience was established.</p>
+<p>I learned to evaluate features according to their contribution to the core platform journey.</p></div></div></div>
+<div class="internin-research-lesson"><h3>What I learned</h3><p>Roadmap planning helped me understand that product design involves deciding what to prioritise, not only deciding how functionality should look.</p></div>
+</section>
+<section class="chapter portfolio-chapter-outcome" aria-labelledby="working-with-leadership"><h2 id="working-with-leadership"><span class="chapter-number">10.</span>Working With Startup Leadership</h2>
+<div class="internin-overview internin-research-intro"><div class="internin-overview-lead"><h2>Connecting business direction with user experience</h2><p>My role combined UX/UI design and product management responsibilities. I worked with leadership to understand customer problems, market gaps, and product direction.</p><p>This required translating broad business objectives into concrete product decisions.</p></div></div>
+<div class="module-decisions">
+  <div class="decision-card"><p><strong>Challenge 01 — Defining the product problem</strong></p><p>The initial concept involved several audiences and possible opportunities. I helped organise the problem space around the needs of students, colleges, and recruiters.</p></div>
+  <div class="decision-card"><p><strong>Challenge 02 — Establishing a shared direction</strong></p><p>Journey maps, roadmaps, and prototypes helped communicate how the product could work. These artifacts provided a common reference for discussions about priorities and experience design.</p></div>
+  <div class="decision-card"><p><strong>Challenge 03 — Connecting brand positioning with functionality</strong></p><p>The product needed to communicate its purpose while supporting meaningful user tasks. I considered how the positioning of InternIn related to the experiences being designed.</p></div>
+  <div class="decision-card"><p><strong>Challenge 04 — Balancing UX and product priorities</strong></p><p>Working across design and product management strengthened my understanding of the relationship between user needs, business objectives, and delivery planning.</p></div>
+</div>
+<div class="internin-research-lesson"><h3>What I learned</h3><p>In an early-stage product, designers can contribute significantly before the interface is defined. Helping clarify the problem, audience, and product direction can be as important as producing the final screens.</p></div>
+</section>
+<section class="chapter portfolio-chapter-design" aria-labelledby="key-design-decisions"><h2 id="key-design-decisions"><span class="chapter-number">11.</span>Key Design Decisions</h2>
+<h2>The choices that shaped a multi-sided product</h2>
+<div class="decision-card"><h3>Decision 01 — Design for three audiences instead of one</h3>
+<div class="portfolio-editorial-panel portfolio-panel-problem">
+<h4>The challenge</h4>
+<p>The product needed to support students, colleges, and recruiters.</p>
+</div>
+<div class="portfolio-editorial-panel portfolio-panel-thinking">
+<h4>My approach</h4>
+<p>I mapped the audiences separately while considering the relationships between their journeys.</p>
+</div>
+<h4>Why it mattered</h4>
+<p>Each audience needed a meaningful experience within the same ecosystem.</p>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>Multi-sided products require both role-specific thinking and system-level thinking.</p>
+</div>
+</div>
+<div class="decision-card"><h3>Decision 02 — Define the core interaction before expanding features</h3>
+<div class="portfolio-editorial-panel portfolio-panel-problem">
+<h4>The challenge</h4>
+<p>The platform had the potential to grow into a broad education and recruitment ecosystem.</p>
+</div>
+<div class="portfolio-editorial-panel portfolio-panel-thinking">
+<h4>My approach</h4>
+<p>I worked on MVP flows and product roadmaps to establish priorities.</p>
+</div>
+<h4>Why it mattered</h4>
+<p>The early experience needed to focus on the value created by connecting opportunities and candidates.</p>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>A focused product direction helps prevent unnecessary complexity.</p>
+</div>
+</div>
+<div class="decision-card"><h3>Decision 03 — Use journey maps to connect different user experiences</h3>
+<div class="portfolio-editorial-panel portfolio-panel-problem">
+<h4>The challenge</h4>
+<p>The student, recruiter, and college experiences were related but not identical.</p>
+</div>
+<div class="portfolio-editorial-panel portfolio-panel-thinking">
+<h4>My approach</h4>
+<p>I developed journey maps and workflows to understand each perspective.</p>
+</div>
+<h4>Why it mattered</h4>
+<p>The product needed to account for what happened before and after an action, including where another audience became involved.</p>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>Designing the handoffs between users is an essential part of designing a connected platform.</p>
+</div>
+</div>
+<div class="decision-card"><h3>Decision 04 — Explore through low-fidelity work before detailed UI</h3>
+<div class="portfolio-editorial-panel portfolio-panel-problem">
+<h4>The challenge</h4>
+<p>An early-stage product contains uncertainties about structure and functionality.</p>
+</div>
+<div class="portfolio-editorial-panel portfolio-panel-thinking">
+<h4>My approach</h4>
+<p>I developed low-fidelity wireframes before refining the experience through high-fidelity designs and prototypes.</p>
+</div>
+<h4>Why it mattered</h4>
+<p>This allowed the product concept to be explored at different levels of detail.</p>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>The fidelity of a design artifact should match the question it needs to answer.</p>
+</div>
+</div>
+<div class="decision-card"><h3>Decision 05 — Treat product strategy and UX as connected responsibilities</h3>
+<div class="portfolio-editorial-panel portfolio-panel-problem">
+<h4>The challenge</h4>
+<p>The design needed to reflect both customer needs and the startup's direction.</p>
+</div>
+<div class="portfolio-editorial-panel portfolio-panel-thinking">
+<h4>My approach</h4>
+<p>I worked across research, roadmap planning, journey mapping, and interface design.</p>
+</div>
+<h4>Why it mattered</h4>
+<p>The product's structure and functionality were influenced by the decisions made during strategy.</p>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>Good UX decisions become more effective when they are connected to clear product objectives.</p>
+</div>
+</div>
+</section>
+<section class="chapter portfolio-chapter-outcome" aria-labelledby="results-and-outcomes"><h2 id="results-and-outcomes"><span class="chapter-number">12.</span>Results and Outcomes</h2>
+<div class="internin-overview internin-research-intro"><div class="internin-overview-lead"><h2>Turning an early-stage idea into a structured product direction</h2><p>My work on InternIn contributed to defining the product's direction and translating it into tangible design deliverables.</p></div><h3 id="internin-deliverables">What I delivered</h3><ol class="internin-overview-audiences internin-deliverables" role="list" aria-labelledby="internin-deliverables"><li><span aria-hidden="true">01</span><div><h4>UX research and problem definition</h4><p>Research work focused on customer needs and market gaps.</p></div></li>
+<li><span aria-hidden="true">02</span><div><h4>Product strategy</h4><p>Collaboration with leadership to shape the product direction.</p></div></li>
+<li><span aria-hidden="true">03</span><div><h4>Multi-audience journey mapping</h4><p>User journeys for students, colleges, and recruiters.</p></div></li>
+<li><span aria-hidden="true">04</span><div><h4>MVP roadmap</h4><p>A structured direction for prioritising the product's core experiences.</p></div></li>
+<li><span aria-hidden="true">05</span><div><h4>User flows and workflows</h4><p>Interaction models connecting the platform's different audiences.</p></div></li>
+<li><span aria-hidden="true">06</span><div><h4>Low-fidelity wireframes</h4><p>Early explorations of the product structure.</p></div></li>
+<li><span aria-hidden="true">07</span><div><h4>High-fidelity designs and prototypes</h4><p>Detailed representations of the intended experience.</p></div></li>
+<li><span aria-hidden="true">08</span><div><h4>Product artifacts for stakeholder alignment</h4><p>A shared reference for discussing priorities and experience design.</p></div></li></ol></div>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h3>The outcome</h3>
+<p>InternIn developed from a broad startup concept into a more structured product strategy supported by defined user journeys, an MVP roadmap, workflows, and prototypes.</p>
+<p>My contribution connected research and product management with hands-on UX/UI design. The engagement demonstrated my ability to help shape a product before its experience was fully defined.</p>
+</div>
+</section>
+<section class="chapter portfolio-chapter-reflection" aria-labelledby="what-i-learned"><h2 id="what-i-learned"><span class="chapter-number">13.</span>What I Learned</h2>
+<h2>Learning to think beyond individual screens</h2>
+<div class="module-decisions">
+  <div class="decision-card"><p><strong>1. Product design begins with understanding the problem</strong></p><p>I learned to explore customer problems and market opportunities before deciding which interfaces to create.</p></div>
+  <div class="decision-card"><p><strong>2. Multi-sided platforms require systems thinking</strong></p><p>Students, recruiters, and colleges depend on related interactions. Each audience contributes to the overall experience.</p></div>
+  <div class="decision-card"><p><strong>3. Different users need different journeys</strong></p><p>A student discovering opportunities has different priorities from a recruiter reviewing candidates. Experiences should be organised around user responsibilities.</p></div>
+  <div class="decision-card"><p><strong>4. Product strategy and UX design influence one another</strong></p><p>Working on both roadmap planning and interface design showed me how strategic decisions shape the experience.</p></div>
+  <div class="decision-card"><p><strong>5. MVP planning is an exercise in prioritisation</strong></p><p>An initial product should focus on the interactions that establish value. More features do not automatically create a better first experience.</p></div>
+  <div class="decision-card"><p><strong>6. User journeys help expose dependencies</strong></p><p>Mapping individual journeys helped me think about where one person's action connects with another person's workflow.</p></div>
+  <div class="decision-card"><p><strong>7. Market understanding influences product positioning</strong></p><p>Exploring customer problems and market gaps strengthened my ability to connect design decisions with the business opportunity.</p></div>
+  <div class="decision-card"><p><strong>8. Wireframes make early ideas easier to evaluate</strong></p><p>Low-fidelity designs helped translate abstract requirements into more concrete structures.</p></div>
+  <div class="decision-card"><p><strong>9. Prototypes are communication tools</strong></p><p>High-fidelity prototypes made the proposed experience easier to understand. They support alignment as well as design exploration.</p></div>
+  <div class="decision-card"><p><strong>10. Product management requires balancing perspectives</strong></p><p>Working with leadership taught me to consider business direction alongside user needs and design feasibility.</p></div>
+  <div class="decision-card"><p><strong>11. The handoff between audiences is part of the experience</strong></p><p>A student application and a recruiter's evaluation are connected activities. Designing only one side can leave gaps in the overall journey.</p></div>
+  <div class="decision-card"><p><strong>12. Early-stage ambiguity creates opportunities for design leadership</strong></p><p>The product was still being shaped, which gave me experience contributing to problem definition, product direction, and experience architecture.</p></div>
+  <div class="decision-card"><p><strong>13. A roadmap communicates product intent</strong></p><p>A roadmap explains not only what may be built, but why certain capabilities should come before others.</p></div>
+  <div class="decision-card"><p><strong>14. Design decisions should support the product's core value</strong></p><p>I learned to evaluate ideas according to whether they help the platform connect its audiences.</p></div>
+</div>
+</section>
+<section class="chapter portfolio-chapter-reflection" aria-labelledby="final-reflection"><h2 id="final-reflection"><span class="chapter-number">14.</span>Final Reflection</h2>
+<h2>From defining the opportunity to shaping the product</h2>
+<div class="internin-overview internin-final-reflection">
+  <div class="internin-overview-lead"><p><strong>InternIn was an important project in my development as both a UX/UI designer and product manager.</strong></p></div>
+  <div class="internin-overview-context">
+    <div><h3>Defining the MVP</h3><p>I worked on a startup platform connecting students, colleges, and recruiters through internship opportunities. The challenge required more than designing a set of interfaces.</p><p>I needed to understand the different audiences, examine customer problems, work with leadership on the product direction, and translate the concept into a structured MVP experience.</p></div>
+    <div><h3>Connecting strategy and design</h3><p>I contributed to research, market-gap analysis, product roadmaps, journey maps, workflows, low-fidelity wireframes, high-fidelity designs, and prototypes.</p><p>The experience strengthened my ability to move between strategic thinking and hands-on product design. It also taught me to consider how a product creates value through the relationships between its users.</p></div>
+  </div>
+  <div class="internin-research-lesson"><h3>My biggest takeaway</h3><p>My biggest takeaway was that designing a multi-sided platform means understanding not only what each user wants to accomplish, but also how their actions create value for everyone else in the ecosystem.</p></div>
+  <div class="internin-overview-note"><p>InternIn helped establish the product strategy, systems thinking, and cross-functional leadership skills that I continued developing throughout my design career.</p></div>
+</div>
+</section>
+    </article>
+  </div>
+  <section class="next-projects" aria-labelledby="next-projects-title">
+    <h2 id="next-projects-title">Explore next</h2>
+    <div class="next-project-grid" data-project-source="featured">
+      <a class="next-project" href="/jimsonporfz.github.io/work/esah-tea-usa/?from=featured">
+  <div class="format-image-slot format-related-slot" aria-hidden="true"></div>
+  <span>Esah Tea USA <span aria-hidden="true">↗</span></span>
+</a>
+      <a class="next-project" href="/jimsonporfz.github.io/work/sanyog/?from=featured">
+  <div class="format-image-slot format-related-slot" aria-hidden="true"></div>
+  <span>SANYOG <span aria-hidden="true">↗</span></span>
+</a>
+    </div>
+    <div class="next-project-grid" data-project-source="all">
+      <a class="next-project" href="/jimsonporfz.github.io/work/e-data/?from=all"><div class="format-image-slot format-related-slot" aria-hidden="true"></div><span>E-Data <span aria-hidden="true">↗</span></span></a>
+      <a class="next-project" href="/jimsonporfz.github.io/work/e-health/?from=all"><div class="format-image-slot format-related-slot" aria-hidden="true"></div><span>E-Health <span aria-hidden="true">↗</span></span></a>
+    </div>
+  </section>
+</main>
+<footer class="case-footer">
+  <a class="case-footer-brand" href="/jimsonporfz.github.io/#home" aria-label="Jimson Baro home"><img src="/jimsonporfz.github.io/favicon.png" width="40" height="40" alt=""></a>
+  <nav aria-label="Portfolio quick links">
+    <a href="/jimsonporfz.github.io/#home">Home</a>
+    <a href="/jimsonporfz.github.io/#work">Work</a>
+    <a href="/jimsonporfz.github.io/#about">About</a>
+    <a href="https://chatgpt.com/library?file_id=libfile_63afff16f79881919a841af07658d682&amp;account_id=personal">Resume</a>
+    <a href="https://in.linkedin.com/in/jimson-baro-07339016a">Let’s connect</a>
+  </nav>
+  <div class="case-footer-credit">
+    <p><span class="case-footer-signature">Custom design made with Love</span>💖</p>
+    <p>© Jimson Baro 2026</p>
+  </div>
+</footer>
+<script>
+const chapterNav = document.querySelector('nav[aria-label="Case study contents"]');
+const chapters = Array.from(chapterNav.querySelectorAll('a[href^="#"]'), link => ({
+  link,
+  heading: document.getElementById(link.hash.slice(1))
+})).filter(chapter => chapter.heading);
+
+let current;
+let pending = false;
+
+function updateChapter() {
+  pending = false;
+  const readingLine = Math.min(120, window.innerHeight * 0.22);
+  let visible = chapters[0];
+  for (const chapter of chapters) {
+    if (chapter.heading.getBoundingClientRect().top > readingLine) break;
+    visible = chapter;
+  }
+  const page = document.scrollingElement;
+  if (page.scrollTop + page.clientHeight >= page.scrollHeight - 2) {
+    visible = chapters.at(-1);
+  }
+  if (!visible || visible === current) return;
+
+  current?.link.removeAttribute('aria-current');
+  current = visible;
+  current.link.setAttribute('aria-current', 'location');
+
+  if (chapterNav.scrollHeight > chapterNav.clientHeight && !chapterNav.matches(':hover, :focus-within')) {
+    const navBounds = chapterNav.getBoundingClientRect();
+    const linkBounds = current.link.getBoundingClientRect();
+    if (linkBounds.top < navBounds.top) {
+      chapterNav.scrollTop += linkBounds.top - navBounds.top;
+    } else if (linkBounds.bottom > navBounds.bottom) {
+      chapterNav.scrollTop += linkBounds.bottom - navBounds.bottom;
+    }
+  }
+}
+
+function scheduleChapterUpdate() {
+  if (pending) return;
+  pending = true;
+  requestAnimationFrame(updateChapter);
+}
+
+window.addEventListener('scroll', scheduleChapterUpdate, { passive: true });
+window.addEventListener('resize', scheduleChapterUpdate);
+window.addEventListener('hashchange', scheduleChapterUpdate);
+window.addEventListener('pageshow', scheduleChapterUpdate);
+document.fonts?.ready.then(scheduleChapterUpdate);
+updateChapter();
+
+const siteBar = document.querySelector('.site-bar');
+let previousScroll = Math.max(0, window.scrollY);
+let scrollDirection = 0;
+let scrollDistance = 0;
+let siteBarFrame = 0;
+
+function updateSiteBar() {
+  siteBarFrame = 0;
+  const y = Math.max(0, window.scrollY);
+  const delta = y - previousScroll;
+  previousScroll = y;
+  siteBar.classList.toggle('is-scrolled', y > 12);
+  if (y <= 12) {
+    scrollDirection = scrollDistance = 0;
+    siteBar.classList.remove('is-scroll-hidden');
+    return;
+  }
+  if (!delta) return;
+
+  const direction = Math.sign(delta);
+  if (direction !== scrollDirection) scrollDistance = 0;
+  scrollDirection = direction;
+  scrollDistance += Math.abs(delta);
+  if (scrollDistance >= 10) {
+    siteBar.classList.toggle('is-scroll-hidden', direction > 0);
+  }
+}
+
+window.addEventListener('scroll', () => {
+  if (!siteBarFrame) siteBarFrame = requestAnimationFrame(updateSiteBar);
+}, { passive: true });
+window.addEventListener('pageshow', updateSiteBar);
+siteBar.addEventListener('focusin', event => {
+  if (event.target.matches(':focus-visible')) siteBar.classList.remove('is-scroll-hidden');
+});
+updateSiteBar();
+
+</script>
+<script>
+for (const carousel of document.querySelectorAll('.evos-carousel')) {
+  const track = carousel.querySelector('.evos-carousel-track');
+  const slides = Array.from(track.children);
+  const captions = slides.map(slide => slide.querySelector('figcaption'));
+  const controls = carousel.querySelector('.evos-carousel-controls');
+  const previous = controls.querySelector('[data-direction="previous"]');
+  const next = controls.querySelector('[data-direction="next"]');
+  const count = controls.querySelector('.evos-carousel-count');
+  const title = document.createElement('p');
+  title.className = 'evos-carousel-title';
+  const navigation = document.createElement('div');
+  navigation.className = 'evos-carousel-navigation';
+  navigation.append(previous, count, next);
+  controls.append(title, navigation);
+  let active = 0;
+  let requested = null;
+  let frame = 0;
+
+  const position = index => slides[index].offsetLeft - slides[0].offsetLeft;
+
+  function updateControls(index) {
+    const caption = captions[index].textContent.trim();
+    if (title.textContent !== caption) title.textContent = caption;
+    previous.setAttribute('aria-disabled', String(index === 0));
+    next.setAttribute('aria-disabled', String(index === slides.length - 1));
+    const label = (index + 1) + ' / ' + slides.length;
+    if (count.textContent !== label) count.textContent = label;
+  }
+
+  function sync() {
+    frame = 0;
+    const left = track.scrollLeft;
+    active = slides.reduce((closest, slide, index) =>
+      Math.abs(position(index) - left) < Math.abs(position(closest) - left) ? index : closest, 0);
+    if (requested !== null && Math.abs(position(requested) - left) < 2) requested = null;
+    updateControls(requested ?? active);
+  }
+
+  function move(direction) {
+    const index = requested ?? active;
+    const target = Math.max(0, Math.min(slides.length - 1, index + direction));
+    if (target === index) return;
+    requested = target;
+    updateControls(target);
+    track.scrollTo({
+      left: position(target),
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+    });
+  }
+
+  track.addEventListener('scroll', () => {
+    if (!frame) frame = requestAnimationFrame(sync);
+  }, { passive: true });
+  const releaseTarget = () => { requested = null; sync(); };
+  track.addEventListener('scrollend', releaseTarget);
+  track.addEventListener('pointerdown', releaseTarget, { passive: true });
+  track.addEventListener('wheel', releaseTarget, { passive: true });
+  track.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    move(event.key === 'ArrowLeft' ? -1 : 1);
+  });
+  previous.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  window.addEventListener('resize', releaseTarget);
+  sync();
+  for (const caption of captions) caption.hidden = true;
+  controls.hidden = false;
+}
+</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="portfolio-color-red" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.85 0.15 0 0 0  0.08 0.80 0.12 0 0  0.22 0 0.78 0 0  0 0 0 1 0"/></filter><filter id="portfolio-color-green" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.79 0.05 0.16 0 0  0.12 0.82 0.06 0 0  0 0.25 0.75 0 0  0 0 0 1 0"/></filter><filter id="portfolio-color-blue" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.76 0 0.24 0 0  0.05 0.90 0.05 0 0  0.12 0.1 0.78 0 0  0 0 0 1 0"/></filter></defs></svg>
+<script src="/jimsonporfz.github.io/work/case-study-nav.js" defer></script>
+</body>
+</html>

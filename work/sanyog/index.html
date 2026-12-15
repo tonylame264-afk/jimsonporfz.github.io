@@ -1,0 +1,1352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SANYOG | Case Study</title>
+<meta name="description" content="Designing an accessible digital experience for Aadhaar seeding and government service delivery">
+<style>
+:root {
+  color-scheme: light;
+  --ink: #1c2430;
+  --muted: #555e6b;
+  --accent: #554287;
+  --line: #ded8eb;
+  font-family: "Instrument Sans", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: #fff; }
+a { color: var(--accent); text-underline-offset: .2em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.site-bar, footer { max-width: 84rem; margin: auto; padding: 1.4rem clamp(1.2rem, 5vw, 4rem); }
+.site-bar { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--line); }
+.site-bar a { font-size: .9rem; font-weight: 650; text-decoration: none; }
+main { max-width: 84rem; margin: auto; padding: 0 clamp(1.2rem, 5vw, 4rem); }
+.hero { padding: clamp(3rem, 9vw, 7rem) 0 clamp(2rem, 6vw, 4rem); }
+.hero h1 { font-size: clamp(3.3rem, 9vw, 8rem); line-height: .97; letter-spacing: -.075em; margin: 0 0 .28em; }
+.hero h2 { font-size: clamp(1.45rem, 3.7vw, 3rem); max-width: 24ch; color: var(--muted); font-weight: 450; }
+.layout { display: grid; grid-template-columns: minmax(10rem, 15rem) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4.5rem); align-items: start; }
+.layout nav { position: sticky; top: 1.25rem; display: grid; gap: .25rem; padding: 1rem 0; font-size: .9rem; }
+.layout nav a { display: grid; grid-template-columns: 1.6rem 1fr; gap: .4rem; text-decoration: none; padding: .4rem 0; }
+.layout nav span, .chapter-number { color: var(--accent); font-variant-numeric: tabular-nums; }
+section { padding: clamp(1.5rem, 4vw, 3rem) 0; border-top: 1px solid var(--line); }
+section h2 { scroll-margin-top: 1.5rem; font-size: clamp(1.65rem, 3.4vw, 2.65rem); }
+.chapter-number { font-size: .58em; display: block; margin-bottom: .55rem; }
+h2, h3, h4 { line-height: 1.15; letter-spacing: -.032em; margin: 0 0 .7em; text-wrap: balance; }
+h3 { font-size: clamp(1.25rem, 2.5vw, 1.8rem); margin-top: 2rem; }
+h4 { font-size: 1.2rem; margin-top: 1.7rem; }
+p, li, td, th { line-height: 1.65; }
+p, li { max-width: 68ch; }
+p { margin: 0 0 1.05rem; color: var(--muted); }
+strong { color: var(--ink); }
+li + li { margin-top: .32rem; }
+ul, ol { padding-inline-start: 1.4rem; }
+table { width: 100%; border-collapse: collapse; margin: 1.6rem 0; text-align: left; font-size: .92rem; }
+td, th { padding: .75rem; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+th { background: #eee9f6; }
+td:first-child { width: 25%; }
+.eyebrow { color: var(--accent); text-transform: uppercase; font-size: .77rem; letter-spacing: .09em; font-weight: 700; margin-bottom: .6rem; }
+.journey { display: grid; gap: .8rem; }
+.journey { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 1.5rem 0 2.5rem; }
+.journey > div { border: 1px solid var(--line); border-radius: 1rem; background: #ffffffb8; padding: 1rem; overflow-wrap: anywhere; }
+.journey h3 { margin-top: 0; font-size: 1.18rem; }
+.journey li { font-size: .92rem; }
+.journey em { font-size: .8rem; }
+footer { border-top: 1px solid var(--line); }
+@media (max-width: 760px) {
+  .layout { grid-template-columns: 1fr; gap: .75rem; }
+  .layout nav { position: static; }
+}
+@media (max-width: 570px) {
+  .journey { grid-template-columns: 1fr; }
+}
+.callout { border-inline-start: 3px solid #8a73b8; padding: .8rem 1rem; border-radius: 0 .65rem .65rem 0; }
+
+
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 0 0, #e9dafc 0, transparent 56%),
+    radial-gradient(ellipse at 100% 5%, #fbd6e7aa 0, transparent 46%),
+    radial-gradient(ellipse at 8% 100%, #fde0d0a6 0, transparent 49%),
+    radial-gradient(ellipse at 100% 100%, #fbeecbbf 0, transparent 47%);
+}
+body { isolation: isolate; }
+.site-bar, footer { border-color: #1c243018; }
+.hero h1 { font-weight: 650; }
+.hero h2 { margin: 0; }
+.layout nav > .eyebrow { margin-bottom: .45rem; }
+.layout nav a, .layout nav a span { color: #666477; }
+.layout nav a:hover, .layout nav a:focus-visible,
+.layout nav a:hover span, .layout nav a:focus-visible span { color: var(--accent); }
+.layout nav a[aria-current="location"], .layout nav a[aria-current="location"] span { color: var(--accent); font-weight: 700; }
+.layout nav a:focus-visible { outline-offset: -2px; }
+.chapter { margin-bottom: clamp(.4rem, 2vw, 1.35rem); }
+.chapter-number { letter-spacing: .09em; font-size: .48em; }
+.image-slot { margin: 1.25rem 0 2rem; border: 1px solid #55428726; border-radius: 1rem; background: #ffffffa8; overflow: hidden; }
+.image-slot-frame { display: grid; place-items: center; min-height: 6rem; aspect-ratio: 4 / 1; background: linear-gradient(120deg, #e9dafc61, #fbd6e74d 55%, #fbeecb55); }
+.image-slot-frame > span { color: #554287; font-size: .75rem; letter-spacing: .07em; }
+figcaption { padding: .9rem 1rem; }
+figcaption .eyebrow { margin-bottom: .25rem; }
+figcaption > p:last-child { margin: .25rem 0 0; font-size: .9rem; }
+/* Cards and visual walkthroughs */
+.journey, .point-cards, .workflow-steps, .decision-points { list-style: none; padding: 0; }
+.journey { counter-reset: journey; gap: 1.35rem; }
+.journey > li, .point-cards > li {
+  position: relative;
+  margin: 0;
+  max-width: none;
+  padding: clamp(.9rem, 2vw, 1.25rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+.journey > li { counter-increment: journey; }
+.journey > li::before {
+  content: "0" counter(journey);
+  display: grid;
+  place-items: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  margin-bottom: .7rem;
+  border-radius: 50%;
+  background: #eee6f9;
+  color: var(--accent);
+  font-size: .75rem;
+  font-weight: 700;
+}
+.journey > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 2rem;
+  left: 100%;
+  width: 1.35rem;
+  border-top: 1px solid #9c89bc;
+}
+.journey > li > p:last-child { margin-bottom: 0; }
+.point-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+  margin: 1rem 0 1.75rem;
+}
+.point-cards-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.point-cards > li, .workflow-steps > li, .decision-points > li { color: var(--muted); }
+.point-cards > li > strong, .workflow-steps > li > strong { display: block; margin-bottom: .25rem; }
+.decision-card {
+  margin: 1rem 0;
+  padding: clamp(1rem, 3vw, 1.6rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+.decision-card h3 { margin: 0 0 1rem; }
+.decision-points {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .7rem 1.2rem;
+  margin: 0;
+}
+.decision-points > li { margin: 0; }
+.decision-points > li > strong { display: block; }
+.decision-points > .decision-choice { padding: .55rem .7rem; background: #eee6f9a6; border-radius: .55rem; }
+.workflow-steps { counter-reset: workflow; margin: 1.4rem 0; }
+.workflow-steps > li {
+  counter-increment: workflow;
+  position: relative;
+  margin: 0 0 0 .95rem;
+  padding: 0 0 1.35rem 1.8rem;
+  border-inline-start: 1px solid #9c89bc;
+}
+.workflow-steps > li:last-child { border-color: transparent; padding-bottom: 0; }
+.workflow-steps > li::before {
+  content: "0" counter(workflow);
+  position: absolute;
+  inset: 0 auto auto -.95rem;
+  display: grid;
+  place-items: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #f4eefb;
+  color: var(--accent);
+  font-size: .75rem;
+  font-weight: 700;
+}
+@media (max-width: 880px) {
+  .point-cards-three { grid-template-columns: 1fr; }
+}
+@media (max-width: 650px) {
+  .journey, .point-cards, .decision-points { grid-template-columns: 1fr; }
+  .journey > li:not(:last-child)::after {
+    left: 2rem;
+    top: 100%;
+    height: 1.35rem;
+    border-top: 0;
+    border-inline-start: 1px solid #9c89bc;
+  }
+}
+.hero h2 { margin-bottom: 1.5rem; }
+.hero > p:last-child { max-width: 66ch; }
+.layout nav { max-height: calc(100vh - 2.5rem); overflow-y: auto; }
+.layout nav[aria-label="Case study contents"] {
+  scrollbar-width: thin;
+  scrollbar-color: #8c7ba98c transparent;
+}
+@supports not (scrollbar-width: thin) {
+  .layout nav[aria-label="Case study contents"]::-webkit-scrollbar { width: 5px; }
+  .layout nav[aria-label="Case study contents"]::-webkit-scrollbar-track { background: transparent; }
+  .layout nav[aria-label="Case study contents"]::-webkit-scrollbar-thumb { border-radius: 1rem; background: #8c7ba98c; }
+  .layout nav[aria-label="Case study contents"]::-webkit-scrollbar-button { display: none; }
+}
+.chapter > h2 + h2 { font-size: clamp(1.12rem, 2.2vw, 1.55rem); color: var(--muted); font-weight: 500; }
+.case-module { margin-top: 2.25rem; padding-top: clamp(1.5rem, 4vw, 2.5rem); }
+.case-module > h2 { max-width: 28ch; }
+.case-module > hr { display: none; }
+article hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
+.module-decisions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin: 1rem 0 1.6rem; }
+.module-decisions > .decision-card { margin: 0; padding: clamp(.85rem, 2vw, 1.3rem); }
+.module-decisions .decision-card > p:first-child { line-height: 1.35; }
+.module-decisions .decision-card > p:last-child, .narrative-journey > li > p:last-child { margin-bottom: 0; }
+.narrative-journey > li > h3 { margin: 0 0 .55rem; font-size: clamp(1.08rem, 2vw, 1.45rem); text-wrap: initial; }
+@media (max-width: 760px) { .layout nav { max-height: none; overflow: visible; } }
+@media (max-width: 650px) { .module-decisions { grid-template-columns: 1fr; } }
+.case-icon {
+  inline-size: 1.3rem;
+  block-size: 1.3rem;
+  display: inline-block;
+  vertical-align: -.2em;
+  margin-inline-end: .5rem;
+  color: var(--accent);
+}
+.chapter-number { display: flex; align-items: center; gap: .6rem; }
+.chapter-number .case-icon { margin: 0; }
+.editorial-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .85rem;
+  margin-block: 1.35rem 2rem;
+}
+.point-card {
+  padding: clamp(1rem, 2.7vw, 1.5rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+.point-card h3 { margin: 0 0 .7rem; font-size: clamp(1.1rem, 2vw, 1.38rem); text-wrap: initial; }
+.point-card h3 .case-icon { display: block; margin: 0 0 .6rem; }
+.point-card > p:last-child { margin-bottom: 0; }
+.module-decisions .case-icon { inline-size: 1rem; block-size: 1rem; }
+@media (max-width: 650px) { .editorial-cards { grid-template-columns: 1fr; } }
+.legacy-modules .image-slot-frame { display: block; aspect-ratio: auto; padding: clamp(.75rem, 3vw, 1.5rem); }
+.legacy-modules .image-slot-frame { container-type: inline-size; }
+.legacy-module-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .8rem .5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.legacy-module-grid > li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: .55rem;
+  min-width: 0;
+  margin: 0;
+  padding: .65rem .35rem;
+  background: transparent;
+  color: var(--ink);
+  text-align: center;
+  font-size: .9rem;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.legacy-module-grid .case-icon { inline-size: 1.35rem; block-size: 1.35rem; margin: 0; background: transparent; }
+@media (max-width: 800px) { .legacy-module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (width < 36rem) { .legacy-module-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container (width < 25rem) { .legacy-module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.evos-media { display: grid; gap: .9rem; padding: clamp(.65rem, 2vw, 1.25rem); background: linear-gradient(120deg, #e9dafc61, #fbd6e74d 55%, #fbeecb55); }
+.case-module > .evos-media { border: 1px solid var(--line); border-radius: 1rem; margin: 1.5rem 0; }
+.evos-screen { min-width: 0; margin: 0; border: 1px solid var(--line); border-radius: .7rem; overflow: hidden; background: #fff; }
+.evos-screen a { display: block; background: #f7f5fa; }
+.evos-screen a:focus-visible { outline-offset: -3px; }
+.evos-screen img { display: block; width: 100%; height: auto; max-height: 32rem; object-fit: contain; }
+.evos-screen figcaption { padding: .6rem .75rem; font-size: .85rem; color: var(--muted); }
+.evos-gallery, .case-module > .evos-carousel {
+  background: linear-gradient(145deg, #ffffff66, #f6efff36);
+  border-color: #ffffffa6;
+  box-shadow: 0 .45rem 1.4rem #55428712;
+  backdrop-filter: blur(14px) saturate(125%);
+  -webkit-backdrop-filter: blur(14px) saturate(125%);
+}
+.evos-carousel, .evos-carousel .evos-screen, .evos-carousel .evos-screen a { background: transparent; }
+.evos-carousel { display: block; min-width: 0; }
+.evos-carousel-track {
+  display: flex;
+  align-items: flex-start;
+  overflow-y: hidden;
+  min-width: 0;
+  gap: .75rem;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.evos-carousel-track > .evos-screen {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  border: 0;
+  border-radius: 0;
+}
+.evos-carousel-track::-webkit-scrollbar { display: none; }
+.evos-carousel.evos-media { padding: 0; overflow: hidden; }
+.evos-carousel .evos-screen a {
+  display: block;
+  block-size: clamp(12rem, 58vh, 36rem);
+  block-size: clamp(12rem, 58svh, 36rem);
+  overflow-y: auto;
+  overflow-x: hidden;
+  cursor: zoom-in;
+}
+.evos-carousel .evos-screen img { display: block; width: 100%; height: auto; max-height: none; }
+.evos-carousel-controls:not([hidden]) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: clamp(.5rem, 2vw, 1rem);
+  padding: .35rem clamp(.5rem, 2vw, 1rem);
+}
+.evos-carousel-title {
+  min-width: 0;
+  margin: 0;
+  color: var(--ink);
+  font-size: .9rem;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.evos-carousel-navigation {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: .2rem;
+}
+.evos-carousel-count { min-width: 3.25rem; text-align: center; font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.evos-carousel-button {
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  background: transparent;
+  border: 0;
+  border-radius: .35rem;
+  color: var(--accent);
+  cursor: pointer;
+}
+.evos-carousel-button:hover { background: #5542870d; }
+.evos-carousel-button[aria-disabled="true"] { opacity: .42; cursor: default; background: transparent; }
+.evos-carousel-button:focus-visible, .evos-carousel-track:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.evos-hero {
+  display: grid;
+  grid-template-columns: minmax(0, clamp(18rem, 38vw, 33rem)) minmax(0, 1fr);
+  align-items: start;
+  padding-block: clamp(2rem, 5vw, 5rem) clamp(1.2rem, 2.5vw, 1.85rem);
+  column-gap: clamp(2.5rem, 5vw, 5rem);
+}
+.evos-hero-copy { min-width: 0; }
+.evos-hero-copy > p:last-child { margin-bottom: 0; }
+.evos-hero h2 { max-width: 35ch; font-size: clamp(1.35rem, 2.65vw, 2.25rem); line-height: 1.2; }
+.evos-laptop { position: relative; min-width: 0; margin: 0; width: min(92%, 65rem); justify-self: end; }
+@media (min-width: 851px) {
+  .evos-laptop { margin-block-start: 1.85rem; }
+  .evos-hero { margin-inline-end: clamp(-18rem, calc((100% - 100vw) / 2 + clamp(1.25rem, 2vw, 2rem)), 0px); }
+}
+.evos-laptop-lid {
+  position: relative;
+  width: 95%;
+  margin-inline: auto;
+  padding: 2.15% 1.35% 1.35%;
+  background: #191d27;
+  border: 1px solid #666975;
+  border-radius: clamp(.45rem, 1.5vw, 1.05rem) clamp(.45rem, 1.5vw, 1.05rem) .25rem .25rem;
+  box-shadow: 0 1.1rem 2.5rem #26203528;
+}
+.evos-laptop-lid::before {
+  content: "";
+  position: absolute;
+  top: 2.4%;
+  left: 50%;
+  width: clamp(2px, .35vw, 5px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #777d8d;
+  translate: -50% 0;
+}
+.evos-laptop-screen { display: block; aspect-ratio: 1911 / 904; border-radius: .25rem; overflow: clip; }
+.evos-laptop-screen img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.evos-laptop-base {
+  position: relative;
+  height: clamp(.42rem, 1.35vw, .92rem);
+  background: linear-gradient(#e6e7ed 0%, #aaaeba 50%, #646977 100%);
+  border-radius: .15rem .15rem 50% 50% / .15rem .15rem 85% 85%;
+  box-shadow: 0 .55rem 1rem #26203525;
+}
+.evos-laptop-base::before {
+  content: "";
+  display: block;
+  width: 13%;
+  height: 42%;
+  margin-inline: auto;
+  border-radius: 0 0 .3rem .3rem;
+  background: #8b8f9d;
+}
+@media (max-width: 850px) {
+  .evos-hero { grid-template-columns: 1fr; row-gap: 2rem; }
+  .evos-laptop { width: min(100%, 42rem); justify-self: center; }
+}
+.evos-project-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .65rem;
+  margin: 0 0 clamp(1.25rem, 3vw, 2.25rem);
+}
+.evos-project-details > div {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: .7rem;
+  padding: .65rem .75rem;
+  background: transparent;
+}
+.evos-project-details > .span-all { grid-column: 1 / -1; }
+.evos-project-details dt {
+  color: var(--accent);
+  font-size: .74rem;
+  font-weight: 700;
+  margin: 0 0 .25rem;
+}
+.evos-project-details dd {
+  margin: 0;
+  color: var(--ink);
+  font-size: .88rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 1150px) {
+  .evos-project-details { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .evos-project-details > .span-all { grid-column: 1 / -1; }
+}
+@media (max-width: 590px) {
+  .evos-project-details { grid-template-columns: 1fr; }
+  .evos-project-details > .span-all { grid-column: 1 / -1; }
+}
+
+.journey > li,
+.point-cards > li,
+.decision-card,
+.point-card,
+.callout {
+  background: linear-gradient(145deg, #ffffff3d, #f6efff24);
+  box-shadow: inset 0 1px 0 #ffffff8c, 0 .35rem 1.2rem #5542870c;
+  -webkit-backdrop-filter: blur(14px) saturate(125%);
+  backdrop-filter: blur(14px) saturate(125%);
+}
+
+.site-bar {
+  position: sticky;
+  inset-block-start: .5rem;
+  z-index: 10;
+  width: calc(100% - 2 * clamp(.6rem, 5vw, 5rem));
+  max-width: 88rem;
+  padding: .38rem clamp(.65rem, 1.65vw, 1.5rem);
+  border: 1px solid transparent;
+  border-radius: 1rem;
+  transition: transform .28s ease, opacity .24s ease, background-color .24s ease;
+}
+.site-bar.is-scrolled {
+  background: #fdf8ffdc;
+  border-color: #ffffffb8;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 8px 26px #3924470e;
+}
+.site-bar.is-scroll-hidden:not(:has(:focus-visible)) {
+  transform: translateY(calc(-100% - 1rem));
+  opacity: 0;
+  pointer-events: none;
+}
+.site-bar a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--ink); }
+@media (max-width: 480px) {
+  .site-bar { width: calc(100% - .9rem); padding-inline: .55rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-bar { transition: none; }
+}
+.site-bar a:hover, .case-footer a:hover { text-decoration: underline; }
+section h2 { scroll-margin-top: 4.25rem; }
+@media (min-width: 761px) {
+  .layout nav { top: 4.25rem; max-height: calc(100vh - 5.5rem); }
+}
+
+.next-projects { margin-block: 1.5rem clamp(2rem, 5vw, 4rem); }
+.next-project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.next-project-grid[data-project-source="all"],
+html[data-project-source="all"] .next-project-grid[data-project-source="featured"] { display: none; }
+html[data-project-source="all"] .next-project-grid[data-project-source="all"] { display: grid; }
+.next-project {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: #fff9;
+  color: var(--ink);
+  text-decoration: none;
+}
+.next-project:hover { border-color: var(--accent); }
+.next-project img { display: block; width: 100%; height: auto; }
+.next-project > span {
+  display: flex;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .9rem 1.1rem;
+  font-weight: 650;
+}
+.next-project > span > span { color: var(--accent); }
+
+.case-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem clamp(1rem, 3vw, 2.75rem);
+}
+.case-footer-brand { display: inline-flex; }
+.case-footer nav { display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
+.case-footer nav a { color: var(--ink); font-size: .85rem; text-decoration: none; }
+.case-footer-credit { margin-inline-start: auto; font-size: .78rem; text-align: end; }
+.case-footer-credit p { margin: 0; }
+.case-footer-signature { color: #6e3d60; }
+@supports (background-clip: text) {
+  .case-footer-signature {
+    background-image: linear-gradient(110deg, #a94b12, #b02e58 35%, #623671 65%, #076966);
+    background-clip: text;
+    color: transparent;
+  }
+}
+@media (max-width: 600px) {
+  .next-project-grid { grid-template-columns: 1fr; }
+  .case-footer-credit { flex-basis: 100%; margin: 0; text-align: start; }
+}
+</style>
+<style>
+.sanyog-hero h1 { font-size: clamp(3rem, 7vw, 6.6rem); text-wrap: balance; }
+.next-project img { aspect-ratio: 640 / 300; object-fit: cover; object-position: top; }
+.evos-carousel .sanyog-portrait img { width: min(100%, 26rem); margin-inline: auto; }
+</style>
+<script>
+  if (new URLSearchParams(location.search).get('from') === 'all') {
+    document.documentElement.dataset.projectSource = 'all';
+  }
+</script>
+<style>
+.format-image-slot {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: .84rem;
+  background: linear-gradient(145deg, #f5effd, #fff8f1);
+}
+.format-cover-slot { width: 100%; height: 100%; }
+.format-gallery-slot {
+  min-height: clamp(12rem, 58vh, 36rem);
+  min-height: clamp(12rem, 58svh, 36rem);
+}
+.format-related-slot { width: 100%; aspect-ratio: 640 / 300; }
+.case-footer-brand > span {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  font-weight: 700;
+}
+</style>
+<link rel="icon" type="image/png" sizes="64x64" href="/jimsonporfz.github.io/favicon.png?v=full-logo">
+<style>main article :is(p,li,.case-module > h2){max-width:none}</style>
+<link rel="stylesheet" href="/jimsonporfz.github.io/work/case-study-polish.css?v=reading-layout">
+<link rel="stylesheet" href="/jimsonporfz.github.io/work/case-study-reading.css">
+<style>
+.portfolio-editorial .sanyog-challenge { padding:clamp(1rem,3vw,1.7rem); border:1px solid var(--line); border-inline-start:3px solid var(--accent); border-radius:.8rem; background:#f5eef9; margin-block:1.25rem; }
+.sanyog-challenge h3 { margin:0 0 .6rem; }
+.sanyog-challenge p { margin:0; font-size:clamp(1.05rem,.98rem + .55vw,1.4rem); }
+.sanyog-decision-grid,.sanyog-module-outcomes,.sanyog-deliverables { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem; margin-block:1rem 1.4rem; }
+.sanyog-decision-grid,.sanyog-deliverables { list-style:none; padding:0; }
+.sanyog-decision-grid { counter-reset:sanyog-decision; }
+.portfolio-editorial .sanyog-decision-grid > li,.portfolio-editorial .sanyog-deliverables > li,.sanyog-contribution { margin:0; padding:clamp(.9rem,2vw,1.35rem); border:1px solid var(--line); border-radius:.8rem; background:#fff; }
+.portfolio-editorial .sanyog-decision-grid > li { counter-increment:sanyog-decision; border-block-start:2px solid #9c85bb; }
+.sanyog-decision-grid > li::before { content:counter(sanyog-decision,decimal-leading-zero); display:block; color:var(--accent); font-weight:700; font-variant-numeric:tabular-nums; margin-block-end:.35rem; }
+.sanyog-decision-grid strong,.sanyog-deliverables strong { display:block; margin-block-end:.35rem; }
+.portfolio-editorial .sanyog-module-outcomes > div { margin:0; }
+.sanyog-contribution { background:#f1f8f4; border-color:#d5e5dc; }
+.sanyog-module-outcomes h4 { margin:0 0 .55rem; }
+.sanyog-module-outcomes p:last-child { margin-block-end:0; }
+.sanyog-touchpoints > li { background:#f1f8f4; border-color:#d5e5dc; }
+.sanyog-touchpoints > li::before,.sanyog-touchpoints > li::after { content:none; }
+.sanyog-delivery-steps > li { background:#faf5fc; }
+.portfolio-editorial .sanyog-deliverables > li:nth-child(even) { background:#f1f8f4; }
+.portfolio-editorial .sanyog-reflection-lesson { max-inline-size:none; padding:clamp(1rem,3vw,1.5rem); border-inline-start:3px solid var(--accent); border-radius:0 .7rem .7rem 0; background:#ede3f5; font-size:clamp(1.05rem,.98rem + .6vw,1.45rem); line-height:1.5; }
+@media(max-width:760px) { .sanyog-decision-grid,.sanyog-module-outcomes,.sanyog-deliverables { grid-template-columns:1fr; } }
+</style>
+<style id="sanyog-service-overview-design">
+.sanyog-service-overview { margin-block: 1rem 1.5rem; }
+.sanyog-service-overview .sanyog-service-intro {
+  padding: clamp(1rem,3vw,1.5rem);
+  border: 1px solid #d4e3db;
+  border-inline-start: 3px solid #7c9f8f;
+  border-radius: .65rem;
+  background: #eef5f1;
+  color: #243e35;
+}
+.sanyog-service-overview .sanyog-service-intro strong { font-size: clamp(1.1rem,1rem + .5vw,1.35rem); }
+.sanyog-service-overview .sanyog-service-context {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,19rem),1fr));
+  gap: 1rem;
+  margin-block: 1rem;
+}
+.sanyog-service-overview .sanyog-service-context > div {
+  padding: clamp(.9rem,2vw,1.2rem);
+  border: 1px solid #dee7e2;
+  border-radius: .65rem;
+  background: #fff;
+}
+.sanyog-service-overview h3 { margin: 0 0 .5rem; }
+.sanyog-service-overview p { margin: 0; }
+.sanyog-service-overview p + p { margin-block-start: .6rem; }
+.sanyog-service-overview .sanyog-service-note {
+  padding: .35rem 1rem;
+  border-inline-start: 2px solid #a0b7ac;
+}
+.sanyog-service-overview .sanyog-service-considerations > div:first-child {
+  background: #f1f6fb;
+  border-color: #d9e5ef;
+}
+.sanyog-service-overview .sanyog-service-considerations > div:last-child {
+  background: #f7f3fa;
+  border-color: #e5dbed;
+}
+</style>
+<style id="sanyog-contribution-design">
+.sanyog-contribution {
+  margin-block: 1.25rem;
+  padding: clamp(1rem,3vw,1.6rem);
+  border: 1px solid #dce7e1;
+  border-radius: .75rem;
+  background: #fff;
+}
+.sanyog-contribution h3 { margin: 0 0 .5rem; }
+.sanyog-contribution-points, .sanyog-contribution-notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr));
+  gap: .65rem;
+}
+.sanyog-contribution-points { list-style: none; padding: 0; margin: .9rem 0; }
+.sanyog-contribution-points > li {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0,1fr);
+  gap: .6rem;
+  align-items: start;
+  margin: 0;
+  padding: .6rem .75rem;
+  border-radius: .45rem;
+  background: #f0f6f2;
+  color: #26453a;
+}
+.sanyog-contribution-icon { inline-size: 1.2rem; block-size: 1.2rem; margin-block-start: .15rem; color: #426a56; }
+.sanyog-contribution-notes > div {
+  padding: .85rem 1rem;
+  border-inline-start: 3px solid #92a8bd;
+  border-radius: .45rem;
+  background: #edf4fa;
+}
+.sanyog-contribution-notes > div + div { background: #f5f0f8; border-inline-start-color: #ab95bc; }
+.sanyog-contribution-notes h4 { margin: 0 0 .35rem; }
+.sanyog-contribution-notes p { margin: 0; }
+</style>
+<style>.portfolio-editorial .sanyog-key-challenges > .decision-card:nth-child(n) { background: #fff; }</style>
+<style id="sanyog-soft-callouts">
+.portfolio-editorial :is(.sanyog-service-intro > p,.sanyog-challenge > p,.sanyog-reflection-lesson) {
+  line-height: 1.6;
+  color: #40504a;
+}
+.portfolio-editorial :is(.sanyog-service-intro > p,.sanyog-challenge > p,.sanyog-reflection-lesson) > strong {
+  color: inherit;
+  font-size: clamp(1rem,.97rem + .18vw,1.12rem);
+  font-weight: 550;
+}
+.sanyog-service-overview .sanyog-reflection-takeaway {
+  background: #f5f0f8;
+  border-color: #e1d6ea;
+  border-inline-start-color: #aa95ba;
+}
+.sanyog-reflection-layout .sanyog-reflection-close { margin-block-start: 1rem; }
+</style>
+<style id="sanyog-thinking-design">
+.sanyog-thinking { margin-block: 1.6rem; }
+.sanyog-thinking-questions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr));
+  gap: .75rem;
+  list-style: none;
+  margin: .75rem 0 1rem;
+  padding: 0;
+}
+.sanyog-thinking-questions > li {
+  margin: 0;
+  padding: .85rem 1rem;
+  border: 1px solid #dbe5df;
+  border-radius: .65rem;
+  background: #f2f7f4;
+}
+.sanyog-thinking-questions > li:nth-child(3n + 2) { background: #f1f6fb; border-color: #d9e5ef; }
+.sanyog-thinking-questions > li:nth-child(3n) { background: #f7f3fa; border-color: #e5dbed; }
+.sanyog-thinking-questions h4 { margin: 0 0 .4rem; font-size: 1rem; color: #314e44; }
+.sanyog-thinking-questions p, .sanyog-thinking-takeaway p { margin: 0; }
+.sanyog-thinking-takeaway {
+  padding: .7rem 1rem;
+  border-inline-start: 3px solid #8caf9f;
+  border-radius: .35rem;
+  background: #edf5f0;
+  color: #40504a;
+}
+</style>
+<link rel="stylesheet" href="/jimsonporfz.github.io/work/case-study-nav.css">
+<link rel="stylesheet" href="../case-study-hero.css?v=4">
+</head>
+<body>
+<div class="site-bar case-study-bar"><a href="/jimsonporfz.github.io/#work" class="case-study-back" aria-label="Back to Work" title="Back to Work"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14"/></svg></a><nav class="site-nav" aria-label="Primary"><a href="/jimsonporfz.github.io/#work" aria-current="page">Work</a><a href="/jimsonporfz.github.io/#about">About</a><a href="https://chatgpt.com/library?file_id=libfile_63afff16f79881919a841af07658d682&amp;account_id=personal">Resume</a><a href="https://jimson-baro-portfolio.freeartichoke16.chatgpt.site/work/#contact">Let’s connect</a><div class="nav-tools"><button class="theme-switch" type="button" aria-label="Change background color" title="Change background color"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.1a1.6 1.6 0 0 0 1.1-2.8 1.4 1.4 0 0 1 1-2.4H17a4 4 0 0 0 4-4c0-4.9-4-8.8-9-8.8Z"/><circle cx="7.5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="9" cy="7.7" r="1" fill="currentColor" stroke="none"/><circle cx="13.4" cy="7" r="1" fill="currentColor" stroke="none"/><circle cx="17" cy="10" r="1" fill="currentColor" stroke="none"/></svg></button><div class="accessibility">
+<button class="theme-switch accessibility-toggle" type="button" aria-label="Accessibility settings" title="Accessibility settings" aria-expanded="false" aria-controls="accessibility-panel">
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.2" r="2"/><path d="M4 9l8 2 8-2M12 11v4m0 0-4 6m4-6 4 6"/></svg>
+</button>
+<div id="accessibility-panel" class="accessibility-panel" role="group" aria-label="Accessibility settings" inert>
+ <div><span class="accessibility-label">Text size</span><div class="accessibility-sizes">
+  <button type="button" data-size="-1" aria-label="Decrease text size">A−</button>
+  <button type="button" data-size="1" aria-label="Increase text size">A+</button>
+ </div><output aria-live="polite">100%</output></div>
+ <div><label class="accessibility-label" for="accessibility-color">Color contrast</label>
+  <select id="accessibility-color">
+   <option value="default">Default</option><option value="contrast">High contrast</option><option value="red">Red sensitivity</option><option value="green">Green sensitivity</option><option value="blue">Blue–yellow sensitivity</option><option value="grayscale">Grayscale</option>
+  </select></div>
+ <button class="accessibility-talk" type="button" aria-pressed="false">Assistive talk <span aria-hidden="true">Off</span></button>
+</div>
+</div></div></nav></div>
+<main class="portfolio-wide-main">
+  <header class="hero evos-hero sanyog-hero">
+    <div class="evos-hero-copy">
+      <p class="eyebrow">Government &amp; public services · Gratia Technology</p>
+      <h1>SANYOG</h1>
+      <h2>Designing an accessible digital experience for Aadhaar seeding and government service delivery</h2>
+    </div>
+    <figure class="evos-laptop">
+      <div class="evos-laptop-lid">
+        <div class="evos-laptop-screen"><div class="format-image-slot format-cover-slot">Cover image placeholder</div></div>
+      </div>
+      <div class="evos-laptop-base" aria-hidden="true"></div>
+    </figure>
+  </header>
+  <dl class="evos-project-details case-study-details" aria-label="SANYOG project details">
+    <div><dt>Company</dt><dd>Gratia Technology Pvt. Ltd.</dd></div>
+    <div><dt>Project</dt><dd>SANYOG — Government App and Web System</dd></div>
+    <div><dt>Role</dt><dd>UI/UX Designer</dd></div>
+    <div><dt>Industry</dt><dd>Government and Public Services</dd></div>
+    <div><dt>Location</dt><dd>Assam, India</dd></div>
+    <div><dt>Platforms</dt><dd>Mobile Application and Web System</dd></div>
+    <div class="span-all"><dt>Focus</dt><dd>Accessibility, government workflows, information architecture, user journeys, interface design, responsive experiences, and launch collaboration.</dd></div>
+  </dl>
+  <div class="layout portfolio-reading-layout">
+    <nav aria-label="Case study contents">
+      <p class="eyebrow">On this page</p>
+      <a href="#project-overview"><span>01</span>Project Overview</a>
+      <a href="#understanding-the-problem"><span>02</span>Understanding the Problem</a>
+      <a href="#my-design-approach"><span>03</span>My Design Approach</a>
+      <a href="#translating-the-workflow"><span>04</span>Translating the Workflow</a>
+      <a href="#connecting-mobile-and-web"><span>05</span>Connecting Mobile and Web</a>
+      <a href="#collaboration-and-delivery"><span>06</span>Collaboration and Delivery</a>
+      <a href="#results-and-outcomes"><span>07</span>Results and Outcomes</a>
+      <a href="#what-i-learned"><span>08</span>What I Learned</a>
+      <a href="#final-reflection"><span>09</span>Final Reflection</a>
+    </nav>
+    <article class="portfolio-editorial">
+<section class="chapter portfolio-chapter-overview" aria-labelledby="project-overview"><h2 id="project-overview"><span class="chapter-number">01.</span>Project Overview</h2>
+<h2>Bringing clarity to a complex government service</h2>
+<div class="sanyog-service-overview"><div class="sanyog-service-intro"><p><strong>Government digital services have a unique design responsibility.</strong></p><p>They must help people complete important tasks accurately, often within structured administrative processes involving multiple stakeholders. Unlike an everyday consumer application, a mistake or unclear interaction in a government workflow can create confusion that extends beyond the screen.</p></div><div class="sanyog-service-context"><div><h3>The service</h3><p>SANYOG was a digital government initiative focused on Aadhaar seeding in Assam. The project involved designing a mobile application and a complementary web system to support the service.</p></div><div><h3>My role</h3><p>I worked on SANYOG during my time at Gratia Technology, collaborating with Panchayat and Rural Development leadership and other government stakeholders. My responsibility was to translate the requirements into understandable digital experiences while applying accessibility principles and supporting the product through launch.</p></div></div><div class="sanyog-service-note"><p>The project gave me an opportunity to work at the intersection of public-service requirements, operational processes, accessibility, and technology.</p></div></div>
+<section class="sanyog-contribution" aria-labelledby="sanyog-contribution">
+  <h3 id="sanyog-contribution">My contribution</h3>
+  <p><strong>I worked on the UX/UI design of the SANYOG application and web system.</strong></p>
+  <ul class="sanyog-contribution-points" role="list">
+    <li><svg class="sanyog-contribution-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4V5zm4 4h8m-8 3h5"/></svg><span>Understood stakeholder requirements.</span></li>
+    <li><svg class="sanyog-contribution-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 6h9a3 3 0 0 1 0 6H8a3 3 0 0 0 0 6h9"/></svg><span>Translated requirements into user journeys.</span></li>
+    <li><svg class="sanyog-contribution-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M10 9v11"/></svg><span>Organized information.</span></li>
+    <li><svg class="sanyog-contribution-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18m-13 4h5m-5 3h8"/></svg><span>Developed interface designs.</span></li>
+    <li><svg class="sanyog-contribution-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M5 9l7 2 7-2m-7 2v4m0 0l-4 5m4-5l4 5"/></svg><span>Considered accessibility throughout the design.</span></li>
+    <li><svg class="sanyog-contribution-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 9h16m-12 6 2 2 5-5"/></svg><span>Collaborated on product delivery.</span></li>
+  </ul>
+  <div class="sanyog-contribution-notes">
+    <div><h4>Accessibility and responsive design</h4><p>The design followed WCAG accessibility guidance and was developed for responsive use across the relevant platforms.</p></div>
+    <div><h4>Launch support</h4><p>I also contributed to the coordination required to bring the product to launch.</p></div>
+  </div>
+</section>
+<div class="sanyog-challenge">
+<h3>The central design challenge</h3>
+<p><strong>How might I make an important government data-linking workflow easier to understand and complete while supporting accuracy, accessibility, and the operational needs of government stakeholders?</strong></p>
+</div>
+</section>
+<section class="chapter portfolio-chapter-context" aria-labelledby="understanding-the-problem"><h2 id="understanding-the-problem"><span class="chapter-number">02.</span>Understanding the Problem</h2>
+<h2>Government workflows require clarity at every step</h2>
+<figure class="image-slot evos-gallery">
+  <iframe title="Translating the SANYOG administrative process into an interface in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/FPHpBjlrrdNxcWvrI8ORuH/Sanyog-Portfolio-UI?node-id=0-1&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">From process to product</p><strong>Translating an administrative process into an interface</strong></figcaption>
+</figure>
+<div class="sanyog-service-overview" id="sanyog-service-context">
+  <div class="sanyog-service-intro"><p><strong>Aadhaar seeding involves associating an Aadhaar identifier with a relevant service or administrative record through an authorized process. The SANYOG project needed to translate the requirements of that process into a usable digital experience.</strong></p></div>
+  <div class="sanyog-service-context sanyog-service-considerations">
+    <div><h3>Completing the service accurately</h3><p>The challenge was not simply to create forms. It was to understand how users would move through the service, what information they needed at each step, and how the interface could support accurate completion.</p></div>
+    <div><h3>Working within government processes</h3><p>The product also had to operate within a government environment, where administrative requirements and stakeholder expectations influence the final experience.</p></div>
+  </div>
+</div>
+<h3>The key design challenges</h3>
+<div class="module-decisions sanyog-key-challenges">
+  <div class="decision-card"><p><strong>1. Translating operational requirements into understandable journeys</strong></p><p>Government requirements can describe processes, data, and responsibilities in administrative terms. The interface needed to express those requirements as actions users could understand.</p></div>
+  <div class="decision-card"><p><strong>2. Supporting accurate information entry</strong></p><p>Aadhaar-related workflows require careful handling of information. The design needed clear fields, understandable instructions, and recognizable feedback.</p></div>
+  <div class="decision-card"><p><strong>3. Making the experience accessible</strong></p><p>The product needed to consider people with different levels of digital familiarity and different accessibility needs.</p></div>
+  <div class="decision-card"><p><strong>4. Connecting mobile and web experiences</strong></p><p>The application and web system needed to serve their respective purposes while maintaining a consistent product experience.</p></div>
+  <div class="decision-card"><p><strong>5. Supporting delivery within a stakeholder-driven environment</strong></p><p>Government projects involve collaboration, reviews, and implementation constraints. The design needed to communicate requirements clearly enough to support development and launch.</p></div>
+</div>
+<section class="sanyog-thinking" aria-labelledby="sanyog-initial-thinking"><h3 id="sanyog-initial-thinking">My initial thinking</h3><p>I approached the project by focusing on the work users needed to complete. Rather than starting with visual styling, I wanted to understand the sequence of actions and the information required at each stage.</p><p>I considered questions such as:</p><ul class="sanyog-thinking-questions" role="list"><li><h4>Before starting</h4><p>What does the user need to know before starting?</p></li>
+<li><h4>Essential information</h4><p>Which information is essential at this stage?</p></li>
+<li><h4>Required and optional fields</h4><p>How should the interface distinguish required from optional information?</p></li>
+<li><h4>Error recovery</h4><p>What should happen when an entry is incomplete or incorrect?</p></li>
+<li><h4>Completion feedback</h4><p>How can a user understand whether an action has been completed?</p></li>
+<li><h4>Mobile and web consistency</h4><p>How can the mobile and web experiences remain consistent without assuming they are used in exactly the same way?</p></li></ul><div class="sanyog-thinking-takeaway"><p>These questions helped establish a design direction focused on clarity, accessibility, and predictable interactions.</p></div></section>
+</section>
+<section class="chapter portfolio-chapter-design" aria-labelledby="my-design-approach"><h2 id="my-design-approach"><span class="chapter-number">03.</span>My Design Approach</h2>
+<h2>Designing for accessibility and operational confidence</h2>
+<p class="portfolio-editorial-lead">My approach to SANYOG was guided by the needs of a public-service workflow. I focused on simplifying the presentation of information without removing the detail required by the process.</p>
+<div class="module-decisions">
+  <div class="decision-card"><p><strong>Principle 1 — Make the task understandable</strong></p><p>Users should recognize the purpose of the screen and the action they need to complete. This means clear headings, meaningful labels, and a logical sequence of information.</p></div>
+  <div class="decision-card"><p><strong>Principle 2 — Reduce unnecessary interpretation</strong></p><p>The interface should not force users to guess what a field means or what happens after an action. Instructions and feedback should appear where they are useful.</p></div>
+  <div class="decision-card"><p><strong>Principle 3 — Apply accessibility throughout</strong></p><p>Accessibility should influence typography, contrast, interaction targets, form labels, feedback, and navigation. It should not be treated as a final visual adjustment.</p></div>
+  <div class="decision-card"><p><strong>Principle 4 — Keep mobile and web connected</strong></p><p>A shared visual and interaction language helps create consistency even when the platforms serve different contexts.</p></div>
+  <div class="decision-card"><p><strong>Principle 5 — Consider the complete process</strong></p><p>The design needs to account for the steps leading to an action, the action itself, and the information users need afterward.</p></div>
+  <div class="decision-card"><p><strong>Why this mattered here</strong></p><p>In administrative workflows, users often need to confirm whether a record has actually been processed — not just that a form was submitted.</p></div>
+</div>
+</section>
+<section class="chapter portfolio-chapter-flow" aria-labelledby="translating-the-workflow"><h2 id="translating-the-workflow"><span class="chapter-number">04.</span>Translating the Workflow Into the Experience</h2>
+<h2>Seven design areas, one public-service workflow</h2>
+<p class="portfolio-editorial-lead">The following areas describe the design reasoning behind each part of the SANYOG experience.</p>
+<section class="case-module" aria-labelledby="area-01-seeding-journey"><h3 id="area-01-seeding-journey">Design Area 01 — Understanding the Aadhaar-Seeding Journey</h3>
+<figure class="image-slot evos-gallery">
+  <iframe title="Understanding the SANYOG Aadhaar-seeding journey in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/FPHpBjlrrdNxcWvrI8ORuH/Sanyog-Portfolio-UI?node-id=8-1211&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">Journey definition</p><strong>Understanding the Aadhaar-seeding journey</strong></figcaption>
+</figure>
+<div class="portfolio-editorial-panel portfolio-panel-problem">
+<h4>The problem</h4>
+<p>The requirements needed to become a sequence of interactions users could follow. A technical or administrative description does not automatically communicate what someone should do on a screen.</p>
+</div>
+<div class="portfolio-editorial-panel portfolio-panel-thinking">
+<h4>My thinking</h4>
+<p>I approached the process by separating the information a user needs to understand from the actions they need to perform. The central question was: what is the minimum information required to help someone complete this step accurately?</p>
+<p>This helped me think about the journey as a series of manageable decisions rather than one dense interaction.</p>
+</div>
+<h4>Design reasoning</h4>
+<ol class="sanyog-decision-grid" role="list">
+<li><strong>Organize the workflow around user actions</strong> — Each stage should have a recognizable purpose.</li>
+<li><strong>Keep related information together</strong> — Information used for the same task should be visually grouped.</li>
+<li><strong>Make progression understandable</strong> — Users should understand what they have completed and what remains.</li>
+<li><strong>Support review before consequential actions</strong> — Where information is submitted or confirmed, users benefit from understanding what they are submitting.</li>
+</ol>
+<div class="sanyog-module-outcomes">
+<div class="sanyog-contribution">
+<h4>What this contributed</h4>
+<p>A foundation for translating the service requirements into user journeys and interface structures.</p>
+</div>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>Understanding the underlying process is essential before simplifying it. Removing visible complexity should not remove information the workflow depends on.</p>
+</div>
+</div>
+
+</section>
+<section class="case-module" aria-labelledby="area-02-information-architecture"><h3 id="area-02-information-architecture">Design Area 02 — Information Architecture and Navigation</h3>
+
+<div class="portfolio-editorial-panel portfolio-panel-problem">
+<h4>The problem</h4>
+<p>The mobile application and web system needed to present their functions in an understandable structure. The interface had to help users find relevant tasks without making them interpret the underlying administrative organization.</p>
+</div>
+<div class="portfolio-editorial-panel portfolio-panel-thinking">
+<h4>My thinking</h4>
+<p>I considered how users recognize and locate actions. A navigation structure should communicate what people can do, not simply reflect the terminology used in a technical specification.</p>
+<p>For a government product, predictable navigation is particularly important because the system is a tool for completing work.</p>
+</div>
+<h4>Design reasoning</h4>
+<ol class="sanyog-decision-grid" role="list">
+<li><strong>Prioritize task-oriented destinations</strong> — The most important actions should be easy to locate.</li>
+<li><strong>Use consistent naming</strong> — The same function should not be described differently across unrelated screens without a clear reason.</li>
+<li><strong>Maintain a clear hierarchy</strong> — Primary actions, supporting information, and secondary controls should be visually distinguishable.</li>
+<li><strong>Keep navigation patterns consistent</strong> — Users should apply what they learn in one part of the system to another.</li>
+</ol>
+<div class="sanyog-module-outcomes">
+<div class="sanyog-contribution">
+<h4>What this contributed</h4>
+<p>A structured approach to organizing the application and web experience around recognizable tasks.</p>
+</div>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>Information architecture is not only about arranging pages. It determines how easily people understand the system's capabilities and their place within it.</p>
+</div>
+</div>
+
+</section>
+<section class="case-module" aria-labelledby="area-03-form-usability"><h3 id="area-03-form-usability">Design Area 03 — Data Entry and Form Usability</h3>
+<figure class="image-slot evos-gallery">
+  <iframe title="SANYOG data entry and form usability in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/FPHpBjlrrdNxcWvrI8ORuH/Sanyog-Portfolio-UI?node-id=2-1049&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">Accuracy</p><strong>Data entry and form usability</strong></figcaption>
+</figure>
+<div class="portfolio-editorial-panel portfolio-panel-problem">
+<h4>The problem</h4>
+<p>Aadhaar-seeding workflows depend on information being entered and handled accurately. Forms therefore represent an important usability challenge.</p>
+</div>
+<div class="portfolio-editorial-panel portfolio-panel-thinking">
+<h4>My thinking</h4>
+<p>I treated form design as a way to prevent avoidable confusion. A user should not have to infer what information belongs in a field or discover a problem only after attempting to complete the entire process.</p>
+</div>
+<h4>Design reasoning</h4>
+<ol class="sanyog-decision-grid" role="list">
+<li><strong>Use descriptive field labels</strong> — Labels should explain the information being requested.</li>
+<li><strong>Distinguish required information</strong> — Users should understand which fields must be completed.</li>
+<li><strong>Group related fields</strong> — Information should be organized according to its purpose.</li>
+<li><strong>Make errors actionable</strong> — An error message should help the user understand what needs attention.</li>
+<li><strong>Preserve a clear submission action</strong> — The primary action should be visually distinct from secondary controls.</li>
+</ol>
+<div class="sanyog-module-outcomes">
+<div class="sanyog-contribution">
+<h4>What this contributed</h4>
+<p>A usability framework for designing structured information-entry experiences within the product.</p>
+</div>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>Forms are not simply containers for data. They are conversations between the user and the system, and their clarity directly affects the user's ability to complete a task.</p>
+</div>
+</div>
+
+</section>
+<section class="case-module" aria-labelledby="area-04-accessibility"><h3 id="area-04-accessibility">Design Area 04 — Accessibility and Inclusive Interaction</h3>
+<figure class="image-slot evos-gallery">
+  <iframe title="SANYOG accessibility and inclusive interaction in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/FPHpBjlrrdNxcWvrI8ORuH/Sanyog-Portfolio-UI?node-id=8-1322&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">WCAG guidance</p><strong>Accessibility and inclusive interaction</strong></figcaption>
+</figure>
+<div class="portfolio-editorial-panel portfolio-panel-problem">
+<h4>The problem</h4>
+<p>Government services need to support a broad range of users. Differences in visual ability, digital familiarity, and interaction needs can make complex interfaces difficult to use.</p>
+</div>
+<div class="portfolio-editorial-panel portfolio-panel-thinking">
+<h4>My thinking</h4>
+<p>Accessibility was a central consideration in SANYOG. I worked with WCAG guidance while designing the experience, focusing on making the interface understandable and usable through consistent visual hierarchy and interaction patterns.</p>
+</div>
+<h4>Design reasoning</h4>
+<ol class="sanyog-decision-grid" role="list">
+<li><strong>Readable typography</strong> — Text should remain legible and establish clear distinction between headings, instructions, labels, and supporting information.</li>
+<li><strong>Sufficient contrast</strong> — Important information and controls should be visually distinguishable.</li>
+<li><strong>Recognizable interactive elements</strong> — Buttons, fields, and navigation controls should clearly communicate their purpose.</li>
+<li><strong>Clear form feedback</strong> — Users should not need to rely only on colour to understand an error or status.</li>
+<li><strong>Consistent interaction patterns</strong> — Repeated behaviours should be predictable across screens.</li>
+<li><strong>Responsive presentation</strong> — The interface should preserve clarity across the intended screen sizes.</li>
+</ol>
+<div class="sanyog-module-outcomes">
+<div class="sanyog-contribution">
+<h4>What this contributed</h4>
+<p>An accessibility-conscious design approach that supported the public-service purpose of the product.</p>
+</div>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>Accessibility improves the experience beyond any single user group. Clear labels, readable information, and predictable interactions benefit everyone.</p>
+</div>
+</div>
+
+</section>
+<section class="case-module" aria-labelledby="area-05-mobile-experience"><h3 id="area-05-mobile-experience">Design Area 05 — Mobile Application Experience</h3>
+<figure class="image-slot evos-gallery">
+  <iframe title="SANYOG mobile application experience in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/FPHpBjlrrdNxcWvrI8ORuH/Sanyog-Portfolio-UI?node-id=2-3846&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">Mobile design</p><strong>Mobile application experience</strong></figcaption>
+</figure>
+<div class="portfolio-editorial-panel portfolio-panel-problem">
+<h4>The problem</h4>
+<p>The mobile application needed to translate the service requirements into an interface suitable for a smaller screen. Mobile users have less space available for instructions, form fields, and supporting information.</p>
+</div>
+<div class="portfolio-editorial-panel portfolio-panel-thinking">
+<h4>My thinking</h4>
+<p>I approached mobile design by prioritising the information required for the current task. Trying to display everything at once would increase the amount of information users needed to process. The experience needed to remain structured while supporting direct interaction.</p>
+</div>
+<h4>Design reasoning</h4>
+<ol class="sanyog-decision-grid" role="list">
+<li><strong>Focus each screen on a clear purpose</strong> — The user should understand what to do without scanning unrelated content.</li>
+<li><strong>Use a strong visual hierarchy</strong> — Important actions and information should be more prominent than supporting details.</li>
+<li><strong>Design touch-friendly controls</strong> — Interactive elements should be comfortable to identify and select.</li>
+<li><strong>Make instructions contextual</strong> — Guidance should appear near the interaction it explains.</li>
+<li><strong>Support responsive content behaviour</strong> — The layout should adapt without losing the relationship between labels, fields, and actions.</li>
+</ol>
+<div class="sanyog-module-outcomes">
+<div class="sanyog-contribution">
+<h4>What this contributed</h4>
+<p>A mobile experience designed around focused tasks and accessible interaction patterns.</p>
+</div>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>Designing for a smaller screen is not simply reducing the size of a desktop interface. It requires reconsidering the priority and presentation of information.</p>
+</div>
+</div>
+
+</section>
+<section class="case-module" aria-labelledby="area-06-web-system"><h3 id="area-06-web-system">Design Area 06 — Web System and Administrative Workflows</h3>
+<figure class="image-slot evos-gallery">
+  <iframe title="SANYOG web system and administrative workflows in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/FPHpBjlrrdNxcWvrI8ORuH/Sanyog-Portfolio-UI?node-id=2-5303&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">Web design</p><strong>Web system and administrative workflows</strong></figcaption>
+</figure>
+<div class="portfolio-editorial-panel portfolio-panel-problem">
+<h4>The problem</h4>
+<p>The web component needed to support the government service alongside the mobile application. The design had to accommodate its operational purpose while maintaining consistency with the overall product.</p>
+</div>
+<div class="portfolio-editorial-panel portfolio-panel-thinking">
+<h4>My thinking</h4>
+<p>I considered the web experience as part of the same system, but not necessarily an identical copy of the mobile application. Different screen sizes and operational contexts can require different information densities and interaction patterns.</p>
+<p>The important design responsibility is to preserve consistency in terminology, feedback, and visual behaviour.</p>
+</div>
+<h4>Design reasoning</h4>
+<ol class="sanyog-decision-grid" role="list">
+<li><strong>Use structured information presentation</strong> — Operational information should be organised so users can locate what they need.</li>
+<li><strong>Keep actions associated with their context</strong> — Controls should appear near the information or task they affect.</li>
+<li><strong>Maintain consistent visual patterns</strong> — Shared elements should behave predictably.</li>
+<li><strong>Support responsive layouts</strong> — The web system should preserve usability across its intended screen sizes.</li>
+</ol>
+<div class="sanyog-module-outcomes">
+<div class="sanyog-contribution">
+<h4>What this contributed</h4>
+<p>A connected web design approach supporting the broader SANYOG service.</p>
+</div>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>Cross-platform consistency does not require identical layouts. It requires a shared understanding of the product's information, actions, and interaction rules.</p>
+</div>
+</div>
+
+</section>
+<section class="case-module" aria-labelledby="area-07-feedback-status"><h3 id="area-07-feedback-status">Design Area 07 — Feedback, Status, and Completion</h3>
+<figure class="image-slot evos-gallery">
+  <iframe title="SANYOG feedback, status, and completion in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/FPHpBjlrrdNxcWvrI8ORuH/Sanyog-Portfolio-UI?node-id=8-1544&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">System states</p><strong>Feedback, status, and completion</strong></figcaption>
+</figure>
+<div class="portfolio-editorial-panel portfolio-panel-problem">
+<h4>The problem</h4>
+<p>In an important administrative workflow, users need to understand what happened after taking an action. Unclear feedback can make it difficult to distinguish between an incomplete step, a successful action, and a situation requiring attention.</p>
+</div>
+<div class="portfolio-editorial-panel portfolio-panel-thinking">
+<h4>My thinking</h4>
+<p>I considered feedback part of the task itself. The interface should communicate the result of an interaction in language the user can understand. This is especially important when an action affects an official record or administrative process.</p>
+</div>
+<h4>Design reasoning</h4>
+<ol class="sanyog-decision-grid" role="list">
+<li><strong>Communicate action outcomes clearly</strong> — Users should understand whether a step has been completed.</li>
+<li><strong>Distinguish different states</strong> — Incomplete information, processing, success, and errors should not appear interchangeable.</li>
+<li><strong>Explain the next action</strong> — Where another step is needed, the interface should guide the user.</li>
+<li><strong>Use understandable messages</strong> — Feedback should describe the situation rather than expose unnecessary technical terminology.</li>
+</ol>
+<div class="sanyog-module-outcomes">
+<div class="sanyog-contribution">
+<h4>What this contributed</h4>
+<p>A design approach that treated system feedback as part of the overall service journey.</p>
+</div>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>A process is not understandable simply because the user can submit information. They also need to understand what the system did with their action.</p>
+</div>
+</div>
+
+</section>
+</section>
+<section class="chapter portfolio-chapter-design" aria-labelledby="connecting-mobile-and-web"><h2 id="connecting-mobile-and-web"><span class="chapter-number">05.</span>Connecting the Mobile and Web Experiences</h2>
+<h2>One service, connected digital touchpoints</h2>
+<p class="portfolio-editorial-lead">SANYOG required thinking beyond individual mobile and web screens. The two platforms belonged to the same government service and needed to support a coherent experience.</p>
+<p>I approached this through three considerations.</p>
+<ol class="workflow-steps sanyog-touchpoints" role="list">
+<li><strong>Shared understanding of the process</strong><p>Both experiences needed to reflect the same underlying service requirements. The terminology and meaning of important actions should remain consistent.</p></li>
+<li><strong>Platform-appropriate presentation</strong><p>Mobile interfaces benefit from focused information and direct interactions. Web interfaces can accommodate different layouts and information structures depending on the operational task.</p></li>
+<li><strong>Consistent feedback</strong><p>Users should be able to understand the result of their actions regardless of the platform they are using.</p></li>
+</ol>
+<div class="callout"><strong>The broader principle</strong><br>A connected service is not created by making every screen look identical. It is created by making the underlying process understandable across the places where people interact with it.</div>
+</section>
+<section class="chapter portfolio-chapter-outcome" aria-labelledby="collaboration-and-delivery"><h2 id="collaboration-and-delivery"><span class="chapter-number">06.</span>Collaboration and Product Delivery</h2>
+<h2>Translating government requirements into an implemented product</h2>
+<div class="portfolio-chapter-intro">
+<p class="portfolio-editorial-lead">SANYOG involved collaboration with Panchayat and Rural Development leadership and government stakeholders in Assam. Working within this environment required aligning the design with the intended service and its operational requirements.</p>
+<p>My contribution involved understanding those requirements and translating them into usable digital experiences. The work also required coordination between design and implementation.</p>
+</div>
+<h3>How I approached the collaboration</h3>
+<ol class="workflow-steps sanyog-delivery-steps" role="list">
+<li><strong>Understanding requirements</strong><p>I worked to understand what the stakeholders needed the application and web system to support.</p></li>
+<li><strong>Structuring the experience</strong><p>I translated the requirements into interface structures and user journeys.</p></li>
+<li><strong>Applying accessibility principles</strong><p>I considered WCAG guidance and usability across the relevant platforms.</p></li>
+<li><strong>Preparing for implementation</strong><p>I developed interface designs intended to support the development process.</p></li>
+<li><strong>Supporting launch</strong><p>I contributed to the delivery and launch of the SANYOG mobile application and web system.</p></li>
+</ol>
+<div class="callout"><strong>What collaboration taught me</strong><br>Government product design requires balancing the intended service, user needs, accessibility, and implementation constraints. A designer needs to communicate decisions in a way that supports both stakeholders and the teams responsible for building the product.</div>
+</section>
+<section class="chapter portfolio-chapter-outcome" aria-labelledby="results-and-outcomes"><h2 id="results-and-outcomes"><span class="chapter-number">07.</span>Results and Outcomes</h2>
+<h2>From government requirements to a launched digital service</h2>
+<p class="portfolio-editorial-lead">SANYOG progressed from design and development work to launch.</p>
+<h3>What I contributed</h3>
+<ul class="point-cards sanyog-deliverables" role="list">
+  <li><strong>An accessible mobile application</strong>I designed the application experience with attention to understandable interactions and WCAG accessibility guidance.</li>
+  <li><strong>A complementary web system</strong>I contributed to the design of the web experience supporting the government service.</li>
+  <li><strong>Structured user journeys</strong>I translated requirements into understandable interface flows and information structures.</li>
+  <li><strong>Responsive UX/UI design</strong>The work considered presentation and interaction across the intended devices.</li>
+  <li><strong>Stakeholder collaboration</strong>I worked with government stakeholders and supported the coordination needed to deliver the product.</li>
+  <li><strong>Launch support</strong>I contributed to bringing the mobile application and web system to release.</li>
+</ul>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h3>The outcome</h3>
+<p>The SANYOG application and web system were designed and launched for the Aadhaar-seeding initiative in Assam.</p>
+<p>The project demonstrated my ability to contribute to a public-service product where accessibility, accurate communication, stakeholder collaboration, and delivery were central considerations.</p>
+</div>
+</section>
+<section class="chapter portfolio-chapter-reflection" aria-labelledby="what-i-learned"><h2 id="what-i-learned"><span class="chapter-number">08.</span>What I Learned</h2>
+<h2>Designing public services means making important processes understandable</h2>
+<div class="module-decisions">
+  <div class="decision-card"><p><strong>1. Understanding the process comes before simplifying the interface</strong></p><p>A simplified interface is only useful when it preserves the information and actions the process requires.</p></div>
+  <div class="decision-card"><p><strong>2. Accessibility should influence the entire design</strong></p><p>Working with WCAG guidance helped me think more carefully about readability, contrast, navigation, form interactions, and feedback — as a foundation, not a final checklist.</p></div>
+  <div class="decision-card"><p><strong>3. Government requirements need translating into user language</strong></p><p>Administrative terminology and user-facing instructions serve different purposes. The design must preserve accuracy while making the required action understandable.</p></div>
+  <div class="decision-card"><p><strong>4. Form design has a direct relationship with task accuracy</strong></p><p>Clear labels, meaningful grouping, and understandable feedback help people enter information more confidently.</p></div>
+  <div class="decision-card"><p><strong>5. Mobile and web should share a consistent logic</strong></p><p>Different platforms can require different layouts. What matters is that information, terminology, and interaction principles remain coherent.</p></div>
+  <div class="decision-card"><p><strong>6. Designing for a broad audience changes priorities</strong></p><p>A public-service product cannot assume every user has the same level of digital familiarity. Recognizable controls and predictable interactions become essential.</p></div>
+  <div class="decision-card"><p><strong>7. Feedback is part of the service</strong></p><p>A user needs to understand not only what action to take but also what happened after taking it.</p></div>
+  <div class="decision-card"><p><strong>8. Stakeholder collaboration is a design skill</strong></p><p>Successful collaboration depends on making requirements and recommendations understandable to people with different responsibilities.</p></div>
+  <div class="decision-card"><p><strong>9. Design decisions need to support implementation</strong></p><p>A concept becomes valuable when it can be translated into a working product. Supporting the project through launch strengthened that understanding.</p></div>
+  <div class="decision-card"><p><strong>10. Public-service design carries broader responsibility</strong></p><p>That context reinforced why clarity, accessibility, and reliable interaction design matter beyond visual presentation.</p></div>
+</div>
+</section>
+<section class="chapter portfolio-chapter-reflection" aria-labelledby="final-reflection"><h2 id="final-reflection"><span class="chapter-number">09.</span>Final Reflection</h2>
+<h2>Designing for clarity where it matters</h2>
+<div class="sanyog-service-overview sanyog-reflection-layout">
+  <div class="sanyog-service-intro"><p>SANYOG was an important experience in my development as a product designer. It gave me the opportunity to contribute to a government digital service, collaborate with Panchayat and Rural Development stakeholders, and apply accessibility principles to a mobile and web system.</p></div>
+  <div class="sanyog-service-context sanyog-service-considerations">
+    <div><h3>Making administrative requirements usable</h3><p>The project required me to think about how administrative requirements become understandable user experiences. I focused on structuring information, making interactions predictable, and supporting a consistent experience across platforms.</p></div>
+    <div><h3>Supporting the launch</h3><p>I also gained experience collaborating toward the launch of a public-service product.</p></div>
+  </div>
+  <div class="sanyog-service-intro sanyog-reflection-takeaway">
+    <h3>The lesson I carried forward</h3>
+    <p class="sanyog-reflection-lesson"><strong>The biggest lesson I carried forward was that good public-service design makes important processes easier to understand without compromising the information and responsibilities those processes depend on.</strong></p>
+  </div>
+  <div class="sanyog-service-note sanyog-reflection-close"><p>SANYOG strengthened my approach to accessible design, stakeholder collaboration, and building practical digital experiences for complex service environments.</p></div>
+</div>
+</section>
+    </article>
+  </div>
+  <section class="next-projects" aria-labelledby="next-projects-title">
+    <h2 id="next-projects-title">Explore next</h2>
+    <div class="next-project-grid" data-project-source="featured">
+      <a class="next-project" href="/jimsonporfz.github.io/work/parking-space/?from=featured">
+  <div class="format-image-slot format-related-slot" aria-hidden="true"></div>
+  <span>Parking Space <span aria-hidden="true">↗</span></span>
+</a>
+      <a class="next-project" href="/jimsonporfz.github.io/work/gratia-hrms/?from=featured">
+  <div class="format-image-slot format-related-slot" aria-hidden="true"></div>
+  <span>Gratia HRMS <span aria-hidden="true">↗</span></span>
+</a>
+    </div>
+    <div class="next-project-grid" data-project-source="all">
+      <a class="next-project" href="/jimsonporfz.github.io/work/gratia-hrms/?from=all"><div class="format-image-slot format-related-slot" aria-hidden="true"></div><span>Gratia HRMS <span aria-hidden="true">↗</span></span></a>
+      <a class="next-project" href="/jimsonporfz.github.io/work/gift-shop/?from=all"><div class="format-image-slot format-related-slot" aria-hidden="true"></div><span>Gift Shop <span aria-hidden="true">↗</span></span></a>
+    </div>
+  </section>
+</main>
+<footer class="case-footer">
+  <a class="case-footer-brand" href="/jimsonporfz.github.io/#home" aria-label="Jimson Baro home"><img src="/jimsonporfz.github.io/favicon.png" width="40" height="40" alt=""></a>
+  <nav aria-label="Portfolio quick links">
+    <a href="/jimsonporfz.github.io/#home">Home</a>
+    <a href="/jimsonporfz.github.io/#work">Work</a>
+    <a href="/jimsonporfz.github.io/#about">About</a>
+    <a href="https://chatgpt.com/library?file_id=libfile_63afff16f79881919a841af07658d682&amp;account_id=personal">Resume</a>
+    <a href="https://in.linkedin.com/in/jimson-baro-07339016a">Let’s connect</a>
+  </nav>
+  <div class="case-footer-credit">
+    <p><span class="case-footer-signature">Custom design made with Love</span>💖</p>
+    <p>© Jimson Baro 2026</p>
+  </div>
+</footer>
+<script>
+const chapterNav = document.querySelector('nav[aria-label="Case study contents"]');
+const chapters = Array.from(chapterNav.querySelectorAll('a[href^="#"]'), link => ({
+  link,
+  heading: document.getElementById(link.hash.slice(1))
+})).filter(chapter => chapter.heading);
+
+let current;
+let pending = false;
+
+function updateChapter() {
+  pending = false;
+  const readingLine = Math.min(120, window.innerHeight * 0.22);
+  let visible = chapters[0];
+  for (const chapter of chapters) {
+    if (chapter.heading.getBoundingClientRect().top > readingLine) break;
+    visible = chapter;
+  }
+  const page = document.scrollingElement;
+  if (page.scrollTop + page.clientHeight >= page.scrollHeight - 2) {
+    visible = chapters.at(-1);
+  }
+  if (!visible || visible === current) return;
+
+  current?.link.removeAttribute('aria-current');
+  current = visible;
+  current.link.setAttribute('aria-current', 'location');
+
+  if (chapterNav.scrollHeight > chapterNav.clientHeight && !chapterNav.matches(':hover, :focus-within')) {
+    const navBounds = chapterNav.getBoundingClientRect();
+    const linkBounds = current.link.getBoundingClientRect();
+    if (linkBounds.top < navBounds.top) {
+      chapterNav.scrollTop += linkBounds.top - navBounds.top;
+    } else if (linkBounds.bottom > navBounds.bottom) {
+      chapterNav.scrollTop += linkBounds.bottom - navBounds.bottom;
+    }
+  }
+}
+
+function scheduleChapterUpdate() {
+  if (pending) return;
+  pending = true;
+  requestAnimationFrame(updateChapter);
+}
+
+window.addEventListener('scroll', scheduleChapterUpdate, { passive: true });
+window.addEventListener('resize', scheduleChapterUpdate);
+window.addEventListener('hashchange', scheduleChapterUpdate);
+window.addEventListener('pageshow', scheduleChapterUpdate);
+document.fonts?.ready.then(scheduleChapterUpdate);
+updateChapter();
+
+const siteBar = document.querySelector('.site-bar');
+let previousScroll = Math.max(0, window.scrollY);
+let scrollDirection = 0;
+let scrollDistance = 0;
+let siteBarFrame = 0;
+
+function updateSiteBar() {
+  siteBarFrame = 0;
+  const y = Math.max(0, window.scrollY);
+  const delta = y - previousScroll;
+  previousScroll = y;
+  siteBar.classList.toggle('is-scrolled', y > 12);
+  if (y <= 12) {
+    scrollDirection = scrollDistance = 0;
+    siteBar.classList.remove('is-scroll-hidden');
+    return;
+  }
+  if (!delta) return;
+
+  const direction = Math.sign(delta);
+  if (direction !== scrollDirection) scrollDistance = 0;
+  scrollDirection = direction;
+  scrollDistance += Math.abs(delta);
+  if (scrollDistance >= 10) {
+    siteBar.classList.toggle('is-scroll-hidden', direction > 0);
+  }
+}
+
+window.addEventListener('scroll', () => {
+  if (!siteBarFrame) siteBarFrame = requestAnimationFrame(updateSiteBar);
+}, { passive: true });
+window.addEventListener('pageshow', updateSiteBar);
+siteBar.addEventListener('focusin', event => {
+  if (event.target.matches(':focus-visible')) siteBar.classList.remove('is-scroll-hidden');
+});
+updateSiteBar();
+
+</script>
+<script>
+for (const carousel of document.querySelectorAll('.evos-carousel')) {
+  const track = carousel.querySelector('.evos-carousel-track');
+  const slides = Array.from(track.children);
+  const captions = slides.map(slide => slide.querySelector('figcaption'));
+  const controls = carousel.querySelector('.evos-carousel-controls');
+  const previous = controls.querySelector('[data-direction="previous"]');
+  const next = controls.querySelector('[data-direction="next"]');
+  const count = controls.querySelector('.evos-carousel-count');
+  const title = document.createElement('p');
+  title.className = 'evos-carousel-title';
+  const navigation = document.createElement('div');
+  navigation.className = 'evos-carousel-navigation';
+  navigation.append(previous, count, next);
+  controls.append(title, navigation);
+  let active = 0;
+  let requested = null;
+  let frame = 0;
+
+  const position = index => slides[index].offsetLeft - slides[0].offsetLeft;
+
+  function updateControls(index) {
+    const caption = captions[index].textContent.trim();
+    if (title.textContent !== caption) title.textContent = caption;
+    previous.setAttribute('aria-disabled', String(index === 0));
+    next.setAttribute('aria-disabled', String(index === slides.length - 1));
+    const label = (index + 1) + ' / ' + slides.length;
+    if (count.textContent !== label) count.textContent = label;
+  }
+
+  function sync() {
+    frame = 0;
+    const left = track.scrollLeft;
+    active = slides.reduce((closest, slide, index) =>
+      Math.abs(position(index) - left) < Math.abs(position(closest) - left) ? index : closest, 0);
+    if (requested !== null && Math.abs(position(requested) - left) < 2) requested = null;
+    updateControls(requested ?? active);
+  }
+
+  function move(direction) {
+    const index = requested ?? active;
+    const target = Math.max(0, Math.min(slides.length - 1, index + direction));
+    if (target === index) return;
+    requested = target;
+    updateControls(target);
+    track.scrollTo({
+      left: position(target),
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+    });
+  }
+
+  track.addEventListener('scroll', () => {
+    if (!frame) frame = requestAnimationFrame(sync);
+  }, { passive: true });
+  const releaseTarget = () => { requested = null; sync(); };
+  track.addEventListener('scrollend', releaseTarget);
+  track.addEventListener('pointerdown', releaseTarget, { passive: true });
+  track.addEventListener('wheel', releaseTarget, { passive: true });
+  track.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    move(event.key === 'ArrowLeft' ? -1 : 1);
+  });
+  previous.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  window.addEventListener('resize', releaseTarget);
+  sync();
+  for (const caption of captions) caption.hidden = true;
+  controls.hidden = false;
+}
+</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="portfolio-color-red" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.85 0.15 0 0 0  0.08 0.80 0.12 0 0  0.22 0 0.78 0 0  0 0 0 1 0"/></filter><filter id="portfolio-color-green" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.79 0.05 0.16 0 0  0.12 0.82 0.06 0 0  0 0.25 0.75 0 0  0 0 0 1 0"/></filter><filter id="portfolio-color-blue" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.76 0 0.24 0 0  0.05 0.90 0.05 0 0  0.12 0.1 0.78 0 0  0 0 0 1 0"/></filter></defs></svg>
+<script src="/jimsonporfz.github.io/work/case-study-nav.js" defer></script>
+</body>
+</html>

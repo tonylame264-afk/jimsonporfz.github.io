@@ -1,0 +1,1114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salty Dawg | Jimson Baro</title>
+<meta name="description" content="Salty Dawg case study by Jimson Baro, tracing four versions of the Quenect sailing community experience.">
+<link rel="icon" type="image/png" sizes="64x64" href="/jimsonporfz.github.io/favicon.png?v=full-logo">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../evos/case-study.css?v=chapter-scrollbar">
+<style>
+.salty-hero h1 { font-size: clamp(3rem, 7vw, 6.6rem); text-wrap: balance; }
+.salty-screen {
+  display: grid;
+  align-content: center;
+  aspect-ratio: 1306 / 816;
+  container-type: inline-size;
+  background: linear-gradient(135deg,#e2f1f7,#f4efe4);
+}
+.salty-screen-content { padding: 6cqi; }
+.salty-screen-content .eyebrow { margin: 0 0 .3em; font-size: clamp(.55rem, 2.4cqi, .9rem); }
+.salty-screen-title { margin: 0 0 .55em; font-size: clamp(.95rem, 5.1cqi, 2.3rem); line-height: 1.15; }
+.salty-versions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.5cqi; margin: 0; padding: 0; list-style: none; }
+.salty-versions li { display: grid; gap: .1rem; min-width: 0; padding: 1.65cqi 2.4cqi; margin: 0; border: 1px solid #bacfdc; border-radius: .45rem; background: #ffffffb5; font-size: clamp(.62rem, 2.8cqi, 1rem); line-height: 1.3; }
+.salty-versions li span { color: #395d73; font-size: .8em; font-weight: 700; }
+.salty-versions li:last-child { background: #dbeaf4; }
+.salty-label { margin: 1.5rem 0 .25rem; }
+.salty-journey > li:nth-child(3n)::after { content: none; }
+.decision-card > :last-child { margin-bottom: 0; }
+.next-project img { aspect-ratio: 640 / 300; object-fit: cover; object-position: top; }
+@media (min-width: 1150px) { .salty-details { grid-template-columns: repeat(6,minmax(0,1fr)) minmax(0,1.9fr); } }
+@media (min-width: 591px) and (max-width: 1149px) { .salty-details { grid-template-columns: repeat(4,minmax(0,1fr)); } .salty-details > div:last-child { grid-column: span 2; } }
+@media (max-width: 590px) { .salty-details > div:last-child { grid-column: 1 / -1; } }
+</style>
+<script>
+  if (new URLSearchParams(location.search).get('from') === 'all') {
+    document.documentElement.dataset.projectSource = 'all';
+  }
+</script>
+<style>main article :is(p,li,.case-module > h2){max-width:none}</style>
+<link rel="stylesheet" href="/jimsonporfz.github.io/work/case-study-polish.css">
+<style>
+@media(min-width:761px){
+  .salty-main{max-width:none;padding-inline:clamp(1rem,2vw,2rem)}
+  .salty-main > :not(.salty-layout){max-width:76rem;margin-inline:auto}
+  .salty-layout{grid-template-columns:minmax(10rem,14rem) minmax(0,1fr);gap:clamp(1.25rem,2vw,2.5rem)}
+  .salty-layout > article{min-width:0}
+}
+@media(min-width:1280px){
+  .salty-layout{grid-template-columns:minmax(13rem,1fr) minmax(0,min(68rem,calc(100% - 30rem))) minmax(13rem,1fr)}
+  .salty-layout > nav{width:min(100%,16rem)}
+  .salty-layout > article{grid-column:2}
+}
+.salty-layout > nav a {
+  min-height: 2.25rem;
+  padding: .45rem .55rem;
+  border-radius: .5rem;
+  line-height: 1.35;
+}
+.salty-layout > nav a[aria-current="location"] {
+  background: color-mix(in srgb, var(--accent) 11%, transparent);
+}
+@media (max-width: 760px) {
+  .salty-layout > nav { border-block-end: 1px solid var(--line); }
+  .salty-layout > nav a { min-height: 2.75rem; }
+}
+</style>
+
+<style>
+.salty-overview{margin-block:1.2rem 1.8rem}
+.salty-overview-opening{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:clamp(1rem,3vw,2.1rem);padding:clamp(1.1rem,3.4vw,2rem);border:1px solid var(--line);border-radius:1rem;background:linear-gradient(115deg,#e4f0ee,transparent 85%)}
+.salty-overview-opening h2{margin:0 0 .75rem;max-inline-size:20ch;font-size:clamp(1.7rem,1.15rem + 1.9vw,2.9rem);line-height:1.12;text-wrap:balance}
+.salty-overview-opening p,.salty-overview-context p,.salty-overview-versions p,.salty-overview-contribution p{margin:0;line-height:1.58}
+.salty-overview-opening p+p{margin-block-start:.55rem}
+.salty-route-art{position:relative;display:grid;place-items:center;min-height:9rem;overflow:hidden;border-radius:.65rem;color:#155e63;background:repeating-radial-gradient(ellipse at 20% 100%,transparent 0 17px,#155e631c 18px 19px),#d9eeeb}
+.salty-route-track{position:relative;display:flex;align-items:center;justify-content:space-between;width:72%;transform:rotate(-16deg)}
+.salty-route-track::before{content:"";position:absolute;inset:50% 0 auto;border-block-start:2px dashed currentColor;opacity:.65}
+.salty-route-track i{position:relative;display:block;width:.65rem;height:.65rem;border:1px solid currentColor;border-radius:50%;background:#d9eeeb}
+.salty-route-track i:last-child{width:.85rem;height:.85rem;background:currentColor}
+.salty-overview-context{padding:.8rem 1rem;margin:1.1rem 0 1.35rem;border-inline-start:2px solid #155e63;background:#155e630c}
+.salty-overview>h3,.salty-overview-contribution h3{margin:0 0 .45rem;font-size:1.15rem}
+.salty-overview-versions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem;counter-reset:salty-overview-version;margin:.9rem 0 1.3rem;padding:0;list-style:none}
+.salty-overview-versions>li{min-width:0;position:relative;counter-increment:salty-overview-version;padding:.78rem;border:1px solid var(--line);border-radius:.65rem}
+.salty-overview-versions>li::before{content:counter(salty-overview-version);display:block;color:#155e63;font-weight:700;margin-bottom:.3rem}
+.salty-overview-versions>li:not(:last-child)::after{content:"";position:absolute;inset:1.35rem -.65rem auto auto;width:.65rem;border-block-start:1px dashed #155e63}
+.salty-overview-versions a{display:inline-block;margin-bottom:.4rem;text-underline-offset:.18em}
+.salty-overview-versions p{font-size:.92rem}
+.salty-overview-versions>li:last-child{background:#155e630d}
+.salty-overview-contribution{padding:1rem 1.15rem;border:1px solid var(--line);border-radius:.65rem}
+@media(max-width:1050px){.salty-overview-versions{grid-template-columns:repeat(2,minmax(0,1fr))}.salty-overview-versions>li:nth-child(2)::after{content:none}}
+@media(max-width:680px){.salty-overview-opening,.salty-overview-versions{grid-template-columns:1fr}.salty-overview-versions>li:not(:last-child)::after{content:"";inset:auto auto -.65rem 1rem;width:0;height:.65rem;border:0;border-inline-start:1px dashed #155e63}.salty-route-art{min-height:6rem}}
+</style>
+
+<style>
+.salty-design-brief{margin-block:1.2rem 1.65rem;padding:clamp(1.1rem,3vw,1.85rem);border:1px solid #155e6333;border-inline-start:3px solid #155e63;border-radius:.75rem;background:#155e630e}
+.salty-design-brief h3{margin:0 0 .6rem;font-size:1.06rem}
+.salty-layout .salty-design-brief .callout{margin:0;padding:0;border:0;background:none;max-inline-size:52ch;font-size:clamp(1.1rem,.97rem + .65vw,1.52rem);line-height:1.4;text-wrap:balance}
+.salty-role-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin-block:1rem 1.6rem}
+.salty-role-grid>div{min-width:0;padding:clamp(.9rem,2vw,1.35rem);border:1px solid var(--line);border-radius:.75rem}
+.salty-role-grid h4{margin:.35rem 0 .55rem;font-size:1.07rem}
+.salty-role-grid ul{margin:0;padding-inline-start:1.12rem}
+.salty-role-grid li+li{margin-block-start:.35rem}
+.salty-role-mark{display:flex;align-items:center;gap:.25rem;min-height:1.2rem;color:#155e63}
+.salty-role-mark i{display:block;width:.66rem;height:.66rem;border:1px solid currentColor;border-radius:.15rem}
+.salty-role-mark--structure i:nth-child(2){height:1rem}
+.salty-role-mark--community i{border-radius:50%}
+.salty-role-mark--community i:nth-child(2),.salty-role-mark--delivery i:last-child{background:currentColor}
+.salty-role-mark--interface i:first-child{width:1rem}
+.salty-role-mark--interface i:last-child{width:.4rem;height:.9rem}
+.salty-role-mark--delivery i:nth-child(2){width:.5rem;height:0;border:0;border-top:1px dashed currentColor}
+@media(max-width:680px){.salty-role-grid{grid-template-columns:1fr}}
+</style>
+
+<style>
+.salty-legacy-catalogue{margin:1.15rem 0 1.25rem;border:1px solid var(--line);border-radius:.9rem;overflow:hidden}
+.salty-legacy-intro{padding:clamp(.9rem,2.4vw,1.45rem);border-block-end:1px solid var(--line);background:#155e630d}
+.salty-legacy-intro h3{margin:0 0 .45rem;font-size:1.13rem}
+.salty-legacy-intro p{margin:0;line-height:1.55}
+.salty-legacy-intro p+p{margin-top:.35rem}
+.salty-legacy-features{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:.45rem;list-style:none;padding:clamp(.85rem,2vw,1.2rem);margin:0}
+.salty-legacy-features>li{display:flex;align-items:baseline;gap:.45rem;min-width:0;margin:0;padding:.45rem .52rem;border:1px solid var(--line);border-radius:.45rem;font-size:.9rem;line-height:1.35}
+.salty-legacy-features>li::before{content:"";flex:0 0 .34rem;width:.34rem;height:.34rem;border:1px solid #155e63;border-radius:50%}
+.salty-layout .salty-legacy-limitation{padding:.75rem 1rem;margin-block:1.1rem 0;border-inline-start:2px solid #155e63;background:#155e630a;font-weight:600}
+</style>
+
+<style>
+.salty-layout .salty-legacy-features{grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.6rem}
+.salty-layout .salty-legacy-features>li{display:grid;grid-template-columns:2.25rem minmax(0,1fr);align-items:center;gap:.55rem;min-height:3.5rem;padding:.55rem .62rem;background:color-mix(in srgb,#155e63 3%,transparent);font-weight:650}
+.salty-layout .salty-legacy-features>li::before{content:none}
+.salty-feature-icon{display:grid;place-items:center;width:2.25rem;height:2.25rem;border:1px solid #155e6333;border-radius:.55rem;background:#155e6310;color:#155e63}
+.salty-feature-icon svg{display:block}
+</style>
+
+<style>
+.salty-experience-audit,.salty-audit-framework{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:1rem 0 1.45rem;padding:0;list-style:none}
+.salty-experience-audit>li,.salty-audit-framework>li{min-width:0;margin:0;padding:clamp(.85rem,2vw,1.2rem);border:1px solid var(--line);border-radius:.65rem}
+.salty-experience-audit>li:last-child{grid-column:1/-1;background:#155e630b;border-inline-start:2px solid #155e63}
+.salty-experience-audit h4{margin:.3rem 0 .4rem;font-size:1.08rem}
+.salty-experience-audit p,.salty-audit-realization p{margin:0;line-height:1.55}
+.salty-layout .salty-audit-status{color:#155e63;font-size:.82rem;font-weight:700}
+.salty-audit-realization{margin:1.25rem 0 1.6rem;padding:clamp(1rem,2.7vw,1.65rem);border:1px solid #155e6333;border-radius:.85rem;background:#155e630a}
+.salty-audit-realization h3{margin:0 0 .55rem}
+.salty-audit-realization p+p{margin-top:.4rem}
+.salty-audit-framework{counter-reset:salty-audit;margin-block:.85rem 1rem}
+.salty-audit-framework>li{display:grid;grid-template-columns:1.2rem minmax(0,1fr);gap:.45rem;counter-increment:salty-audit;padding:.65rem .8rem}
+.salty-audit-framework>li::before{content:counter(salty-audit);font-weight:700;color:#155e63}
+@media(max-width:680px){.salty-experience-audit,.salty-audit-framework{grid-template-columns:1fr}}
+</style>
+
+<style>
+.salty-community-intro{max-inline-size:68ch;margin-block:1rem 1.25rem}
+.salty-community-intro p{margin:0;line-height:1.6}
+.salty-community-intro p+p{margin-top:.55rem}
+.salty-community-roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;list-style:none;margin:0 0 1.35rem;padding:0}
+.salty-community-roles>li{min-width:0;margin:0;padding:clamp(.9rem,2vw,1.2rem);border:1px solid var(--line);border-radius:.75rem}
+.salty-community-role-heading{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:.55rem}
+.salty-community-role-heading h3{margin:0;font-size:1rem;line-height:1.25}
+.salty-community-roles p{margin:0;font-size:.95rem;line-height:1.55}
+.salty-design-brief .callout+p{margin:.65rem 0 0}
+@media(max-width:1050px){.salty-community-roles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.salty-community-roles{grid-template-columns:1fr}}
+</style>
+
+<style>
+.salty-version-context{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;margin:1rem 0 1.25rem}
+.salty-version-context>div{min-width:0;padding:clamp(.95rem,2.4vw,1.4rem);border:1px solid var(--line);border-radius:.72rem}
+.salty-version-context>div:last-child{background:#155e630b}
+.salty-version-context h4{margin:.45rem 0 .55rem}
+.salty-version-context p,.salty-version-question p{margin:0;line-height:1.55}
+.salty-version-context p+p{margin-top:.45rem}
+.salty-version-question>p:first-child{margin-bottom:.4rem;font-weight:650}
+.salty-version-question>.callout+p{margin-top:.65rem}
+@media(max-width:680px){.salty-version-context{grid-template-columns:1fr}}
+</style>
+
+<style>
+
+.salty-evolution{--route-ink:#315955;--route-line:#cadbd6;--route-wash:#f1f7f4}
+.salty-evolution>.case-module{position:relative;margin:0 0 0 .9rem;padding:clamp(1.35rem,3vw,2.2rem) 0 clamp(1.2rem,2.8vw,1.85rem) clamp(1.35rem,3vw,2.15rem);border:0;border-inline-start:1px solid var(--route-line)}
+.salty-evolution-marker{position:absolute;inset-block-start:clamp(1.4rem,3vw,2.25rem);inset-inline-start:-.9rem;display:grid;place-items:center;width:1.8rem;height:1.8rem;border:1px solid var(--route-line);border-radius:50%;background:#f6faf8;color:var(--route-ink);font-size:.75rem;font-weight:700;font-variant-numeric:tabular-nums}
+.salty-evolution .salty-evolution-phase{margin:0 0 .32rem;color:var(--route-ink);font-size:.85rem;font-weight:650}
+.salty-evolution .case-module>h3{margin:0 0 .75rem;max-width:38ch;font-size:clamp(1.3rem,1.1rem + .8vw,1.8rem);line-height:1.25;text-wrap:balance}
+.salty-evolution .case-module>p:not(.salty-evolution-phase){max-width:68ch;line-height:1.6}
+.salty-evolution .salty-version-context>div{padding:clamp(.95rem,2.2vw,1.35rem);border-color:var(--route-line);border-radius:.65rem;background:#ffffff80}
+.salty-evolution .salty-version-context>div:last-child,.salty-evolution .salty-overview-context{background:var(--route-wash)}
+.salty-evolution .salty-overview-context{border-inline-start-color:#72988c}
+.salty-evolution #salty-versions-summary{margin-top:1.35rem;background:var(--route-wash);border:1px solid var(--route-line);border-radius:.75rem}
+.salty-evolution #salty-versions-summary .salty-overview-versions{margin-bottom:0}
+.salty-evolution #salty-versions-summary .salty-overview-versions>li{border-color:var(--route-line);background:#ffffff80}
+.salty-evolution #salty-versions-summary .salty-overview-versions>li::before{color:var(--route-ink)}
+.salty-evolution #salty-versions-summary .salty-overview-versions>li::after{content:none}
+@media(max-width:680px){.salty-evolution>.case-module{margin-inline-start:.75rem;padding-inline-start:1.2rem}.salty-evolution-marker{width:1.5rem;height:1.5rem;inset-inline-start:-.75rem;font-size:.7rem}}
+</style>
+
+<style>
+.salty-main{--salty-ink:#315955;--salty-rule:#cadbd6;--salty-wash:#f1f7f4}
+.salty-layout>article{min-width:0}
+.salty-layout>article>.chapter{margin:0;padding-block:clamp(1.9rem,4vw,3.35rem);border-block-start:1px solid var(--salty-rule)}
+.salty-layout>article>.chapter:first-child{border-block-start:0}
+.salty-layout .chapter>h2:first-child{margin:0 0 .65rem;font-size:clamp(1.55rem,1.23rem + 1.15vw,2.3rem);line-height:1.2;text-wrap:balance}
+.salty-layout .chapter-number{color:var(--salty-ink);letter-spacing:.045em}
+.salty-layout .chapter>h2+h2{max-inline-size:48ch;margin-block:0 1.25rem;font-size:clamp(1.08rem,1rem + .45vw,1.45rem);line-height:1.4}
+.salty-layout .chapter :is(p,li){line-height:1.6}
+.salty-layout .chapter>p,.salty-layout .case-module>p{max-inline-size:68ch}
+.salty-layout .chapter>h3:not(:first-child){margin-block-start:1.55rem}
+.salty-layout .chapter>ul:not([class]){padding-inline-start:1.15rem;max-inline-size:68ch}
+.salty-layout .chapter>ul:not([class])>li+li{margin-block-start:.28rem}
+.salty-layout :is(.salty-role-grid,.salty-community-roles,.salty-experience-audit,.salty-audit-framework,.salty-overview-versions)>:is(div,li),
+.salty-layout :is(.salty-legacy-catalogue,.portfolio-reflection-panel,.image-slot){border-color:var(--salty-rule);border-radius:.75rem}
+.salty-layout :is(.salty-design-brief,.salty-audit-realization,.salty-overview-context,.salty-overview-opening,.salty-legacy-intro,.portfolio-reflection-panel){background:var(--salty-wash)}
+.salty-layout .salty-route-art{background:repeating-radial-gradient(ellipse at 20% 100%,transparent 0 18px,#31595510 19px 20px),#eaf4ef}
+.salty-layout .salty-route-track{color:var(--salty-ink)}
+.salty-layout .salty-route-track i:not(:last-child){background:#eaf4ef}
+.salty-layout :is(.journey,.workflow-steps)>li{border-color:var(--salty-rule);border-radius:.65rem}
+.salty-reading-note{margin-block:1.2rem 1.4rem;padding:clamp(.85rem,2.1vw,1.25rem);border:1px solid var(--salty-rule);border-radius:.65rem}
+.salty-reading-note--lesson{border-inline-start:2px solid #72988c;background:var(--salty-wash)}
+.salty-reading-note h3{margin:0 0 .45rem;font-size:1.05rem;color:var(--salty-ink)}
+.salty-reading-note p{margin:0;max-inline-size:68ch}
+.salty-reading-note p+p{margin-block-start:.5rem}
+.salty-layout .portfolio-reflection-panel p{max-inline-size:68ch}
+@media(max-width:680px){.salty-layout>article>.chapter{padding-block:1.75rem}}
+</style>
+
+<style>
+
+.salty-dashboard-story{margin-block:1rem 1.8rem}
+.salty-dashboard-narrative{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,3vw,2rem)}
+.salty-dashboard-narrative>div{border-block-start:1px solid var(--salty-rule);padding-block-start:.85rem}
+.salty-dashboard-narrative>div:last-child{border-block-start:2px solid #72988c;padding-block-start:calc(.85rem - 1px)}
+.salty-dashboard-narrative h3{margin:0 0 .55rem;font-size:1.13rem;color:var(--salty-ink)}
+.salty-dashboard-narrative p{margin:0;max-inline-size:60ch}
+.salty-dashboard-narrative p+p{margin-top:.65rem}
+@media(max-width:680px){.salty-dashboard-narrative{grid-template-columns:1fr}}
+</style>
+
+<style>
+.salty-dashboard-decisions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;margin:1rem 0 1.35rem;padding:0;list-style:none}
+.salty-dashboard-decisions>li{display:grid;grid-template-columns:2rem minmax(0,1fr);align-items:start;gap:.65rem;max-inline-size:none;margin:0;padding:clamp(.9rem,2vw,1.25rem);border:1px solid var(--salty-rule);border-radius:.72rem;background:#ffffff80}
+.salty-decision-index{color:var(--salty-ink);font-size:.84rem;font-weight:700;font-variant-numeric:tabular-nums;padding-top:.12rem}
+.salty-dashboard-decisions h4{margin:0 0 .45rem;font-size:1.07rem;line-height:1.3}
+.salty-dashboard-decisions p{margin:0;line-height:1.55}
+@media(max-width:680px){.salty-dashboard-decisions{grid-template-columns:1fr}}
+</style>
+<style>.salty-member-decisions p+p{margin-top:.55rem}</style>
+
+<style>
+
+
+.salty-member-scope{display:grid;gap:.85rem;margin:1rem 0 1.7rem}
+.salty-member-scope>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:start;gap:.65rem clamp(1rem,3vw,2rem);min-width:0;padding:clamp(.9rem,2vw,1.25rem);border:1px solid var(--salty-rule);border-radius:.72rem;background:#ffffff80}
+.salty-member-scope h4{margin:0;color:var(--salty-ink);font-size:1.07rem;line-height:1.3}
+.salty-member-scope ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem 1rem;margin:0;padding-inline-start:1.1rem}
+.salty-member-scope li{margin:0;min-width:0}
+.salty-member-scope li::marker{color:var(--salty-ink)}
+@media(max-width:680px){.salty-member-scope>div,.salty-member-scope ul{grid-template-columns:1fr}}
+</style>
+<style>
+.salty-member-problem{background:var(--salty-wash);border-inline-start:3px solid #72988c}
+.salty-member-problem p:first-of-type{font-size:clamp(1.07rem,1rem + .45vw,1.3rem);font-weight:650;line-height:1.4}
+</style>
+
+<style>
+.salty-layout .salty-boat-details{grid-template-columns:repeat(3,minmax(0,1fr))}
+.salty-boat-details h3{margin:0 0 .5rem;font-size:1.07rem}
+.salty-boat-map{margin:1.3rem 0;padding:clamp(1rem,3vw,1.7rem);border:1px solid var(--salty-rule);border-radius:.82rem;background:radial-gradient(ellipse at top right,#e2f0e9,var(--salty-wash) 75%);color:var(--salty-ink)}
+.salty-boat-map figcaption{margin:0 0 .95rem;font-weight:650}
+.salty-boat-links{display:grid;justify-items:center;text-align:center}
+.salty-boat-center{padding:.55rem 1.1rem;border:1px solid #87a79a;border-radius:50%;background:#f9fcfa}
+.salty-boat-links ul{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;width:min(100%,36rem);padding:1rem 0 0;margin:0;list-style:none}
+.salty-boat-links ul::before{content:"";position:absolute;inset:0 auto auto 50%;height:1rem;border-inline-start:1px solid #72988c}
+.salty-boat-links li{position:relative;margin:0;padding:.55rem .35rem;border-block-start:1px solid #72988c;font-size:.9rem}
+.salty-boat-links li:not(:last-child)::after{content:"";position:absolute;top:-1px;left:100%;width:.65rem;border-block-start:1px solid #72988c}
+.salty-boat-decision .callout{padding:0;border:0;background:none}
+@media(max-width:760px){.salty-layout .salty-boat-details{grid-template-columns:1fr}}
+</style>
+<style>
+.salty-boat-reasoning{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(.9rem,2.5vw,1.55rem);margin:1.3rem 0;padding:clamp(1rem,3vw,1.65rem);border:1px solid var(--salty-rule);border-radius:.82rem;background:var(--salty-wash);align-items:center}
+.salty-boat-reasoning h3{margin:0 0 .65rem;color:var(--salty-ink);font-size:1.05rem}
+.salty-boat-reasoning-copy p{margin:0}
+.salty-boat-reasoning-copy p:first-of-type{font-size:clamp(1.18rem,1rem + .75vw,1.55rem);font-weight:700;line-height:1.35;text-wrap:balance}
+.salty-boat-reasoning-copy p+p{margin-top:.55rem}
+.salty-boat-reasoning .salty-boat-map{margin:0;padding:.85rem;background:#ffffff99}
+@media(max-width:850px){.salty-boat-reasoning{grid-template-columns:1fr}}
+</style>
+<style>
+.salty-crew-roles{margin-block:1.15rem 1.5rem}
+.salty-crew-roles>div{padding:clamp(.9rem,2vw,1.25rem);border:1px solid var(--salty-rule);border-block-start-width:2px;border-radius:.72rem;background:var(--salty-wash)}
+.salty-crew-areas p{margin:0}
+</style>
+<style>
+.salty-crew-profile-reasoning h4{margin:0 0 .5rem;color:var(--salty-ink);font-size:1.05rem}
+.salty-crew-profile-reasoning p:first-of-type{font-size:clamp(1.06rem,1rem + .35vw,1.25rem);font-weight:650}
+</style>
+<style>.salty-boat-discovery-notes h4{color:var(--salty-ink);margin-block-start:0}</style>
+<style>
+.salty-boat-discovery-notes h3,.salty-reading-note>h4{margin:0 0 .55rem;color:var(--salty-ink);font-size:1.07rem}
+</style>
+
+<style>
+
+.salty-journey-panel{container-type:inline-size;margin:1rem 0 1.45rem;padding:clamp(.95rem,2.5vw,1.45rem);border:1px solid var(--salty-rule);border-radius:.75rem;background:var(--salty-wash)}
+.salty-case-journey{display:grid;list-style:none;counter-reset:salty-journey-step;margin:0;padding:0}
+.salty-case-journey>li{position:relative;display:grid;grid-template-columns:1.75rem minmax(0,1fr);align-items:start;gap:.75rem;min-width:0;max-width:none;margin:0;padding:0 0 .9rem;counter-increment:salty-journey-step}
+.salty-case-journey>li::before{content:counter(salty-journey-step);z-index:1;display:grid;place-items:center;width:1.75rem;height:1.75rem;border:1px solid #87a79a;border-radius:50%;background:#fff;color:var(--salty-ink);font-size:.82rem;font-weight:700;line-height:1}
+.salty-case-journey>li:not(:last-child)::after{content:"";position:absolute;inset:.875rem auto -.875rem .875rem;border-inline-start:1px solid #90ada2}
+.salty-case-journey>li:last-child{padding-bottom:0;color:var(--salty-ink);font-weight:700}
+.salty-case-journey>li:last-child::before{background:var(--salty-ink);border-color:var(--salty-ink);color:white}
+@container (min-width: 39rem){
+  .salty-case-journey{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .salty-case-journey>li{grid-template-columns:1fr;align-content:start;gap:.55rem;padding:0 .75rem 0 0}
+  .salty-case-journey>li:not(:last-child)::after{inset:.875rem -.875rem auto .875rem;border:0;border-block-start:1px solid #90ada2}
+}
+</style>
+<style>
+#salty-volunteering-reasoning .salty-reasoning-lead{font-size:clamp(1.1rem,1rem + .4vw,1.3rem);font-weight:650}
+#salty-volunteering-reasoning .salty-version-context{margin-bottom:0}
+#salty-volunteering-reasoning .salty-version-context>div{background:#ffffff90}
+</style>
+
+<style>
+.salty-later-editorial{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;margin:1rem 0 1.35rem}
+.salty-later-editorial>div,.salty-layout .salty-later-summary>li{min-width:0;border:1px solid var(--salty-rule);border-radius:.72rem;padding:clamp(.9rem,2vw,1.3rem);background:#ffffff80}
+.salty-later-editorial>div:nth-child(even),.salty-later-decision:nth-of-type(even){background:var(--salty-wash)}
+.salty-later-editorial>div:last-child:nth-child(odd){grid-column:1/-1}
+.salty-later-editorial h3,.salty-layout .salty-later-summary h3{margin:0 0 .55rem;color:var(--salty-ink);font-size:1.05rem;line-height:1.35}
+.salty-later-editorial p{margin:0;max-width:68ch}
+.salty-later-editorial p+p{margin-top:.55rem}
+.salty-merch-scope{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem 1.2rem;padding:.85rem 1.8rem;border:1px solid var(--salty-rule);border-radius:.65rem;background:var(--salty-wash)}
+.salty-layout .salty-later-reflection{padding:clamp(1.15rem,3.4vw,2.2rem);border-inline-start:3px solid #72988c}
+.salty-later-reflection>p:first-child{font-size:clamp(1.12rem,1rem + .5vw,1.4rem);line-height:1.45}
+@media(max-width:680px){.salty-later-editorial,.salty-merch-scope{grid-template-columns:1fr}}
+</style>
+
+<style>
+.salty-member-scope.salty-sponsor-scope{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:.85rem}
+.salty-sponsor-scope>div{display:block}
+.salty-sponsor-scope>div:first-child{grid-row:span 2;background:linear-gradient(145deg,#e5f0eb,#f8fbf9)}
+.salty-sponsor-scope h4{margin-block-end:.7rem}
+.salty-sponsor-scope ul{display:grid;grid-template-columns:1fr;gap:0;padding:0;list-style:none}
+.salty-sponsor-scope li{padding:.45rem 0}
+.salty-sponsor-scope li+li{border-block-start:1px solid var(--salty-rule)}
+.salty-sponsor-scope>div:first-child li{display:flex;align-items:baseline;gap:.55rem;font-weight:600}
+.salty-sponsor-scope>div:first-child li::before{content:"";flex:0 0 .42rem;height:.42rem;border-radius:50%;background:#738580;transform:translateY(-.08rem)}
+.salty-sponsor-scope>div:first-child li:nth-child(2)::before{background:#927235}
+.salty-sponsor-scope>div:first-child li:nth-child(3)::before{background:#798896}
+.salty-sponsor-scope>div:first-child li:nth-child(4)::before{background:#906147}
+@media(max-width:680px){.salty-member-scope.salty-sponsor-scope{grid-template-columns:1fr}.salty-sponsor-scope>div:first-child{grid-row:auto}}
+</style>
+<style>
+.salty-merch-overview h3{margin:0 0 .9rem;font-size:1.07rem;color:var(--salty-ink)}
+@container (min-width:39rem){.salty-merch-overview .salty-case-journey{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<style>
+.salty-layout .salty-filter-attributes{padding:0;margin:1rem 0 1.25rem}
+.salty-filter-decision p{font-size:clamp(1.05rem,1rem + .4vw,1.25rem)}
+</style>
+
+<style>
+.salty-product-index{margin:1rem 0 1.4rem;border-block:1px solid var(--salty-rule)}
+.salty-product-index>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.35fr);align-items:baseline;gap:.5rem 1.35rem;padding:.8rem 0}
+.salty-product-index>div+div{border-block-start:1px solid var(--salty-rule)}
+.salty-product-index dt{color:var(--salty-ink);font-weight:700}
+.salty-product-index dd{margin:0}
+.salty-product-index ul{display:flex;flex-wrap:wrap;gap:.25rem 1.35rem;margin:0;padding:0;list-style:none}
+.salty-product-index li{margin:0}
+@media(max-width:680px){.salty-product-index>div{grid-template-columns:1fr}.salty-product-index ul{gap:.25rem 1rem}}
+</style>
+<style>
+.salty-customization-decision h4{margin:0 0 .55rem;color:var(--salty-ink);font-size:1.05rem}
+</style>
+
+<style>
+.salty-responsive-intro{margin-block:1.2rem 1.55rem}
+.salty-responsive-decisions{margin:1rem 0 1.6rem;padding:0;list-style:none;border-block:1px solid var(--salty-rule)}
+.salty-responsive-decisions>li{display:grid;grid-template-columns:2.2rem minmax(0,1fr) minmax(0,1.65fr);align-items:baseline;gap:.55rem 1rem;max-inline-size:none;margin:0;padding:clamp(.85rem,2vw,1.2rem) 0}
+.salty-responsive-decisions>li+li{border-block-start:1px solid var(--salty-rule)}
+.salty-responsive-decisions>li>span{color:var(--salty-ink);font-weight:700;font-variant-numeric:tabular-nums}
+.salty-responsive-decisions h4{margin:0;font-size:1.08rem;line-height:1.35}
+.salty-responsive-decisions p{margin:0}
+.salty-responsive-decisions p+p{margin-top:.45rem}
+@media(max-width:680px){.salty-responsive-decisions>li{grid-template-columns:1.7rem minmax(0,1fr)}.salty-responsive-decisions>li>div{grid-column:2}}
+</style>
+
+<style>
+
+.salty-process-disclosure{max-inline-size:72ch;margin:1.15rem 0 1.8rem;border-block:1px solid var(--salty-rule)}
+.salty-process-group+.salty-process-group{border-block-start:1px solid var(--salty-rule)}
+.salty-process-group summary{position:relative;display:grid;gap:.25rem;padding:clamp(.9rem,2vw,1.25rem) 2.6rem clamp(.9rem,2vw,1.25rem) .85rem;cursor:pointer;list-style:none}
+.salty-process-group summary::-webkit-details-marker{display:none}
+.salty-process-group summary::after{content:"";position:absolute;inset:1.4rem 1rem auto auto;width:.55rem;height:.55rem;border-inline-end:2px solid var(--salty-ink);border-block-end:2px solid var(--salty-ink);transform:rotate(45deg)}
+.salty-process-group[open] summary::after{transform:rotate(225deg);margin-top:.25rem}
+.salty-process-group[open] summary,.salty-process-group summary:hover{background:var(--salty-wash)}
+.salty-process-group summary:focus-visible{outline:2px solid var(--salty-ink);outline-offset:-2px}
+.salty-process-group summary strong{font-size:clamp(1.08rem,1rem + .4vw,1.28rem);line-height:1.3}
+.salty-process-group summary span{font-size:.9rem;color:var(--salty-ink)}
+.salty-process-group ol{margin:0;padding:.9rem .85rem 1.15rem 2.6rem}
+.salty-process-group li{margin:0;padding-inline-start:.3rem;max-inline-size:none}
+.salty-process-group li+li{margin-top:.85rem;padding-top:.85rem;border-block-start:1px solid var(--salty-rule)}
+.salty-process-group li::marker{font-weight:700;color:var(--salty-ink)}
+.salty-process-step h3{margin:0 0 .38rem;font-size:1.03rem;line-height:1.35}
+.salty-process-step p{margin:0}
+.salty-process-step p+p{margin-top:.35rem}
+</style>
+
+<style>
+.salty-outcome-overview{margin:1.25rem 0 1.8rem;padding:clamp(1rem,2.8vw,1.7rem);border-block:1px solid var(--salty-rule);background:var(--salty-wash)}
+.salty-outcome-overview dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 1.5rem;margin:0}
+.salty-outcome-overview dt{color:var(--salty-ink);font-weight:700;margin-bottom:.35rem}
+.salty-outcome-overview dd,.salty-outcome-overview p,.salty-contribution-index p{margin:0}
+@media(max-width:680px){.salty-outcome-overview dl{grid-template-columns:1fr}}
+</style>
+
+<style>
+.salty-final-story{max-inline-size:66ch}
+.salty-final-story .salty-final-opening{font-size:clamp(1.1rem,1rem + .65vw,1.35rem);line-height:1.55}
+.salty-final-story .salty-final-takeaway{margin:clamp(1.75rem,4vw,3rem) 0;padding:clamp(1.25rem,3vw,2rem) 0;border-block:1px solid #aec6c6}
+.salty-final-story .salty-final-takeaway h3{margin:0 0 .65rem;color:#286064;font-size:.95rem}
+.salty-final-story .salty-final-takeaway p{margin:0;color:#17383c;font-size:clamp(1.4rem,1.08rem + 1.45vw,2.15rem);font-weight:600;line-height:1.32;letter-spacing:-.025em;text-wrap:pretty}
+.salty-final-story .salty-final-needs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.75rem;margin:0 0 1.75rem;padding:0;list-style:none}
+.salty-final-story .salty-final-needs li{margin:0;padding:1rem 1.1rem;border:1px solid #c5d6d5;border-radius:.65rem;background:#f5faf9;color:#17383c;line-height:1.5}
+.salty-final-story .salty-final-needs strong{display:block;margin-block-end:.25rem;color:#225b5e;font-size:.9rem}
+</style>
+<link rel="stylesheet" href="/jimsonporfz.github.io/work/case-study-reading.css">
+<link rel="stylesheet" href="/jimsonporfz.github.io/work/case-study-nav.css">
+<link rel="stylesheet" href="../case-study-hero.css?v=4">
+</head>
+<body>
+<div class="site-bar case-study-bar"><a href="/jimsonporfz.github.io/#work" class="case-study-back" aria-label="Back to Work" title="Back to Work"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14"/></svg></a><nav class="site-nav" aria-label="Primary"><a href="/jimsonporfz.github.io/#work" aria-current="page">Work</a><a href="/jimsonporfz.github.io/#about">About</a><a href="https://chatgpt.com/library?file_id=libfile_63afff16f79881919a841af07658d682&amp;account_id=personal">Resume</a><a href="https://jimson-baro-portfolio.freeartichoke16.chatgpt.site/work/#contact">Let’s connect</a><div class="nav-tools"><button class="theme-switch" type="button" aria-label="Change background color" title="Change background color"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.1a1.6 1.6 0 0 0 1.1-2.8 1.4 1.4 0 0 1 1-2.4H17a4 4 0 0 0 4-4c0-4.9-4-8.8-9-8.8Z"/><circle cx="7.5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="9" cy="7.7" r="1" fill="currentColor" stroke="none"/><circle cx="13.4" cy="7" r="1" fill="currentColor" stroke="none"/><circle cx="17" cy="10" r="1" fill="currentColor" stroke="none"/></svg></button><div class="accessibility">
+<button class="theme-switch accessibility-toggle" type="button" aria-label="Accessibility settings" title="Accessibility settings" aria-expanded="false" aria-controls="accessibility-panel">
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.2" r="2"/><path d="M4 9l8 2 8-2M12 11v4m0 0-4 6m4-6 4 6"/></svg>
+</button>
+<div id="accessibility-panel" class="accessibility-panel" role="group" aria-label="Accessibility settings" inert>
+ <div><span class="accessibility-label">Text size</span><div class="accessibility-sizes">
+  <button type="button" data-size="-1" aria-label="Decrease text size">A−</button>
+  <button type="button" data-size="1" aria-label="Increase text size">A+</button>
+ </div><output aria-live="polite">100%</output></div>
+ <div><label class="accessibility-label" for="accessibility-color">Color contrast</label>
+  <select id="accessibility-color">
+   <option value="default">Default</option><option value="contrast">High contrast</option><option value="red">Red sensitivity</option><option value="green">Green sensitivity</option><option value="blue">Blue–yellow sensitivity</option><option value="grayscale">Grayscale</option>
+  </select></div>
+ <button class="accessibility-talk" type="button" aria-pressed="false">Assistive talk <span aria-hidden="true">Off</span></button>
+</div>
+</div></div></nav></div>
+<main class="salty-main">
+  <header class="hero evos-hero salty-hero">
+    <div class="evos-hero-copy">
+      <p class="eyebrow">Sailing community · Quenect</p>
+      <h1>Salty Dawg</h1>
+      <h2>Designing and evolving a sailing community experience across four product versions</h2>
+    </div>
+    <figure class="evos-laptop" aria-label="Salty Dawg product evolution overview">
+      <div class="evos-laptop-lid">
+        <div class="evos-laptop-screen salty-screen">
+          <div class="salty-screen-content">
+            <p class="eyebrow">Product evolution</p>
+            <p class="salty-screen-title"><strong>Four versions of Salty Dawg</strong></p>
+            <ol class="salty-versions" role="list">
+              <li><span>V1</span><strong>Existing concept</strong></li>
+              <li><span>V2</span><strong>Redesign and delivery</strong></li>
+              <li><span>V3</span><strong>Visual exploration</strong></li>
+              <li><span>V4</span><strong>Refinement and delivery</strong></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <div class="evos-laptop-base" aria-hidden="true"></div>
+    </figure>
+  </header>
+  <dl class="evos-project-details case-study-details salty-details" aria-label="Salty Dawg project details">
+    <div><dt>Parent product</dt><dd>Quenect</dd></div>
+    <div><dt>Client</dt><dd>Salty Dawg Sailing Association</dd></div>
+    <div><dt>Company</dt><dd>Cloud First Computing</dd></div>
+    <div><dt>Role</dt><dd>Senior UX/UI Designer</dd></div>
+    <div><dt>Company tenure</dt><dd>November 2023 – July 2025</dd></div>
+    <div><dt>Platforms</dt><dd>Responsive web, iOS and Android</dd></div>
+    <div><dt>Scope</dt><dd>Community, membership, sailing rallies, crew discovery, boats, events, messaging, awards, volunteering, sponsors, merchandise, and information resources.</dd></div>
+  </dl>
+  <div class="layout salty-layout">
+    <nav aria-label="Case study contents">
+      <p class="eyebrow">On this page</p>
+      <a href="#project-overview"><span>01</span>Project Overview</a>
+      <a href="#understanding-the-starting-point"><span>02</span>Understanding the Starting Point</a>
+      <a href="#understanding-the-sailing-community"><span>03</span>Understanding the Sailing Community</a>
+      <a href="#four-versions-of-product-evolution"><span>04</span>Four Versions of Product Evolution</a>
+      <a href="#designing-the-home-dashboard"><span>05</span>Designing the Home Dashboard</a>
+      <a href="#member-profiles-and-account-management"><span>06</span>Member Profiles and Account Management</a>
+      <a href="#boats-and-member-maps"><span>07</span>Boats and Member Maps</a>
+      <a href="#crew-discovery-and-recruitment"><span>08</span>Crew Discovery and Recruitment</a>
+      <a href="#rallies-and-events"><span>09</span>Rallies and Events</a>
+      <a href="#volunteering"><span>10</span>Volunteering</a>
+      <a href="#awards-and-recognition"><span>11</span>Awards and Recognition</a>
+      <a href="#sponsors-and-member-benefits"><span>12</span>Sponsors and Member Benefits</a>
+      <a href="#salty-dawg-merchandise-store"><span>13</span>Salty Dawg Merchandise Store</a>
+      <a href="#news-education-messaging-and-regulations"><span>14</span>News, Education, Messaging, and Regulations</a>
+      <a href="#designing-for-web-and-mobile"><span>15</span>Designing for Web and Mobile</a>
+      <a href="#visual-design-evolution"><span>16</span>Visual Design Evolution</a>
+      <a href="#my-design-process"><span>17</span>My Design Process</a>
+      <a href="#collaboration-and-development-handoff"><span>18</span>Collaboration and Development Handoff</a>
+      <a href="#project-outcome"><span>19</span>Project Outcome</a>
+      <a href="#what-i-learned"><span>20</span>What I Learned</a>
+      <a href="#final-reflection"><span>21</span>Final Reflection</a>
+    </nav>
+    <article>
+<section class="chapter" aria-labelledby="project-overview"><h2 id="project-overview"><span class="chapter-number">01.</span>Project Overview</h2>
+
+<div class="salty-overview">
+  <div class="salty-overview-opening">
+    <div><h2>Connecting a sailing community beyond the shoreline</h2><p>A sailing community is built around more than conversations.</p><p>Members own boats, participate in rallies, look for crew, volunteer at events, share experiences, and maintain relationships with other sailors.</p><p>Many of these activities happen offline, but the information and coordination behind them can be supported digitally.</p></div>
+    <div class="salty-route-art" aria-hidden="true">
+      <div class="salty-route-track"><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+  <div class="salty-overview-context"><p>At Cloud First Computing, I worked on Salty Dawg, a sailing community application developed within the Quenect product ecosystem.</p></div>
+  <h3>Four versions of Salty Dawg</h3>
+  <p>My involvement spanned four versions of the experience.</p>
+  <ol class="salty-overview-versions" role="list"><li><a href="#version-1-working-from-the-existing-concept"><strong>Existing web concept</strong></a><p>The work began with an existing web-based concept containing several modules that were either limited in functionality or presented primarily as information.</p></li><li><a href="#version-2-redesigning-the-experience-and-expanding-functionality"><strong>Expanded workflows</strong></a><p>I then worked on expanding those experiences into more complete workflows, redesigning the interface, introducing new functionality, and adapting the product for mobile.</p></li><li><a href="#version-3-exploring-a-new-visual-direction"><strong>Visual exploration</strong></a><p>Later versions explored a different visual direction and incorporated additional client requirements.</p></li><li><a href="#version-4-refinement-component-based-design-and-delivery"><strong>Refinement and delivery</strong></a><p>The second version was developed and delivered to the client. The later redesign was also delivered with updated iOS and Android applications, and the client reported satisfaction with the result.</p></li></ol>
+  <div class="salty-overview-contribution"><h3>My work across the versions</h3><p>Across the project, I worked through sketches, wireframes, prototypes, high-fidelity UI, responsive layouts, reusable components, stakeholder reviews, and developer handoffs.</p></div>
+</div>
+<div class="salty-design-brief" id="salty-design-challenge"><h3>The central design challenge</h3>
+<p class="callout"><strong>How might I transform an existing sailing community application into a more complete and usable experience that connects members, boats, rallies, crew opportunities, and community services across web and mobile?</strong></p></div>
+<h3 id="salty-responsibilities">My responsibilities</h3>
+<div class="salty-role-grid"><div><div class="salty-role-mark salty-role-mark--structure" aria-hidden="true"><i></i><i></i><i></i></div><h4>Understand and structure the product</h4><ul><li>Understand the existing application and its limitations.</li><li>Translate client requirements into user journeys.</li><li>Redesign layouts and navigation.</li><li>Expand informational sections into more useful interfaces.</li></ul></div><div><div class="salty-role-mark salty-role-mark--community" aria-hidden="true"><i></i><i></i><i></i></div><h4>Design community workflows</h4><ul><li>Design member and boat-related workflows.</li><li>Develop crew discovery and participation experiences.</li><li>Design rally, event, volunteering, and community modules.</li><li>Design a customizable merchandise store.</li></ul></div><div><div class="salty-role-mark salty-role-mark--interface" aria-hidden="true"><i></i><i></i><i></i></div><h4>Build the web and mobile interface</h4><ul><li>Explore alternative visual directions.</li><li>Create low- and high-fidelity designs in Figma.</li><li>Build component-based UI with variants.</li><li>Design responsive web and mobile experiences.</li></ul></div><div><div class="salty-role-mark salty-role-mark--delivery" aria-hidden="true"><i></i><i></i><i></i></div><h4>Collaborate through implementation</h4><ul><li>Collaborate with clients, leadership, product stakeholders, and developers.</li><li>Support implementation by explaining workflows and resolving design questions.</li></ul></div></div>
+</section>
+<section class="chapter" aria-labelledby="understanding-the-starting-point"><h2 id="understanding-the-starting-point"><span class="chapter-number">02.</span>Understanding the Starting Point</h2>
+<h2>An existing application with useful information but incomplete journeys</h2>
+<div class="salty-legacy-catalogue">
+  <div class="salty-legacy-intro"><h3>The original web experience</h3><p>The initial Salty Dawg experience was primarily web-based.</p><p>It contained a broad collection of community features, including:</p></div>
+  <ul class="salty-legacy-features" role="list" aria-label="Features in the original Salty Dawg application"><li><span class="salty-feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11 12 4l9 7M5 10v10h14V10M10 20v-6h4v6"/></svg></span><span>Home</span></li><li><span class="salty-feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 5h5a4 4 0 0 1 4 4v11a4 4 0 0 0-4-4H3zM21 5h-5a4 4 0 0 0-4 4v11a4 4 0 0 1 4-4h5z"/></svg></span><span>News &amp; Education</span></li><li><span class="salty-feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 20v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m6-10a3 3 0 1 0 0-6 3 3 0 0 0 0 6m8 4a4 4 0 0 1 3 4v2m-4-16a3 3 0 0 1 0 6"/></svg></span><span>Members</span></li><li><span class="salty-feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20s-7-4.5-7-9a3.5 3.5 0 0 1 7-1 3.5 3.5 0 0 1 7 1c0 4.5-7 9-7 9Z"/></svg></span><span>Volunteering</span></li><li><span class="salty-feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 21V4m0 1c5-4 8 4 14 0v10c-6 4-9-4-14 0"/></svg></span><span>Rallies &amp; Events</span></li><li><span class="salty-feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 4h8l10 10-7 7L3 10Z M7.5 8h.01"/></svg></span><span>Classifieds</span></li><li><span class="salty-feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 9 4-4 5 2 5-2 4 4-6 7a2 2 0 0 1-3 0l-2-2m-7-5 5 6a2 2 0 0 0 3 0m1-8-3 3 2 2 3-2 3 2"/></svg></span><span>Sponsors</span></li><li><span class="salty-feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v15m0-14 6 10h-6m0-7-6 7h6m-8 4h16l-2 3H6z"/></svg></span><span>Crew</span></li><li><span class="salty-feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4h16v12H9l-5 4Zm4 5h8m-8 3h5"/></svg></span><span>Message Centre</span></li><li><span class="salty-feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 2.6 5.3 5.9.8-4.3 4.1 1 5.8-5.2-2.7L6.8 19l1-5.8-4.3-4.1 5.9-.8Z"/></svg></span><span>Recognition</span></li><li><span class="salty-feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h8l4 4v14H6zm8 0v5h4m-9 4h6m-6 4h6"/></svg></span><span>Regulations</span></li></ul>
+</div>
+<p class="salty-legacy-limitation">The product already represented the community's activities, but several modules had limited functionality.</p>
+<div class="salty-starting-point-embed" style="margin-block:clamp(1rem,3vw,1.75rem)">
+  <iframe title="Salty Dawg existing web concept in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid rgba(0,0,0,.1);border-radius:.75rem" src="https://embed.figma.com/design/GqV2Zikiauqpv1cY6e3fLT/Salty-Dawg-Portfolio-UI?node-id=0-1&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</div>
+
+<h3 id="salty-existing-experience-audit">What I observed in the existing experience</h3>
+<ul class="salty-experience-audit" role="list"><li><p class="salty-audit-status">Limited map use</p><h4>Member information</h4><p>Members could be viewed, but map-based functionality was not fully utilized.</p></li><li><p class="salty-audit-status">Mostly informational</p><h4>Rallies and events</h4><p>The application contained rally and event information, but several experiences were primarily descriptive rather than interactive.</p></li><li><p class="salty-audit-status">Journey undefined</p><h4>Crew</h4><p>Crew-related concepts existed, but the functional requirements and journeys were not clearly established.</p></li><li><p class="salty-audit-status">Registration incomplete</p><h4>Volunteering</h4><p>Users could see volunteering opportunities, but the registration interaction was incomplete.</p></li><li><p class="salty-audit-status">Recipients unclear</p><h4>Awards</h4><p>Award information was available, but the interface did not consistently connect awards with their recipients.</p></li><li><p class="salty-audit-status">Basic shopping</p><h4>Merchandise</h4><p>A basic shopping area existed without the richer customization experience developed later.</p></li><li><p class="salty-audit-status">Established capability</p><h4>Messaging</h4><p>The Message Centre already had an established messaging capability.</p></li></ul>
+<div class="salty-audit-realization">
+  <h3 id="salty-first-realization">My first important realization</h3>
+  <p>The challenge was not to redesign every module simply because it existed.</p><p>I needed to understand the difference between:</p>
+  <ol class="salty-audit-framework" role="list"><li>Features that were already functioning.</li><li>Features that primarily displayed information.</li><li>Features that needed a more complete user journey.</li><li>New requirements introduced by the client.</li></ol>
+  <p>This distinction helped me approach the redesign as an evolution of the existing product rather than an unrelated new concept.</p>
+</div>
+</section>
+<section class="chapter" aria-labelledby="understanding-the-sailing-community"><h2 id="understanding-the-sailing-community"><span class="chapter-number">03.</span>Understanding the Sailing Community</h2>
+<h2>Designing around the relationships between members, boats, and activities</h2>
+<div class="salty-community-intro"><p>Salty Dawg has a different community structure from a typical social network.</p><p>Members are connected through their interest in sailing, but their activities involve physical boats, sailing routes, events, and participation opportunities.</p><p>I considered several important user intentions.</p></div>
+<ul class="salty-community-roles" role="list" aria-label="Salty Dawg community roles"><li><div class="salty-community-role-heading"><span class="salty-feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 20v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m6-10a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/></svg></span><h3>Member</h3></div><p>A member may want to view community updates, find other sailors, maintain a profile, or participate in an event.</p></li><li><div class="salty-community-role-heading"><span class="salty-feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v15m0-14 6 10h-6m0-7-6 7h6m-8 4h16l-2 3H6z"/></svg></span><h3>Boat owner</h3></div><p>A boat owner may want to register boats, manage boat information, and find suitable crew.</p></li><li><div class="salty-community-role-heading"><span class="salty-feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 18h16l-2 3H6Zm3 0v-4h10v4m-5-7a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/></svg></span><h3>Crew member</h3></div><p>A crew member may want to discover available boats, understand the requirements, and request to join.</p></li><li><div class="salty-community-role-heading"><span class="salty-feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 21V4m0 1c5-4 8 4 14 0v10c-6 4-9-4-14 0"/></svg></span><h3>Rally participant</h3></div><p>A participant may want to explore upcoming rallies, understand the route or event details, and register.</p></li><li><div class="salty-community-role-heading"><span class="salty-feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20s-7-4.5-7-9a3.5 3.5 0 0 1 7-1 3.5 3.5 0 0 1 7 1c0 4.5-7 9-7 9Z"/></svg></span><h3>Volunteer</h3></div><p>A volunteer may want to discover opportunities and submit their interest.</p></li><li><div class="salty-community-role-heading"><span class="salty-feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h8l4 4v14H6zm8 0v5h4m-9 4h6m-6 4h6"/></svg></span><h3>Community administrator</h3></div><p>The organization needs to present relevant information about events, sponsors, recognition, education, and membership.</p></li></ul>
+<div class="salty-design-brief" id="salty-community-design-insight"><h3>My design insight</h3><p class="callout"><strong>The community experience needed to connect people with real-world participation, not only digital content.</strong></p><p>This became an important principle for the design.</p></div>
+</section>
+<section class="chapter salty-evolution" aria-labelledby="four-versions-of-product-evolution"><h2 id="four-versions-of-product-evolution"><span class="chapter-number">04.</span>Four Versions of Product Evolution</h2>
+<section class="case-module" aria-labelledby="version-1-working-from-the-existing-concept"><div class="salty-evolution-marker" aria-hidden="true"><span>01</span></div><p class="salty-evolution-phase">Foundation</p><h3 id="version-1-working-from-the-existing-concept">Version 1 — Working from the existing concept</h3>
+<div class="salty-version-context">
+  <div><div class="salty-role-mark salty-role-mark--structure" aria-hidden="true"><i></i><i></i><i></i></div><h4>Existing foundation</h4><p>The first version established the product foundation.</p><p>It contained the core community modules, but some interactions were incomplete or limited to displaying information.</p></div>
+  <div><div class="salty-role-mark salty-role-mark--delivery" aria-hidden="true"><i></i><i></i><i></i></div><h4>My starting point</h4><p>My work involved examining the existing layout and making improvements within the established structure.</p></div>
+</div>
+<div class="salty-design-brief salty-version-question"><p>The key design question was:</p><p class="callout"><strong>Which parts of the experience need refinement, and which need an entirely clearer workflow?</strong></p><p>This stage helped me understand the product's breadth and the relationships between its modules.</p>
+<div class="salty-starting-point-embed salty-version-one-embed" style="margin-block-start:1rem">
+  <iframe title="Salty Dawg Version 1 design in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid rgba(0,0,0,.1);border-radius:.75rem" src="https://embed.figma.com/design/GqV2Zikiauqpv1cY6e3fLT/Salty-Dawg-Portfolio-UI?node-id=38-2624&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</div></div>
+</section>
+<section class="case-module" aria-labelledby="version-2-redesigning-the-experience-and-expanding-functionality"><div class="salty-evolution-marker" aria-hidden="true"><span>02</span></div><p class="salty-evolution-phase">Workflow expansion</p><h3 id="version-2-redesigning-the-experience-and-expanding-functionality">Version 2 — Redesigning the experience and expanding functionality</h3><p>The second version introduced a more substantial redesign.</p><p>I worked on new requirements, revised layouts, improved information presentation, and additional functional journeys.</p><div class="salty-version-context"><div><h4>Expanded scope</h4><p>The scope included the home dashboard, member profiles, boat information, crew discovery, events, volunteering, awards, sponsors, regulations, and merchandise.</p></div><div><h4>From sketches to mobile</h4><p>I developed sketches, low-fidelity wireframes, high-fidelity designs, and prototypes.</p><p>The experience was also adapted for mobile.</p></div></div><div class="salty-overview-context"><p>This version progressed through development and was delivered to the client.</p></div>
+</section>
+<section class="case-module" aria-labelledby="version-3-exploring-a-new-visual-direction"><div class="salty-evolution-marker" aria-hidden="true"><span>03</span></div><p class="salty-evolution-phase">Visual exploration</p><h3 id="version-3-exploring-a-new-visual-direction">Version 3 — Exploring a new visual direction</h3><p>Following the earlier delivery, the client and company explored a new design direction.</p><p>I worked on a refreshed interface that reflected the character of a sailing and ocean-oriented community.</p><div class="salty-version-context"><div><h4>A sailing-inspired visual direction</h4><p>The objective was to explore a new design language while retaining the established functional foundation and accommodating additional requirements.</p></div><div><h4>Interface exploration</h4><p>This stage included exploration of authentication, layouts, navigation, and interface styling.</p></div></div><div class="salty-overview-context"><p>Version 3 was a design exploration rather than a separately confirmed product release.</p></div>
+</section>
+<section class="case-module" aria-labelledby="version-4-refinement-component-based-design-and-delivery"><div class="salty-evolution-marker" aria-hidden="true"><span>04</span></div><p class="salty-evolution-phase">Release</p><h3 id="version-4-refinement-component-based-design-and-delivery">Version 4 — Refinement, component-based design, and delivery</h3><p>The fourth version incorporated additional client feedback and requirements.</p><div class="salty-version-context"><div><h4>Components and hierarchy</h4><p>I refined the layouts, developed the interface through reusable components and variants, and applied a more structured grid and visual hierarchy.</p></div><div><h4>Implementation support</h4><p>I worked closely with stakeholders and developers to explain the new experiences and resolve implementation questions.</p></div></div><div class="salty-overview-context"><p>The final redesign was delivered with updated iOS and Android applications.</p><p>The client responded positively to the new design, and the resulting application was reported to be in use.</p></div>
+<div class="salty-design-brief" id="salty-versions-summary"><h4>What the four versions demonstrate</h4>
+<p>The project required me to adapt to different kinds of design work:</p><ol class="salty-overview-versions" role="list"><li><a href="#version-1-working-from-the-existing-concept">Improving an existing concept.</a></li><li><a href="#version-2-redesigning-the-experience-and-expanding-functionality">Expanding workflows into a deliverable product.</a></li><li><a href="#version-3-exploring-a-new-visual-direction">Exploring an alternative visual language.</a></li><li><a href="#version-4-refinement-component-based-design-and-delivery">Refining the experience for implementation and release.</a></li></ol></div>
+</section>
+</section>
+<section class="chapter" aria-labelledby="designing-the-home-dashboard"><h2 id="designing-the-home-dashboard"><span class="chapter-number">05.</span>Designing the Home Dashboard</h2>
+<h2>Helping members recognize what is happening in their community</h2>
+<div class="salty-dashboard-story">
+  <div class="salty-dashboard-narrative"><div><h3>The problem</h3>
+<p>The home dashboard needed to present different types of community information without becoming cluttered.</p>
+<p>The existing experience included news, upcoming events, birthdays, and account-related information.</p>
+<p>These elements were useful but served different purposes.</p>
+</div><div><h3>My approach</h3>
+<p>I explored how the dashboard could organize information into recognizable groups.</p>
+<p>I worked on a card-based presentation for news and used distinct sections for upcoming events and birthdays.</p>
+<p>Account and profile information remained accessible within the overall experience.</p>
+</div></div>
+</div>
+<h3 id="salty-dashboard-decisions">Design decisions</h3>
+<ol class="salty-dashboard-decisions" role="list"><li><span class="salty-decision-index" aria-hidden="true">01</span><div><h4>Use cards for news</h4><p><strong>Reasoning:</strong> News items are individual pieces of content. A card structure helps separate them visually and makes them easier to scan.</p></div></li><li><span class="salty-decision-index" aria-hidden="true">02</span><div><h4>Give events their own space</h4><p><strong>Reasoning:</strong> Upcoming events represent opportunities for participation and should be recognizable separately from general news.</p></div></li><li><span class="salty-decision-index" aria-hidden="true">03</span><div><h4>Retain community-oriented details</h4><p><strong>Reasoning:</strong> Birthdays and member-related information contribute to the social character of the platform.</p></div></li><li><span class="salty-decision-index" aria-hidden="true">04</span><div><h4>Establish a clearer visual hierarchy</h4><p><strong>Reasoning:</strong> Users should be able to distinguish updates, activities, and account information without treating everything as equally important.</p></div></li></ol>
+<div id="salty-home-dashboard-figma" style="margin-block:1rem 1.5rem">
+  <iframe title="Salty Dawg Home Dashboard in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--salty-rule);border-radius:.75rem" src="https://embed.figma.com/design/GqV2Zikiauqpv1cY6e3fLT/Salty-Dawg-Portfolio-UI?node-id=38-2624&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</div>
+
+<div class="salty-reading-note salty-reading-note--lesson"><h3>The resulting design direction</h3>
+<p>A structured member dashboard that brings together community information and provides entry points into the platform's different activities.</p></div>
+</section>
+<section class="chapter" aria-labelledby="member-profiles-and-account-management"><h2 id="member-profiles-and-account-management"><span class="chapter-number">06.</span>Member Profiles and Account Management</h2>
+<h2>Turning member information into a useful community identity</h2>
+<div class="salty-reading-note salty-member-problem"><h3>The problem</h3>
+<p>A sailing member's identity includes more than a name and contact information.</p>
+<p>Their profile may be connected to boats, participation, and other community activities.</p>
+</div>
+<h3>My work</h3>
+<p>I designed experiences covering:</p>
+<div class="salty-member-scope"><div><h4>Profile and membership</h4><ul><li>Personal profile information.</li><li>Profile editing.</li><li>Membership details.</li><li>Contact information.</li><li>Member number and membership level.</li></ul></div><div><h4>Boats and sailing logs</h4><ul><li>My Boats.</li><li>My Logs.</li></ul></div><div><h4>Invoices and payments</h4><ul><li>Outstanding invoices.</li><li>Invoice viewing and payment-related actions.</li></ul></div></div>
+<h3>Design decisions</h3>
+<ol class="salty-dashboard-decisions salty-member-decisions" role="list"><li><span class="salty-decision-index" aria-hidden="true">01</span><div><h4>Group information by purpose</h4><p>The profile experience separated personal information, boats, logs, and invoices.</p>
+<p><strong>Why:</strong> These represent different tasks and should not compete within a single undifferentiated page.</p>
+</div></li><li><span class="salty-decision-index" aria-hidden="true">02</span><div><h4>Make profile editing accessible</h4><p>Users needed a clear way to update their personal information.</p>
+<p><strong>Why:</strong> A profile is an ongoing record rather than a one-time registration form.</p>
+</div></li><li><span class="salty-decision-index" aria-hidden="true">03</span><div><h4>Connect account information with sailing activity</h4><p>Boats and logs were included as part of the member experience.</p>
+<p><strong>Why:</strong> These are important parts of a sailor's identity within the community.</p>
+</div></li><li><span class="salty-decision-index" aria-hidden="true">04</span><div><h4>Keep outstanding invoices visible</h4><p>Members could access invoice information and relevant payment actions.</p>
+<p><strong>Why:</strong> Membership and event-related financial tasks should be accessible from the account context.</p>
+</div></li></ol>
+<div id="salty-member-profile-figma" style="margin-block:1rem 1.5rem">
+  <iframe title="Salty Dawg Member Profiles and Account Management in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--salty-rule);border-radius:.75rem" src="https://embed.figma.com/design/GqV2Zikiauqpv1cY6e3fLT/Salty-Dawg-Portfolio-UI?node-id=4-13957&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</div>
+
+
+<div class="salty-reading-note salty-reading-note--lesson"><h3>What I learned</h3>
+<p>A member profile should reflect what membership means within the specific community.</p>
+<p>For Salty Dawg, that included boats and sailing-related activity alongside personal details.</p>
+</div>
+</section>
+<section class="chapter" aria-labelledby="boats-and-member-maps"><h2 id="boats-and-member-maps"><span class="chapter-number">07.</span>Boats and Member Maps</h2>
+<h2>Connecting digital profiles with real-world sailing activity</h2>
+<div class="salty-reading-note salty-member-problem"><h3>The problem</h3>
+<p>Boat ownership and boat information are important within the sailing community.</p>
+<p>Members may own multiple boats and want to share information about them.</p>
+</div>
+<h3>My work</h3>
+<p>I designed experiences for adding and viewing boats within a member's account.</p>
+<p>The broader product also included member and boat location information.</p>
+<div class="salty-version-context salty-boat-details"><div><h3>Boat information</h3>
+<p>The design supported viewing boat details and connecting them with the boat owner's profile.</p></div><div><h3>Multiple boats</h3>
+<p>The account experience accommodated members who owned more than one boat.</p></div><div><h3>Map-related information</h3>
+<p>Location-based views helped connect members and boats with geographic context.</p></div></div>
+<div class="salty-boat-reasoning" id="salty-boat-reasoning"><div class="salty-boat-reasoning-copy"><h3>My design reasoning</h3><p>A boat is not simply another profile field.</p>
+<p>It is an entity with its own information and relationships.</p>
+<p>A boat can belong to a member, appear in discovery, and become part of a crew-related interaction.</p></div><figure class="salty-boat-map" aria-labelledby="salty-boat-map-caption">
+  <figcaption id="salty-boat-map-caption">How a boat connects to the community</figcaption>
+  <div class="salty-boat-links">
+    <strong class="salty-boat-center">Boat</strong>
+    <ul role="list">
+      <li>Owner's profile</li>
+      <li>Map and discovery</li>
+      <li>Crew interactions</li>
+    </ul>
+  </div>
+</figure></div>
+<div class="salty-reading-note salty-reading-note--decision salty-boat-decision"><h3>Key design decision</h3>
+<p class="callout"><strong>Treat boats as distinct objects connected to members rather than burying all boat information inside the member profile.</strong></p>
+</div>
+<div id="salty-boats-figma" style="margin-block:1rem 1.5rem">
+  <iframe title="Salty Dawg Boats and Member Maps in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--salty-rule);border-radius:.75rem" src="https://embed.figma.com/design/GqV2Zikiauqpv1cY6e3fLT/Salty-Dawg-Portfolio-UI?node-id=4-53954&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</div>
+
+<div class="salty-reading-note salty-reading-note--lesson"><h3>What I learned</h3>
+<p>Understanding the relationships between entities is essential when designing community products with specialized activities.</p>
+</div>
+</section>
+<section class="chapter" aria-labelledby="crew-discovery-and-recruitment"><h2 id="crew-discovery-and-recruitment"><span class="chapter-number">08.</span>Crew Discovery and Recruitment</h2>
+<h2>Designing a two-sided experience for boat owners and prospective crew</h2>
+<p>This was one of the most distinctive workflows in the project.</p>
+<div class="salty-reading-note salty-member-problem"><h3>The problem</h3>
+<p>Boat owners may need crew members.</p>
+<p>Sailors may be looking for opportunities to join a boat.</p>
+<p>The experience needed to support both sides of that relationship.</p>
+</div>
+<div class="salty-dashboard-narrative salty-crew-roles"><div><h3>User type 01 — Prospective crew</h3>
+<p>A sailor needs to find available boats, review relevant information, and express interest.</p></div><div><h3>User type 02 — Boat owner</h3>
+<p>A boat owner needs to describe the opportunity and identify suitable crew.</p></div></div>
+<h3>My design approach</h3>
+<p>I separated the experience into related areas:</p>
+<div class="salty-role-grid salty-crew-areas"><div><h4>Crew directory</h4><p>Browse potential crew members and review their profiles.</p></div><div><h4>Boat directory</h4><p>Explore boats and access information about the boat and its owner.</p></div><div><h4>My Requests</h4><p>Review requests submitted to boat owners.</p></div><div><h4>Advertise Crew</h4><p>Allow boat owners to describe their crew requirements.</p></div></div>
+<div id="salty-advertise-crew-figma" style="margin-block:1rem 1.5rem">
+  <iframe title="Salty Dawg Advertise Crew in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--salty-rule);border-radius:.75rem" src="https://embed.figma.com/design/GqV2Zikiauqpv1cY6e3fLT/Salty-Dawg-Portfolio-UI?node-id=12-17282&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</div>
+
+<section class="case-module" aria-labelledby="08-1-crew-profiles"><h3 id="08-1-crew-profiles">08.1 Crew profiles</h3>
+<p>The crew experience included information such as:</p>
+<div class="salty-member-scope"><div><h4>Sailing experience and qualifications</h4><ul><li>Overview and sailing experience.</li><li>Qualifications.</li><li>Resume-related information.</li></ul></div><div><h4>Availability and communication</h4><ul><li>Availability dates.</li><li>Contact details.</li><li>Languages.</li></ul></div><div><h4>Onboard preferences</h4><ul><li>Meal preferences.</li><li>Smoking preferences.</li><li>Dietary restrictions.</li></ul></div></div>
+<div class="salty-reading-note salty-reading-note--lesson salty-crew-profile-reasoning">
+  <h4>My design reasoning</h4>
+  <p>A crew profile needs to communicate practical information relevant to joining a sailing journey.</p>
+  <p>The interface should group qualifications, availability, and personal considerations so they can be reviewed meaningfully.</p>
+</div>
+<div id="salty-crew-profile-figma" style="margin-block:1rem 1.5rem">
+  <iframe title="Salty Dawg crew profile design in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--salty-rule);border-radius:.75rem" src="https://embed.figma.com/design/GqV2Zikiauqpv1cY6e3fLT/Salty-Dawg-Portfolio-UI?node-id=15-35087&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</div>
+<div class="salty-design-brief salty-version-question"><div><h4 style="margin:0 0 .55rem;color:var(--salty-ink)">Key decision</h4>
+<p>Separate capability-related information from personal and logistical details.</p>
+<p><strong>Why:</strong> Boat owners need to evaluate suitability without searching through an unstructured collection of fields.</p></div></div>
+</section>
+<section class="case-module" aria-labelledby="08-2-boat-discovery"><h3 id="08-2-boat-discovery">08.2 Boat discovery</h3>
+<div class="salty-version-context salty-boat-discovery-notes"><div><h4>The problem</h4>
+<p>Prospective crew members need enough information to understand a boat before expressing interest.</p></div><div><h4>My design reasoning</h4><p>I connected boat information with the boat owner's profile.</p>
+<p>This gave the user a clearer understanding of the opportunity and the person associated with it.</p></div></div>
+<h4>Crew journey</h4>
+<div class="salty-journey-panel"><ol class="salty-case-journey" role="list" aria-label="Crew journey"><li>Explore boats</li><li>Open boat details</li><li>Review owner information</li><li>Evaluate the opportunity</li><li>Submit a request to join.</li></ol></div>
+<div id="salty-boat-discovery-figma" style="margin-block:1rem 1.5rem">
+  <iframe title="Salty Dawg Boat Discovery in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--salty-rule);border-radius:.75rem" src="https://embed.figma.com/design/GqV2Zikiauqpv1cY6e3fLT/Salty-Dawg-Portfolio-UI?node-id=15-38491&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</div>
+</section>
+<section class="case-module" aria-labelledby="08-3-my-requests"><h3 id="08-3-my-requests">08.3 My Requests</h3>
+<div class="salty-version-context salty-boat-discovery-notes"><div><h4>The problem</h4>
+<p>After expressing interest in a boat, a prospective crew member needs a way to revisit the request.</p></div><div><h4>My design reasoning</h4><p>I considered requests as a distinct part of the crew journey.</p>
+<p>The interaction should not disappear after submission.</p>
+</div></div>
+<div class="salty-design-brief salty-version-question"><h4 style="margin:0 0 .55rem;color:var(--salty-ink)">Key decision</h4>
+<p>Provide a dedicated area for submitted crew requests.</p>
+<p><strong>Why:</strong> The user needs continuity between discovering an opportunity and following up on their interest.</p>
+</div>
+<div id="salty-my-requests-figma" style="margin-block:1rem 1.5rem">
+  <iframe title="Salty Dawg My Requests in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--salty-rule);border-radius:.75rem" src="https://embed.figma.com/design/GqV2Zikiauqpv1cY6e3fLT/Salty-Dawg-Portfolio-UI?node-id=4-49366&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</div>
+</section>
+<section class="case-module" aria-labelledby="08-4-advertise-crew"><h3 id="08-4-advertise-crew">08.4 Advertise Crew</h3>
+<div class="salty-version-context salty-boat-discovery-notes"><div><h4>The problem</h4>
+<p>Boat owners need to communicate the kind of crew they are looking for.</p>
+</div><div><h4>My work</h4>
+<p>I designed a workflow for adding an opportunity with relevant requirements and qualifications.</p>
+</div></div>
+<div class="salty-reading-note salty-reading-note--decision"><h4>My design reasoning</h4><p>A useful crew advertisement should explain what is expected from the prospective crew member.</p>
+<p>This supports a more informed decision before someone submits a request.</p>
+</div>
+<div class="salty-reading-note salty-reading-note--lesson"><h4>What I learned</h4>
+<p>Two-sided marketplaces and matching experiences require careful attention to both perspectives.</p>
+<p>A good discovery experience depends on the quality of the information provided by the other side.</p>
+</div>
+<div id="salty-crew-advertisement-figma" style="margin-block:1rem 1.5rem">
+  <iframe title="Salty Dawg Advertise Crew in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--salty-rule);border-radius:.75rem" src="https://embed.figma.com/design/GqV2Zikiauqpv1cY6e3fLT/Salty-Dawg-Portfolio-UI?node-id=4-45817&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</div>
+</section>
+</section>
+<section class="chapter" aria-labelledby="rallies-and-events"><h2 id="rallies-and-events"><span class="chapter-number">09.</span>Rallies and Events</h2>
+<h2>Connecting information with participation</h2>
+<div class="salty-version-context salty-boat-discovery-notes"><div><h3>The problem</h3>
+<p>The original application included rally and event information, but parts of the experience were primarily descriptive.</p>
+<p>Salty Dawg organizes sailing activities across different routes and destinations.</p>
+<p>Members needed to understand the opportunities available to them.</p>
+</div><div><h3>My design focus</h3>
+<p>I worked on the presentation and organization of rally and event information, including participation-related journeys.</p>
+</div></div>
+<h3>Key considerations</h3>
+<div class="salty-role-grid salty-crew-areas"><div><h4>Event discovery</h4><p>Help members recognize available rallies and activities.</p></div><div><h4>Event details</h4><p>Provide context about the selected rally or event.</p></div><div><h4>Registration</h4><p>Support movement from learning about an activity toward participating.</p></div><div><h4>Geographic context</h4><p>Use relevant location and route information where available.</p></div></div>
+<div class="salty-reading-note salty-reading-note--decision"><h3>My design reasoning</h3><p>A rally is more than a standard calendar event.</p>
+<p>It may involve a sailing route, destination, participants, and logistical information.</p>
+<p>The experience therefore needs to communicate both the activity and the information required to participate.</p>
+</div>
+<div id="salty-rallies-figma" style="margin-block:1rem 1.5rem">
+  <iframe title="Salty Dawg Rallies and Events in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--salty-rule);border-radius:.75rem" src="https://embed.figma.com/design/GqV2Zikiauqpv1cY6e3fLT/Salty-Dawg-Portfolio-UI?node-id=15-35565&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</div>
+<div class="salty-reading-note salty-reading-note--lesson"><h3>What I learned</h3>
+<p>Specialized event experiences should reflect the real-world activity rather than relying entirely on generic event patterns.</p>
+</div>
+</section>
+<section class="chapter" aria-labelledby="volunteering"><h2 id="volunteering"><span class="chapter-number">10.</span>Volunteering</h2>
+<h2>Turning interest into participation</h2>
+<h3>The problem</h3>
+<p>The earlier experience displayed volunteering opportunities but did not provide a complete registration flow.</p>
+<h3>My work</h3>
+<p>I designed a volunteering experience where members could:</p>
+<div class="salty-journey-panel"><ol class="salty-case-journey" role="list" aria-label="Volunteering journey"><li>Browse available opportunities.</li><li>Open an opportunity.</li><li>Read its description.</li><li>Select the volunteer action.</li><li>Complete a volunteering form.</li></ol></div>
+<div class="salty-reading-note salty-reading-note--lesson" id="salty-volunteering-reasoning">
+  <h3>My design reasoning</h3>
+  <p class="salty-reasoning-lead">The experience needed to connect discovery with action.</p>
+  <div class="salty-version-context salty-boat-discovery-notes">
+    <div><h4>Decide whether to volunteer</h4><p>A volunteer opportunity should communicate enough information for users to decide whether they want to participate.</p></div>
+    <div><h4>Take the next step</h4><p>The form should then provide a clear next step.</p></div>
+  </div>
+</div>
+<div class="salty-reading-note salty-reading-note--decision"><h3>Key design decision</h3>
+<p class="salty-label"><strong>Turn a static volunteering entry into an actionable participation workflow.</strong></p>
+</div>
+<div id="salty-volunteering-figma" style="margin-block:1rem 1.5rem">
+  <iframe title="Salty Dawg Volunteering in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--salty-rule);border-radius:.75rem" src="https://embed.figma.com/design/GqV2Zikiauqpv1cY6e3fLT/Salty-Dawg-Portfolio-UI?node-id=17-66925&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</div>
+<div class="salty-reading-note salty-reading-note--lesson"><h3>What I learned</h3>
+<p>An informational feature becomes more useful when the interface supports the action users naturally want to take next.</p>
+</div>
+</section>
+<section class="chapter" aria-labelledby="awards-and-recognition"><h2 id="awards-and-recognition"><span class="chapter-number">11.</span>Awards and Recognition</h2>
+<h2>Making community achievements more meaningful</h2>
+<div class="salty-version-context salty-boat-discovery-notes"><div><h3>The problem</h3>
+<p>The earlier application displayed award information, but award recipients were not consistently visible.</p>
+<p>Users could learn about an award without easily seeing who had received it.</p>
+</div><div><h3>My work</h3>
+<p>I expanded the awards experience to include recipient information.</p>
+<p>The design covered award categories and distinctions, including Gold, Silver, Bronze, and Marina-related levels, alongside named recognition and historical award recipients.</p>
+</div></div>
+<div class="salty-reading-note salty-reading-note--lesson"><h3>My design reasoning</h3>
+<p>Recognition is about people as much as award categories.</p>
+<p>Showing the recipient creates a stronger relationship between the award and the community member being acknowledged.</p>
+</div>
+<div class="salty-reading-note salty-reading-note--decision"><h3>Key design decision</h3>
+<p class="salty-label"><strong>Connect awards with recipients and relevant award details.</strong></p>
+</div>
+<h3>Why this mattered</h3>
+<p>An award description explains what the recognition represents.</p>
+<p>The recipient information shows how that recognition exists within the community.</p>
+<div id="salty-awards-figma" style="margin-block:1rem 1.5rem">
+  <iframe title="Salty Dawg Awards and Recognition in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--salty-rule);border-radius:.75rem" src="https://embed.figma.com/design/GqV2Zikiauqpv1cY6e3fLT/Salty-Dawg-Portfolio-UI?node-id=21-78313&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</div>
+<div class="salty-reading-note salty-reading-note--lesson"><h3>What I learned</h3>
+<p>Community recognition becomes more meaningful when achievements are connected to the people behind them.</p>
+</div>
+</section>
+<section class="chapter" aria-labelledby="sponsors-and-member-benefits"><h2 id="sponsors-and-member-benefits"><span class="chapter-number">12.</span>Sponsors and Member Benefits</h2>
+<h2>Organizing partnership information into a useful resource</h2>
+<div class="salty-reading-note salty-member-problem"><h3>The problem</h3>
+<p>Sponsor information existed across different levels and categories.</p>
+<p>The experience needed to help members understand the organization's partners and related benefits.</p></div>
+<h3>My work</h3>
+<p>I designed sponsor sections covering:</p>
+<div class="salty-member-scope salty-sponsor-scope"><div><h4>Sponsorship tiers</h4><ul><li>Platinum-level sponsors.</li><li>Gold-level sponsors.</li><li>Silver-level sponsors.</li><li>Bronze-level sponsors.</li></ul></div><div><h4>Community partners</h4><ul><li>Marina-level sponsors.</li><li>Friends of Salty Dawg.</li></ul></div><div><h4>Member resources</h4><ul><li>Member benefits.</li><li>Sponsor-related information.</li></ul></div></div>
+<div class="salty-reading-note salty-reading-note--lesson"><h3>My design reasoning</h3>
+<p>The information needed a clear category structure.</p>
+<p>A sponsor directory should help members find relevant information without reading through one continuous page.</p>
+</div>
+<div class="salty-reading-note salty-reading-note--decision"><h3>Key decision</h3>
+<p>Use recognizable sponsor categories and dedicated sections.</p>
+</div>
+<div id="salty-sponsors-figma" style="margin-block:1rem 1.5rem">
+  <iframe title="Salty Dawg Sponsors and Member Benefits in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--salty-rule);border-radius:.75rem" src="https://embed.figma.com/design/GqV2Zikiauqpv1cY6e3fLT/Salty-Dawg-Portfolio-UI?node-id=26-84345&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</div>
+<div class="salty-reading-note salty-reading-note--lesson"><h3>What I learned</h3>
+<p>Information-heavy community modules benefit from clear grouping and consistent presentation.</p>
+</div>
+</section>
+<section class="chapter" aria-labelledby="salty-dawg-merchandise-store"><h2 id="salty-dawg-merchandise-store"><span class="chapter-number">13.</span>Salty Dawg Merchandise Store</h2>
+<h2>Designing a configurable shopping experience within a community platform</h2>
+<div class="salty-reading-note salty-member-problem"><p>The merchandise store introduced an e-commerce experience with more complex product options.</p></div>
+<div class="salty-version-context salty-boat-discovery-notes"><div><h3>The challenge</h3>
+<p>Members needed to browse merchandise and personalize selected products.</p>
+<p>The interface had to support discovery, filtering, product evaluation, and customization.</p>
+</div><div><h3>My work</h3>
+<p>I designed the store listing, filtering experience, product details, and personalization controls.</p>
+</div></div>
+<div class="salty-journey-panel salty-merch-overview">
+  <h3>From browsing to personalization</h3>
+  <ol class="salty-case-journey" role="list"><li>Browse merchandise</li><li>Narrow the options</li><li>Evaluate the product</li><li>Personalize the selection</li></ol>
+</div>
+<div id="salty-merchandise-figma" style="margin-block:1rem 1.5rem">
+  <iframe title="Salty Dawg Merchandise Store in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--salty-rule);border-radius:.75rem" src="https://embed.figma.com/design/GqV2Zikiauqpv1cY6e3fLT/Salty-Dawg-Portfolio-UI?node-id=31-86963&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</div>
+<section class="case-module" aria-labelledby="13-1-product-discovery-and-filters"><h3 id="13-1-product-discovery-and-filters">13.1 Product discovery and filters</h3>
+<p>The store included filtering options such as:</p>
+<ul class="salty-legacy-features salty-filter-attributes" role="list"><li><span class="salty-feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 0h6v6h-6z"/></svg></span><span>Category.</span></li><li><span class="salty-feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h16v12H4zm5 0V4h6v4m-11 5h16"/></svg></span><span>Department.</span></li><li><span class="salty-feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/></svg></span><span>Logo.</span></li><li><span class="salty-feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg></span><span>Color.</span></li><li><span class="salty-feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 5h8l10 10-6 6L3 9zM7 8h.01"/></svg></span><span>Brand.</span></li><li><span class="salty-feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v18m4-14H9a3 3 0 0 0 0 6h6a3 3 0 0 1 0 6H8"/></svg></span><span>Price.</span></li><li><span class="salty-feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v18M3 12h18M6 6l12 12m0-12L6 18"/></svg></span><span>Decoration type.</span></li><li><span class="salty-feature-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.9-5.4 2.9 1-6-4.3-4.2 6-.9z"/></svg></span><span>Ratings.</span></li></ul>
+<div class="salty-reading-note salty-reading-note--lesson"><h4>My design reasoning</h4>
+<p>A product catalogue with multiple attributes needs a way to narrow the available options.</p>
+<p>The filter structure should reflect how users distinguish products.</p>
+</div>
+<div id="salty-filter-figma" style="margin-block:1rem 1.5rem">
+  <iframe title="Salty Dawg Product Discovery and Filters in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--salty-rule);border-radius:.75rem" src="https://embed.figma.com/design/GqV2Zikiauqpv1cY6e3fLT/Salty-Dawg-Portfolio-UI?node-id=31-87040&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</div>
+<div class="salty-reading-note salty-reading-note--lesson salty-filter-decision"><h4>Key decision</h4>
+<p><strong>Organize filters by product attributes</strong> rather than presenting all options together.</p></div>
+
+</section>
+<section class="case-module" aria-labelledby="13-2-product-details"><h3 id="13-2-product-details">13.2 Product details</h3>
+<p>The product experience included:</p>
+<dl class="salty-product-index"><div><dt>Product overview</dt><dd><ul><li>Product imagery.</li><li>Product name.</li><li>Product code.</li><li>Description.</li></ul></dd></div><div><dt>Price and sizing</dt><dd><ul><li>Price.</li><li>Size chart.</li></ul></dd></div><div><dt>Purchase actions</dt><dd><ul><li>Quantity.</li><li>Add to Bag.</li><li>Buy Now.</li></ul></dd></div></dl>
+<div id="salty-product-details-figma" style="margin-block:1rem 1.5rem">
+  <iframe title="Salty Dawg Product Details in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--salty-rule);border-radius:.75rem" src="https://embed.figma.com/design/GqV2Zikiauqpv1cY6e3fLT/Salty-Dawg-Portfolio-UI?node-id=31-88023&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</div>
+<div class="salty-reading-note salty-reading-note--lesson"><h4>My design reasoning</h4>
+<p>The page needed to support both product understanding and purchasing actions.</p>
+<p>Important information should remain recognizable as the user explores customization options.</p>
+</div>
+</section>
+<section class="case-module" aria-labelledby="13-3-product-personalization"><h3 id="13-3-product-personalization">13.3 Product personalization</h3>
+<p>The design supported options such as:</p>
+<dl class="salty-product-index" id="salty-customization-options"><div><dt>Product options</dt><dd><ul><li>Color selection.</li><li>Logo selection.</li><li>Size selection.</li></ul></dd></div><div><dt>Personalization</dt><dd><ul><li>Personalization details.</li><li>Player number where applicable.</li></ul></dd></div><div><dt>Quantity and pricing</dt><dd><ul><li>Quantity.</li><li>Personalization cost.</li><li>Total cost.</li></ul></dd></div></dl>
+<h4>The key UX challenge</h4>
+<p>Personalization adds decisions to an ordinary shopping journey.</p>
+<p>The user needs to understand what can be customized and how those choices relate to the product.</p>
+<div class="salty-design-brief salty-customization-decision"><h4>My design decision</h4>
+<p class="callout"><strong>Treat customization as a structured sequence of product decisions rather than a collection of unrelated controls.</strong></p></div>
+<h4>What I learned</h4>
+<p>Configurable e-commerce experiences require clear selection states, relevant product information, and understandable pricing.</p>
+</section>
+</section>
+<section class="chapter" aria-labelledby="news-education-messaging-and-regulations"><h2 id="news-education-messaging-and-regulations"><span class="chapter-number">14.</span>News, Education, Messaging, and Regulations</h2>
+<h2>Supporting the information needs of the sailing community</h2>
+<p>Not every module required a complex transactional workflow.</p>
+<p>Some parts of the platform were primarily informational.</p>
+<div class="salty-later-editorial"><div><h3>News and Education</h3>
+<p>The experience provided community updates and educational information.</p>
+<p>My design focus involved organizing this content into readable, discoverable sections.</p>
+</div><div><h3>Message Centre</h3>
+<p>The existing product already included messaging functionality.</p>
+<p>The redesign needed to account for that established capability within the broader navigation and interface.</p>
+</div><div><h3>Regulations and Policies</h3>
+<p>I worked on sections for regulations and organizational policies.</p>
+<p>The information was organized into separate areas so users could distinguish between them.</p>
+</div></div>
+<div class="salty-reading-note salty-reading-note--lesson"><h3>My design reasoning</h3>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">Different modules require different levels of interaction.</p>
+<div class="case-reading-group">
+<p>A content resource should prioritize readability and navigation.</p>
+<p>A messaging tool should prioritize communication.</p>
+</div>
+<div class="case-reading-group">
+<p>A regulation page should prioritize clarity and access to information.</p>
+</div>
+</div>
+</div>
+<div id="salty-community-information-figma" style="margin-block:1rem 1.5rem">
+  <iframe title="Salty Dawg Community Information in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--salty-rule);border-radius:.75rem" src="https://embed.figma.com/design/GqV2Zikiauqpv1cY6e3fLT/Salty-Dawg-Portfolio-UI?node-id=31-89699&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</div>
+<div class="salty-reading-note salty-reading-note--lesson"><h3>What I learned</h3>
+<p>A consistent product should not force every feature into the same layout or interaction model.</p>
+</div>
+</section>
+<section class="chapter" aria-labelledby="designing-for-web-and-mobile"><h2 id="designing-for-web-and-mobile"><span class="chapter-number">15.</span>Designing for Web and Mobile</h2>
+<h2>Translating a broad community platform across screen sizes</h2>
+<div class="salty-dashboard-narrative salty-responsive-intro"><div><h3>The challenge</h3>
+<p>The product contained dashboards, directories, forms, profiles, maps, and e-commerce interactions.</p>
+<p>These experiences needed to remain usable across desktop and mobile.</p>
+</div><div><h3>My work</h3>
+<p>I created responsive designs and supported mobile experiences associated with iOS and Android delivery.</p>
+</div></div>
+<h3>Design decisions</h3>
+<ol class="salty-responsive-decisions" role="list"><li><span aria-hidden="true">01</span><h4>Reconsider information density</h4><div>
+<p>A desktop layout can accommodate multiple content groups.</p>
+<p>A mobile interface requires a more deliberate reading and interaction sequence.</p>
+</div></li><li><span aria-hidden="true">02</span><h4>Preserve task hierarchy</h4><div>
+<p>The most important action should remain recognizable even when the layout changes.</p>
+</div></li><li><span aria-hidden="true">03</span><h4>Adapt complex components</h4><div>
+<p>Directories, filters, forms, and product customization controls need appropriate mobile arrangements.</p>
+</div></li><li><span aria-hidden="true">04</span><h4>Maintain consistency</h4><div>
+<p>The product should feel connected across devices even when individual layouts differ.</p>
+</div></li></ol>
+
+<div class="salty-reading-note salty-reading-note--lesson"><h3>What I learned</h3>
+<p>Responsive design is not simply shrinking a desktop screen.</p>
+<p>It requires understanding which information and actions matter most in each context.</p>
+</div>
+</section>
+<section class="chapter" aria-labelledby="visual-design-evolution"><h2 id="visual-design-evolution"><span class="chapter-number">16.</span>Visual Design Evolution</h2>
+<h2>Developing a design language that reflected the sailing community</h2>
+<p>The third and fourth versions created an opportunity to revisit the visual direction.</p>
+<div class="salty-version-context salty-boat-discovery-notes"><div><h3>The challenge</h3>
+<p>The client wanted a new design language that better reflected the character of a sailing and ocean-oriented experience.</p>
+</div><div><h3>My exploration</h3>
+<p>I worked on new layouts, interface treatments, and visual hierarchy.</p>
+<p>I also explored authentication screens and supporting interactions.</p>
+</div></div>
+<div class="salty-later-editorial"><div><h3>Component-based design</h3>
+<p>For the later version, I developed the interface using reusable components and variants.</p>
+</div><div><h3>Grid structure</h3>
+<p>I introduced a more structured grid approach to improve consistency across screens.</p>
+</div><div><h3>Visual hierarchy</h3>
+<p>I refined the relationships between headings, content groups, cards, controls, and actions.</p>
+</div></div>
+<div class="salty-reading-note salty-reading-note--lesson"><h3>My design reasoning</h3>
+<p>The visual identity needed to feel appropriate to the community without compromising usability.</p>
+</div>
+<div class="salty-reading-note salty-reading-note--lesson"><h3>What I learned</h3>
+<p>A design language should support both product personality and functional clarity.</p>
+</div>
+</section>
+<section class="chapter" aria-labelledby="my-design-process"><h2 id="my-design-process"><span class="chapter-number">17.</span>My Design Process</h2>
+<h2>From existing product review to client delivery</h2>
+<div class="salty-process-disclosure"><details class="salty-process-group" open><summary><strong>Understand the starting point</strong><span>Discover, Define, Strategise</span></summary><ol start="1"><li><div class="salty-process-step"><h3>Discover — Understand the starting point</h3>
+<p>I reviewed the existing application and its available modules.</p>
+<p>I identified where the experience was informational, where functionality already existed, and where clearer journeys were needed.</p></div></li><li><div class="salty-process-step"><h3>Define — Translate requirements into workflows</h3>
+<p>I worked through client requirements and the different user actions associated with members, boat owners, crew, volunteers, and other participants.</p></div></li><li><div class="salty-process-step"><h3>Strategise — Prioritize the experience structure</h3>
+<p>I considered how to retain relevant existing modules while improving their usefulness.</p></div></li></ol></details><details class="salty-process-group"><summary><strong>Structure and design the experience</strong><span>Architect, Explore, Design</span></summary><ol start="4"><li><div class="salty-process-step"><h3>Architect — Organize the information</h3>
+<p>I worked on the relationships between profiles, boats, crew opportunities, rallies, events, community information, and commerce.</p></div></li><li><div class="salty-process-step"><h3>Explore — Sketch and compare approaches</h3>
+<p>I created sketches and explored alternative layouts.</p>
+<p>The home dashboard and later visual redesign involved multiple iterations.</p></div></li><li><div class="salty-process-step"><h3>Design — Build wireframes and high-fidelity UI</h3>
+<p>I worked through low-fidelity wireframes, high-fidelity designs, and prototypes in Figma.</p></div></li></ol></details><details class="salty-process-group"><summary><strong>Review, deliver, and refine</strong><span>Validate, Deliver, Evolve</span></summary><ol start="7"><li><div class="salty-process-step"><h3>Validate — Review with stakeholders</h3>
+<p>I collaborated with the client, CEO, product stakeholders, and other team members.</p>
+<p>Feedback informed the subsequent design refinements.</p></div></li><li><div class="salty-process-step"><h3>Deliver — Support implementation</h3>
+<p>I worked with developers to explain the workflows and interactions.</p>
+<p>I participated in discussions to clarify new features, functionality, and design expectations.</p></div></li><li><div class="salty-process-step"><h3>Evolve — Refine through subsequent versions</h3>
+<p>The product continued through additional design exploration, feedback, and redesign.</p>
+<p>I refined the interface using components, variants, grids, and a more consistent visual hierarchy.</p></div></li></ol></details></div>
+</section>
+<section class="chapter" aria-labelledby="collaboration-and-development-handoff"><h2 id="collaboration-and-development-handoff"><span class="chapter-number">18.</span>Collaboration and Development Handoff</h2>
+<h2>Making the design understandable beyond Figma</h2>
+<p>A major part of the project involved working with the development team.</p>
+<div class="salty-later-editorial"><div><h3>My contribution</h3>
+<p>I explained the user journeys and new functionality during development discussions.</p>
+<p>I also remained available to clarify interaction details and resolve design-related questions.</p>
+</div><div><h3>Why this mattered</h3>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">The product contained several specialized workflows.</p>
+<div class="case-reading-group">
+<p>For example:</p>
+<p>A crew request needs to connect a prospective crew member with a boat owner.</p>
+</div>
+<div class="case-reading-group">
+<p>A volunteering form needs to relate to a specific opportunity.</p>
+<p>A personalized product needs to preserve the customer's selected options.</p>
+</div>
+<div class="case-reading-group">
+<p>These relationships need to be understood during implementation.</p>
+</div>
+</div>
+</div></div>
+<div class="salty-reading-note salty-reading-note--decision"><h3>My design principle</h3>
+<p class="callout"><strong>A design handoff should communicate how the experience works, not only how the screens look.</strong></p>
+</div>
+</section>
+<section class="chapter" aria-labelledby="project-outcome"><h2 id="project-outcome"><span class="chapter-number">19.</span>Project Outcome</h2>
+<h2>From a limited concept to a delivered community experience</h2>
+<div class="salty-outcome-overview"><dl><div><dt>Design evolution</dt><dd><p>Salty Dawg progressed through four versions of design work.</p></dd></div><div><dt>First client delivery</dt><dd><p>The second version was developed and delivered to the client.</p></dd></div><div><dt>Mobile redesign delivery</dt><dd><p>The later redesign was also delivered with updated iOS and Android applications.</p></dd></div><div><dt>Client feedback and reported use</dt><dd><p>The client expressed satisfaction with the redesigned experience, and the application was reported to be in use.</p></dd></div></dl></div>
+<h3>What I contributed</h3>
+<dl class="salty-product-index salty-contribution-index"><div><dt>Community experience design</dt><dd><p>Member profiles, home dashboard, news, messaging-related navigation, and community information.</p></dd></div><div><dt>Sailing-specific workflows</dt><dd><p>Boat profiles, crew discovery, crew requests, and rally-related experiences.</p></dd></div><div><dt>Participation</dt><dd><p>Events, volunteering, and registration-oriented interactions.</p></dd></div><div><dt>Recognition and partnerships</dt><dd><p>Awards, recipients, sponsors, and member benefits.</p></dd></div><div><dt>Commerce</dt><dd><p>Merchandise discovery, filtering, product personalization, and purchasing-related interfaces.</p></dd></div><div><dt>Responsive design</dt><dd><p>Web and mobile experiences.</p></dd></div><div><dt>Design systems thinking</dt><dd><p>Reusable components, variants, grid structure, and visual hierarchy.</p></dd></div><div><dt>Delivery collaboration</dt><dd><p>Client reviews, developer walkthroughs, and implementation support.</p></dd></div></dl>
+<div class="salty-reading-note salty-reading-note--lesson"><h3>The outcome that matters most to me</h3>
+<p>The project demonstrates how I worked across multiple design stages to turn a broad collection of community features into more complete user experiences.</p>
+</div>
+</section>
+<section class="chapter" aria-labelledby="what-i-learned"><h2 id="what-i-learned"><span class="chapter-number">20.</span>What I Learned</h2>
+<h2>Designing for a real community requires understanding what connects its members</h2>
+<ul class="portfolio-summary-grid salty-later-summary">
+<li><h3>1. Understand the existing product before redesigning it</h3>
+<p>I learned to distinguish between functioning features, incomplete journeys, and new requirements.</p></li>
+<li><h3>2. Community products need more than social interaction</h3>
+<p>Salty Dawg connects people through boats, sailing activities, rallies, and shared interests.</p></li>
+<li><h3>3. Domain-specific relationships shape the experience</h3>
+<p>A member, boat, crew opportunity, and rally are different entities that need to connect logically.</p></li>
+<li><h3>4. Designing both sides of an interaction creates better workflows</h3>
+<p>Crew discovery taught me to consider the needs of both boat owners and prospective crew members.</p></li>
+<li><h3>5. Information becomes more valuable when users can act on it</h3>
+<p>Volunteering and rally experiences demonstrated the importance of connecting content with participation.</p></li>
+<li><h3>6. A profile should reflect the identity of its community</h3>
+<p>Boats, sailing activity, and membership information were important parts of the member experience.</p></li>
+<li><h3>7. Complex features need understandable information structures</h3>
+<p>Crew profiles and merchandise customization required thoughtful grouping of detailed information.</p></li>
+<li><h3>8. Recognition should connect achievements with people</h3>
+<p>Displaying award recipients made the recognition experience more meaningful.</p></li>
+<li><h3>9. A broad product requires different interaction patterns</h3>
+<p>A marketplace, message centre, member directory, and regulation page cannot all be designed in the same way.</p></li>
+<li><h3>10. Responsive design requires prioritization</h3>
+<p>The mobile experience needed appropriate arrangements for content and actions.</p></li>
+<li><h3>11. Visual design should reflect the product's context</h3>
+<p>The later redesign helped me explore how an ocean-oriented visual direction could complement the product's functionality.</p></li>
+<li><h3>12. Reusable components support consistency</h3>
+<p>Building with components and variants helped me create a more systematic interface.</p></li>
+<li><h3>13. Iteration is not always about correcting mistakes</h3>
+<p>Some iterations respond to new requirements, changing business direction, or an opportunity to improve the visual language.</p></li>
+<li><h3>14. Collaboration is part of the design process</h3>
+<p>Working with the client, leadership, product stakeholders, and developers helped connect design decisions with delivery.</p></li>
+<li><h3>15. Handoff requires explaining behavior</h3>
+<p>Developers need to understand the relationships between screens and the actions users can take.</p></li>
+<li><h3>16. A product can evolve while preserving its purpose</h3>
+<p>Across four versions, Salty Dawg remained focused on supporting the sailing community, even as the experience and visual direction changed.</p></li>
+</ul>
+</section>
+<section class="chapter" aria-labelledby="final-reflection"><h2 id="final-reflection"><span class="chapter-number">21.</span>Final Reflection</h2>
+<h2>Designing the connection between community and participation</h2>
+
+<div class="salty-final-story">
+  <p class="salty-final-opening">Salty Dawg was an important project because it gave me the opportunity to work on an evolving product with a distinctive community and a broad range of user needs.</p>
+  <div class="salty-final-takeaway">
+    <h3>My biggest learning</h3>
+    <p>My biggest learning was that designing for a community means understanding what its members actually do together—and making those activities easier to discover, organize, and participate in.</p>
+  </div>
+  <p>I started from an existing application and worked through improvements, new requirements, alternative visual concepts, and delivered redesigns.</p>
+  <p>The project challenged me to think about how digital experiences can support real-world relationships and activities.</p>
+  <h3>What the community needed</h3>
+  <ul class="salty-final-needs" role="list">
+    <li><strong>Members</strong> Members needed to connect with other sailors.</li>
+    <li><strong>Boat owners</strong> Boat owners needed to find crew.</li>
+    <li><strong>Prospective crew</strong> Prospective crew members needed to explore opportunities.</li>
+    <li><strong>Rally and event participants</strong> Participants needed information about rallies and events.</li>
+    <li><strong>Volunteers</strong> Volunteers needed a way to contribute.</li>
+    <li><strong>The organization</strong> The organization needed to present awards, sponsors, educational resources, and membership information.</li>
+  </ul>
+  <h3>How I brought the experiences together</h3>
+  <p>I worked to bring these experiences together through clearer workflows, structured information, responsive layouts, and a consistent design approach.</p>
+  <p>Salty Dawg strengthened my ability to work across product iterations, specialized user journeys, cross-device design, stakeholder feedback, and development delivery.</p>
+</div>
+</section>
+    </article>
+  </div>
+  <section class="next-projects" aria-labelledby="next-projects-title">
+    <h2 id="next-projects-title">Explore next</h2>
+    <div class="next-project-grid" data-project-source="featured">
+      <a class="next-project" href="/jimsonporfz.github.io/work/icici-bank/?from=featured">
+  <img src="../icici-bank/cover.png" width="640" height="300" alt="" loading="lazy">
+  <span>ICICI Bank CIB <span aria-hidden="true">↗</span></span>
+</a>
+      <a class="next-project" href="/jimsonporfz.github.io/work/adeia/?from=featured">
+  <img src="../adeia/screens/returning-dashboard.png" width="640" height="300" alt="" loading="lazy">
+  <span>Adeia Relevance AI <span aria-hidden="true">↗</span></span>
+</a>
+    </div>
+    <div class="next-project-grid" data-project-source="all">
+      <a class="next-project" href="/jimsonporfz.github.io/work/fettle-health/?from=all"><div class="format-image-slot format-related-slot" aria-hidden="true"></div><span>Fettle Health <span aria-hidden="true">↗</span></span></a>
+      <a class="next-project" href="/jimsonporfz.github.io/work/hoa-springfield/?from=all"><div class="format-image-slot format-related-slot" aria-hidden="true"></div><span>HOA Springfield <span aria-hidden="true">↗</span></span></a>
+    </div>
+  </section>
+</main>
+<footer class="case-footer">
+  <a class="case-footer-brand" href="/jimsonporfz.github.io/#home" aria-label="Jimson Baro home"><img src="/jimsonporfz.github.io/favicon.png" width="40" height="40" alt=""></a>
+  <nav aria-label="Portfolio quick links">
+    <a href="/jimsonporfz.github.io/#home">Home</a>
+    <a href="/jimsonporfz.github.io/#work">Work</a>
+    <a href="/jimsonporfz.github.io/#about">About</a>
+    <a href="https://chatgpt.com/library?file_id=libfile_63afff16f79881919a841af07658d682&amp;account_id=personal">Resume</a>
+    <a href="https://in.linkedin.com/in/jimson-baro-07339016a">Let’s connect</a>
+  </nav>
+  <div class="case-footer-credit">
+    <p><span class="case-footer-signature">Custom design made with Love</span>💖</p>
+    <p>© Jimson Baro 2026</p>
+  </div>
+</footer>
+<script src="../evos/chapter-nav.js?v=scroll-navigation" defer></script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="portfolio-color-red" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.85 0.15 0 0 0  0.08 0.80 0.12 0 0  0.22 0 0.78 0 0  0 0 0 1 0"/></filter><filter id="portfolio-color-green" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.79 0.05 0.16 0 0  0.12 0.82 0.06 0 0  0 0.25 0.75 0 0  0 0 0 1 0"/></filter><filter id="portfolio-color-blue" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.76 0 0.24 0 0  0.05 0.90 0.05 0 0  0.12 0.1 0.78 0 0  0 0 0 1 0"/></filter></defs></svg>
+<script src="/jimsonporfz.github.io/work/case-study-nav.js" defer></script>
+</body>
+</html>

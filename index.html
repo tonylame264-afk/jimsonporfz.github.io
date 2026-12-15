@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jimson Baro | Product Designer</title>
+<style>html,body{margin:0;width:100%;height:100%;overflow:hidden}iframe{display:block;width:100%;height:100%;border:0}</style>
+<link rel="icon" type="image/png" sizes="64x64" href="/jimsonporfz.github.io/favicon.png?v=full-logo">
+</head>
+<body>
+<iframe title="Jimson Baro Home"></iframe>
+<script>const pages={home:'/jimsonporfz.github.io/portfolio-pages/home.html',work:'/jimsonporfz.github.io/portfolio-pages/work.html'};
+const frame=document.querySelector('iframe');
+const SiteSpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+// Create and start the recognizer in the top-level document on the whisper click.
+window.portfolioSpeech={
+ available:Boolean(SiteSpeechRecognition),
+ create:()=>new SiteSpeechRecognition(),
+ start:recognizer=>recognizer.start()
+};
+
+const accessFilters={default:'none',contrast:'contrast(1.35)',red:'url(#portfolio-color-red) contrast(1.18)',green:'url(#portfolio-color-green) contrast(1.18)',blue:'url(#portfolio-color-blue) contrast(1.18)',grayscale:'grayscale(1)'};
+let accessPrefs={size:100,color:'default',talk:false};
+try{Object.assign(accessPrefs,JSON.parse(sessionStorage.getItem('portfolio-accessibility')||'{}'))}catch{}
+function applyAccess(){
+ frame.style.filter=accessFilters[accessPrefs.color]||'none';
+ frame.contentWindow?.postMessage({type:'portfolio-accessibility-state',prefs:accessPrefs},'*');
+}
+addEventListener('message',event=>{
+ if(event.source!==frame.contentWindow)return;
+ if(event.data?.type==='portfolio-accessibility-ready'){applyAccess();return}
+ if(event.data?.type!=='portfolio-accessibility')return;
+ const {size,color,talk}=event.data.prefs||{};
+ if(![90,100,112,125,140].includes(size)||!Object.hasOwn(accessFilters,color)||typeof talk!=='boolean')return;
+ accessPrefs={size,color,talk};
+ try{sessionStorage.setItem('portfolio-accessibility',JSON.stringify(accessPrefs))}catch{}
+ applyAccess();
+});
+
+let active;
+let pageRequest;
+function openAbout(){frame.contentWindow.postMessage('portfolio-open-about','*')}
+function show(){
+  const route=location.hash.slice(1);
+  const page=route==='work'?'work':'home';
+  if(page==='work'){
+    const legacyRoutes={
+      'all-project':{'synthetic-data':'synthetic-data-classifier',kichcharge:'kichcharge-creative','parking-space':'parking-space'},
+      'featured-project':{adeia:'adeia'}
+    };
+    const params=new URLSearchParams(location.search);
+    for(const [key,projects] of Object.entries(legacyRoutes)){
+      const project=params.get(key);
+      if(!Object.hasOwn(projects,project))continue;
+      const from=key==='featured-project'?'featured':'all';
+      location.replace('/jimsonporfz.github.io/work/'+projects[project]+'/?from='+from);
+      return;
+    }
+  }
+  document.title=page==='work'?'Work | Jimson Baro':'Jimson Baro | Product Designer';
+  if(active===page){
+    if(route==='about')openAbout();
+    return;
+  }
+  active=page;
+  pageRequest?.abort();
+  const request=new AbortController();
+  pageRequest=request;
+  const showWorkLoader=new URLSearchParams(location.search).get('work-loader')==='1';
+  fetch(pages[page],{signal:request.signal})
+    .then(response=>{
+      if(!response.ok)throw new Error('Portfolio page unavailable');
+      return response.text();
+    })
+    .then(documentHtml=>{
+      if(request.signal.aborted)return;
+      frame.style.backgroundColor='#fff';
+      if(page==='home')frame.setAttribute('allow','microphone');
+      else frame.removeAttribute('allow');
+      frame.title=page==='work'?'Jimson Baro Work':'Jimson Baro Home';
+      frame.srcdoc=page==='work'&&!showWorkLoader
+        ? documentHtml.replace('<body class="work-loading"', '<body data-work-loader="off"')
+        : documentHtml;
+    })
+    .catch(()=>{
+      if(request.signal.aborted)return;
+      active=undefined;
+      frame.srcdoc='<p>The portfolio page could not load. Refresh to try again.</p>';
+    });
+}
+frame.addEventListener('load',()=>{if(location.hash==='#about')openAbout()});
+addEventListener('message',event=>{
+  if(event.source!==frame.contentWindow||event.data?.type!=='portfolio-navigate')return;
+  const route=event.data.route;
+  if(['home','work','about'].includes(route)&&location.hash!=='#'+route)location.hash=route;
+});
+addEventListener('hashchange',show);
+show();</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="portfolio-color-red" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.85 0.15 0 0 0  0.08 0.80 0.12 0 0  0.22 0 0.78 0 0  0 0 0 1 0"/></filter><filter id="portfolio-color-green" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.79 0.05 0.16 0 0  0.12 0.82 0.06 0 0  0 0.25 0.75 0 0  0 0 0 1 0"/></filter><filter id="portfolio-color-blue" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.76 0 0.24 0 0  0.05 0.90 0.05 0 0  0.12 0.1 0.78 0 0  0 0 0 1 0"/></filter></defs></svg></body>
+</html>

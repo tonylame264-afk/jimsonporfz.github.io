@@ -1,0 +1,2070 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parking Space | Case Study</title>
+<meta name="description" content="Making parking reservations simple for customers and manageable for operators">
+<style>
+:root {
+  color-scheme: light;
+  --ink: #1c2430;
+  --muted: #555e6b;
+  --accent: #554287;
+  --line: #ded8eb;
+  font-family: "Instrument Sans", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: #fff; }
+a { color: var(--accent); text-underline-offset: .2em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.site-bar, footer { max-width: 84rem; margin: auto; padding: 1.4rem clamp(1.2rem, 5vw, 4rem); }
+.site-bar { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--line); }
+.site-bar a { font-size: .9rem; font-weight: 650; text-decoration: none; }
+main { max-width: 84rem; margin: auto; padding: 0 clamp(1.2rem, 5vw, 4rem); }
+.hero { padding: clamp(3rem, 9vw, 7rem) 0 clamp(2rem, 6vw, 4rem); }
+.hero h1 { font-size: clamp(3.3rem, 9vw, 8rem); line-height: .97; letter-spacing: -.075em; margin: 0 0 .28em; }
+.hero h2 { font-size: clamp(1.45rem, 3.7vw, 3rem); max-width: 24ch; color: var(--muted); font-weight: 450; }
+.layout { display: grid; grid-template-columns: minmax(10rem, 15rem) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4.5rem); align-items: start; }
+.layout nav { position: sticky; top: 1.25rem; display: grid; gap: .25rem; padding: 1rem 0; font-size: .9rem; }
+.layout nav a { display: grid; grid-template-columns: 1.6rem 1fr; gap: .4rem; text-decoration: none; padding: .4rem 0; }
+.layout nav span, .chapter-number { color: var(--accent); font-variant-numeric: tabular-nums; }
+section { padding: clamp(1.5rem, 4vw, 3rem) 0; border-top: 1px solid var(--line); }
+section h2 { scroll-margin-top: 1.5rem; font-size: clamp(1.65rem, 3.4vw, 2.65rem); }
+.chapter-number { font-size: .58em; display: block; margin-bottom: .55rem; }
+h2, h3, h4 { line-height: 1.15; letter-spacing: -.032em; margin: 0 0 .7em; text-wrap: balance; }
+h3 { font-size: clamp(1.25rem, 2.5vw, 1.8rem); margin-top: 2rem; }
+h4 { font-size: 1.2rem; margin-top: 1.7rem; }
+p, li, td, th { line-height: 1.65; }
+p, li { max-width: 68ch; }
+p { margin: 0 0 1.05rem; color: var(--muted); }
+strong { color: var(--ink); }
+li + li { margin-top: .32rem; }
+ul, ol { padding-inline-start: 1.4rem; }
+table { width: 100%; border-collapse: collapse; margin: 1.6rem 0; text-align: left; font-size: .92rem; }
+td, th { padding: .75rem; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+th { background: #eee9f6; }
+td:first-child { width: 25%; }
+.eyebrow { color: var(--accent); text-transform: uppercase; font-size: .77rem; letter-spacing: .09em; font-weight: 700; margin-bottom: .6rem; }
+.journey { display: grid; gap: .8rem; }
+.journey { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 1.5rem 0 2.5rem; }
+.journey > div { border: 1px solid var(--line); border-radius: 1rem; background: #ffffffb8; padding: 1rem; overflow-wrap: anywhere; }
+.journey h3 { margin-top: 0; font-size: 1.18rem; }
+.journey li { font-size: .92rem; }
+.journey em { font-size: .8rem; }
+footer { border-top: 1px solid var(--line); }
+@media (max-width: 760px) {
+  .layout { grid-template-columns: 1fr; gap: .75rem; }
+  .layout nav { position: static; }
+}
+@media (max-width: 570px) {
+  .journey { grid-template-columns: 1fr; }
+}
+.callout { border-inline-start: 3px solid #8a73b8; padding: .8rem 1rem; border-radius: 0 .65rem .65rem 0; }
+
+
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 0 0, #e9dafc 0, transparent 56%),
+    radial-gradient(ellipse at 100% 5%, #fbd6e7aa 0, transparent 46%),
+    radial-gradient(ellipse at 8% 100%, #fde0d0a6 0, transparent 49%),
+    radial-gradient(ellipse at 100% 100%, #fbeecbbf 0, transparent 47%);
+}
+body { isolation: isolate; }
+.site-bar, footer { border-color: #1c243018; }
+.hero h1 { font-weight: 650; }
+.hero h2 { margin: 0; }
+.layout nav > .eyebrow { margin-bottom: .45rem; }
+.layout nav a, .layout nav a span { color: #666477; }
+.layout nav a:hover, .layout nav a:focus-visible,
+.layout nav a:hover span, .layout nav a:focus-visible span { color: var(--accent); }
+.layout nav a[aria-current="location"], .layout nav a[aria-current="location"] span { color: var(--accent); font-weight: 700; }
+.layout nav a:focus-visible { outline-offset: -2px; }
+.chapter { margin-bottom: clamp(.4rem, 2vw, 1.35rem); }
+.chapter-number { letter-spacing: .09em; font-size: .48em; }
+.image-slot { margin: 1.25rem 0 2rem; border: 1px solid #55428726; border-radius: 1rem; background: #ffffffa8; overflow: hidden; }
+.image-slot-frame { display: grid; place-items: center; min-height: 6rem; aspect-ratio: 4 / 1; background: linear-gradient(120deg, #e9dafc61, #fbd6e74d 55%, #fbeecb55); }
+.image-slot-frame > span { color: #554287; font-size: .75rem; letter-spacing: .07em; }
+figcaption { padding: .9rem 1rem; }
+figcaption .eyebrow { margin-bottom: .25rem; }
+figcaption > p:last-child { margin: .25rem 0 0; font-size: .9rem; }
+/* Cards and visual walkthroughs */
+.journey, .point-cards, .workflow-steps, .decision-points { list-style: none; padding: 0; }
+.journey { counter-reset: journey; gap: 1.35rem; }
+.journey > li, .point-cards > li {
+  position: relative;
+  margin: 0;
+  max-width: none;
+  padding: clamp(.9rem, 2vw, 1.25rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+.journey > li { counter-increment: journey; }
+.journey > li::before {
+  content: "0" counter(journey);
+  display: grid;
+  place-items: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  margin-bottom: .7rem;
+  border-radius: 50%;
+  background: #eee6f9;
+  color: var(--accent);
+  font-size: .75rem;
+  font-weight: 700;
+}
+.journey > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 2rem;
+  left: 100%;
+  width: 1.35rem;
+  border-top: 1px solid #9c89bc;
+}
+.journey > li > p:last-child { margin-bottom: 0; }
+.point-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+  margin: 1rem 0 1.75rem;
+}
+.point-cards-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.point-cards > li, .workflow-steps > li, .decision-points > li { color: var(--muted); }
+.point-cards > li > strong, .workflow-steps > li > strong { display: block; margin-bottom: .25rem; }
+.decision-card {
+  margin: 1rem 0;
+  padding: clamp(1rem, 3vw, 1.6rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+.decision-card h3 { margin: 0 0 1rem; }
+.decision-points {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .7rem 1.2rem;
+  margin: 0;
+}
+.decision-points > li { margin: 0; }
+.decision-points > li > strong { display: block; }
+.decision-points > .decision-choice { padding: .55rem .7rem; background: #eee6f9a6; border-radius: .55rem; }
+.workflow-steps { counter-reset: workflow; margin: 1.4rem 0; }
+.workflow-steps > li {
+  counter-increment: workflow;
+  position: relative;
+  margin: 0 0 0 .95rem;
+  padding: 0 0 1.35rem 1.8rem;
+  border-inline-start: 1px solid #9c89bc;
+}
+.workflow-steps > li:last-child { border-color: transparent; padding-bottom: 0; }
+.workflow-steps > li::before {
+  content: "0" counter(workflow);
+  position: absolute;
+  inset: 0 auto auto -.95rem;
+  display: grid;
+  place-items: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #f4eefb;
+  color: var(--accent);
+  font-size: .75rem;
+  font-weight: 700;
+}
+@media (max-width: 880px) {
+  .point-cards-three { grid-template-columns: 1fr; }
+}
+@media (max-width: 650px) {
+  .journey, .point-cards, .decision-points { grid-template-columns: 1fr; }
+  .journey > li:not(:last-child)::after {
+    left: 2rem;
+    top: 100%;
+    height: 1.35rem;
+    border-top: 0;
+    border-inline-start: 1px solid #9c89bc;
+  }
+}
+.hero h2 { margin-bottom: 1.5rem; }
+.hero > p:last-child { max-width: 66ch; }
+.layout nav { max-height: calc(100vh - 2.5rem); overflow-y: auto; }
+.layout nav[aria-label="Case study contents"] {
+  scrollbar-width: thin;
+  scrollbar-color: #8c7ba98c transparent;
+}
+@supports not (scrollbar-width: thin) {
+  .layout nav[aria-label="Case study contents"]::-webkit-scrollbar { width: 5px; }
+  .layout nav[aria-label="Case study contents"]::-webkit-scrollbar-track { background: transparent; }
+  .layout nav[aria-label="Case study contents"]::-webkit-scrollbar-thumb { border-radius: 1rem; background: #8c7ba98c; }
+  .layout nav[aria-label="Case study contents"]::-webkit-scrollbar-button { display: none; }
+}
+.chapter > h2 + h2 { font-size: clamp(1.12rem, 2.2vw, 1.55rem); color: var(--muted); font-weight: 500; }
+.case-module { margin-top: 2.25rem; padding-top: clamp(1.5rem, 4vw, 2.5rem); }
+.case-module > h2 { max-width: 28ch; }
+.case-module > hr { display: none; }
+article hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
+.module-decisions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin: 1rem 0 1.6rem; }
+.module-decisions > .decision-card { margin: 0; padding: clamp(.85rem, 2vw, 1.3rem); }
+.module-decisions .decision-card > p:first-child { line-height: 1.35; }
+.module-decisions .decision-card > p:last-child, .narrative-journey > li > p:last-child { margin-bottom: 0; }
+.narrative-journey > li > h3 { margin: 0 0 .55rem; font-size: clamp(1.08rem, 2vw, 1.45rem); text-wrap: initial; }
+@media (max-width: 760px) { .layout nav { max-height: none; overflow: visible; } }
+@media (max-width: 650px) { .module-decisions { grid-template-columns: 1fr; } }
+.case-icon {
+  inline-size: 1.3rem;
+  block-size: 1.3rem;
+  display: inline-block;
+  vertical-align: -.2em;
+  margin-inline-end: .5rem;
+  color: var(--accent);
+}
+.chapter-number { display: flex; align-items: center; gap: .6rem; }
+.chapter-number .case-icon { margin: 0; }
+.editorial-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .85rem;
+  margin-block: 1.35rem 2rem;
+}
+.point-card {
+  padding: clamp(1rem, 2.7vw, 1.5rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+.point-card h3 { margin: 0 0 .7rem; font-size: clamp(1.1rem, 2vw, 1.38rem); text-wrap: initial; }
+.point-card h3 .case-icon { display: block; margin: 0 0 .6rem; }
+.point-card > p:last-child { margin-bottom: 0; }
+.module-decisions .case-icon { inline-size: 1rem; block-size: 1rem; }
+@media (max-width: 650px) { .editorial-cards { grid-template-columns: 1fr; } }
+.legacy-modules .image-slot-frame { display: block; aspect-ratio: auto; padding: clamp(.75rem, 3vw, 1.5rem); }
+.legacy-modules .image-slot-frame { container-type: inline-size; }
+.legacy-module-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .8rem .5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.legacy-module-grid > li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: .55rem;
+  min-width: 0;
+  margin: 0;
+  padding: .65rem .35rem;
+  background: transparent;
+  color: var(--ink);
+  text-align: center;
+  font-size: .9rem;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.legacy-module-grid .case-icon { inline-size: 1.35rem; block-size: 1.35rem; margin: 0; background: transparent; }
+@media (max-width: 800px) { .legacy-module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (width < 36rem) { .legacy-module-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container (width < 25rem) { .legacy-module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.evos-media { display: grid; gap: .9rem; padding: clamp(.65rem, 2vw, 1.25rem); background: linear-gradient(120deg, #e9dafc61, #fbd6e74d 55%, #fbeecb55); }
+.case-module > .evos-media { border: 1px solid var(--line); border-radius: 1rem; margin: 1.5rem 0; }
+.evos-screen { min-width: 0; margin: 0; border: 1px solid var(--line); border-radius: .7rem; overflow: hidden; background: #fff; }
+.evos-screen a { display: block; background: #f7f5fa; }
+.evos-screen a:focus-visible { outline-offset: -3px; }
+.evos-screen img { display: block; width: 100%; height: auto; max-height: 32rem; object-fit: contain; }
+.evos-screen figcaption { padding: .6rem .75rem; font-size: .85rem; color: var(--muted); }
+.evos-gallery, .case-module > .evos-carousel {
+  background: linear-gradient(145deg, #ffffff66, #f6efff36);
+  border-color: #ffffffa6;
+  box-shadow: 0 .45rem 1.4rem #55428712;
+  backdrop-filter: blur(14px) saturate(125%);
+  -webkit-backdrop-filter: blur(14px) saturate(125%);
+}
+.evos-carousel, .evos-carousel .evos-screen, .evos-carousel .evos-screen a { background: transparent; }
+.evos-carousel { display: block; min-width: 0; }
+.evos-carousel-track {
+  display: flex;
+  align-items: flex-start;
+  overflow-y: hidden;
+  min-width: 0;
+  gap: .75rem;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.evos-carousel-track > .evos-screen {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  border: 0;
+  border-radius: 0;
+}
+.evos-carousel-track::-webkit-scrollbar { display: none; }
+.evos-carousel.evos-media { padding: 0; overflow: hidden; }
+.evos-carousel .evos-screen a {
+  display: block;
+  block-size: clamp(12rem, 58vh, 36rem);
+  block-size: clamp(12rem, 58svh, 36rem);
+  overflow-y: auto;
+  overflow-x: hidden;
+  cursor: zoom-in;
+}
+.evos-carousel .evos-screen img { display: block; width: 100%; height: auto; max-height: none; }
+.evos-carousel-controls:not([hidden]) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: clamp(.5rem, 2vw, 1rem);
+  padding: .35rem clamp(.5rem, 2vw, 1rem);
+}
+.evos-carousel-title {
+  min-width: 0;
+  margin: 0;
+  color: var(--ink);
+  font-size: .9rem;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.evos-carousel-navigation {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: .2rem;
+}
+.evos-carousel-count { min-width: 3.25rem; text-align: center; font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.evos-carousel-button {
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  background: transparent;
+  border: 0;
+  border-radius: .35rem;
+  color: var(--accent);
+  cursor: pointer;
+}
+.evos-carousel-button:hover { background: #5542870d; }
+.evos-carousel-button[aria-disabled="true"] { opacity: .42; cursor: default; background: transparent; }
+.evos-carousel-button:focus-visible, .evos-carousel-track:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.evos-hero {
+  display: grid;
+  grid-template-columns: minmax(0, clamp(18rem, 38vw, 33rem)) minmax(0, 1fr);
+  align-items: start;
+  padding-block: clamp(2rem, 5vw, 5rem) clamp(1.2rem, 2.5vw, 1.85rem);
+  column-gap: clamp(2.5rem, 5vw, 5rem);
+}
+.evos-hero-copy { min-width: 0; }
+.evos-hero-copy > p:last-child { margin-bottom: 0; }
+.evos-hero h2 { max-width: 35ch; font-size: clamp(1.35rem, 2.65vw, 2.25rem); line-height: 1.2; }
+.evos-laptop { position: relative; min-width: 0; margin: 0; width: min(92%, 65rem); justify-self: end; }
+@media (min-width: 851px) {
+  .evos-laptop { margin-block-start: 1.85rem; }
+  .evos-hero { margin-inline-end: clamp(-18rem, calc((100% - 100vw) / 2 + clamp(1.25rem, 2vw, 2rem)), 0px); }
+}
+.evos-laptop-lid {
+  position: relative;
+  width: 95%;
+  margin-inline: auto;
+  padding: 2.15% 1.35% 1.35%;
+  background: #191d27;
+  border: 1px solid #666975;
+  border-radius: clamp(.45rem, 1.5vw, 1.05rem) clamp(.45rem, 1.5vw, 1.05rem) .25rem .25rem;
+  box-shadow: 0 1.1rem 2.5rem #26203528;
+}
+.evos-laptop-lid::before {
+  content: "";
+  position: absolute;
+  top: 2.4%;
+  left: 50%;
+  width: clamp(2px, .35vw, 5px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #777d8d;
+  translate: -50% 0;
+}
+.evos-laptop-screen { display: block; aspect-ratio: 1911 / 904; border-radius: .25rem; overflow: clip; }
+.evos-laptop-screen img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.evos-laptop-base {
+  position: relative;
+  height: clamp(.42rem, 1.35vw, .92rem);
+  background: linear-gradient(#e6e7ed 0%, #aaaeba 50%, #646977 100%);
+  border-radius: .15rem .15rem 50% 50% / .15rem .15rem 85% 85%;
+  box-shadow: 0 .55rem 1rem #26203525;
+}
+.evos-laptop-base::before {
+  content: "";
+  display: block;
+  width: 13%;
+  height: 42%;
+  margin-inline: auto;
+  border-radius: 0 0 .3rem .3rem;
+  background: #8b8f9d;
+}
+@media (max-width: 850px) {
+  .evos-hero { grid-template-columns: 1fr; row-gap: 2rem; }
+  .evos-laptop { width: min(100%, 42rem); justify-self: center; }
+}
+.evos-project-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .65rem;
+  margin: 0 0 clamp(1.25rem, 3vw, 2.25rem);
+}
+.evos-project-details > div {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: .7rem;
+  padding: .65rem .75rem;
+  background: transparent;
+}
+.evos-project-details > .span-2 { grid-column: 1 / -1; }
+.evos-project-details dt {
+  color: var(--accent);
+  font-size: .74rem;
+  font-weight: 700;
+  margin: 0 0 .25rem;
+}
+.evos-project-details dd {
+  margin: 0;
+  color: var(--ink);
+  font-size: .88rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 1150px) {
+  .evos-project-details { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .evos-project-details > .span-2 { grid-column: 1 / -1; }
+}
+@media (max-width: 590px) {
+  .evos-project-details { grid-template-columns: 1fr; }
+  .evos-project-details > .span-2 { grid-column: 1 / -1; }
+}
+
+.journey > li,
+.point-cards > li,
+.decision-card,
+.point-card,
+.callout {
+  background: linear-gradient(145deg, #ffffff3d, #f6efff24);
+  box-shadow: inset 0 1px 0 #ffffff8c, 0 .35rem 1.2rem #5542870c;
+  -webkit-backdrop-filter: blur(14px) saturate(125%);
+  backdrop-filter: blur(14px) saturate(125%);
+}
+
+.site-bar {
+  position: sticky;
+  inset-block-start: .5rem;
+  z-index: 10;
+  width: calc(100% - 2 * clamp(.6rem, 5vw, 5rem));
+  max-width: 88rem;
+  padding: .38rem clamp(.65rem, 1.65vw, 1.5rem);
+  border: 1px solid transparent;
+  border-radius: 1rem;
+  transition: transform .28s ease, opacity .24s ease, background-color .24s ease;
+}
+.site-bar.is-scrolled {
+  background: #fdf8ffdc;
+  border-color: #ffffffb8;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 8px 26px #3924470e;
+}
+.site-bar.is-scroll-hidden:not(:has(:focus-visible)) {
+  transform: translateY(calc(-100% - 1rem));
+  opacity: 0;
+  pointer-events: none;
+}
+.site-bar a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--ink); }
+@media (max-width: 480px) {
+  .site-bar { width: calc(100% - .9rem); padding-inline: .55rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-bar { transition: none; }
+}
+.site-bar a:hover, .case-footer a:hover { text-decoration: underline; }
+section h2 { scroll-margin-top: 4.25rem; }
+@media (min-width: 761px) {
+  .layout nav { top: 4.25rem; max-height: calc(100vh - 5.5rem); }
+}
+
+.next-projects { margin-block: 1.5rem clamp(2rem, 5vw, 4rem); }
+.next-project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.next-project-grid[data-project-source="all"],
+html[data-project-source="all"] .next-project-grid[data-project-source="featured"] { display: none; }
+html[data-project-source="all"] .next-project-grid[data-project-source="all"] { display: grid; }
+.next-project {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: #fff9;
+  color: var(--ink);
+  text-decoration: none;
+}
+.next-project:hover { border-color: var(--accent); }
+.next-project img { display: block; width: 100%; height: auto; }
+.next-project > span {
+  display: flex;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .9rem 1.1rem;
+  font-weight: 650;
+}
+.next-project > span > span { color: var(--accent); }
+
+.case-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem clamp(1rem, 3vw, 2.75rem);
+}
+.case-footer-brand { display: inline-flex; }
+.case-footer nav { display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
+.case-footer nav a { color: var(--ink); font-size: .85rem; text-decoration: none; }
+.case-footer-credit { margin-inline-start: auto; font-size: .78rem; text-align: end; }
+.case-footer-credit p { margin: 0; }
+.case-footer-signature { color: #6e3d60; }
+@supports (background-clip: text) {
+  .case-footer-signature {
+    background-image: linear-gradient(110deg, #a94b12, #b02e58 35%, #623671 65%, #076966);
+    background-clip: text;
+    color: transparent;
+  }
+}
+@media (max-width: 600px) {
+  .next-project-grid { grid-template-columns: 1fr; }
+  .case-footer-credit { flex-basis: 100%; margin: 0; text-align: start; }
+}
+</style>
+<style>
+.parking-hero h1 { font-size: clamp(3rem, 7vw, 6.6rem); text-wrap: balance; }
+.next-project img { aspect-ratio: 640 / 300; object-fit: cover; object-position: top; }
+.evos-carousel .parking-portrait img { width: min(100%, 26rem); margin-inline: auto; }
+</style>
+<script>
+  if (new URLSearchParams(location.search).get('from') !== 'featured') {
+    document.documentElement.dataset.projectSource = 'all';
+  }
+</script>
+<style>
+.format-image-slot {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: .84rem;
+  background: linear-gradient(145deg, #f5effd, #fff8f1);
+}
+.format-cover-slot { width: 100%; height: 100%; }
+.format-gallery-slot {
+  min-height: clamp(12rem, 58vh, 36rem);
+  min-height: clamp(12rem, 58svh, 36rem);
+}
+.format-related-slot { width: 100%; aspect-ratio: 640 / 300; }
+.case-footer-brand > span {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  font-weight: 700;
+}
+</style>
+<link rel="icon" type="image/png" sizes="64x64" href="/jimsonporfz.github.io/favicon.png?v=full-logo">
+<style>main article :is(p,li,.case-module > h2){max-width:none}</style>
+<link rel="stylesheet" href="/jimsonporfz.github.io/work/case-study-polish.css">
+<style>
+@media(min-width:761px){
+  .parking-main{max-width:none;padding-inline:clamp(1rem,2vw,2rem)}
+  .parking-main > :not(.parking-layout){max-width:76rem;margin-inline:auto}
+  .parking-layout{grid-template-columns:minmax(10rem,14rem) minmax(0,1fr);gap:clamp(1.25rem,2vw,2.5rem)}
+  .parking-layout > article{min-width:0}
+}
+@media(min-width:1280px){
+  .parking-layout{grid-template-columns:minmax(13rem,1fr) minmax(0,min(68rem,calc(100% - 30rem))) minmax(13rem,1fr)}
+  .parking-layout > nav{width:min(100%,16rem)}
+  .parking-layout > article{grid-column:2}
+}
+.parking-layout > article :is(p,li,.case-module > h2){max-width:none}
+.parking-layout > nav a {
+  min-height: 2.25rem;
+  padding: .45rem .55rem;
+  border-radius: .5rem;
+  line-height: 1.35;
+}
+.parking-layout > nav a[aria-current="location"] {
+  background: color-mix(in srgb, var(--accent) 11%, transparent);
+}
+@media (max-width: 760px) {
+  .parking-layout > nav { border-block-end: 1px solid var(--line); }
+  .parking-layout > nav a { min-height: 2.75rem; }
+}
+</style>
+<style>
+.parking-layout > article { font-size:clamp(1rem,.96rem + .22vw,1.125rem); overflow-wrap:anywhere; }
+.parking-layout > article :is(p,li) { line-height:1.7; }
+.parking-layout .chapter { padding-block:clamp(2rem,5vw,4rem); margin-block-end:0; }
+.parking-layout .chapter > h2:first-child { line-height:1.15; margin-block-end:.45em; }
+.parking-layout .chapter > h2 + h2 { line-height:1.4; margin-block-end:1.35rem; }
+.parking-layout :is(.chapter,.case-module) > p + p { margin-block-start:.85em; }
+</style>
+<style>
+.parking-overview-lead p { font-size:clamp(1.08rem,1rem + .55vw,1.35rem); font-weight:600; }
+.parking-overview-roles { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:.85rem; margin-block:1rem; }
+.parking-overview-card,.parking-overview-platform,.parking-overview-detail,.parking-overview-challenge { padding:clamp(1rem,2.5vw,1.5rem); border:1px solid var(--line); border-radius:.8rem; background:#fff; }
+.parking-overview-card { border-block-start:2px solid var(--accent); }
+.parking-overview-roles > .parking-overview-card:first-child { background:#fff; }
+.parking-overview-roles > .parking-overview-card:nth-child(2) { background:#f1f8f4; border-color:#d4e6dd; border-block-start-color:#85b4a0; }
+.parking-overview-card .parking-overview-roles { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.parking-overview-platform,.parking-overview-challenge { margin-block:1rem; background:color-mix(in srgb,var(--accent) 7%,white); }
+.parking-overview-detail { background:color-mix(in srgb,var(--accent) 4%,white); }
+.parking-overview-platform { background:#faf5fc; border-color:#e6d8ee; }
+.parking-overview-card > .parking-overview-detail { background:#fff6ed; border-color:#efdfcf; }
+.parking-overview-challenge { border-inline-start:3px solid var(--accent); background:#f5eefa; }
+.parking-layout :is(.parking-overview-card,.parking-overview-platform,.parking-overview-detail,.parking-overview-challenge) > :first-child { margin-block-start:0; }
+.parking-layout :is(.parking-overview-card,.parking-overview-platform,.parking-overview-detail,.parking-overview-challenge) > :last-child { margin-block-end:0; }
+.parking-overview-challenge .callout { margin:0; padding:0; border:0; background:none; font-size:clamp(1.08rem,1rem + .6vw,1.4rem); }
+@media(max-width:760px) { .parking-overview-roles,.parking-overview-card .parking-overview-roles { grid-template-columns:1fr; } }
+.parking-lifecycle-copy > p { font-size:clamp(1.06rem,1rem + .4vw,1.25rem); }
+.parking-role-questions { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.parking-role-questions ul { margin:0; padding-inline-start:1.2rem; }
+.parking-role-questions li { padding-block:.3rem; }
+.parking-role-questions li::marker { color:var(--accent); }
+@media(max-width:760px) { .parking-role-questions { grid-template-columns:1fr; } }
+.parking-strategy-flows {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,17rem),1fr));
+  gap: 1rem;
+  margin-block: 1.15rem;
+}
+.parking-strategy-flows > .parking-strategy-flow {
+  --flow-ink: #604676;
+  --flow-line: #a48bb7;
+  background: #f7f2fa;
+  border-color: #d6c5e2;
+  border-block-start: 2px solid var(--flow-line);
+}
+.parking-strategy-flows > .parking-strategy-flow:nth-child(2) {
+  --flow-ink: #356454;
+  --flow-line: #82ab99;
+  background: #eef7f2;
+  border-color: #bed8cc;
+  border-block-start-color: var(--flow-line);
+}
+.parking-strategy-flow h4 { color: var(--flow-ink); }
+.parking-strategy-flow ol {
+  counter-reset: parking-step;
+  list-style: none;
+  padding: 0;
+  margin: .85rem 0 0;
+}
+.parking-strategy-flow ol > li {
+  counter-increment: parking-step;
+  display: grid;
+  position: relative;
+  grid-template-columns: 2rem minmax(0,1fr);
+  align-items: center;
+  gap: .65rem;
+  margin: 0;
+}
+.parking-strategy-flow ol > li + li { margin-block-start: .55rem; }
+.parking-strategy-flow li::before {
+  content: counter(parking-step,decimal-leading-zero);
+  display: grid;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border: 1px solid var(--flow-line);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--flow-ink);
+  font-size: .75rem;
+  font-weight: 700;
+  box-sizing: border-box;
+}
+.parking-strategy-flow li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-block: calc(50% + 1rem) -.55rem;
+  inset-inline-start: calc(1rem - 1px);
+  border-inline-start: 2px solid var(--flow-line);
+}
+.parking-strategy-flow li:last-child::before {
+  background: var(--flow-ink);
+  border-color: var(--flow-ink);
+  color: #fff;
+}
+.parking-strategy-flow li > span {
+  padding: .48rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.35;
+}
+.parking-strategy-principles > li { background:#faf5fc; }
+.parking-strategy-principles > li:nth-child(2) { background:#f1f8f4; }
+.parking-strategy-principles > li:nth-child(3) { background:#fff6ed; }
+.parking-strategy-principles strong { display:block; margin-block-end:.45rem; }
+.parking-module-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem; margin-block:1rem; }
+.parking-module-decisions { padding:0; list-style:none; counter-reset:parking-decision; }
+.parking-module-decisions > li,.parking-module-paths > li { margin:0; padding:1rem; border:1px solid var(--line); border-radius:.75rem; background:#fff; }
+.parking-module-decisions > li { counter-increment:parking-decision; }
+.parking-module-decisions > li::before { content:counter(parking-decision); display:block; margin-block-end:.45rem; color:var(--accent); font-weight:700; }
+.parking-module-paths { grid-template-columns:repeat(var(--parking-steps,3),minmax(0,1fr)); padding:0; list-style:none; }
+.parking-module-paths > li { background:#faf5fc; border-block-start:2px solid var(--accent); }
+.parking-module-paths > li:nth-child(2) { background:#f1f8f4; }
+.parking-module-paths > li:nth-child(3) { background:#fff6ed; }
+.parking-module-summary > div { margin:0; }
+.parking-module-summary > div:first-child { background:#f1f8f4; }
+.parking-module-paths-four { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.parking-module-paths > li:nth-child(4) { background:#eaf2fb; }
+@media(max-width:760px) { .parking-module-grid { grid-template-columns:1fr; } }
+.parking-module-paths > li { position:relative; }
+.parking-module-paths > li:not(:last-child)::after { content:""; position:absolute; inset-inline-start:100%; inset-block-start:1.6rem; width:calc(.8rem + 2px); border-block-start:2px solid var(--accent); }
+@media(max-width:760px) {
+ .parking-module-paths > li:not(:last-child)::after { inset-inline-start:1.6rem; inset-block-start:100%; width:0; height:calc(.8rem + 2px); border-block-start:0; border-inline-start:2px solid var(--accent); }
+}
+.parking-chapter-the-complete-experience .workflow-steps { padding:clamp(1rem,2.5vw,1.5rem); border:1px solid var(--line); border-radius:.8rem; background:#faf5fc; }
+.parking-chapter-the-complete-experience .workflow-steps:nth-of-type(2) { background:#f1f8f4; }
+.parking-chapter-design-decisions .decision-card { padding:clamp(1rem,2.5vw,1.5rem); border-block-start:2px solid var(--accent); background:#fff; }
+.parking-chapter-design-decisions .decision-card h4:last-of-type + p { padding:.85rem; border-radius:.6rem; background:#faf5fc; }
+.parking-chapter-collaboration-and-iteration .callout,.parking-chapter-final-reflection .portfolio-reflection-panel { padding:clamp(1rem,3vw,1.8rem); border:1px solid var(--line); border-inline-start:3px solid var(--accent); border-radius:.8rem; background:#faf5fc; }
+.parking-chapter-results-and-outcomes .point-card:first-child { background:#faf5fc; }
+.parking-chapter-results-and-outcomes .point-card:nth-child(2) { background:#f1f8f4; }
+.parking-chapter-what-i-learned .decision-card { background:#fff; border-block-start:2px solid var(--accent); }
+.parking-chapter-what-i-learned .decision-card:nth-child(even) { background:#fff; }
+</style>
+<link rel="stylesheet" href="/jimsonporfz.github.io/work/case-study-reading.css">
+<style>
+.parking-module-grid.parking-module-paths-wide {
+  grid-template-columns: repeat(var(--parking-steps),minmax(8.5rem,1fr));
+  overflow-x: auto;
+  padding-block-end: .5rem;
+}
+.parking-module-paths-wide > li:not(:last-child)::after {
+  inset-inline-start: 100%;
+  inset-block-start: 1.6rem;
+  width: calc(.8rem + 2px);
+  height: 0;
+  border: 0;
+  border-block-start: 2px solid var(--accent);
+}
+</style>
+<style id="parking-intro-design">
+.parking-layout .parking-intro {
+  --intro-line: #dce5e1;
+  --intro-ink: #26453d;
+}
+.parking-intro .parking-overview-lead {
+  padding: clamp(1.15rem,3vw,1.9rem);
+  border: 1px solid var(--intro-line);
+  border-radius: .9rem;
+  background: linear-gradient(110deg,#edf5f0,#f7f8f6);
+}
+.parking-intro .parking-overview-lead p {
+  margin: 0;
+  max-width: 35ch;
+  color: var(--intro-ink);
+  font-size: clamp(1.2rem,1rem + .9vw,1.65rem);
+  line-height: 1.35;
+}
+.parking-intro > .parking-overview-roles {
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,18rem),1fr));
+  gap: 1rem;
+}
+.parking-intro > .parking-overview-roles > .parking-overview-card,
+.parking-intro > .parking-overview-roles > .parking-overview-card:nth-child(2) {
+  background: #f7f8f6;
+  border: 1px solid var(--intro-line);
+}
+.parking-intro > .parking-overview-roles > .parking-overview-card:nth-child(2) { background: #f0f5f4; }
+.parking-intro :is(h3,h4) { color: var(--intro-ink); }
+.parking-intro :is(.parking-overview-platform,.parking-overview-challenge) {
+  background: #f5f7f5;
+  border-color: var(--intro-line);
+}
+.parking-intro > .parking-overview-card {
+  border: 0;
+  border-block-start: 1px solid var(--intro-line);
+  border-radius: 0;
+  padding: clamp(1rem,2.5vw,1.5rem) 0 0;
+  margin-block: 1.6rem;
+}
+.parking-intro .parking-overview-card .parking-overview-detail {
+  border: 1px solid var(--intro-line);
+  background: #fafbf9;
+}
+.parking-intro .parking-overview-card > .parking-overview-detail {
+  border: 0;
+  border-inline-start: 2px solid #a5bcb1;
+  border-radius: 0;
+  background: transparent;
+  padding-block: .25rem;
+}
+</style>
+<style id="parking-contribution-design">
+.parking-intro > .parking-intro-contribution {
+  padding: clamp(1rem,3vw,1.65rem);
+  border: 1px solid var(--intro-line);
+  border-radius: .85rem;
+  background: #fff;
+}
+.parking-intro .parking-intro-contribution > h3 { margin-block-end: .35rem; }
+.parking-intro .parking-intro-contribution > p {
+  margin-block: 0 1.1rem;
+  max-width: 60ch;
+}
+.parking-intro .parking-intro-contribution > .parking-overview-roles {
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,17rem),1fr));
+  gap: .85rem;
+  margin-block: 0 1rem;
+}
+.parking-intro .parking-intro-contribution .parking-overview-roles > .parking-overview-detail {
+  border: 1px solid #e7d8c9;
+  border-block-start: 2px solid #bc9574;
+  border-radius: .75rem;
+  background: #fbf3eb;
+  padding: clamp(.9rem,2vw,1.2rem);
+}
+.parking-intro .parking-intro-contribution .parking-overview-roles > .parking-overview-detail:nth-child(2) {
+  border-color: #dcd4e8;
+  border-block-start-color: #9a87b0;
+  background: #f4eff9;
+}
+.parking-intro .parking-intro-contribution > .parking-overview-detail {
+  padding: .9rem 1rem;
+  border: 1px solid #d2e5d9;
+  border-inline-start: 3px solid #82aa95;
+  border-radius: .75rem;
+  background: #eaf5ee;
+}
+.parking-intro .parking-intro-contribution h4 { margin-block: 0 .35rem; }
+.parking-intro .parking-intro-contribution .parking-overview-detail p {
+  margin: 0;
+  line-height: 1.6;
+}
+:is(.parking-intro,.parking-delivery-cards) .parking-contribution-list {
+  list-style: none;
+  padding: 0;
+  margin: .5rem 0 0;
+}
+:is(.parking-intro,.parking-delivery-cards) .parking-contribution-list > li {
+  display: grid;
+  grid-template-columns: .5rem minmax(0,1fr);
+  align-items: baseline;
+  gap: .6rem;
+  margin: 0;
+  padding: .55rem 0;
+  line-height: 1.45;
+}
+:is(.parking-intro,.parking-delivery-cards) .parking-contribution-list > li + li {
+  border-block-start: 1px solid rgb(85 73 67 / 15%);
+}
+:is(.parking-intro,.parking-delivery-cards) .parking-contribution-list > li::before {
+  content: "";
+  width: .36rem;
+  height: .36rem;
+  border-radius: 50%;
+  background: #96613e;
+  align-self: start;
+  margin-block-start: .52em;
+}
+:is(.parking-intro .parking-overview-detail,.parking-delivery-card):nth-child(2) .parking-contribution-list > li::before {
+  background: #796391;
+}
+</style>
+<style id="parking-journey-rows">
+.parking-chapter-the-complete-experience .parking-journey-hint {
+  margin-block: .3rem .65rem;
+  font-size: .875rem;
+}
+.parking-chapter-the-complete-experience .parking-journey-row {
+  --route-line: #ae99c3;
+  --route-ink: #624978;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(12rem,25vw,15rem);
+  gap: 1rem;
+  overflow-x: auto;
+  margin-block-start: 0;
+}
+.parking-chapter-the-complete-experience .parking-journey-row:nth-of-type(2) {
+  --route-line: #91b6a5;
+  --route-ink: #386454;
+}
+.parking-chapter-the-complete-experience .parking-journey-row > li {
+  margin: 0;
+  padding: .95rem;
+  border: 1px solid var(--route-line);
+  border-radius: .75rem;
+  background: #fff;
+}
+.parking-chapter-the-complete-experience .parking-journey-row > li::before {
+  content: counter(workflow,decimal-leading-zero);
+  position: static;
+  margin-block-end: .65rem;
+  background: #fff;
+  border-color: var(--route-line);
+  color: var(--route-ink);
+}
+.parking-chapter-the-complete-experience .parking-journey-row > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 1.875rem;
+  inset-inline-start: 100%;
+  width: calc(1rem + 2px);
+  border-block-start: 2px solid var(--route-line);
+}
+.parking-chapter-the-complete-experience .parking-journey-row > li > strong { color: var(--route-ink); }
+.parking-chapter-the-complete-experience .parking-journey-row > li > p { margin: .35rem 0 0; }
+.parking-chapter-the-complete-experience .parking-journey-row {
+  scrollbar-width: thin;
+  scrollbar-color: #a89caf transparent;
+}
+.parking-chapter-the-complete-experience .parking-journey-row:nth-of-type(2) {
+  scrollbar-color: #90a99d transparent;
+}
+@media (forced-colors: active) {
+  .parking-chapter-the-complete-experience .parking-journey-row,
+  .parking-chapter-the-complete-experience .parking-journey-row:nth-of-type(2) {
+    scrollbar-color: auto;
+  }
+}
+.parking-chapter-the-complete-experience .parking-journey-row {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  overscroll-behavior-inline: contain;
+}
+@media (min-width: 1280px) {
+  .parking-layout { container-type: inline-size; }
+  .parking-chapter-the-complete-experience .parking-journey-row {
+    inline-size: calc((100cqi + 100%) / 2);
+    max-inline-size: none;
+  }
+}
+</style>
+<style id="parking-tradeoff-design">
+.parking-chapter-design-decisions .parking-tradeoff {
+  margin-block: 1.25rem;
+  padding: clamp(1rem,2.6vw,1.65rem);
+  border: 1px solid #dee6e1;
+  border-radius: .9rem;
+  background: #fff;
+}
+.parking-tradeoff-heading { margin-block-end: 1rem; }
+.parking-tradeoff-heading > span {
+  display: inline-block;
+  padding: .35rem .65rem;
+  border-radius: .45rem;
+  background: #eee7f6;
+  color: #513968;
+  font-size: clamp(1.15rem,1rem + .5vw,1.45rem);
+  font-weight: 750;
+  line-height: 1.2;
+}
+.parking-tradeoff-heading > h3 { margin: .65rem 0 0; }
+.parking-tradeoff-reasoning, .parking-tradeoff-notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,13rem),1fr));
+  gap: .75rem;
+}
+.parking-tradeoff-reasoning > div, .parking-tradeoff-notes > div {
+  padding: .85rem;
+  border-radius: .65rem;
+}
+.parking-tradeoff-reasoning > div { background: #f5eff8; }
+.parking-tradeoff-reasoning > div:nth-child(2) { background: #eaf3fb; }
+.parking-tradeoff-notes { margin-block-start: .75rem; }
+.parking-tradeoff-notes > div { background: #fff0e4; border-inline-start: 3px solid #bd9978; }
+.parking-tradeoff-notes > div:nth-child(2) { background: #e9f5ed; border-inline-start-color: #8db29d; }
+.parking-tradeoff :is(.parking-tradeoff-reasoning,.parking-tradeoff-notes) h4 { margin: 0 0 .35rem; }
+.parking-tradeoff :is(.parking-tradeoff-reasoning,.parking-tradeoff-notes) p { margin: 0; line-height: 1.55; }
+</style>
+<style id="parking-iteration-design">
+.parking-chapter-collaboration-and-iteration .parking-iteration-lead {
+  max-inline-size: 65ch;
+  color: #314e44;
+}
+.parking-iteration-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr));
+  gap: .85rem;
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+}
+.parking-iteration-cards > li, .parking-iteration-lesson {
+  margin: 0;
+  padding: clamp(.9rem,2vw,1.2rem);
+  border-radius: .75rem;
+}
+.parking-iteration-cards > li {
+  background: #edf4fa;
+  border: 1px solid #d6e3ed;
+}
+.parking-iteration-cards > li:nth-child(2) { background: #fcf2e7; border-color: #ebdccb; }
+.parking-iteration-cards > li:nth-child(3) { background: #f4eff9; border-color: #e1d7eb; }
+.parking-iteration-lesson { background: #eaf5ee; border-inline-start: 3px solid #82aa95; }
+:is(.parking-chapter-collaboration-and-iteration,.parking-chapter-final-reflection) :is(.parking-iteration-cards,.parking-iteration-lesson) h3 {
+  margin: 0 0 .45rem;
+  font-size: 1.05rem;
+}
+:is(.parking-chapter-collaboration-and-iteration,.parking-chapter-final-reflection) :is(.parking-iteration-cards,.parking-iteration-lesson) p { margin: 0; }
+</style>
+<style id="parking-delivery-design">
+.parking-results-intro {
+  padding: clamp(1rem,3vw,1.6rem);
+  border: 1px solid #d2e5d9;
+  border-inline-start: 3px solid #82aa95;
+  border-radius: .8rem;
+  background: #eaf5ee;
+}
+.parking-results-intro > h2 { margin: 0 0 .5rem; color: #26453d; }
+.parking-results-intro > p { margin: 0; }
+.parking-delivery-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,18rem),1fr));
+  gap: .85rem;
+  margin-block: 1rem 1.4rem;
+}
+.parking-delivery-card {
+  padding: clamp(.9rem,2vw,1.2rem);
+  border: 1px solid #e7d8c9;
+  border-block-start: 2px solid #bc9574;
+  border-radius: .75rem;
+  background: #fbf3eb;
+}
+.parking-delivery-card:nth-child(2) {
+  border-color: #dcd4e8;
+  border-block-start-color: #9a87b0;
+  background: #f4eff9;
+}
+.parking-delivery-card > h3 { margin: 0 0 .35rem; }
+.parking-results-outcome {
+  padding: clamp(1rem,3vw,1.6rem);
+  background: #edf4fa;
+  border: 1px solid #d6e3ed;
+  border-inline-start: 3px solid #8daac3;
+  border-radius: .8rem;
+}
+.parking-results-outcome > h3 { margin: 0 0 .55rem; color: #2d4b66; }
+.parking-results-outcome > p { margin: 0; }
+.parking-results-outcome > p + p { margin-block-start: .7rem; }
+</style>
+<style id="parking-reflection-design">
+.parking-reflection-lead {
+  padding: clamp(1rem,2.6vw,1.5rem);
+  border: 1px solid #dce5e1;
+  border-radius: .75rem;
+  background: #f4f7f5;
+  color: #26453d;
+}
+.parking-reflection-lead > p, .parking-reflection-close > p { margin: 0; }
+.parking-reflection-lesson > p {
+  max-inline-size: 68ch;
+  font-size: clamp(1.05rem,1rem + .35vw,1.3rem);
+}
+.parking-reflection-close { margin-block-start: 1rem; padding-block-start: .9rem; border-block-start: 1px solid #dce5e1; }
+</style>
+<link rel="stylesheet" href="/jimsonporfz.github.io/work/case-study-nav.css">
+<link rel="stylesheet" href="../case-study-hero.css?v=4">
+</head>
+<body>
+<div class="site-bar case-study-bar"><a href="/jimsonporfz.github.io/?all-project=parking-space#work" class="case-study-back" aria-label="Back to Work" title="Back to Work"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14"/></svg></a><nav class="site-nav" aria-label="Primary"><a href="/jimsonporfz.github.io/#work" aria-current="page">Work</a><a href="/jimsonporfz.github.io/#about">About</a><a href="https://chatgpt.com/library?file_id=libfile_63afff16f79881919a841af07658d682&amp;account_id=personal">Resume</a><a href="https://jimson-baro-portfolio.freeartichoke16.chatgpt.site/work/#contact">Let’s connect</a><div class="nav-tools"><button class="theme-switch" type="button" aria-label="Change background color" title="Change background color"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.1a1.6 1.6 0 0 0 1.1-2.8 1.4 1.4 0 0 1 1-2.4H17a4 4 0 0 0 4-4c0-4.9-4-8.8-9-8.8Z"/><circle cx="7.5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="9" cy="7.7" r="1" fill="currentColor" stroke="none"/><circle cx="13.4" cy="7" r="1" fill="currentColor" stroke="none"/><circle cx="17" cy="10" r="1" fill="currentColor" stroke="none"/></svg></button><div class="accessibility">
+<button class="theme-switch accessibility-toggle" type="button" aria-label="Accessibility settings" title="Accessibility settings" aria-expanded="false" aria-controls="accessibility-panel">
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.2" r="2"/><path d="M4 9l8 2 8-2M12 11v4m0 0-4 6m4-6 4 6"/></svg>
+</button>
+<div id="accessibility-panel" class="accessibility-panel" role="group" aria-label="Accessibility settings" inert>
+ <div><span class="accessibility-label">Text size</span><div class="accessibility-sizes">
+  <button type="button" data-size="-1" aria-label="Decrease text size">A−</button>
+  <button type="button" data-size="1" aria-label="Increase text size">A+</button>
+ </div><output aria-live="polite">100%</output></div>
+ <div><label class="accessibility-label" for="accessibility-color">Color contrast</label>
+  <select id="accessibility-color">
+   <option value="default">Default</option><option value="contrast">High contrast</option><option value="red">Red sensitivity</option><option value="green">Green sensitivity</option><option value="blue">Blue–yellow sensitivity</option><option value="grayscale">Grayscale</option>
+  </select></div>
+ <button class="accessibility-talk" type="button" aria-pressed="false">Assistive talk <span aria-hidden="true">Off</span></button>
+</div>
+</div></div></nav></div>
+<main class="parking-main">
+  <header class="hero evos-hero parking-hero">
+    <div class="evos-hero-copy">
+      <p class="eyebrow">Parking reservation platform · Cloud First Computing</p>
+      <h1>Parking Space</h1>
+      <h2>Making parking reservations simple for customers and manageable for operators</h2>
+    </div>
+    <figure class="evos-laptop">
+      <div class="evos-laptop-lid">
+        <div class="evos-laptop-screen"><div class="format-image-slot format-cover-slot">Cover image placeholder</div></div>
+      </div>
+      <div class="evos-laptop-base" aria-hidden="true"></div>
+    </figure>
+  </header>
+  <dl class="evos-project-details case-study-details" aria-label="Parking Space project details">
+    <div><dt>Company</dt><dd>Cloud First Computing</dd></div>
+    <div><dt>Role</dt><dd>Senior UX/UI Designer</dd></div>
+    <div><dt>Product type</dt><dd>Parking reservation and management platform</dd></div>
+    <div><dt>Project</dt><dd>Parking Space</dd></div>
+    <div class="span-2"><dt>Scope</dt><dd>Customer booking experience, account management, payment flows, booking extensions, administrative dashboard, operational reporting, and transaction management.</dd></div>
+  </dl>
+  <div class="layout parking-layout">
+    <nav aria-label="Case study contents">
+      <p class="eyebrow">On this page</p>
+      <a href="#project-overview"><span>01</span>Project Overview</a>
+      <a href="#understanding-the-problem"><span>02</span>Understanding the Problem</a>
+      <a href="#research-and-design-strategy"><span>03</span>Research and Design Strategy</a>
+      <a href="#designing-the-core-modules"><span>04</span>Designing the Core Modules</a>
+      <a href="#the-complete-experience"><span>05</span>The Complete Experience</a>
+      <a href="#design-decisions"><span>06</span>Design Decisions</a>
+      <a href="#collaboration-and-iteration"><span>07</span>Collaboration and Iteration</a>
+      <a href="#results-and-outcomes"><span>08</span>Results and Outcomes</a>
+      <a href="#what-i-learned"><span>09</span>What I Learned</a>
+      <a href="#final-reflection"><span>10</span>Final Reflection</a>
+    </nav>
+    <article>
+<section class="chapter parking-intro" aria-labelledby="project-overview"><h2 id="project-overview"><span class="chapter-number">01.</span>Project Overview</h2>
+<h2>Connecting parking discovery, reservations, and operations in one experience</h2>
+<div class="parking-overview-lead">
+<p>Finding a parking space is only the beginning of a parking reservation.</p>
+</div>
+<div class="parking-overview-roles">
+<div class="parking-overview-card">
+<h3>Customers</h3><p>A customer needs to know where the facility is located, when it operates, how many spaces are available to reserve, and what the reservation will cost. After booking, they need confirmation that their reservation is valid and a way to access the facility.</p>
+<p>Their plans may also change. They might need to extend their reservation, pay additional charges, or review an earlier transaction.</p>
+</div>
+<div class="parking-overview-card">
+<h3>Parking operators</h3><p>For parking operators, the same reservation creates a different set of responsibilities. They need to know which customers have booked, who has checked in, who has checked out, which reservations have been extended, and whether payments are complete.</p>
+</div>
+</div>
+<div class="parking-overview-platform">
+<h3>How the two experiences connect</h3><p>Parking Space was designed to connect these activities through a customer-facing booking experience and an administrative management system. The product supported a parking company operating multiple parking locations.</p>
+<p>Customers could browse facilities, select parking spaces, specify check-in and check-out times, review pricing, complete payment, and receive booking confirmation. Administrators could monitor reservations across locations, review operational statuses, track payments, and manage extended reservations.</p>
+</div>
+<div class="parking-overview-card parking-intro-contribution">
+<h3>My contribution</h3>
+<p>I designed the customer experience and the corresponding administrative workflows.</p>
+<div class="parking-overview-roles">
+<div class="parking-overview-detail">
+<h4>Customer experience</h4><ul class="parking-contribution-list" role="list"><li>Researched parking reservation interface patterns.</li>
+<li>Designed the facility discovery experience.</li>
+<li>Created reservation and checkout journeys.</li>
+<li>Defined booking review and confirmation screens.</li>
+<li>Developed account-level booking management.</li></ul>
+</div>
+<div class="parking-overview-detail">
+<h4>Administrative workflows</h4><ul class="parking-contribution-list" role="list"><li>Designed the administrative dashboard.</li>
+<li>Designed booking tables.</li>
+<li>Designed filtering interactions.</li>
+<li>Designed reservation detail screens.</li>
+<li>Designed payment-management experiences.</li></ul>
+</div>
+</div>
+<div class="parking-overview-detail">
+<h4>Design refinements</h4><p>The design went through refinements, particularly around the booking review screen, selected parking quantities, and the information shown to customers before payment.</p>
+</div>
+</div>
+<div class="parking-overview-challenge">
+<h3>The central design challenge</h3>
+<p><strong>How might I help customers reserve parking with confidence while giving operators a clear, reliable view of every reservation from booking to final payment?</strong></p>
+</div>
+</section>
+<section class="chapter" aria-labelledby="understanding-the-problem"><h2 id="understanding-the-problem"><span class="chapter-number">02.</span>Understanding the Problem</h2>
+<h2>A parking reservation is a transaction with a lifecycle</h2>
+<div class="parking-lifecycle-copy">
+<p>At first, Parking Space appeared to be a relatively small application. The primary customer task was straightforward: find a parking facility and book a space.</p>
+<div class="parking-overview-platform">
+<p>However, when I started examining the full experience, I realized that completing a reservation involved several connected decisions. The customer needed to choose a location, define a booking period, select the number of spaces, understand the price, pay, and receive confirmation. The operator then needed to manage that reservation throughout its lifecycle.</p>
+</div>
+<div class="parking-overview-challenge">
+<p>This meant the product could not be designed as a simple booking form followed by a success screen. It needed to account for what happened before, during, and after the reservation.</p>
+</div>
+</div>
+<h3>The problems I needed to solve</h3>
+<div class="module-decisions">
+  <div class="decision-card"><p><strong>1. Making parking facilities easy to compare</strong></p><p>Customers needed essential information such as location, operating hours, ratings, reviews, and images before deciding where to park.</p></div>
+  <div class="decision-card"><p><strong>2. Making reservation details understandable</strong></p><p>Check-in and check-out times, selected spaces, quantities, and prices needed to be clearly represented.</p></div>
+  <div class="decision-card"><p><strong>3. Preventing confusion during checkout</strong></p><p>A customer reserving multiple spaces needed to understand how the selected quantity affected the total charge.</p></div>
+  <div class="decision-card"><p><strong>4. Supporting the complete payment journey</strong></p><p>The interface needed to accommodate payment review, promotional codes, successful transactions, and failed payments.</p></div>
+  <div class="decision-card"><p><strong>5. Making booking confirmation useful beyond the screen</strong></p><p>A confirmation needed to contain the information customers would use when arriving at the facility, including a scannable booking credential.</p></div>
+  <div class="decision-card"><p><strong>6. Supporting changes after the original reservation</strong></p><p>Extended parking periods could generate additional charges, requiring customers to review and pay them.</p></div>
+  <div class="decision-card"><p><strong>7. Giving operators a reliable operational view</strong></p><p>Administrators needed to distinguish new bookings, check-ins, check-outs, and extended reservations across multiple locations.</p></div>
+</div>
+<h3>My initial thinking</h3>
+<p>I started thinking about the two sides of the product.</p>
+<div class="parking-overview-roles parking-role-questions">
+<div class="parking-overview-card">
+<h4>For customers, the experience should answer:</h4>
+<ul><li>Where can I park?</li><li>Is this facility suitable for my needs?</li><li>When can I arrive and leave?</li><li>How many spaces am I reserving?</li><li>What will I pay?</li><li>How do I access the parking facility?</li><li>What happens if I need more time?</li></ul>
+</div>
+<div class="parking-overview-card">
+<h4>For administrators, the experience should answer:</h4>
+<ul><li>How many reservations do we have?</li><li>Which bookings are new?</li><li>Which customers have arrived?</li><li>Which customers have left?</li><li>Which reservations have been extended?</li><li>Which payments are pending?</li><li>How is each parking location performing?</li></ul>
+</div>
+</div>
+<div class="parking-overview-platform"><p>These questions became the foundation for the product structure.</p></div>
+</section>
+<section class="chapter" aria-labelledby="research-and-design-strategy"><h2 id="research-and-design-strategy"><span class="chapter-number">03.</span>Research and Design Strategy</h2>
+<h2>Learning from familiar booking experiences</h2>
+<p>I began by reviewing existing parking-related websites and reservation interface patterns. I focused particularly on how parking facilities were presented, how reservation details were collected, and how users moved toward checkout.</p>
+<p>I used these references to inform the visual hierarchy and card-based presentation of parking facilities. My goal was to create a booking experience that felt familiar while making the parking-specific information easy to understand.</p>
+<h3>My design strategy</h3>
+<p>I organized the product into two connected experiences.</p>
+<div class="parking-strategy-flows">
+  <div class="parking-overview-card parking-strategy-flow"><h4>Customer experience</h4><ol role="list"><li><span>Discover parking</span></li><li><span>Review facility</span></li><li><span>Select spaces and times</span></li><li><span>Review booking</span></li><li><span>Pay</span></li><li><span>Receive confirmation</span></li><li><span>Manage booking</span></li></ol></div>
+  <div class="parking-overview-card parking-strategy-flow"><h4>Administrative experience</h4><ol role="list"><li><span>Monitor bookings</span></li><li><span>Filter locations and dates</span></li><li><span>Review reservation details</span></li><li><span>Track check-ins and check-outs</span></li><li><span>Manage extensions and payments</span></li></ol></div>
+</div>
+<p>This helped me design each screen according to the decision the user needed to make at that point.</p>
+<h3>Three guiding principles</h3>
+<ul class="point-cards point-cards-three parking-strategy-principles" role="list">
+  <li><strong>Make the next action obvious</strong> The customer should always understand what they need to do to move the reservation forward.</li>
+  <li><strong>Show important information before commitment</strong> The user should see their booking dates, quantity, pricing, and total before payment.</li>
+  <li><strong>Treat the booking as an ongoing record</strong> The reservation should remain accessible after checkout, including its status, extension charges, and payment details.</li>
+</ul>
+</section>
+<section class="chapter" aria-labelledby="designing-the-core-modules"><h2 id="designing-the-core-modules"><span class="chapter-number">04.</span>Designing the Core Modules</h2>
+<h2>Fifteen modules, one reservation lifecycle</h2>
+<p>The following modules describe the design reasoning behind each part of the customer and administrative experience.</p>
+<section class="case-module" aria-labelledby="module-01-authentication"><h3 id="module-01-authentication">Module 01 — Authentication and Account Recovery</h3>
+<figure class="image-slot evos-gallery">
+  <iframe title="Parking Space authentication and account recovery in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/K1IObH5BC7b3Xc1X19yUvb/Parking-Space-Portfolio-UI?node-id=0-1&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">Foundational utility</p><strong>Authentication and account recovery</strong></figcaption>
+</figure>
+<div class="parking-overview-card">
+<h4>The problem</h4>
+<p>Customers needed to create accounts, sign in, and recover access to their booking information. The experience needed to support the complete authentication journey rather than only the initial login screen.</p>
+</div>
+<div class="parking-overview-platform">
+<h4>My thinking</h4>
+<p>I approached authentication as a foundational utility. The customer comes to the platform to reserve parking, so account creation should feel predictable and easy to complete. At the same time, reservations and payment records are important information that users may need to access later. Account recovery therefore needed to be part of the complete design.</p>
+</div>
+<h4>Design decisions</h4>
+<ol class="parking-module-grid parking-module-decisions">
+<li><strong>Use familiar email-and-password authentication</strong> — Sign-in designed around email and password.</li>
+<li><strong>Keep registration focused</strong> — The sign-up form collected first name, last name, email, password, and password confirmation.</li>
+<li><strong>Include verification states</strong> — OTP confirmation and resend interactions support account verification.</li>
+<li><strong>Complete the password recovery journey</strong> — The forgot-password flow included OTP verification, new password entry, and confirmation.</li>
+</ol>
+<h4>The resulting journey</h4>
+<ul class="parking-module-grid parking-module-paths" role="list"><li><strong>New customer</strong><ol><li>Create an account.</li><li>Verify the required information.</li><li>Sign in.</li></ol></li><li><strong>Returning customer</strong><p>Sign in directly.</p></li><li><strong>Password recovery</strong><ol><li>Request a verification code.</li><li>Reset your credentials.</li></ol></li></ul>
+<div class="parking-module-grid parking-module-summary">
+<div class="parking-overview-detail">
+<h4>What this module contributed</h4>
+<p>A complete account experience that supported customers before and after their parking reservations.</p>
+</div>
+<div class="parking-overview-challenge">
+<h4>What I learned</h4>
+<p>Even a focused transactional product needs well-designed account recovery because customers may depend on their account to retrieve bookings and payment records.</p>
+</div>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-02-facility-discovery"><h3 id="module-02-facility-discovery">Module 02 — Parking Facility Discovery</h3>
+<figure class="image-slot evos-gallery">
+  <iframe title="Parking Space facility discovery designs in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/K1IObH5BC7b3Xc1X19yUvb/Parking-Space-Portfolio-UI?node-id=2-301&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">Discovery</p><strong>Parking facility discovery</strong></figcaption>
+</figure>
+<div class="parking-overview-card">
+<h4>The problem</h4>
+<p>The parking company operated multiple facilities. Customers needed a way to explore available locations and identify a suitable parking option.</p>
+</div>
+<div class="parking-overview-platform">
+<h4>My thinking</h4>
+<p>I started by examining the information a customer would need before opening a facility's details. The name alone would not be sufficient. Location was important because the customer needed parking near a particular destination. Opening hours mattered because the facility needed to accommodate the intended parking period. Ratings, reviews, and images helped the customer evaluate the facility.</p>
+<p>I wanted the initial listing to support quick comparison without displaying the entire booking process.</p>
+</div>
+<h4>Design decisions</h4>
+<ol class="parking-module-grid parking-module-decisions" role="list">
+<li><strong>Introduce a card-based facility layout</strong> — Facility cards group important information into recognizable visual units.</li>
+<li><strong>Prioritize location and operating information</strong> — Cards and detail experiences present name, location, images, opening hours, ratings, and reviews.</li>
+<li><strong>Separate discovery from reservation configuration</strong> — The initial view helps users choose a facility; the reservation interaction then collects booking-specific details.</li>
+<li><strong>Use a clear reservation action</strong> — The facility experience includes a direct Reserve Parking action.</li>
+</ol>
+<h4>The resulting journey</h4>
+<ol class="parking-module-grid parking-module-decisions parking-module-paths" role="list" style="--parking-steps:5"><li>Open Parking Space.</li><li>Browse available facilities.</li><li>Review the facility cards.</li><li>Select a suitable facility to view its details.</li><li>Begin configuring the reservation.</li></ol>
+<div class="parking-module-grid parking-module-summary">
+<div class="parking-overview-detail">
+<h4>What this module contributed</h4>
+<p>A clear starting point that helped customers move from browsing parking locations to selecting a facility.</p>
+</div>
+<div class="parking-overview-challenge">
+<h4>What I learned</h4>
+<p>Discovery screens should prioritize the information needed to narrow a decision, while detailed screens should support the next level of evaluation.</p>
+</div>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-03-facility-details"><h3 id="module-03-facility-details">Module 03 — Parking Facility Details</h3>
+<figure class="image-slot evos-gallery">
+  <iframe title="Parking Space facility details designs in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/K1IObH5BC7b3Xc1X19yUvb/Parking-Space-Portfolio-UI?node-id=2-544&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">Evaluation</p><strong>Parking facility details</strong></figcaption>
+</figure>
+<div class="parking-overview-card">
+<h4>The problem</h4>
+<p>After selecting a facility, customers needed more information before committing to a booking. They needed to understand where the parking facility was, when it operated, and whether it suited their intended reservation.</p>
+</div>
+<div class="parking-overview-platform">
+<h4>My thinking</h4>
+<p>I treated the facility detail page as the transition between exploration and commitment. The user had already shown interest in a particular location. The next step was to provide enough information to support a reservation decision.</p>
+</div>
+<h4>Design decisions</h4>
+<ol class="parking-module-grid parking-module-decisions" role="list">
+<li><strong>Use facility imagery to establish context</strong> — Images help customers recognize the parking location.</li>
+<li><strong>Present essential details together</strong> — The facility heading, description, location, operating hours, and supporting information are grouped.</li>
+<li><strong>Connect the information directly to booking</strong> — The Reserve Parking action is positioned as the natural next step.</li>
+<li><strong>Keep reservation dates visible in the booking context</strong> — The experience supports selecting check-in and check-out times as part of the reservation process.</li>
+</ol>
+<h4>The resulting journey</h4>
+<ol class="parking-module-grid parking-module-decisions parking-module-paths parking-module-paths-four" role="list"><li>The customer opens a facility.</li><li>Reviews its images and information.</li><li>Chooses the intended parking period.</li><li>Proceeds to select parking spaces.</li></ol>
+<div class="parking-module-grid parking-module-summary">
+<div class="parking-overview-detail">
+<h4>What this module contributed</h4>
+<p>The detail page connected facility evaluation with the start of the reservation.</p>
+</div>
+<div class="parking-overview-challenge">
+<h4>What I learned</h4>
+<p>A detail page should not simply repeat listing information. It should help the user become confident enough to take the next action.</p>
+</div>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-04-space-selection"><h3 id="module-04-space-selection">Module 04 — Date, Time, and Parking Space Selection</h3>
+<figure class="image-slot evos-gallery">
+  <iframe title="Parking Space date, time, and space selection designs in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/K1IObH5BC7b3Xc1X19yUvb/Parking-Space-Portfolio-UI?node-id=2-728&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">Configuration</p><strong>Date, time, and parking space selection</strong></figcaption>
+</figure>
+<div class="parking-overview-card">
+<h4>The problem</h4>
+<p>Parking reservations depend on multiple variables. A customer needs to specify when parking begins, when it ends, and how many spaces they want. The product also supported selecting spaces within a parking facility. This made the reservation interaction more complex than selecting a single product.</p>
+</div>
+<div class="parking-overview-platform">
+<h4>My thinking</h4>
+<p>I wanted to make the reservation process feel like a sequence of understandable choices. The customer needed to know which facility they were booking, the intended time period, the selected spaces, and the quantity. I also considered the importance of being able to revise selections before proceeding.</p>
+</div>
+<h4>Design decisions</h4>
+<ol class="parking-module-grid parking-module-decisions" role="list">
+<li><strong>Capture check-in and check-out information</strong> — The booking experience includes the start and end of the intended parking period.</li>
+<li><strong>Support individual parking space selection</strong> — Customers choose from the parking spaces presented for the selected facility.</li>
+<li><strong>Support multiple-space reservations</strong> — The experience allows customers to select more than one parking space.</li>
+<li><strong>Make the selected quantity visible</strong> — The interface communicates how many spaces have been selected.</li>
+<li><strong>Allow selections to be cleared</strong> — Customers can reset their choices rather than navigating away and restarting.</li>
+</ol>
+<h4>The resulting journey</h4>
+<ol class="parking-module-grid parking-module-decisions parking-module-paths" role="list" style="--parking-steps:5"><li>Select a parking facility.</li><li>Choose the booking period.</li><li>Review available parking spaces.</li><li>Select the required number of spaces.</li><li>Modify or clear the selection if needed.</li></ol>
+<div class="parking-module-grid parking-module-summary">
+<div class="parking-overview-detail">
+<h4>What this module contributed</h4>
+<p>A structured reservation interaction that supported both individual and multiple-space bookings.</p>
+</div>
+<div class="parking-overview-challenge">
+<h4>What I learned</h4>
+<p>Selection experiences become easier to understand when users can see the relationship between their choices and the resulting booking details.</p>
+</div>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-05-booking-summary"><h3 id="module-05-booking-summary">Module 05 — Booking Summary and Price Calculation</h3>
+<figure class="image-slot evos-gallery">
+  <iframe title="Parking Space booking summary and price calculation in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/K1IObH5BC7b3Xc1X19yUvb/Parking-Space-Portfolio-UI?node-id=2-908&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">Financial clarity</p><strong>Booking summary and price calculation</strong></figcaption>
+</figure>
+<div class="parking-overview-card">
+<h4>The problem</h4>
+<p>A reservation could contain multiple spaces and a defined parking period. Customers needed to understand how those selections affected the amount they would pay.</p>
+</div>
+<div class="parking-overview-platform">
+<h4>My thinking</h4>
+<p>I considered the booking summary one of the most important screens in the customer journey. At this point, the user moves from configuring a reservation to making a financial commitment. The interface needed to communicate what was selected and how the total was calculated. I wanted the customer to be able to verify the booking without mentally reconstructing information from earlier screens.</p>
+</div>
+<h4>Design decisions</h4>
+<ol class="parking-module-grid parking-module-decisions" role="list">
+<li><strong>Present the selected parking spaces</strong> — The summary includes the spaces chosen by the customer.</li>
+<li><strong>Show the quantity clearly</strong> — The number of selected spaces is made visible.</li>
+<li><strong>Break down the pricing</strong> — The design represents the parking period, quantity-based charges, and total amount.</li>
+<li><strong>Keep the information together</strong> — Rather than forcing users to revisit earlier steps, the summary provides the information needed for review.</li>
+</ol>
+<h4>The resulting journey</h4>
+<ol class="parking-module-grid parking-module-decisions parking-module-paths" role="list" style="--parking-steps:3"><li>After selecting spaces, the customer proceeds to the booking summary.</li><li>They review the selected facility, spaces, quantity, dates, and charges.</li><li>They can then continue toward payment.</li></ol>
+<div class="parking-module-grid parking-module-summary">
+<div class="parking-overview-detail">
+<h4>What this module contributed</h4>
+<p>A review experience that made the financial implications of the reservation easier to understand.</p>
+</div>
+<div class="parking-overview-challenge">
+<h4>What I learned</h4>
+<p>Pricing transparency is an interaction-design responsibility. Users should understand how their selections influence the total before they authorize payment.</p>
+</div>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-06-booking-review"><h3 id="module-06-booking-review">Module 06 — Booking Review and Promotional Codes</h3>
+<figure class="image-slot evos-gallery">
+  <iframe title="Parking Space booking review and promotional codes in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/K1IObH5BC7b3Xc1X19yUvb/Parking-Space-Portfolio-UI?node-id=2-1019&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">Last checkpoint</p><strong>Booking review and promotional codes</strong></figcaption>
+</figure>
+<div class="parking-overview-card">
+<h4>The problem</h4>
+<p>Before payment, customers needed a final opportunity to review their reservation. The experience also needed to support promotional codes. The review screen went through iterations as the booking information became more detailed.</p>
+</div>
+<div class="parking-overview-platform">
+<h4>My thinking</h4>
+<p>I wanted to reduce uncertainty at the point of payment. The customer should be able to confirm that the location, dates, spaces, and charges were correct. I also needed to make the promotional code functionality accessible without allowing it to dominate the main task.</p>
+</div>
+<h4>Design decisions</h4>
+<ol class="parking-module-grid parking-module-decisions" role="list">
+<li><strong>Introduce a dedicated review stage</strong> — The customer can inspect the reservation before payment.</li>
+<li><strong>Refine the booking information hierarchy</strong> — During iteration, I improved how selected spaces, quantities, and booking details were presented.</li>
+<li><strong>Include promotional code entry</strong> — Customers can apply an available promo code during the review process.</li>
+<li><strong>Keep the total amount visible</strong> — The review screen communicates the charges associated with the reservation.</li>
+</ol>
+<h4>The resulting journey</h4>
+<ol class="parking-module-grid parking-module-decisions parking-module-paths parking-module-paths-four" role="list"><li>The customer reviews the booking details.</li><li>Enters a promotional code if applicable.</li><li>Checks the resulting charges.</li><li>Proceeds to payment.</li></ol>
+<div class="parking-module-grid parking-module-summary">
+<div class="parking-overview-detail">
+<h4>What this module contributed</h4>
+<p>A final review stage that brought the most important reservation information together before checkout.</p>
+</div>
+<div class="parking-overview-challenge">
+<h4>What I learned</h4>
+<p>The last screen before payment deserves particular attention because small information gaps can create uncertainty at the moment of commitment.</p>
+</div>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-07-payment"><h3 id="module-07-payment">Module 07 — Payment and Transaction States</h3>
+<figure class="image-slot evos-gallery">
+  <iframe title="Parking Space payment and transaction states in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/K1IObH5BC7b3Xc1X19yUvb/Parking-Space-Portfolio-UI?node-id=2-1806&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">Transaction states</p><strong>Payment and transaction states</strong></figcaption>
+</figure>
+<div class="parking-overview-card">
+<h4>The problem</h4>
+<p>The reservation process required a payment gateway. Customers needed to complete payment and understand whether the transaction had succeeded or failed.</p>
+</div>
+<div class="parking-overview-platform">
+<h4>My thinking</h4>
+<p>I treated payment as a separate state in the reservation lifecycle. Selecting a space does not mean the transaction has been completed. Similarly, initiating payment does not necessarily mean the booking is confirmed. The interface needed to represent the outcome clearly.</p>
+</div>
+<h4>Design decisions</h4>
+<ol class="parking-module-grid parking-module-decisions" role="list">
+<li><strong>Connect checkout with the payment gateway</strong> — The design supports card payments and other available payment methods.</li>
+<li><strong>Provide successful payment confirmation</strong> — The customer receives a confirmation experience after successful payment.</li>
+<li><strong>Design payment failure screens</strong> — A dedicated failure experience ensures unsuccessful payments are not confused with confirmed reservations.</li>
+<li><strong>Preserve transaction information</strong> — The booking confirmation includes relevant transaction details.</li>
+</ol>
+<h4>The resulting journey</h4>
+<ol class="parking-module-grid parking-module-decisions parking-module-paths" role="list" style="--parking-steps:3"><li>Review the reservation.</li><li>Proceed to payment.</li><li>Check the payment result. A successful payment opens the booking confirmation. An unsuccessful payment shows the failure state.</li></ol>
+<div class="parking-module-grid parking-module-summary">
+<div class="parking-overview-detail">
+<h4>What this module contributed</h4>
+<p>A complete payment journey that distinguished transaction completion from payment failure.</p>
+</div>
+<div class="parking-overview-challenge">
+<h4>What I learned</h4>
+<p>Transactional UX needs clear success and failure states because the user must know whether an important financial action has been completed.</p>
+</div>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-08-confirmation"><h3 id="module-08-confirmation">Module 08 — Booking Confirmation and Scannable Access</h3>
+<figure class="image-slot evos-gallery">
+  <iframe title="Parking Space booking confirmation and scannable access in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/K1IObH5BC7b3Xc1X19yUvb/Parking-Space-Portfolio-UI?node-id=38-757&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">Physical access</p><strong>Booking confirmation and scannable access</strong></figcaption>
+</figure>
+<div class="parking-overview-card">
+<h4>The problem</h4>
+<p>A successful reservation needed to provide more than a confirmation message. Customers required information they could use when arriving at the parking facility.</p>
+</div>
+<div class="parking-overview-platform">
+<h4>My thinking</h4>
+<p>I treated the confirmation screen as a practical booking credential. The customer needed to recognize that the reservation was complete, identify the transaction, and access the information required for entry.</p>
+</div>
+<h4>Design decisions</h4>
+<ol class="parking-module-grid parking-module-decisions" role="list">
+<li><strong>Display booking confirmation details</strong> — The screen presents the relevant reservation information.</li>
+<li><strong>Include the transaction ID</strong> — This provides a recognizable reference for the completed payment.</li>
+<li><strong>Introduce a scannable booking credential</strong> — The design includes a code that can be scanned when entering the parking facility.</li>
+<li><strong>Connect confirmation with ongoing booking access</strong> — The reservation remains available through the customer's account.</li>
+</ol>
+<h4>The resulting journey</h4>
+<ol class="parking-module-grid parking-module-decisions parking-module-paths" role="list" style="--parking-steps:3"><li>After successful payment, the customer receives confirmation and a scannable booking credential.</li><li>When arriving at the facility, they can present the credential for entry.</li><li>They can also access the reservation information through their account.</li></ol>
+<div class="parking-module-grid parking-module-summary">
+<div class="parking-overview-detail">
+<h4>What this module contributed</h4>
+<p>A confirmation experience that connected digital booking with physical parking access.</p>
+</div>
+<div class="parking-overview-challenge">
+<h4>What I learned</h4>
+<p>A confirmation screen should be designed around what the user needs to do next, not only around celebrating that a transaction succeeded.</p>
+</div>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-09-my-orders"><h3 id="module-09-my-orders">Module 09 — My Orders and Booking Management</h3>
+<figure class="image-slot evos-gallery">
+  <iframe title="Parking Space My Orders and booking management in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/K1IObH5BC7b3Xc1X19yUvb/Parking-Space-Portfolio-UI?node-id=2-2676&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">Booking workspace</p><strong>My orders and booking management</strong></figcaption>
+</figure>
+<div class="parking-overview-card">
+<h4>The problem</h4>
+<p>The customer journey continued after the original reservation. Users needed to retrieve booking details, review pending bookings, and manage reservations that had been extended.</p>
+</div>
+<div class="parking-overview-platform">
+<h4>My thinking</h4>
+<p>I approached My Orders as the customer's booking-management workspace. A user should not need to search through earlier confirmation messages to understand their reservation. The account needed to provide a structured record of booking activity.</p>
+</div>
+<h4>Design decisions</h4>
+<ol class="parking-module-grid parking-module-decisions" role="list">
+<li><strong>Introduce booking categories</strong> — Views for all bookings, extended bookings, and pending bookings.</li>
+<li><strong>Support booking detail access</strong> — Selecting a booking opens its corresponding information.</li>
+<li><strong>Keep payment information connected</strong> — The booking details include relevant payment information.</li>
+<li><strong>Connect extended reservations with additional charges</strong> — Customers can review charges generated by an extended parking period.</li>
+</ol>
+<h4>The resulting journey</h4>
+<ol class="parking-module-grid parking-module-decisions parking-module-paths parking-module-paths-wide" role="list" style="--parking-steps:6" tabindex="0" aria-label="My Orders journey"><li>Open My Orders.</li><li>Select a booking category.</li><li>Review the reservations.</li><li>Open a booking to see its details.</li><li>If an extension added a charge, review the updated amount.</li><li>Complete the additional payment if required.</li></ol>
+<div class="parking-module-grid parking-module-summary">
+<div class="parking-overview-detail">
+<h4>What this module contributed</h4>
+<p>A customer account experience that supported ongoing reservation management rather than ending at checkout.</p>
+</div>
+<div class="parking-overview-challenge">
+<h4>What I learned</h4>
+<p>A transactional product should help users manage what they purchased or reserved, not only help them complete the initial transaction.</p>
+</div>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-10-extended-parking"><h3 id="module-10-extended-parking">Module 10 — Extended Parking and Additional Payments</h3>
+<figure class="image-slot evos-gallery">
+  <iframe title="Parking Space extended parking and additional payments in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/K1IObH5BC7b3Xc1X19yUvb/Parking-Space-Portfolio-UI?node-id=38-1086&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">Exception handling</p><strong>Extended parking and additional payments</strong></figcaption>
+</figure>
+<div class="parking-overview-card">
+<h4>The problem</h4>
+<p>A customer might keep their vehicle parked beyond the original reservation period. The system needed to reflect the extended duration and calculate the additional charge.</p>
+</div>
+<div class="parking-overview-platform">
+<h4>My thinking</h4>
+<p>I saw extended parking as an important exception to the original booking journey. The customer had already completed a reservation, but the conditions had changed. The design needed to make that change understandable without requiring the user to create a completely new booking.</p>
+</div>
+<h4>Design decisions</h4>
+<ol class="parking-module-grid parking-module-decisions" role="list">
+<li><strong>Represent extended reservations separately</strong> — The customer can identify bookings that have exceeded or extended their original period.</li>
+<li><strong>Reflect updated charges</strong> — The system shows the additional amount associated with the extension.</li>
+<li><strong>Provide access to outstanding payment</strong> — Customers can pay extension-related charges through the application.</li>
+<li><strong>Keep extension information within the original booking context</strong> — The extended reservation remains connected to its booking details.</li>
+</ol>
+<h4>The resulting journey</h4>
+<ol class="parking-module-grid parking-module-decisions parking-module-paths" role="list" style="--parking-steps:5"><li>The parking period is extended.</li><li>The system shows the additional duration and updated charge.</li><li>Open the extended booking.</li><li>Review the updated amount.</li><li>Complete the additional payment.</li></ol>
+<div class="parking-module-grid parking-module-summary">
+<div class="parking-overview-detail">
+<h4>What this module contributed</h4>
+<p>A continuation of the booking journey that supported changes in parking duration and associated charges.</p>
+</div>
+<div class="parking-overview-challenge">
+<h4>What I learned</h4>
+<p>Real-world activities do not always follow the original plan. Designing for changes after purchase or reservation is an important part of creating complete user experiences.</p>
+</div>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-11-admin-dashboard"><h3 id="module-11-admin-dashboard">Module 11 — Administrative Dashboard</h3>
+<figure class="image-slot evos-gallery">
+  <iframe title="Parking Space administrative dashboard in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/K1IObH5BC7b3Xc1X19yUvb/Parking-Space-Portfolio-UI?node-id=2-4763&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">Operations</p><strong>Administrative dashboard</strong></figcaption>
+</figure>
+<div class="parking-overview-card">
+<h4>The problem</h4>
+<p>Parking operators needed a way to understand reservation activity across multiple facilities. They needed both an overall picture and access to individual booking information.</p>
+</div>
+<div class="parking-overview-platform">
+<h4>My thinking</h4>
+<p>I approached the dashboard as an operational workspace. The most important information was not necessarily the largest amount of information. Administrators needed to quickly understand what was happening and where attention might be required. I therefore organized the dashboard around recognizable reservation metrics and actionable booking categories.</p>
+</div>
+<h4>Design decisions</h4>
+<ol class="parking-module-grid parking-module-decisions" role="list">
+<li><strong>Introduce an overview dashboard</strong> — The dashboard presents reservation information at a summary level.</li>
+<li><strong>Surface operational metrics</strong> — Total bookings, check-ins, check-outs, and extended reservations.</li>
+<li><strong>Support location selection</strong> — Administrators can inspect activity for different parking locations.</li>
+<li><strong>Connect overview information with booking tables</strong> — The dashboard provides routes into more detailed operational records.</li>
+</ol>
+<h4>The resulting journey</h4>
+<ol class="parking-module-grid parking-module-decisions parking-module-paths" role="list" style="--parking-steps:4"><li>Open the administrative dashboard.</li><li>Review reservation activity.</li><li>Select a location or time period.</li><li>Examine the corresponding bookings.</li></ol>
+<div class="parking-module-grid parking-module-summary">
+<div class="parking-overview-detail">
+<h4>What this module contributed</h4>
+<p>An operational overview that connected high-level monitoring with detailed reservation management.</p>
+</div>
+<div class="parking-overview-challenge">
+<h4>What I learned</h4>
+<p>Dashboards should help people identify what matters and move toward the relevant action, rather than simply displaying as many numbers as possible.</p>
+</div>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-12-filtering"><h3 id="module-12-filtering">Module 12 — Location and Date Filtering</h3>
+<figure class="image-slot evos-gallery">
+  <iframe title="Parking Space location and date filtering in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/K1IObH5BC7b3Xc1X19yUvb/Parking-Space-Portfolio-UI?node-id=127-3895&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">Operational questions</p><strong>Location and date filtering</strong></figcaption>
+</figure>
+<div class="parking-overview-card">
+<h4>The problem</h4>
+<p>The parking company operated multiple locations. Administrators needed to review reservation activity for particular facilities and time periods. A single unfiltered list would make it difficult to examine operational performance.</p>
+</div>
+<div class="parking-overview-platform">
+<h4>My thinking</h4>
+<p>I wanted filtering to match how an operator might ask questions. They might want to see today's bookings at one facility. They might need to examine activity over a week. A manager might want a monthly or quarterly view across several locations. The filtering experience needed to support these different levels of analysis.</p>
+</div>
+<h4>Design decisions</h4>
+<ol class="parking-module-grid parking-module-decisions" role="list">
+<li><strong>Support location-based filtering</strong> — Administrators can filter reservation information by parking location.</li>
+<li><strong>Provide predefined time periods</strong> — Today, Week, Month, Quarter, Annual, and Year-to-Date selections.</li>
+<li><strong>Include custom date ranges</strong> — Users can specify a start and end date for more precise analysis.</li>
+<li><strong>Make period selection contextual</strong> — Selecting a week, month, quarter, or year provides the relevant time-period choices.</li>
+<li><strong>Support broader location analysis</strong> — The design considers both individual locations and multi-location views for administrators with wider responsibilities.</li>
+</ol>
+<h4>The resulting journey</h4>
+<ol class="parking-module-grid parking-module-decisions parking-module-paths" role="list" style="--parking-steps:4"><li>Open the administrative dashboard.</li><li>Select one or more locations.</li><li>Choose a time period.</li><li>Review the dashboard and bookings for the selected filters.</li></ol>
+<div class="parking-module-grid parking-module-summary">
+<div class="parking-overview-detail">
+<h4>What this module contributed</h4>
+<p>A flexible way to inspect parking activity across locations and reporting periods.</p>
+</div>
+<div class="parking-overview-challenge">
+<h4>What I learned</h4>
+<p>Filters are most useful when they reflect the questions users naturally ask about their data.</p>
+</div>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-13-booking-tables"><h3 id="module-13-booking-tables">Module 13 — Booking Tables and Reservation Status</h3>
+<figure class="image-slot evos-gallery">
+  <iframe title="Parking Space booking tables and reservation status in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/K1IObH5BC7b3Xc1X19yUvb/Parking-Space-Portfolio-UI?node-id=2-4975&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">Status-based operations</p><strong>Booking tables and reservation status</strong></figcaption>
+</figure>
+<div class="parking-overview-card">
+<h4>The problem</h4>
+<p>Administrators needed detailed information about reservations at different stages. New bookings, check-ins, check-outs, and extended reservations represented different operational conditions.</p>
+</div>
+<div class="parking-overview-platform">
+<h4>My thinking</h4>
+<p>I wanted to separate these conditions without creating unrelated management experiences. The underlying booking record remained the same, but the information most relevant to the operator changed according to the reservation status.</p>
+</div>
+<h4>Design decisions</h4>
+<ol class="parking-module-grid parking-module-decisions" role="list">
+<li><strong>Organize bookings into status-based tabs</strong> — New Bookings, Check-ins, Check-outs, and Extended Reservations.</li>
+<li><strong>Present structured booking information</strong> — The New Bookings table includes recipient name, email, phone number, booking date, parking space, booking period, amount, discount, and payment status.</li>
+<li><strong>Adjust information according to status</strong> — Check-in views emphasize arrival information. Check-out views include both check-in and check-out details. Extended reservations include additional charges and payment information.</li>
+<li><strong>Support data export</strong> — Administrators can export new booking information.</li>
+<li><strong>Connect rows with detailed records</strong> — Selecting a booking opens its corresponding details.</li>
+</ol>
+<h4>The resulting journey</h4>
+<ol class="parking-module-grid parking-module-decisions parking-module-paths" role="list" style="--parking-steps:5"><li>Select a booking category.</li><li>Review the relevant records.</li><li>Open a reservation for more information.</li><li>Apply filters as needed.</li><li>Export records when required.</li></ol>
+<div class="parking-module-grid parking-module-summary">
+<div class="parking-overview-detail">
+<h4>What this module contributed</h4>
+<p>A structured operational interface that supported different reservation stages without losing consistency.</p>
+</div>
+<div class="parking-overview-challenge">
+<h4>What I learned</h4>
+<p>The same underlying information may need different emphasis depending on the user's task. Good table design reflects the decisions people need to make with the data.</p>
+</div>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-14-reservation-details"><h3 id="module-14-reservation-details">Module 14 — Reservation Details and Operational Status</h3>
+<figure class="image-slot evos-gallery">
+  <iframe title="Parking Space reservation details and operational status in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/K1IObH5BC7b3Xc1X19yUvb/Parking-Space-Portfolio-UI?node-id=2-5309&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">State-dependent detail</p><strong>Reservation details and operational status</strong></figcaption>
+</figure>
+<div class="parking-overview-card">
+<h4>The problem</h4>
+<p>Operators needed to inspect individual reservations and understand what had happened during the booking lifecycle. A reservation might have been created but not yet checked in. Another might already have a check-in timestamp. Another might have completed checkout.</p>
+</div>
+<div class="parking-overview-platform">
+<h4>My thinking</h4>
+<p>I treated the booking detail page as a record of the reservation's current state. The interface needed to distinguish information that existed from information that was not yet applicable. For example, a reservation that had not checked in should not display a misleading check-in timestamp.</p>
+</div>
+<h4>Design decisions</h4>
+<ol class="parking-module-grid parking-module-decisions" role="list">
+<li><strong>Present complete reservation context</strong> — The detail experience includes recipient information, booking date, parking period, and related reservation information.</li>
+<li><strong>Show operational timestamps when available</strong> — Check-in and check-out details appear according to the recorded activity.</li>
+<li><strong>Preserve booking status</strong> — The administrator can understand the reservation's current stage.</li>
+<li><strong>Connect extended reservations with payment information</strong> — Where a reservation has been extended, the relevant charges and payment status are included.</li>
+</ol>
+<h4>The resulting journey</h4>
+<ol class="parking-module-grid parking-module-decisions parking-module-paths" role="list" style="--parking-steps:2"><li>An administrator opens a reservation from the booking table.</li><li>They review the customer's information, original booking details, operational timestamps, and relevant payment information.</li></ol>
+<div class="parking-module-grid parking-module-summary">
+<div class="parking-overview-detail">
+<h4>What this module contributed</h4>
+<p>A detailed booking record that supported operational review throughout the reservation lifecycle.</p>
+</div>
+<div class="parking-overview-challenge">
+<h4>What I learned</h4>
+<p>State-dependent information should be presented according to what has actually occurred. This helps prevent users from confusing missing information with completed activity.</p>
+</div>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-15-counter-payments"><h3 id="module-15-counter-payments">Module 15 — Extended Reservation Payments and Counter Transactions</h3>
+<figure class="image-slot evos-gallery">
+  <iframe title="Parking Space extended payments and counter transactions in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/K1IObH5BC7b3Xc1X19yUvb/Parking-Space-Portfolio-UI?node-id=2-9343&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">Digital meets physical</p><strong>Extended payments and counter transactions</strong></figcaption>
+</figure>
+<div class="parking-overview-card">
+<h4>The problem</h4>
+<p>Extended parking could create additional charges. Customers might pay through the application or settle an amount at the parking counter. Administrators needed a way to understand and record the payment status.</p>
+</div>
+<div class="parking-overview-platform">
+<h4>My thinking</h4>
+<p>I considered how payment information would remain consistent across the customer and operator experiences. A customer might see an outstanding charge. An administrator might need to verify whether the amount had already been paid at the counter. The interface needed to support both situations without making the booking record ambiguous.</p>
+</div>
+<h4>Design decisions</h4>
+<ol class="parking-module-grid parking-module-decisions" role="list">
+<li><strong>Display extension charges</strong> — The administrative view includes the amount associated with extended reservations.</li>
+<li><strong>Show payment status</strong> — Operators can distinguish paid and unpaid amounts.</li>
+<li><strong>Support counter-payment recording</strong> — The administrative experience includes an action to record an amount as paid when it has been collected at the counter.</li>
+<li><strong>Provide payment documentation</strong> — The interface supports downloading and printing payment information.</li>
+</ol>
+<h4>The resulting journey</h4>
+<ol class="parking-module-grid parking-module-decisions parking-module-paths" role="list" style="--parking-steps:4"><li>Open an extended reservation.</li><li>Review the additional charges.</li><li>For an in-app payment, review the payment information. For payment collected at the counter, record it.</li><li>Download or print the payment record.</li></ol>
+<div class="parking-module-grid parking-module-summary">
+<div class="parking-overview-detail">
+<h4>What this module contributed</h4>
+<p>A payment-management experience that connected online transactions with parking-counter operations.</p>
+</div>
+<div class="parking-overview-challenge">
+<h4>What I learned</h4>
+<p>Products that connect digital reservations with physical services need to account for actions that happen outside the application and make their resulting status visible in the system.</p>
+</div>
+</div>
+</section>
+</section>
+<section class="chapter parking-chapter-the-complete-experience" aria-labelledby="the-complete-experience"><h2 id="the-complete-experience"><span class="chapter-number">05.</span>The Complete Experience</h2>
+<h2>One reservation, two connected perspectives</h2>
+<p>The most important part of Parking Space was not any individual screen. It was the relationship between the customer journey and the operational workflow.</p>
+<h3 id="parking-customer-journey">Customer journey</h3>
+<p class="parking-journey-hint">Scroll horizontally to see all steps.</p>
+<ol class="workflow-steps parking-journey-row" role="list" tabindex="0" aria-labelledby="parking-customer-journey">
+<li><strong>Account creation</strong><p>The customer creates an account and verifies their information.</p></li>
+<li><strong>Facility discovery</strong><p>They browse available parking facilities and compare location, hours, ratings, and images.</p></li>
+<li><strong>Facility details</strong><p>They open a facility to review its information and confirm it suits their needs.</p></li>
+<li><strong>Check-in and check-out selection</strong><p>They define the intended parking period.</p></li>
+<li><strong>Parking space selection</strong><p>They choose individual spaces and the required quantity.</p></li>
+<li><strong>Booking review</strong><p>They verify the spaces, dates, charges, and any promotional code before payment.</p></li>
+<li><strong>Payment</strong><p>They complete the transaction through the payment gateway.</p></li>
+<li><strong>Confirmation</strong><p>They receive booking details, a transaction ID, and a scannable credential.</p></li>
+<li><strong>Parking access</strong><p>They present the credential for entry at the facility.</p></li>
+<li><strong>Booking management</strong><p>They review, extend, and pay additional charges through My Orders.</p></li>
+</ol>
+<h3 id="parking-operator-journey">Operator journey</h3>
+<p class="parking-journey-hint">Scroll horizontally to see all steps.</p>
+<ol class="workflow-steps parking-journey-row" role="list" tabindex="0" aria-labelledby="parking-operator-journey">
+<li><strong>New reservation</strong><p>The booking appears in the administrative system as a new reservation.</p></li>
+<li><strong>Dashboard monitoring</strong><p>Administrators review reservation activity across locations.</p></li>
+<li><strong>Booking review</strong><p>They open the reservation record and inspect its details.</p></li>
+<li><strong>Check-in</strong><p>The operational record reflects the customer's arrival.</p></li>
+<li><strong>Check-out or extension</strong><p>The reservation either completes or extends with additional charges.</p></li>
+<li><strong>Payment reconciliation</strong><p>Payments are verified, including amounts collected at the counter.</p></li>
+<li><strong>Completed reservation record</strong><p>The booking closes with a consistent financial and operational history.</p></li>
+</ol>
+<h3>How the journeys connect</h3>
+<p>When a customer reserves parking, the booking becomes part of the administrative system. When the customer checks in, the operational record reflects that stage. When the reservation is extended, the additional charges become relevant to both the customer and administrator. When a payment is completed or recorded at the counter, the booking's financial status needs to reflect the transaction.</p>
+<div class="callout"><strong>The central idea</strong><br>This connection between customer actions and operational records was the core of the experience I designed — not any single screen, but the accuracy with which one side of the product reflected the other.</div>
+</section>
+<section class="chapter parking-chapter-design-decisions" aria-labelledby="design-decisions"><h2 id="design-decisions"><span class="chapter-number">06.</span>Design Decisions That Shaped the Product</h2>
+<h2>The trade-offs behind the reservation experience</h2>
+<section class="parking-tradeoff" aria-labelledby="parking-decision-1"><div class="parking-tradeoff-heading"><span>Decision 01</span><h3 id="parking-decision-1">Separate parking discovery from reservation configuration</h3></div><div class="parking-tradeoff-reasoning"><div><h4>The challenge</h4>
+<p>Customers needed to compare parking facilities before selecting dates, spaces, and quantities.</p></div>
+<div><h4>The design direction</h4>
+<p>I used facility cards and detail pages for discovery, followed by a dedicated reservation configuration experience.</p></div>
+<div><h4>Why this made sense</h4>
+<p>It allowed customers to evaluate the facility first and then focus on the booking details.</p></div></div><div class="parking-tradeoff-notes"><div><h4>The trade-off</h4>
+<p>The journey involved more than one stage, but each stage had a clearer purpose.</p></div>
+<div><h4>What I learned</h4>
+<p>A shorter journey is not automatically a simpler journey. Separating decisions can reduce the amount of information users must process at once.</p></div></div></section>
+<section class="parking-tradeoff" aria-labelledby="parking-decision-2"><div class="parking-tradeoff-heading"><span>Decision 02</span><h3 id="parking-decision-2">Make selected spaces and pricing visible before payment</h3></div><div class="parking-tradeoff-reasoning"><div><h4>The challenge</h4>
+<p>Multiple-space reservations could create uncertainty about quantity and total cost.</p></div>
+<div><h4>The design direction</h4>
+<p>I designed booking summaries that displayed selected spaces, quantity, duration, charges, and total.</p></div>
+<div><h4>Why this made sense</h4>
+<p>Customers needed to verify the financial implications of their selections before proceeding.</p></div></div><div class="parking-tradeoff-notes"><div><h4>The trade-off</h4>
+<p>The review screen contained more information, so hierarchy and grouping became especially important.</p></div>
+<div><h4>What I learned</h4>
+<p>At a payment decision point, clarity is more important than minimizing the amount of visible information.</p></div></div></section>
+<section class="parking-tradeoff" aria-labelledby="parking-decision-3"><div class="parking-tradeoff-heading"><span>Decision 03</span><h3 id="parking-decision-3">Design the booking lifecycle beyond confirmation</h3></div><div class="parking-tradeoff-reasoning"><div><h4>The challenge</h4>
+<p>Customers might need to access reservations later or extend their parking period.</p></div>
+<div><h4>The design direction</h4>
+<p>I connected booking confirmation with My Orders, booking details, extended reservations, and additional payments.</p></div>
+<div><h4>Why this made sense</h4>
+<p>The reservation remained relevant after the initial transaction.</p></div></div><div class="parking-tradeoff-notes"><div><h4>The trade-off</h4>
+<p>The product required additional states and management screens beyond the initial booking flow.</p></div>
+<div><h4>What I learned</h4>
+<p>The real user journey continues after the primary transaction.</p></div></div></section>
+<section class="parking-tradeoff" aria-labelledby="parking-decision-4"><div class="parking-tradeoff-heading"><span>Decision 04</span><h3 id="parking-decision-4">Organize administration around operational states</h3></div><div class="parking-tradeoff-reasoning"><div><h4>The challenge</h4>
+<p>Operators needed to distinguish new bookings, arrivals, departures, and extended reservations.</p></div>
+<div><h4>The design direction</h4>
+<p>I used a dashboard overview with status-based booking tables.</p></div>
+<div><h4>Why this made sense</h4>
+<p>It aligned the information structure with the operational activities administrators needed to monitor.</p></div></div><div class="parking-tradeoff-notes"><div><h4>The trade-off</h4>
+<p>The system needed to preserve consistent booking information while adapting the visible details to each status.</p></div>
+<div><h4>What I learned</h4>
+<p>Operational interfaces become easier to use when information is organized around the work being performed.</p></div></div></section>
+<section class="parking-tradeoff" aria-labelledby="parking-decision-5"><div class="parking-tradeoff-heading"><span>Decision 05</span><h3 id="parking-decision-5">Support both digital and counter payments</h3></div><div class="parking-tradeoff-reasoning"><div><h4>The challenge</h4>
+<p>Not every payment associated with a parking reservation would necessarily happen through the initial online checkout.</p></div>
+<div><h4>The design direction</h4>
+<p>I included online payment handling and administrative controls for recording counter payments.</p></div>
+<div><h4>Why this made sense</h4>
+<p>The parking service needed to support what happened in the physical facility as well as what happened online.</p></div></div><div class="parking-tradeoff-notes"><div><h4>The trade-off</h4>
+<p>The payment experience needed to account for multiple transaction contexts while maintaining understandable payment status.</p></div>
+<div><h4>What I learned</h4>
+<p>Designing digital services requires understanding the real-world operations they support.</p></div></div></section>
+</section>
+<section class="chapter parking-chapter-collaboration-and-iteration" aria-labelledby="collaboration-and-iteration"><h2 id="collaboration-and-iteration"><span class="chapter-number">07.</span>Collaboration and Iteration</h2>
+<h2>Refining the experience where booking decisions mattered most</h2>
+<p class="parking-iteration-lead"><strong>Parking Space was a focused engagement, but the design still required thinking through the complete reservation lifecycle.</strong></p><ol class="parking-iteration-cards" role="list"><li><h3>Customer booking flow</h3><p>I began by studying relevant parking and booking interface patterns. I then designed the customer experience, including facility discovery, reservation configuration, checkout, payment, and confirmation.</p></li>
+<li><h3>Booking review and account states</h3><p>As the experience developed, I refined the booking review screens. These iterations improved the presentation of selected parking spaces, quantities, reservation information, and charges. I also worked through the account-level booking states, including pending and extended reservations.</p></li>
+<li><h3>Administrative workflows</h3><p>The administrative experience introduced another layer of complexity. I designed dashboard summaries, status-based tables, location and date filtering, reservation details, and extension-payment management. The work connected customer-facing actions with the information operators needed to manage reservations.</p></li></ol>
+<div class="parking-iteration-lesson"><h3>What iteration reinforced</h3><p>The most useful improvements were not necessarily visual changes. They involved making important information clearer at the moment it was needed. For customers, this meant better visibility of selections and charges. For operators, it meant clearer booking states and more useful filtering.</p></div>
+</section>
+<section class="chapter parking-chapter-results-and-outcomes" aria-labelledby="results-and-outcomes"><h2 id="results-and-outcomes"><span class="chapter-number">08.</span>Results and Outcomes</h2>
+<div class="parking-results-intro"><h2>A complete reservation and parking-management design</h2>
+<p>The Parking Space engagement produced a connected design for customer reservations and administrative parking operations.</p></div>
+<div class="parking-delivery-cards">
+  <div class="parking-delivery-card"><h3>Customer experience delivered</h3><ul class="parking-contribution-list" role="list">
+<li>Account registration, verification, and password recovery.</li>
+<li>Parking facility discovery and detail pages.</li>
+<li>Check-in and check-out selection.</li>
+<li>Individual and multiple-space reservations.</li>
+<li>Booking review and promotional code entry.</li>
+<li>Payment gateway journey and payment-result screens.</li>
+<li>Booking confirmation with transaction details and scannable access.</li>
+<li>My Orders, booking history, and extended reservation management.</li>
+<li>Additional payment journeys for extended parking.</li>
+</ul></div>
+  <div class="parking-delivery-card"><h3>Administrative experience delivered</h3><ul class="parking-contribution-list" role="list">
+<li>Reservation overview dashboard.</li>
+<li>Total booking, check-in, check-out, and extension summaries.</li>
+<li>Location-based filtering.</li>
+<li>Daily, weekly, monthly, quarterly, annual, year-to-date, and custom date-range filters.</li>
+<li>New booking, check-in, check-out, and extended reservation tables.</li>
+<li>Detailed booking records.</li>
+<li>Payment-status information.</li>
+<li>Counter-payment recording.</li>
+<li>Booking export and payment document download or printing.</li>
+</ul></div>
+</div>
+<div class="parking-results-outcome" aria-labelledby="parking-results-outcome"><h3 id="parking-results-outcome">The outcome</h3>
+<p>The design connected the full customer reservation journey with the operational tools required to manage parking facilities. Rather than stopping at booking confirmation, the experience supported parking access, changes in reservation duration, additional payments, and ongoing booking management.</p>
+<p>For operators, the dashboard and administrative workflows provided a structured way to monitor reservations across locations and manage their different states.</p></div>
+</section>
+<section class="chapter parking-chapter-what-i-learned" aria-labelledby="what-i-learned"><h2 id="what-i-learned"><span class="chapter-number">09.</span>What I Learned</h2>
+<h2>Small products can contain complex real-world interactions</h2>
+<div class="module-decisions">
+  <div class="decision-card"><p><strong>1. A simple booking action can involve an entire operational system</strong></p><p>Parking Space initially appeared to be a straightforward reservation product. But the complete journey involved discovery, selection, pricing, payment, confirmation, entry, extension, and administrative management. I learned to look beyond the primary action and understand the system that supports it.</p></div>
+  <div class="decision-card"><p><strong>2. The most important information changes throughout the journey</strong></p><p>During discovery, the customer needs location and facility details. During selection, they need dates and available spaces. During checkout, they need pricing and totals. After payment, they need confirmation and access information. I learned to structure information around the decision being made at each stage.</p></div>
+  <div class="decision-card"><p><strong>3. Pricing clarity is part of good interaction design</strong></p><p>The multiple-space booking experience reinforced the importance of displaying quantity, duration, and total charges together. Users should not have to calculate or guess the cost of their selections.</p></div>
+  <div class="decision-card"><p><strong>4. Designing exceptions makes the experience more complete</strong></p><p>Payment failures and extended reservations were important parts of the design. They helped me think beyond the ideal journey and account for situations where the original transaction did not proceed as expected.</p></div>
+  <div class="decision-card"><p><strong>5. Operational dashboards should reflect real workflows</strong></p><p>The administrative experience required more than summary statistics. Operators needed to distinguish new bookings, check-ins, check-outs, and extended reservations. This reinforced the value of organizing information around the actions people perform.</p></div>
+  <div class="decision-card"><p><strong>6. Filters should support practical business questions</strong></p><p>Location and date filtering helped administrators examine reservation activity at different levels. I learned to think about filters as tools for answering operational questions, not simply as additional interface controls.</p></div>
+  <div class="decision-card"><p><strong>7. Transaction states need to be unambiguous</strong></p><p>A selected parking space, a pending payment, and a confirmed booking represent different states. The experience needed to communicate those differences. This strengthened my understanding of how transactional systems depend on clear state representation.</p></div>
+  <div class="decision-card"><p><strong>8. Digital experiences need to account for physical operations</strong></p><p>The scannable booking credential and counter-payment functionality connected the application with the physical parking facility. I learned that the interface must support what happens outside the screen as well as what happens inside it.</p></div>
+  <div class="decision-card"><p><strong>9. The customer and administrator experiences should be designed together</strong></p><p>The same reservation appeared differently to the customer and operator. The customer needed confidence and access. The operator needed status, timestamps, and payment information. Designing both sides helped me understand the importance of connected workflows.</p></div>
+  <div class="decision-card"><p><strong>10. Good UX is not determined by the number of features</strong></p><p>Parking Space was smaller in scope than some of my other projects. However, it required careful thinking about transaction details, pricing, system states, and operational dependencies. The project reinforced that meaningful design complexity can exist inside a focused product.</p></div>
+</div>
+</section>
+<section class="chapter parking-chapter-final-reflection" aria-labelledby="final-reflection"><h2 id="final-reflection"><span class="chapter-number">10.</span>Final Reflection</h2>
+<h2>Designing the complete reservation, not just the booking screen</h2>
+<div class="parking-reflection-lead"><p><strong>Parking Space gave me the opportunity to design a focused transactional product that connected customer decisions with operational responsibilities.</strong></p></div><ol class="parking-iteration-cards parking-reflection-cards" role="list"><li><h3>Designing the booking flow</h3><p>I began by exploring familiar parking reservation patterns and translating the requirements into a structured booking experience. As the design evolved, I focused on making parking selection, quantities, pricing, and checkout information easier to understand.</p></li>
+<li><h3>Supporting the stay</h3><p>I then extended the experience beyond payment to include booking confirmation, scannable access, booking management, extended reservations, and additional payments.</p></li>
+<li><h3>Connecting parking operations</h3><p>The administrative dashboard completed the other side of the system by supporting reservation monitoring, filtering, operational states, and payment management.</p></li></ol><div class="parking-iteration-lesson parking-reflection-lesson"><h3>The lesson I carried forward</h3><p><strong>The most important lesson I carried forward was that a successful booking experience is not only about helping someone complete a transaction. It is about making the entire service understandable — from the first decision to the final operational record.</strong></p></div><div class="parking-reflection-close"><p>Parking Space strengthened my ability to design end-to-end transactional journeys, handle changing system states, and connect customer experiences with real-world business operations.</p></div>
+</section>
+    </article>
+  </div>
+  <section class="next-projects" aria-labelledby="next-projects-title">
+    <h2 id="next-projects-title">Explore next</h2>
+    <div class="next-project-grid" data-project-source="featured">
+      <a class="next-project" href="/jimsonporfz.github.io/work/gratia-hrms/?from=featured">
+  <div class="format-image-slot format-related-slot" aria-hidden="true"></div>
+  <span>Gratia HRMS <span aria-hidden="true">↗</span></span>
+</a>
+      <a class="next-project" href="/jimsonporfz.github.io/work/hoa-springfield/?from=featured">
+  <div class="format-image-slot format-related-slot" aria-hidden="true"></div>
+  <span>HOA Springfield <span aria-hidden="true">↗</span></span>
+</a>
+    </div>
+    <div class="next-project-grid" data-project-source="all">
+      <a class="next-project" href="/jimsonporfz.github.io/work/sanyog/?from=all"><div class="format-image-slot format-related-slot" aria-hidden="true"></div><span>SANYOG <span aria-hidden="true">↗</span></span></a>
+      <a class="next-project" href="/jimsonporfz.github.io/work/gratia-hrms/?from=all"><div class="format-image-slot format-related-slot" aria-hidden="true"></div><span>Gratia HRMS <span aria-hidden="true">↗</span></span></a>
+    </div>
+  </section>
+</main>
+<footer class="case-footer">
+  <a class="case-footer-brand" href="/jimsonporfz.github.io/#home" aria-label="Jimson Baro home"><img src="/jimsonporfz.github.io/favicon.png" width="40" height="40" alt=""></a>
+  <nav aria-label="Portfolio quick links">
+    <a href="/jimsonporfz.github.io/#home">Home</a>
+    <a href="/jimsonporfz.github.io/#work">Work</a>
+    <a href="/jimsonporfz.github.io/#about">About</a>
+    <a href="https://chatgpt.com/library?file_id=libfile_63afff16f79881919a841af07658d682&amp;account_id=personal">Resume</a>
+    <a href="https://in.linkedin.com/in/jimson-baro-07339016a">Let’s connect</a>
+  </nav>
+  <div class="case-footer-credit">
+    <p><span class="case-footer-signature">Custom design made with Love</span>💖</p>
+    <p>© Jimson Baro 2026</p>
+  </div>
+</footer>
+<script>
+const chapterNav = document.querySelector('nav[aria-label="Case study contents"]');
+const chapters = Array.from(chapterNav.querySelectorAll('a[href^="#"]'), link => ({
+  link,
+  heading: document.getElementById(link.hash.slice(1))
+})).filter(chapter => chapter.heading);
+
+let current;
+let pending = false;
+
+function updateChapter() {
+  pending = false;
+  const readingLine = Math.min(120, window.innerHeight * 0.22);
+  let visible = chapters[0];
+  for (const chapter of chapters) {
+    if (chapter.heading.getBoundingClientRect().top > readingLine) break;
+    visible = chapter;
+  }
+  const page = document.scrollingElement;
+  if (page.scrollTop + page.clientHeight >= page.scrollHeight - 2) {
+    visible = chapters.at(-1);
+  }
+  if (!visible || visible === current) return;
+
+  current?.link.removeAttribute('aria-current');
+  current = visible;
+  current.link.setAttribute('aria-current', 'location');
+
+  if (chapterNav.scrollHeight > chapterNav.clientHeight && !chapterNav.matches(':hover, :focus-within')) {
+    const navBounds = chapterNav.getBoundingClientRect();
+    const linkBounds = current.link.getBoundingClientRect();
+    if (linkBounds.top < navBounds.top) {
+      chapterNav.scrollTop += linkBounds.top - navBounds.top;
+    } else if (linkBounds.bottom > navBounds.bottom) {
+      chapterNav.scrollTop += linkBounds.bottom - navBounds.bottom;
+    }
+  }
+}
+
+function scheduleChapterUpdate() {
+  if (pending) return;
+  pending = true;
+  requestAnimationFrame(updateChapter);
+}
+
+window.addEventListener('scroll', scheduleChapterUpdate, { passive: true });
+window.addEventListener('resize', scheduleChapterUpdate);
+window.addEventListener('hashchange', scheduleChapterUpdate);
+window.addEventListener('pageshow', scheduleChapterUpdate);
+document.fonts?.ready.then(scheduleChapterUpdate);
+updateChapter();
+
+const siteBar = document.querySelector('.site-bar');
+let previousScroll = Math.max(0, window.scrollY);
+let scrollDirection = 0;
+let scrollDistance = 0;
+let siteBarFrame = 0;
+
+function updateSiteBar() {
+  siteBarFrame = 0;
+  const y = Math.max(0, window.scrollY);
+  const delta = y - previousScroll;
+  previousScroll = y;
+  siteBar.classList.toggle('is-scrolled', y > 12);
+  if (y <= 12) {
+    scrollDirection = scrollDistance = 0;
+    siteBar.classList.remove('is-scroll-hidden');
+    return;
+  }
+  if (!delta) return;
+
+  const direction = Math.sign(delta);
+  if (direction !== scrollDirection) scrollDistance = 0;
+  scrollDirection = direction;
+  scrollDistance += Math.abs(delta);
+  if (scrollDistance >= 10) {
+    siteBar.classList.toggle('is-scroll-hidden', direction > 0);
+  }
+}
+
+window.addEventListener('scroll', () => {
+  if (!siteBarFrame) siteBarFrame = requestAnimationFrame(updateSiteBar);
+}, { passive: true });
+window.addEventListener('pageshow', updateSiteBar);
+siteBar.addEventListener('focusin', event => {
+  if (event.target.matches(':focus-visible')) siteBar.classList.remove('is-scroll-hidden');
+});
+updateSiteBar();
+
+</script>
+<script>
+for (const carousel of document.querySelectorAll('.evos-carousel')) {
+  const track = carousel.querySelector('.evos-carousel-track');
+  const slides = Array.from(track.children);
+  const captions = slides.map(slide => slide.querySelector('figcaption'));
+  const controls = carousel.querySelector('.evos-carousel-controls');
+  const previous = controls.querySelector('[data-direction="previous"]');
+  const next = controls.querySelector('[data-direction="next"]');
+  const count = controls.querySelector('.evos-carousel-count');
+  const title = document.createElement('p');
+  title.className = 'evos-carousel-title';
+  const navigation = document.createElement('div');
+  navigation.className = 'evos-carousel-navigation';
+  navigation.append(previous, count, next);
+  controls.append(title, navigation);
+  let active = 0;
+  let requested = null;
+  let frame = 0;
+
+  const position = index => slides[index].offsetLeft - slides[0].offsetLeft;
+
+  function updateControls(index) {
+    const caption = captions[index].textContent.trim();
+    if (title.textContent !== caption) title.textContent = caption;
+    previous.setAttribute('aria-disabled', String(index === 0));
+    next.setAttribute('aria-disabled', String(index === slides.length - 1));
+    const label = (index + 1) + ' / ' + slides.length;
+    if (count.textContent !== label) count.textContent = label;
+  }
+
+  function sync() {
+    frame = 0;
+    const left = track.scrollLeft;
+    active = slides.reduce((closest, slide, index) =>
+      Math.abs(position(index) - left) < Math.abs(position(closest) - left) ? index : closest, 0);
+    if (requested !== null && Math.abs(position(requested) - left) < 2) requested = null;
+    updateControls(requested ?? active);
+  }
+
+  function move(direction) {
+    const index = requested ?? active;
+    const target = Math.max(0, Math.min(slides.length - 1, index + direction));
+    if (target === index) return;
+    requested = target;
+    updateControls(target);
+    track.scrollTo({
+      left: position(target),
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+    });
+  }
+
+  track.addEventListener('scroll', () => {
+    if (!frame) frame = requestAnimationFrame(sync);
+  }, { passive: true });
+  const releaseTarget = () => { requested = null; sync(); };
+  track.addEventListener('scrollend', releaseTarget);
+  track.addEventListener('pointerdown', releaseTarget, { passive: true });
+  track.addEventListener('wheel', releaseTarget, { passive: true });
+  track.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    move(event.key === 'ArrowLeft' ? -1 : 1);
+  });
+  previous.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  window.addEventListener('resize', releaseTarget);
+  sync();
+  for (const caption of captions) caption.hidden = true;
+  controls.hidden = false;
+}
+</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="portfolio-color-red" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.85 0.15 0 0 0  0.08 0.80 0.12 0 0  0.22 0 0.78 0 0  0 0 0 1 0"/></filter><filter id="portfolio-color-green" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.79 0.05 0.16 0 0  0.12 0.82 0.06 0 0  0 0.25 0.75 0 0  0 0 0 1 0"/></filter><filter id="portfolio-color-blue" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.76 0 0.24 0 0  0.05 0.90 0.05 0 0  0.12 0.1 0.78 0 0  0 0 0 1 0"/></filter></defs></svg>
+<script src="/jimsonporfz.github.io/work/case-study-nav.js" defer></script>
+</body>
+</html>
