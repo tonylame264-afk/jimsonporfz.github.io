@@ -43,19 +43,27 @@ function openAbout(){frame.contentWindow.postMessage('portfolio-open-about','*')
 function show(){
   const route=location.hash.slice(1);
   const page=route==='work'?'work':'home';
-  if(page==='work'){
-    const legacyRoutes={
-      'all-project':{'synthetic-data':'synthetic-data-classifier',kichcharge:'kichcharge-creative','parking-space':'parking-space'},
-      'featured-project':{adeia:'adeia'}
-    };
-    const params=new URLSearchParams(location.search);
-    for(const [key,projects] of Object.entries(legacyRoutes)){
-      const project=params.get(key);
-      if(!Object.hasOwn(projects,project))continue;
-      const from=key==='featured-project'?'featured':'all';
-      location.replace('/jimsonporfz.github.io/work/'+projects[project]+'/?from='+from);
-      return;
-    }
+  const params = new URLSearchParams(location.search);
+  // Recover old project links, including redirects from cached case-study pages.
+  const formerUnlockProject = params.get('unlock-project');
+  if (formerUnlockProject === 'icici-bank' || formerUnlockProject === 'ingage') {
+    const destination = new URL('/jimsonporfz.github.io/work/' + formerUnlockProject + '/', location.origin);
+    destination.search = params.get('project-query') || '';
+    destination.hash = params.get('project-anchor') || '';
+    destination.searchParams.set('case-study-revision', 'direct');
+    location.replace(destination.href);
+    return;
+  }
+  const legacyRoutes = {
+    'all-project': {'synthetic-data': 'synthetic-data-classifier', kichcharge: 'kichcharge-creative', 'parking-space': 'parking-space'},
+    'featured-project': {adeia: 'adeia'}
+  };
+  for (const [key, projects] of Object.entries(legacyRoutes)) {
+    const project = params.get(key);
+    if (!Object.hasOwn(projects, project)) continue;
+    const from = key === 'featured-project' ? 'featured' : 'all';
+    location.replace('/jimsonporfz.github.io/work/' + projects[project] + '/?from=' + from);
+    return;
   }
   document.title=page==='work'?'Work | Jimson Baro':'Jimson Baro | Product Designer';
   if(active===page){
