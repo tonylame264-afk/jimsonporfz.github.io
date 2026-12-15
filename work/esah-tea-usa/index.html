@@ -1,0 +1,1241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esah Tea USA | Case Study</title>
+<meta name="description" content="From customer research to a new digital storefront for the American tea market">
+<style>
+:root {
+  color-scheme: light;
+  --ink: #1c2430;
+  --muted: #555e6b;
+  --accent: #554287;
+  --line: #ded8eb;
+  font-family: "Instrument Sans", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: #fff; }
+a { color: var(--accent); text-underline-offset: .2em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.site-bar, footer { max-width: 84rem; margin: auto; padding: 1.4rem clamp(1.2rem, 5vw, 4rem); }
+.site-bar { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--line); }
+.site-bar a { font-size: .9rem; font-weight: 650; text-decoration: none; }
+main { max-width: 84rem; margin: auto; padding: 0 clamp(1.2rem, 5vw, 4rem); }
+.hero { padding: clamp(3rem, 9vw, 7rem) 0 clamp(2rem, 6vw, 4rem); }
+.hero h1 { font-size: clamp(3.3rem, 9vw, 8rem); line-height: .97; letter-spacing: -.075em; margin: 0 0 .28em; }
+.hero h2 { font-size: clamp(1.45rem, 3.7vw, 3rem); max-width: 24ch; color: var(--muted); font-weight: 450; }
+.layout { display: grid; grid-template-columns: minmax(10rem, 15rem) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4.5rem); align-items: start; }
+.layout nav { position: sticky; top: 1.25rem; display: grid; gap: .25rem; padding: 1rem 0; font-size: .9rem; }
+.layout nav a { display: grid; grid-template-columns: 1.6rem 1fr; gap: .4rem; text-decoration: none; padding: .4rem 0; }
+.layout nav span, .chapter-number { color: var(--accent); font-variant-numeric: tabular-nums; }
+section { padding: clamp(1.5rem, 4vw, 3rem) 0; border-top: 1px solid var(--line); }
+section h2 { scroll-margin-top: 1.5rem; font-size: clamp(1.65rem, 3.4vw, 2.65rem); }
+.chapter-number { font-size: .58em; display: block; margin-bottom: .55rem; }
+h2, h3, h4 { line-height: 1.15; letter-spacing: -.032em; margin: 0 0 .7em; text-wrap: balance; }
+h3 { font-size: clamp(1.25rem, 2.5vw, 1.8rem); margin-top: 2rem; }
+h4 { font-size: 1.2rem; margin-top: 1.7rem; }
+p, li, td, th { line-height: 1.65; }
+p, li { max-width: 68ch; }
+p { margin: 0 0 1.05rem; color: var(--muted); }
+strong { color: var(--ink); }
+li + li { margin-top: .32rem; }
+ul, ol { padding-inline-start: 1.4rem; }
+table { width: 100%; border-collapse: collapse; margin: 1.6rem 0; text-align: left; font-size: .92rem; }
+td, th { padding: .75rem; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+th { background: #eee9f6; }
+td:first-child { width: 25%; }
+.eyebrow { color: var(--accent); text-transform: uppercase; font-size: .77rem; letter-spacing: .09em; font-weight: 700; margin-bottom: .6rem; }
+.journey { display: grid; gap: .8rem; }
+.journey { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 1.5rem 0 2.5rem; }
+.journey > div { border: 1px solid var(--line); border-radius: 1rem; background: #ffffffb8; padding: 1rem; overflow-wrap: anywhere; }
+.journey h3 { margin-top: 0; font-size: 1.18rem; }
+.journey li { font-size: .92rem; }
+.journey em { font-size: .8rem; }
+footer { border-top: 1px solid var(--line); }
+@media (max-width: 760px) {
+  .layout { grid-template-columns: 1fr; gap: .75rem; }
+  .layout nav { position: static; }
+}
+@media (max-width: 570px) {
+  .journey { grid-template-columns: 1fr; }
+}
+.callout { border-inline-start: 3px solid #8a73b8; padding: .8rem 1rem; border-radius: 0 .65rem .65rem 0; }
+
+
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 0 0, #e9dafc 0, transparent 56%),
+    radial-gradient(ellipse at 100% 5%, #fbd6e7aa 0, transparent 46%),
+    radial-gradient(ellipse at 8% 100%, #fde0d0a6 0, transparent 49%),
+    radial-gradient(ellipse at 100% 100%, #fbeecbbf 0, transparent 47%);
+}
+body { isolation: isolate; }
+.site-bar, footer { border-color: #1c243018; }
+.hero h1 { font-weight: 650; }
+.hero h2 { margin: 0; }
+.layout nav > .eyebrow { margin-bottom: .45rem; }
+.layout nav a, .layout nav a span { color: #666477; }
+.layout nav a:hover, .layout nav a:focus-visible,
+.layout nav a:hover span, .layout nav a:focus-visible span { color: var(--accent); }
+.layout nav a[aria-current="location"], .layout nav a[aria-current="location"] span { color: var(--accent); font-weight: 700; }
+.layout nav a:focus-visible { outline-offset: -2px; }
+.chapter { margin-bottom: clamp(.4rem, 2vw, 1.35rem); }
+.chapter-number { letter-spacing: .09em; font-size: .48em; }
+.image-slot { margin: 1.25rem 0 2rem; border: 1px solid #55428726; border-radius: 1rem; background: #ffffffa8; overflow: hidden; }
+.image-slot-frame { display: grid; place-items: center; min-height: 6rem; aspect-ratio: 4 / 1; background: linear-gradient(120deg, #e9dafc61, #fbd6e74d 55%, #fbeecb55); }
+.image-slot-frame > span { color: #554287; font-size: .75rem; letter-spacing: .07em; }
+figcaption { padding: .9rem 1rem; }
+figcaption .eyebrow { margin-bottom: .25rem; }
+figcaption > p:last-child { margin: .25rem 0 0; font-size: .9rem; }
+/* Cards and visual walkthroughs */
+.journey, .point-cards, .workflow-steps, .decision-points { list-style: none; padding: 0; }
+.journey { counter-reset: journey; gap: 1.35rem; }
+.journey > li, .point-cards > li {
+  position: relative;
+  margin: 0;
+  max-width: none;
+  padding: clamp(.9rem, 2vw, 1.25rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+.journey > li { counter-increment: journey; }
+.journey > li::before {
+  content: "0" counter(journey);
+  display: grid;
+  place-items: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  margin-bottom: .7rem;
+  border-radius: 50%;
+  background: #eee6f9;
+  color: var(--accent);
+  font-size: .75rem;
+  font-weight: 700;
+}
+.journey > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 2rem;
+  left: 100%;
+  width: 1.35rem;
+  border-top: 1px solid #9c89bc;
+}
+.journey > li > p:last-child { margin-bottom: 0; }
+.point-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+  margin: 1rem 0 1.75rem;
+}
+.point-cards-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.point-cards > li, .workflow-steps > li, .decision-points > li { color: var(--muted); }
+.point-cards > li > strong, .workflow-steps > li > strong { display: block; margin-bottom: .25rem; }
+.decision-card {
+  margin: 1rem 0;
+  padding: clamp(1rem, 3vw, 1.6rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+.decision-card h3 { margin: 0 0 1rem; }
+.decision-points {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .7rem 1.2rem;
+  margin: 0;
+}
+.decision-points > li { margin: 0; }
+.decision-points > li > strong { display: block; }
+.decision-points > .decision-choice { padding: .55rem .7rem; background: #eee6f9a6; border-radius: .55rem; }
+.workflow-steps { counter-reset: workflow; margin: 1.4rem 0; }
+.workflow-steps > li {
+  counter-increment: workflow;
+  position: relative;
+  margin: 0 0 0 .95rem;
+  padding: 0 0 1.35rem 1.8rem;
+  border-inline-start: 1px solid #9c89bc;
+}
+.workflow-steps > li:last-child { border-color: transparent; padding-bottom: 0; }
+.workflow-steps > li::before {
+  content: "0" counter(workflow);
+  position: absolute;
+  inset: 0 auto auto -.95rem;
+  display: grid;
+  place-items: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #f4eefb;
+  color: var(--accent);
+  font-size: .75rem;
+  font-weight: 700;
+}
+@media (max-width: 880px) {
+  .point-cards-three { grid-template-columns: 1fr; }
+}
+@media (max-width: 650px) {
+  .journey, .point-cards, .decision-points { grid-template-columns: 1fr; }
+  .journey > li:not(:last-child)::after {
+    left: 2rem;
+    top: 100%;
+    height: 1.35rem;
+    border-top: 0;
+    border-inline-start: 1px solid #9c89bc;
+  }
+}
+.hero h2 { margin-bottom: 1.5rem; }
+.hero > p:last-child { max-width: 66ch; }
+.layout nav { max-height: calc(100vh - 2.5rem); overflow-y: auto; }
+.layout nav[aria-label="Case study contents"] {
+  scrollbar-width: thin;
+  scrollbar-color: #8c7ba98c transparent;
+}
+@supports not (scrollbar-width: thin) {
+  .layout nav[aria-label="Case study contents"]::-webkit-scrollbar { width: 5px; }
+  .layout nav[aria-label="Case study contents"]::-webkit-scrollbar-track { background: transparent; }
+  .layout nav[aria-label="Case study contents"]::-webkit-scrollbar-thumb { border-radius: 1rem; background: #8c7ba98c; }
+  .layout nav[aria-label="Case study contents"]::-webkit-scrollbar-button { display: none; }
+}
+.chapter > h2 + h2 { font-size: clamp(1.12rem, 2.2vw, 1.55rem); color: var(--muted); font-weight: 500; }
+.case-module { margin-top: 2.25rem; padding-top: clamp(1.5rem, 4vw, 2.5rem); }
+.case-module > h2 { max-width: 28ch; }
+.case-module > hr { display: none; }
+article hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
+.module-decisions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin: 1rem 0 1.6rem; }
+.module-decisions > .decision-card { margin: 0; padding: clamp(.85rem, 2vw, 1.3rem); }
+.module-decisions .decision-card > p:first-child { line-height: 1.35; }
+.module-decisions .decision-card > p:last-child, .narrative-journey > li > p:last-child { margin-bottom: 0; }
+.narrative-journey > li > h3 { margin: 0 0 .55rem; font-size: clamp(1.08rem, 2vw, 1.45rem); text-wrap: initial; }
+@media (max-width: 760px) { .layout nav { max-height: none; overflow: visible; } }
+@media (max-width: 650px) { .module-decisions { grid-template-columns: 1fr; } }
+.case-icon {
+  inline-size: 1.3rem;
+  block-size: 1.3rem;
+  display: inline-block;
+  vertical-align: -.2em;
+  margin-inline-end: .5rem;
+  color: var(--accent);
+}
+.chapter-number { display: flex; align-items: center; gap: .6rem; }
+.chapter-number .case-icon { margin: 0; }
+.editorial-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .85rem;
+  margin-block: 1.35rem 2rem;
+}
+.point-card {
+  padding: clamp(1rem, 2.7vw, 1.5rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+.point-card h3 { margin: 0 0 .7rem; font-size: clamp(1.1rem, 2vw, 1.38rem); text-wrap: initial; }
+.point-card h3 .case-icon { display: block; margin: 0 0 .6rem; }
+.point-card > p:last-child { margin-bottom: 0; }
+.module-decisions .case-icon { inline-size: 1rem; block-size: 1rem; }
+@media (max-width: 650px) { .editorial-cards { grid-template-columns: 1fr; } }
+.legacy-modules .image-slot-frame { display: block; aspect-ratio: auto; padding: clamp(.75rem, 3vw, 1.5rem); }
+.legacy-modules .image-slot-frame { container-type: inline-size; }
+.legacy-module-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .8rem .5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.legacy-module-grid > li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: .55rem;
+  min-width: 0;
+  margin: 0;
+  padding: .65rem .35rem;
+  background: transparent;
+  color: var(--ink);
+  text-align: center;
+  font-size: .9rem;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.legacy-module-grid .case-icon { inline-size: 1.35rem; block-size: 1.35rem; margin: 0; background: transparent; }
+@media (max-width: 800px) { .legacy-module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (width < 36rem) { .legacy-module-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container (width < 25rem) { .legacy-module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.evos-media { display: grid; gap: .9rem; padding: clamp(.65rem, 2vw, 1.25rem); background: linear-gradient(120deg, #e9dafc61, #fbd6e74d 55%, #fbeecb55); }
+.case-module > .evos-media { border: 1px solid var(--line); border-radius: 1rem; margin: 1.5rem 0; }
+.evos-screen { min-width: 0; margin: 0; border: 1px solid var(--line); border-radius: .7rem; overflow: hidden; background: #fff; }
+.evos-screen a { display: block; background: #f7f5fa; }
+.evos-screen a:focus-visible { outline-offset: -3px; }
+.evos-screen img { display: block; width: 100%; height: auto; max-height: 32rem; object-fit: contain; }
+.evos-screen figcaption { padding: .6rem .75rem; font-size: .85rem; color: var(--muted); }
+.evos-gallery, .case-module > .evos-carousel {
+  background: linear-gradient(145deg, #ffffff66, #f6efff36);
+  border-color: #ffffffa6;
+  box-shadow: 0 .45rem 1.4rem #55428712;
+  backdrop-filter: blur(14px) saturate(125%);
+  -webkit-backdrop-filter: blur(14px) saturate(125%);
+}
+.evos-carousel, .evos-carousel .evos-screen, .evos-carousel .evos-screen a { background: transparent; }
+.evos-carousel { display: block; min-width: 0; }
+.evos-carousel-track {
+  display: flex;
+  align-items: flex-start;
+  overflow-y: hidden;
+  min-width: 0;
+  gap: .75rem;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.evos-carousel-track > .evos-screen {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  border: 0;
+  border-radius: 0;
+}
+.evos-carousel-track::-webkit-scrollbar { display: none; }
+.evos-carousel.evos-media { padding: 0; overflow: hidden; }
+.evos-carousel .evos-screen a {
+  display: block;
+  block-size: clamp(12rem, 58vh, 36rem);
+  block-size: clamp(12rem, 58svh, 36rem);
+  overflow-y: auto;
+  overflow-x: hidden;
+  cursor: zoom-in;
+}
+.evos-carousel .evos-screen img { display: block; width: 100%; height: auto; max-height: none; }
+.evos-carousel-controls:not([hidden]) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: clamp(.5rem, 2vw, 1rem);
+  padding: .35rem clamp(.5rem, 2vw, 1rem);
+}
+.evos-carousel-title {
+  min-width: 0;
+  margin: 0;
+  color: var(--ink);
+  font-size: .9rem;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.evos-carousel-navigation {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: .2rem;
+}
+.evos-carousel-count { min-width: 3.25rem; text-align: center; font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.evos-carousel-button {
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  background: transparent;
+  border: 0;
+  border-radius: .35rem;
+  color: var(--accent);
+  cursor: pointer;
+}
+.evos-carousel-button:hover { background: #5542870d; }
+.evos-carousel-button[aria-disabled="true"] { opacity: .42; cursor: default; background: transparent; }
+.evos-carousel-button:focus-visible, .evos-carousel-track:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.evos-hero {
+  display: grid;
+  grid-template-columns: minmax(0, clamp(18rem, 38vw, 33rem)) minmax(0, 1fr);
+  align-items: start;
+  padding-block: clamp(2rem, 5vw, 5rem) clamp(1.2rem, 2.5vw, 1.85rem);
+  column-gap: clamp(2.5rem, 5vw, 5rem);
+}
+.evos-hero-copy { min-width: 0; }
+.evos-hero-copy > p:last-child { margin-bottom: 0; }
+.evos-hero h2 { max-width: 35ch; font-size: clamp(1.35rem, 2.65vw, 2.25rem); line-height: 1.2; }
+.evos-laptop { position: relative; min-width: 0; margin: 0; width: min(92%, 65rem); justify-self: end; }
+@media (min-width: 851px) {
+  .evos-laptop { margin-block-start: 1.85rem; }
+  .evos-hero { margin-inline-end: clamp(-18rem, calc((100% - 100vw) / 2 + clamp(1.25rem, 2vw, 2rem)), 0px); }
+}
+.evos-laptop-lid {
+  position: relative;
+  width: 95%;
+  margin-inline: auto;
+  padding: 2.15% 1.35% 1.35%;
+  background: #191d27;
+  border: 1px solid #666975;
+  border-radius: clamp(.45rem, 1.5vw, 1.05rem) clamp(.45rem, 1.5vw, 1.05rem) .25rem .25rem;
+  box-shadow: 0 1.1rem 2.5rem #26203528;
+}
+.evos-laptop-lid::before {
+  content: "";
+  position: absolute;
+  top: 2.4%;
+  left: 50%;
+  width: clamp(2px, .35vw, 5px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #777d8d;
+  translate: -50% 0;
+}
+.evos-laptop-screen { display: block; aspect-ratio: 1911 / 904; border-radius: .25rem; overflow: clip; }
+.evos-laptop-screen img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.evos-laptop-base {
+  position: relative;
+  height: clamp(.42rem, 1.35vw, .92rem);
+  background: linear-gradient(#e6e7ed 0%, #aaaeba 50%, #646977 100%);
+  border-radius: .15rem .15rem 50% 50% / .15rem .15rem 85% 85%;
+  box-shadow: 0 .55rem 1rem #26203525;
+}
+.evos-laptop-base::before {
+  content: "";
+  display: block;
+  width: 13%;
+  height: 42%;
+  margin-inline: auto;
+  border-radius: 0 0 .3rem .3rem;
+  background: #8b8f9d;
+}
+@media (max-width: 850px) {
+  .evos-hero { grid-template-columns: 1fr; row-gap: 2rem; }
+  .evos-laptop { width: min(100%, 42rem); justify-self: center; }
+}
+.evos-project-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .65rem;
+  margin: 0 0 clamp(1.25rem, 3vw, 2.25rem);
+}
+.evos-project-details > div {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: .7rem;
+  padding: .65rem .75rem;
+  background: transparent;
+}
+.evos-project-details > .span-all { grid-column: 1 / -1; }
+.evos-project-details dt {
+  color: var(--accent);
+  font-size: .74rem;
+  font-weight: 700;
+  margin: 0 0 .25rem;
+}
+.evos-project-details dd {
+  margin: 0;
+  color: var(--ink);
+  font-size: .88rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 1150px) {
+  .evos-project-details { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .evos-project-details > .span-all { grid-column: 1 / -1; }
+}
+@media (max-width: 590px) {
+  .evos-project-details { grid-template-columns: 1fr; }
+  .evos-project-details > .span-all { grid-column: 1 / -1; }
+}
+
+.journey > li,
+.point-cards > li,
+.decision-card,
+.point-card,
+.callout {
+  background: linear-gradient(145deg, #ffffff3d, #f6efff24);
+  box-shadow: inset 0 1px 0 #ffffff8c, 0 .35rem 1.2rem #5542870c;
+  -webkit-backdrop-filter: blur(14px) saturate(125%);
+  backdrop-filter: blur(14px) saturate(125%);
+}
+
+.site-bar {
+  position: sticky;
+  inset-block-start: .5rem;
+  z-index: 10;
+  width: calc(100% - 2 * clamp(.6rem, 5vw, 5rem));
+  max-width: 88rem;
+  padding: .38rem clamp(.65rem, 1.65vw, 1.5rem);
+  border: 1px solid transparent;
+  border-radius: 1rem;
+  transition: transform .28s ease, opacity .24s ease, background-color .24s ease;
+}
+.site-bar.is-scrolled {
+  background: #fdf8ffdc;
+  border-color: #ffffffb8;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 8px 26px #3924470e;
+}
+.site-bar.is-scroll-hidden:not(:has(:focus-visible)) {
+  transform: translateY(calc(-100% - 1rem));
+  opacity: 0;
+  pointer-events: none;
+}
+.site-bar a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--ink); }
+@media (max-width: 480px) {
+  .site-bar { width: calc(100% - .9rem); padding-inline: .55rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-bar { transition: none; }
+}
+.site-bar a:hover, .case-footer a:hover { text-decoration: underline; }
+section h2 { scroll-margin-top: 4.25rem; }
+@media (min-width: 761px) {
+  .layout nav { top: 4.25rem; max-height: calc(100vh - 5.5rem); }
+}
+
+.next-projects { margin-block: 1.5rem clamp(2rem, 5vw, 4rem); }
+.next-project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.next-project-grid[data-project-source="all"],
+html[data-project-source="all"] .next-project-grid[data-project-source="featured"] { display: none; }
+html[data-project-source="all"] .next-project-grid[data-project-source="all"] { display: grid; }
+.next-project {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: #fff9;
+  color: var(--ink);
+  text-decoration: none;
+}
+.next-project:hover { border-color: var(--accent); }
+.next-project img { display: block; width: 100%; height: auto; }
+.next-project > span {
+  display: flex;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .9rem 1.1rem;
+  font-weight: 650;
+}
+.next-project > span > span { color: var(--accent); }
+
+.case-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem clamp(1rem, 3vw, 2.75rem);
+}
+.case-footer-brand { display: inline-flex; }
+.case-footer nav { display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
+.case-footer nav a { color: var(--ink); font-size: .85rem; text-decoration: none; }
+.case-footer-credit { margin-inline-start: auto; font-size: .78rem; text-align: end; }
+.case-footer-credit p { margin: 0; }
+.case-footer-signature { color: #6e3d60; }
+@supports (background-clip: text) {
+  .case-footer-signature {
+    background-image: linear-gradient(110deg, #a94b12, #b02e58 35%, #623671 65%, #076966);
+    background-clip: text;
+    color: transparent;
+  }
+}
+@media (max-width: 600px) {
+  .next-project-grid { grid-template-columns: 1fr; }
+  .case-footer-credit { flex-basis: 100%; margin: 0; text-align: start; }
+}
+</style>
+<style>
+.esah-hero h1 { font-size: clamp(3rem, 7vw, 6.6rem); text-wrap: balance; }
+.next-project img { aspect-ratio: 640 / 300; object-fit: cover; object-position: top; }
+.evos-carousel .esah-portrait img { width: min(100%, 26rem); margin-inline: auto; }
+</style>
+<script>
+  if (new URLSearchParams(location.search).get('from') === 'all') {
+    document.documentElement.dataset.projectSource = 'all';
+  }
+</script>
+<style>
+.format-image-slot {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: .84rem;
+  background: linear-gradient(145deg, #f5effd, #fff8f1);
+}
+.format-cover-slot { width: 100%; height: 100%; }
+.format-gallery-slot {
+  min-height: clamp(12rem, 58vh, 36rem);
+  min-height: clamp(12rem, 58svh, 36rem);
+}
+.format-related-slot { width: 100%; aspect-ratio: 640 / 300; }
+.case-footer-brand > span {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  font-weight: 700;
+}
+</style>
+<link rel="icon" type="image/png" sizes="64x64" href="/jimsonporfz.github.io/favicon.png?v=full-logo">
+<style>main article :is(p,li,.case-module > h2){max-width:none}</style>
+<link rel="stylesheet" href="/jimsonporfz.github.io/work/case-study-polish.css?v=reading-layout">
+<link rel="stylesheet" href="/jimsonporfz.github.io/work/case-study-reading.css">
+<style>
+.esah-project-context { display: grid; gap: 1rem; margin-block: 1rem 1.5rem; }
+.esah-project-context h3 { margin: 0 0 .6rem; }
+.esah-project-context p { margin: 0; }
+.esah-project-context p + p { margin-block-start: .7rem; }
+.esah-overview-lead { padding: clamp(1rem,3vw,1.65rem); background: #f0f5ed; border: 1px solid #dce7d7; border-inline-start: 3px solid #78946f; border-radius: .75rem; }
+.esah-overview-lead p { max-inline-size: 70ch; }
+.esah-overview-lead strong { color: #314730; font-size: 1.08em; }
+.esah-overview-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,19rem),1fr)); gap: 1rem; }
+.esah-overview-grid > div { background: #fff; padding: clamp(1rem,2.4vw,1.4rem); border: 1px solid #dce7d7; border-block-start: 3px solid #78946f; border-radius: .75rem; }
+.esah-overview-grid > div + div { border-block-start-color: #b09a70; }
+.esah-overview-note { background: #faf5ec; padding: .9rem 1.1rem; border-radius: .55rem; border-inline-start: 2px solid #b09a70; }
+</style>
+<style>#esah-role-and-challenge .esah-role-challenge { background: #faf5ec; border-color: #ebdfce; border-block-start-color: #b09a70; }#esah-role-and-challenge .esah-role-challenge strong { color: #4c3a23; font-size: 1.08em; }</style>
+<style>
+.esah-launch-journey { padding: clamp(1rem,3vw,1.65rem); background: #fff; border: 1px solid #e5e5e5; border-radius: .75rem; }
+.esah-launch-steps { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap: .7rem; margin: .9rem 0; padding: 0; list-style: none; counter-reset: esah-launch; }
+.esah-launch-steps > li { counter-increment: esah-launch; margin: 0; padding: .85rem; border: 1px solid #dce7d7; border-block-start: 3px solid #78946f; border-radius: .55rem; background: #fff; }
+.esah-launch-steps > li::before { content: counter(esah-launch,decimal-leading-zero); display: block; color: #466145; font-size: .8rem; font-weight: 700; }
+.esah-launch-steps > li:last-child { border-block-start-color: #b09a70; background: #faf5ec; }
+.esah-launch-steps h4 { margin: .3rem 0 .4rem; font-size: 1rem; }
+</style>
+<style>
+.esah-storefront-editorial { margin-block: 1.25rem; padding: clamp(1rem,3vw,2rem); border-block: 1px solid #dedfd9; background: #fff; }
+.esah-storefront-editorial h3 { margin: 0 0 .55rem; }
+.esah-storefront-editorial p { max-inline-size: 65ch; margin: 0; }
+.esah-storefront-editorial .esah-storefront-lead { font-size: clamp(1.3rem,1.1rem + .75vw,1.75rem); line-height: 1.35; font-weight: 600; margin-block-end: .65rem; }
+.esah-storefront-focus { margin-block-start: 1.1rem; padding: .75rem 0 .75rem 1rem; border-inline-start: 2px solid #8ba386; }
+</style>
+<style>.esah-method-cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap: .85rem; list-style: none; padding: 0; margin: 0; }.esah-method-cards > li { margin: 0; padding: 1rem; border: 1px solid #dce7d7; border-block-start: 2px solid #78946f; border-radius: .65rem; background: #fff; }.esah-method-cards strong { display: block; color: #314730; margin-block-end: .35rem; }</style>
+<style>#esah-shopping-research h2 { margin: 0 0 .65rem; color: #314730; }</style>
+<style>#esah-interview-insights h4, #esah-survey-insights h4, #esah-card-sorting-insights h4 { margin: 0 0 .5rem; }</style>
+<style>.esah-launch-steps.esah-strategy-goals { grid-template-columns: repeat(auto-fit,minmax(min(100%,12rem),1fr)); margin-block-end: 0; }</style>
+<style>#esah-modules-intro { padding-block: clamp(.85rem,2vw,1.25rem); }#esah-modules-intro h2 { margin: 0 0 .45rem; }</style>
+<style>.esah-module-layout h4 { margin: 0 0 .55rem; }.esah-module-layout h5 { margin: .3rem 0 .4rem; font-size: 1rem; }.esah-module-layout .esah-storefront-focus { margin: 0; }.esah-module-layout .esah-launch-steps { margin-block-end: 0; }</style>
+<style>#esah-homepage-design > .esah-launch-journey, #esah-homepage-design > .esah-launch-journey .esah-launch-steps > li { background: transparent; }</style>
+<style>#esah-homepage-design > :is(.esah-homepage-decisions,.esah-homepage-journey) .esah-launch-steps > li { background: #fff; }</style>
+<style>:is(#esah-navigation-design,#esah-product-listing-design) > .esah-launch-journey { background: transparent; }:is(#esah-navigation-design,#esah-product-listing-design) > .esah-launch-journey .esah-launch-steps > li { background: #fff; }</style>
+<style>:is(#esah-homepage-design,#esah-navigation-design,#esah-product-listing-design) > .esah-launch-journey { border: 0; padding: 0; }</style>
+<style>.esah-module-cards > .esah-launch-journey { background: transparent; border: 0; padding: 0; }.esah-module-cards > .esah-launch-journey .esah-launch-steps > li { background: #fff; }</style>
+<link rel="stylesheet" href="/jimsonporfz.github.io/work/case-study-nav.css">
+<link rel="stylesheet" href="../case-study-hero.css?v=4">
+</head>
+<body>
+<div class="site-bar case-study-bar"><a href="/jimsonporfz.github.io/#work" class="case-study-back" aria-label="Back to Work" title="Back to Work"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14"/></svg></a><nav class="site-nav" aria-label="Primary"><a href="/jimsonporfz.github.io/#work" aria-current="page">Work</a><a href="/jimsonporfz.github.io/#about">About</a><a href="https://chatgpt.com/library?file_id=libfile_63afff16f79881919a841af07658d682&amp;account_id=personal">Resume</a><a href="https://jimson-baro-portfolio.freeartichoke16.chatgpt.site/work/#contact">Let’s connect</a><div class="nav-tools"><button class="theme-switch" type="button" aria-label="Change background color" title="Change background color"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.1a1.6 1.6 0 0 0 1.1-2.8 1.4 1.4 0 0 1 1-2.4H17a4 4 0 0 0 4-4c0-4.9-4-8.8-9-8.8Z"/><circle cx="7.5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="9" cy="7.7" r="1" fill="currentColor" stroke="none"/><circle cx="13.4" cy="7" r="1" fill="currentColor" stroke="none"/><circle cx="17" cy="10" r="1" fill="currentColor" stroke="none"/></svg></button><div class="accessibility">
+<button class="theme-switch accessibility-toggle" type="button" aria-label="Accessibility settings" title="Accessibility settings" aria-expanded="false" aria-controls="accessibility-panel">
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.2" r="2"/><path d="M4 9l8 2 8-2M12 11v4m0 0-4 6m4-6 4 6"/></svg>
+</button>
+<div id="accessibility-panel" class="accessibility-panel" role="group" aria-label="Accessibility settings" inert>
+ <div><span class="accessibility-label">Text size</span><div class="accessibility-sizes">
+  <button type="button" data-size="-1" aria-label="Decrease text size">A−</button>
+  <button type="button" data-size="1" aria-label="Increase text size">A+</button>
+ </div><output aria-live="polite">100%</output></div>
+ <div><label class="accessibility-label" for="accessibility-color">Color contrast</label>
+  <select id="accessibility-color">
+   <option value="default">Default</option><option value="contrast">High contrast</option><option value="red">Red sensitivity</option><option value="green">Green sensitivity</option><option value="blue">Blue–yellow sensitivity</option><option value="grayscale">Grayscale</option>
+  </select></div>
+ <button class="accessibility-talk" type="button" aria-pressed="false">Assistive talk <span aria-hidden="true">Off</span></button>
+</div>
+</div></div></nav></div>
+<main class="portfolio-wide-main">
+  <header class="hero evos-hero esah-hero">
+    <div class="evos-hero-copy">
+      <p class="eyebrow">E-commerce · Esah Tea</p>
+      <h1>Esah Tea USA</h1>
+      <h2>From customer research to a new digital storefront for the American tea market</h2>
+    </div>
+    <figure class="evos-laptop">
+      <div class="evos-laptop-lid">
+        <div class="evos-laptop-screen"><div class="format-image-slot format-cover-slot">Cover image placeholder</div></div>
+      </div>
+      <div class="evos-laptop-base" aria-hidden="true"></div>
+    </figure>
+  </header>
+  <dl class="evos-project-details case-study-details" aria-label="Esah Tea USA project details">
+    <div><dt>Company</dt><dd>Esah Tea</dd></div>
+    <div><dt>Role</dt><dd>Product UX/UI Designer &amp; Product Design Manager Trainee</dd></div>
+    <div><dt>Tenure</dt><dd>January – July 2022</dd></div>
+    <div><dt>Industry</dt><dd>E-commerce, D2C Retail, Food &amp; Beverage</dd></div>
+    <div><dt>Platform</dt><dd>Responsive Website</dd></div>
+    <div><dt>Tenure</dt><dd>January – July 2022</dd></div>
+    <div class="span-all"><dt>My contribution</dt><dd>User research, customer interviews, surveys, card sorting, information architecture, user flows, storyboards, UX/UI design, product and homepage experience, visual style guide, and Agile delivery.</dd></div>
+  </dl>
+  <div class="layout portfolio-reading-layout">
+    <nav aria-label="Case study contents">
+      <p class="eyebrow">On this page</p>
+      <a href="#project-overview"><span>01</span>Project Overview</a>
+      <a href="#understanding-the-problem"><span>02</span>Understanding the Problem</a>
+      <a href="#research-and-discovery"><span>03</span>Research and Discovery</a>
+      <a href="#design-strategy"><span>04</span>Turning Research Into Strategy</a>
+      <a href="#designing-the-core-experience"><span>05</span>Designing the Core Experience</a>
+      <a href="#connecting-the-journey"><span>06</span>Connecting the Customer Journey</a>
+      <a href="#design-decisions"><span>07</span>Design Decisions</a>
+      <a href="#collaboration-and-delivery"><span>08</span>Collaboration and Delivery</a>
+      <a href="#results-and-impact"><span>09</span>Results and Impact</a>
+      <a href="#what-i-learned"><span>10</span>What I Learned</a>
+      <a href="#final-reflection"><span>11</span>Final Reflection</a>
+    </nav>
+    <article class="portfolio-editorial">
+<section class="chapter portfolio-chapter-overview" aria-labelledby="project-overview"><h2 id="project-overview"><span class="chapter-number">01.</span>Project Overview</h2>
+<h2>Creating a digital shopping experience that connects the brand with its customers</h2>
+<div class="esah-project-context" id="esah-project-context">
+  <div class="esah-overview-lead"><p>Buying tea online is not only about selecting a product and completing a transaction.</p><p><strong>Customers need to understand what they are purchasing, recognize differences between products, evaluate their options, and develop confidence in the brand.</strong></p><p>For a tea business entering or expanding within a new market, the website becomes an important part of that experience.</p></div>
+  <div class="esah-overview-grid">
+    <div><h3>US market and my role</h3><p>Esah Tea was developing its digital presence for customers in the United States. I worked on the Esah Tea USA website during my time as a Product UX/UI Designer and Product Design Manager Trainee.</p></div>
+    </div>
+<section class="esah-launch-journey" aria-labelledby="esah-launch-heading">
+  <h3 id="esah-launch-heading">Research to launch</h3>
+  <p>My involvement covered the journey from customer research to website design and launch. I conducted interviews and surveys with target customers, used card sorting to inform the information architecture, developed user flows and storyboards, and translated the research into a new storefront experience.</p>
+  <ol class="esah-launch-steps">
+    <li><h4>Customer research</h4><p>Interviewed and surveyed target customers.</p></li>
+    <li><h4>Information architecture</h4><p>Used card sorting to inform how the storefront was organized.</p></li>
+    <li><h4>User flows and storyboards</h4><p>Mapped how customers would move through the shopping experience.</p></li>
+    <li><h4>Storefront and visual design</h4><p>Translated research into a new storefront and created a visual style guide.</p></li>
+    <li><h4>Agile delivery and launch</h4><p>Worked through Agile delivery to bring the website to launch.</p></li>
+  </ol>
+  <p>I also created a visual style guide and worked through an Agile delivery process to bring the website to launch.</p>
+</section>
+  <div class="esah-overview-note"><p>The project gave me the opportunity to connect customer understanding, e-commerce usability, and brand presentation within a real business context.</p></div>
+</div>
+<div class="esah-project-context" id="esah-role-and-challenge"><div class="esah-overview-grid"><div><h3>My role</h3>
+<p>I contributed across research, UX strategy, information architecture, interface design, visual direction, and delivery.</p>
+<p>Rather than beginning with a predefined website layout, I used customer research to inform how the shopping experience should be structured.</p></div><div class="esah-role-challenge"><h3>The central design challenge</h3>
+<p><strong>How might I create an online tea shopping experience that helps US customers discover products, understand their choices, and connect with the Esah Tea brand?</strong></p></div></div></div>
+</section>
+<section class="chapter portfolio-chapter-context" aria-labelledby="understanding-the-problem"><h2 id="understanding-the-problem"><span class="chapter-number">02.</span>Understanding the Problem</h2>
+<h2>A new market requires understanding new customer expectations</h2>
+<figure class="image-slot evos-gallery">
+  <iframe title="Esah Tea USA shopping experience in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/j8usOvl6rztkjONei6iQZe/Esah-Tea-Portfolio-UI?node-id=1-9&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">The starting point</p><strong>A strong brand still needs a clear shopping experience</strong></figcaption>
+</figure>
+<div id="esah-storefront-context" class="esah-storefront-editorial"><h3>What shoppers need</h3><p class="esah-storefront-lead">A product can have a strong identity and still be difficult to explore online.</p><p>Customers need more than attractive product images. They need to understand what is available, how products differ, and how to navigate the shopping experience.</p><div class="esah-storefront-focus"><h3>Design focus</h3><p>For Esah Tea USA, I needed to consider how the storefront could communicate the brand while supporting the expectations of its target customers.</p></div></div>
+<h3>The design challenges</h3>
+<div class="module-decisions">
+  <div class="decision-card"><p><strong>Product discoverability</strong></p><p>Customers needed an understandable way to explore the tea collection.</p></div>
+  <div class="decision-card"><p><strong>Information clarity</strong></p><p>The product experience needed to communicate relevant information without overwhelming shoppers.</p></div>
+  <div class="decision-card"><p><strong>Navigation and categorization</strong></p><p>The website structure needed to reflect how customers understand and search for products.</p></div>
+  <div class="decision-card"><p><strong>Brand presentation</strong></p><p>The storefront needed a recognizable visual direction appropriate to Esah Tea.</p></div>
+  <div class="decision-card"><p><strong>Responsive shopping</strong></p><p>The experience needed to work across desktop and mobile screens.</p></div>
+  <div class="decision-card"><p><strong>Business goals</strong></p><p>The website needed to support customer engagement, product exploration, and the brand's presence in the US market.</p></div>
+</div>
+<h3>My starting point</h3>
+<div class="esah-project-context esah-research-methods" id="esah-research-methods"><div class="esah-overview-lead"><p>I wanted to understand how customers approached the shopping experience before deciding how the website should be organized.</p><p>This led me toward three research methods:</p></div><ul class="esah-method-cards" role="list" aria-label="Research methods">
+<li><strong>Customer interviews</strong><p> to understand expectations and shopping behaviour.</p></li>
+<li><strong>Surveys</strong><p> to gather broader feedback from target customers.</p></li>
+<li><strong>Card sorting</strong><p> to inform the organization of website content and product information.</p></li>
+</ul><div class="esah-overview-note"><p>These methods gave me different ways to examine the same challenge.</p></div></div>
+</section>
+<section class="chapter portfolio-chapter-context" aria-labelledby="research-and-discovery"><h2 id="research-and-discovery"><span class="chapter-number">03.</span>Research and Discovery</h2>
+<div class="esah-project-context" id="esah-shopping-research"><div class="esah-overview-lead"><h2>Understanding the people behind the shopping journey</h2><p>I conducted user research with target customers using interviews, surveys, and card sorting. Each method contributed to a different part of the design process.</p></div></div>
+<section class="case-module" aria-labelledby="method-01-interviews"><h3 id="method-01-interviews">Research Method 01 — Customer Interviews</h3>
+
+<div class="esah-project-context" id="esah-interview-insights"><div class="esah-overview-grid"><div><h4>Why I used interviews</h4>
+<p>Interviews gave me a way to understand how customers think about purchasing tea online. I wanted to look beyond the actions users take and consider the information they need before making a decision.</p>
+<p>The research helped frame questions around product discovery, shopping expectations, and the information customers look for when evaluating products.</p>
+</div><div><h4>How I used the research</h4>
+<p>I translated customer understanding into considerations for the website's content, navigation, and product presentation.</p>
+<p>Rather than treating the storefront as a static product catalogue, I approached it as a journey in which customers move from initial interest to evaluating a product.</p>
+</div></div><div class="esah-overview-note"><h4>What this taught me</h4>
+<p>A shopping experience needs to reflect the way people make decisions, not only the way a business organizes its inventory.</p></div></div>
+</section>
+<section class="case-module" aria-labelledby="method-02-surveys"><h3 id="method-02-surveys">Research Method 02 — Customer Surveys</h3>
+
+<div class="esah-project-context" id="esah-survey-insights"><div class="esah-overview-grid"><div><h4>Why I used surveys</h4>
+<p>Surveys helped me gather feedback from the target audience and complement the qualitative perspective from interviews. They offered a way to examine customer preferences and expectations across a broader set of responses.</p></div><div><h4>How I used the research</h4>
+<p>I considered the survey findings alongside the interviews when developing the website's direction. The purpose was to make the design less dependent on personal assumptions and more informed by the intended audience.</p></div></div><div class="esah-overview-note"><h4>What this taught me</h4>
+<p>Different research methods can complement one another. Interviews help explain individual perspectives, while surveys provide a broader view of customer feedback. Together, they strengthen the reasoning behind design decisions.</p></div></div>
+</section>
+<section class="case-module" aria-labelledby="method-03-card-sorting"><h3 id="method-03-card-sorting">Research Method 03 — Card Sorting</h3>
+
+<div class="esah-project-context" id="esah-card-sorting-insights"><div class="esah-overview-lead"><h4>Why I used card sorting</h4>
+<p>One of the most important challenges in an e-commerce website is deciding how information should be organized. A category structure that makes sense internally may not match how customers expect to browse.</p>
+<p>Card sorting helped me approach the information architecture from the customer's perspective.</p>
+</div><div class="esah-overview-grid"><div><h4>My thinking</h4>
+<p>Instead of assuming that the existing product organization should determine the website navigation, I used the research process to inform how information could be grouped. The goal was to make the website easier to understand when customers began exploring it.</p></div><div><h4>How I applied the method</h4>
+<p>I translated the card-sorting work into the information architecture and navigation direction. This helped connect the research stage with the structural decisions required for the storefront.</p></div></div><div class="esah-overview-note"><h4>What this taught me</h4>
+<p>Information architecture should reflect user understanding wherever possible. Card sorting is especially useful when the design challenge involves categories, product discovery, and navigation.</p></div></div>
+</section>
+</section>
+<section class="chapter portfolio-chapter-flow" aria-labelledby="design-strategy"><h2 id="design-strategy"><span class="chapter-number">04.</span>Turning Research Into Design Strategy</h2>
+<h2>From customer feedback to a structured experience</h2><div class="esah-project-context" id="esah-structured-experience"><div class="esah-overview-lead"><p>After conducting research, I needed to translate what I learned into a design direction. This meant moving from individual observations toward a coherent website structure.</p><p>I developed information architecture, user flows, and storyboards to connect the research with the intended experience.</p></div><div class="esah-overview-grid"><div><h3>Information architecture</h3><p>The information architecture helped establish how the website's content and shopping destinations would be organized. My focus was on making navigation understandable and reducing unnecessary effort during exploration.</p></div><div><h3>User flows</h3><p>I used user flows to consider how customers would move through the storefront. The key journeys centred on entering the website, discovering products, evaluating information, and progressing toward a purchase.</p></div><div><h3>Storyboards</h3><p>Storyboards helped me consider the shopping experience from the customer's perspective, connecting user intentions with the sequence of interactions the website needed to support.</p></div></div><div class="esah-launch-journey"><h3>The strategy</h3><p>I framed the storefront around three connected goals — Discover, Understand, and Engage — which guided the homepage, product experience, and supporting interface patterns.</p><h4>Three connected goals</h4><ol class="esah-launch-steps esah-strategy-goals" role="list"><li><h4>Discover</h4><p>Help customers recognize the available products and navigate toward relevant options.</p></li><li><h4>Understand</h4><p>Present product information in a way that supports comparison and evaluation.</p></li><li><h4>Engage</h4><p>Connect the shopping experience with Esah Tea's visual identity and brand communication.</p></li></ol></div></div>
+</section>
+<section class="chapter portfolio-chapter-design" aria-labelledby="designing-the-core-experience"><h2 id="designing-the-core-experience"><span class="chapter-number">05.</span>Designing the Core Experience</h2>
+<div class="esah-storefront-editorial" id="esah-modules-intro"><h2>Seven modules, one shopping journey</h2><p>The following modules describe the design reasoning behind each part of the storefront.</p></div>
+<section class="case-module" aria-labelledby="module-01-homepage"><h3 id="module-01-homepage">Module 01 — Homepage and Brand Introduction</h3>
+<figure class="image-slot evos-gallery">
+  <iframe title="Esah Tea USA homepage and brand introduction in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/j8usOvl6rztkjONei6iQZe/Esah-Tea-Portfolio-UI?node-id=12-431&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">First impression</p><strong>Homepage and brand introduction</strong></figcaption>
+</figure>
+<div class="esah-project-context esah-module-layout" id="esah-homepage-design"><div class="esah-overview-lead"><h4>The challenge</h4>
+<p>The homepage needed to introduce Esah Tea while helping visitors begin exploring its products. An e-commerce homepage has two responsibilities: it communicates the brand, and it helps people shop.</p>
+<p>Overemphasizing visual storytelling can make products difficult to discover. Overemphasizing product listings can make the experience feel disconnected from the brand.</p></div><div class="esah-storefront-focus"><h4>My design thinking</h4>
+<p>I approached the homepage as the beginning of a shopping journey. A new visitor should quickly understand what Esah Tea offers and where to explore next. I considered the relationship between visual storytelling, product visibility, and navigation.</p></div><div class="esah-launch-journey esah-homepage-decisions"><h4>Design decisions</h4><ol class="esah-launch-steps" role="list">
+<li><h5>Establish a clear brand introduction</h5><p>The opening experience needed to communicate the brand and create a recognizable first impression.</p></li>
+<li><h5>Prioritize product discovery</h5><p>Customers should have clear opportunities to explore the collection.</p></li>
+<li><h5>Organize content through visual hierarchy</h5><p>Primary messages, supporting content, and shopping actions should not compete equally.</p></li>
+<li><h5>Create a consistent visual rhythm</h5><p>Typography, imagery, spacing, and layout should work together to make the homepage easier to scan.</p></li>
+<li><h5>Consider responsive behaviour</h5><p>The hierarchy should remain understandable on smaller screens.</p></li>
+</ol></div><div class="esah-launch-journey esah-homepage-journey"><h4>The intended journey</h4><ol class="esah-launch-steps" role="list"><li>Customer arrives on homepage</li><li>Understands the brand</li><li>Identifies a product exploration path</li><li>Enters the shopping experience</li></ol></div><div class="esah-overview-note"><h4>What I learned</h4>
+<p>A strong e-commerce homepage should help customers move naturally from interest to exploration. Brand storytelling and shopping usability work best when they support one another.</p></div></div>
+</section>
+<section class="case-module" aria-labelledby="module-02-discovery"><h3 id="module-02-discovery">Module 02 — Product Discovery and Navigation</h3>
+<div class="portfolio-editorial-panel portfolio-panel-problem">
+<h4>The challenge</h4>
+<p>Customers need a way to explore the product collection without already knowing exactly what they want. Poor categorization can make products difficult to find even when the website contains all the necessary information.</p>
+</div>
+<div class="esah-project-context esah-module-layout" id="esah-navigation-design"><div class="esah-storefront-focus"><h4>My design thinking</h4>
+<p>This was an area where the card-sorting research informed my approach. I wanted the structure to reflect how customers understand the collection rather than relying only on internal product organization.</p></div><div class="esah-launch-journey"><h4>Design decisions</h4><ol class="esah-launch-steps" role="list">
+<li><h5>Use understandable category language</h5><p>Navigation should communicate what customers can expect to find.</p></li>
+<li><h5>Establish clear relationships between categories</h5><p>Related products and content should be organized logically.</p></li>
+<li><h5>Make browsing paths recognizable</h5><p>Customers should understand where they can go next.</p></li>
+<li><h5>Keep navigation consistent</h5><p>The structure should behave predictably across the website.</p></li>
+<li><h5>Support both exploration and direct discovery</h5><p>The experience should accommodate browsers and customers looking for something specific.</p></li>
+</ol></div><div class="esah-launch-journey"><h4>The intended journey</h4><ol class="esah-launch-steps" role="list"><li>Customer enters the storefront</li><li>Explores the navigation</li><li>Selects a relevant product category</li><li>Reviews available products</li></ol></div></div>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>Product discovery begins with information architecture. A well-organized storefront can reduce the effort required to find relevant products.</p>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-03-product-listing"><h3 id="module-03-product-listing">Module 03 — Product Listing Experience</h3>
+<div class="portfolio-editorial-panel portfolio-panel-problem">
+<h4>The challenge</h4>
+<p>A product listing needs to help customers understand the available choices. If every product is presented with equal visual emphasis and unclear information, comparison becomes difficult.</p>
+</div>
+<div class="esah-project-context esah-module-layout" id="esah-product-listing-design"><div class="esah-storefront-focus"><h4>My design thinking</h4>
+<p>I considered product listings as a bridge between broad discovery and detailed evaluation. Customers should be able to recognize individual products and decide which ones deserve closer attention.</p></div><div class="esah-launch-journey"><h4>Design considerations</h4><ul class="esah-launch-steps" role="list">
+<li><h5>Product imagery</h5><p>Images should help customers recognize the products.</p></li>
+<li><h5>Product naming</h5><p>Names should be readable and easy to distinguish.</p></li>
+<li><h5>Supporting product information</h5><p>Relevant information should help customers understand their options.</p></li>
+<li><h5>Consistent product cards</h5><p>Repeated layouts make scanning easier.</p></li>
+<li><h5>Clear routes to product details</h5><p>Customers should understand how to explore an individual product.</p></li>
+</ul></div><div class="esah-launch-journey"><h4>The intended journey</h4><ol class="esah-launch-steps" role="list"><li>Customer opens a collection</li><li>Scans available products</li><li>Identifies an interesting option</li><li>Opens its detail page</li></ol></div></div>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>A product listing is not only a collection of cards. It is a decision-support interface. The presentation should help customers move from many options toward a manageable choice.</p>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-04-product-detail"><h3 id="module-04-product-detail">Module 04 — Product Detail Experience</h3>
+<figure class="image-slot evos-gallery">
+  <iframe title="Esah Tea USA product detail experience in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/j8usOvl6rztkjONei6iQZe/Esah-Tea-Portfolio-UI?node-id=11-8&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">Evaluation</p><strong>Product detail experience</strong></figcaption>
+</figure>
+<div class="portfolio-editorial-panel portfolio-panel-problem">
+<h4>The challenge</h4>
+<p>Once a customer selects a product, the interface needs to support a more focused decision. The customer may need to understand what the product is, review relevant details, and decide whether to purchase it.</p>
+</div>
+<div class="esah-project-context esah-module-layout esah-module-cards" id="esah-product-detail-design"><div class="esah-storefront-focus"><h4>My design thinking</h4>
+<p>I approached the product detail experience as the point where discovery becomes evaluation. The information should be organized according to the customer's decision-making needs.</p></div><div class="esah-launch-journey"><h4>Design considerations</h4><ol class="esah-launch-steps" role="list">
+<li><h5>Establish product identity</h5><p>The product name and imagery should be easy to recognize.</p></li>
+<li><h5>Prioritize essential purchase information</h5><p>Important details should be distinguishable from supporting descriptions.</p></li>
+<li><h5>Organize longer information</h5><p>Descriptions and additional details should be readable without creating unnecessary density.</p></li>
+<li><h5>Make the purchase action clear</h5><p>The next shopping action should be recognizable.</p></li>
+<li><h5>Maintain consistency with the storefront</h5><p>The detail page should feel connected to the broader shopping experience.</p></li>
+</ol></div><div class="esah-launch-journey"><h4>The intended journey</h4><ol class="esah-launch-steps" role="list"><li>Customer opens a product</li><li>Reviews product information</li><li>Evaluates the option</li><li>Continues toward purchase.</li></ol></div></div>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>Product pages should help customers answer their questions before asking them to make a decision.</p>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-05-shopping-journey"><h3 id="module-05-shopping-journey">Module 05 — Shopping Journey and Purchase Progression</h3>
+<figure class="image-slot evos-gallery">
+  <iframe title="Esah Tea USA shopping journey and purchase progression in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/j8usOvl6rztkjONei6iQZe/Esah-Tea-Portfolio-UI?node-id=11-17&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">Continuity</p><strong>Shopping journey and purchase progression</strong></figcaption>
+</figure>
+<div class="portfolio-editorial-panel portfolio-panel-problem">
+<h4>The challenge</h4>
+<p>An e-commerce experience needs to connect product exploration with the actions required to purchase. A customer should not feel that the experience becomes unfamiliar after selecting a product.</p>
+</div>
+<div class="esah-project-context esah-module-layout esah-module-cards" id="esah-purchase-design"><div class="esah-storefront-focus"><h4>My design thinking</h4>
+<p>I considered the shopping journey as a connected sequence rather than separate screens. The user needs to understand what they have selected and what action is available next.</p></div><div class="esah-launch-journey"><h4>Design considerations</h4><ul class="esah-launch-steps" role="list">
+<li><h5>Maintain product context</h5><p>Customers should be able to recognize the product they are purchasing.</p></li>
+<li><h5>Make actions understandable</h5><p>Shopping controls should use recognizable language.</p></li>
+<li><h5>Provide meaningful feedback</h5><p>The interface should communicate the outcome of relevant actions.</p></li>
+<li><h5>Keep the progression coherent</h5><p>The transition from browsing to purchase should feel like part of the same experience.</p></li>
+</ul></div><div class="esah-launch-journey"><h4>The intended journey</h4><ol class="esah-launch-steps" role="list"><li>Product discovery</li><li>Product evaluation</li><li>Purchase selection</li><li>Cart or checkout progression.</li></ol></div></div>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>A coherent shopping journey depends on consistent interactions across the moments when customers discover, evaluate, and act.</p>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-06-style-guide"><h3 id="module-06-style-guide">Module 06 — Visual Style Guide and Brand Experience</h3>
+<div class="portfolio-editorial-panel portfolio-panel-problem">
+<h4>The challenge</h4>
+<p>The US storefront needed a consistent visual identity across pages and devices. Without shared design standards, the homepage, product listings, and detail pages could feel disconnected.</p>
+</div>
+<div class="esah-project-context esah-module-layout esah-module-cards" id="esah-style-guide-design"><div class="esah-storefront-focus"><h4>My design thinking</h4>
+<p>I developed a new visual style guide to support the website experience. I considered how typography, colour, imagery, spacing, and interface patterns could create a consistent design language.</p></div><div class="esah-launch-journey"><h4>Design decisions</h4><ol class="esah-launch-steps" role="list">
+<li><h5>Typography hierarchy</h5><p>Headings, product names, body content, and labels needed recognizable relationships.</p></li>
+<li><h5>Colour application</h5><p>Colour should support brand recognition while helping users distinguish actions and information.</p></li>
+<li><h5>Spacing and layout</h5><p>Consistent spacing can make the website feel more organized and easier to scan.</p></li>
+<li><h5>Imagery</h5><p>Product and brand imagery should contribute to the overall shopping experience.</p></li>
+<li><h5>Reusable patterns</h5><p>Common interface elements should follow consistent visual conventions.</p></li>
+</ol></div></div>
+<h4>What this contributed</h4>
+<p>A visual foundation for the storefront that supported both brand communication and UI consistency.</p>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>A style guide is not only a visual reference. It helps maintain consistency as a product moves through design and implementation.</p>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-07-responsive"><h3 id="module-07-responsive">Module 07 — Responsive Web Experience</h3>
+<figure class="image-slot evos-gallery">
+  <iframe title="Esah Tea USA responsive web experience in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/j8usOvl6rztkjONei6iQZe/Esah-Tea-Portfolio-UI?node-id=11-25&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">Cross-device</p><strong>Responsive web experience</strong></figcaption>
+</figure>
+<div class="portfolio-editorial-panel portfolio-panel-problem">
+<h4>The challenge</h4>
+<p>Customers may explore an online store using different screen sizes. The interface needed to preserve product visibility, navigation, and readability across devices.</p>
+</div>
+<div class="esah-project-context esah-module-layout esah-module-cards" id="esah-responsive-design"><div class="esah-storefront-focus"><h4>My design thinking</h4>
+<p>I considered responsive design throughout the website experience. The goal was to preserve the hierarchy of information while adapting the layout to the available space.</p></div><div class="esah-launch-journey"><h4>Design considerations</h4><ul class="esah-launch-steps" role="list">
+<li><h5>Responsive navigation</h5><p>The structure should remain understandable on smaller screens.</p></li>
+<li><h5>Flexible product layouts</h5><p>Product content should adapt without losing readability.</p></li>
+<li><h5>Readable typography</h5><p>Headings, descriptions, and labels should remain comfortable to read.</p></li>
+<li><h5>Recognizable shopping actions</h5><p>Important controls should remain easy to identify.</p></li>
+<li><h5>Consistent brand presentation</h5><p>The visual identity should remain recognizable across devices.</p></li>
+</ul></div></div>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>Responsive design is not simply about resizing layouts. It requires preserving the user's ability to understand the content and complete their task.</p>
+</div>
+</section>
+</section>
+<section class="chapter portfolio-chapter-flow" aria-labelledby="connecting-the-journey"><h2 id="connecting-the-journey"><span class="chapter-number">06.</span>Connecting the Customer Journey</h2>
+<h2>Designing the storefront as one continuous experience</h2>
+<p class="portfolio-editorial-lead">The individual pages needed to support a larger shopping journey. I used the research and UX planning process to think about how customers would move between them.</p>
+<ol class="workflow-steps portfolio-chapter-steps" role="list">
+<li><strong>Journey 1 — Discovering Esah Tea</strong><p>Homepage → Brand introduction → Product discovery → Product exploration. This journey focuses on visitors who are becoming familiar with the brand.</p></li>
+<li><strong>Journey 2 — Exploring the tea collection</strong><p>Navigation → Product category → Product listing → Product detail. This journey focuses on helping customers narrow their choices.</p></li>
+<li><strong>Journey 3 — Evaluating a product</strong><p>Product listing → Product detail → Product information → Purchase decision. This journey focuses on providing information that supports evaluation.</p></li>
+<li><strong>Journey 4 — Moving toward purchase</strong><p>Product detail → Shopping action → Cart or checkout. This journey focuses on maintaining continuity as the customer progresses.</p></li>
+</ol>
+<div class="callout"><strong>The broader design insight</strong><br>An e-commerce website becomes easier to use when discovery, product information, and shopping actions are designed as parts of the same journey.</div>
+</section>
+<section class="chapter portfolio-chapter-design" aria-labelledby="design-decisions"><h2 id="design-decisions"><span class="chapter-number">07.</span>Design Decisions and Trade-offs</h2>
+<h2>The choices that shaped the storefront</h2>
+<div class="decision-card"><h3>Decision 01 — Research before visual direction</h3>
+<div class="portfolio-editorial-panel portfolio-panel-problem">
+<h4>The challenge</h4>
+<p>It would have been possible to begin the website by designing a visually attractive homepage. But appearance alone would not explain how customers expected to navigate or evaluate products.</p>
+</div>
+<div class="portfolio-editorial-panel portfolio-panel-thinking">
+<h4>My approach</h4>
+<p>I used interviews, surveys, and card sorting to inform the design.</p>
+</div>
+<h4>Why it mattered</h4>
+<p>The research created a stronger foundation for information architecture and user journeys.</p>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>Visual direction becomes more purposeful when it is connected to an understanding of the audience.</p>
+</div>
+</div>
+<div class="decision-card"><h3>Decision 02 — Use card sorting to inform navigation</h3>
+<div class="portfolio-editorial-panel portfolio-panel-problem">
+<h4>The challenge</h4>
+<p>Product categories can be organized according to internal business logic or customer understanding. Those two perspectives are not always identical.</p>
+</div>
+<div class="portfolio-editorial-panel portfolio-panel-thinking">
+<h4>My approach</h4>
+<p>I used card sorting as part of the information architecture process.</p>
+</div>
+<h4>Why it mattered</h4>
+<p>It helped ground the structure in how customers understand the available information.</p>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>Navigation decisions should be informed by users' mental models rather than assumptions alone.</p>
+</div>
+</div>
+<div class="decision-card"><h3>Decision 03 — Balance brand storytelling with shopping usability</h3>
+<div class="portfolio-editorial-panel portfolio-panel-problem">
+<h4>The challenge</h4>
+<p>The website needed to communicate Esah Tea's identity while helping customers explore products.</p>
+</div>
+<div class="portfolio-editorial-panel portfolio-panel-thinking">
+<h4>My approach</h4>
+<p>I considered the homepage, visual style, and product experience as connected parts of the storefront.</p>
+</div>
+<h4>Why it mattered</h4>
+<p>Brand presentation could establish interest, while clear product discovery helped customers continue their journey.</p>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>Branding and usability are complementary when the visual experience supports customer decisions.</p>
+</div>
+</div>
+<div class="decision-card"><h3>Decision 04 — Create a style guide for consistency</h3>
+<div class="portfolio-editorial-panel portfolio-panel-problem">
+<h4>The challenge</h4>
+<p>A storefront includes repeated interface patterns across multiple pages.</p>
+</div>
+<div class="portfolio-editorial-panel portfolio-panel-thinking">
+<h4>My approach</h4>
+<p>I created a new visual style guide to guide the website's presentation.</p>
+</div>
+<h4>Why it mattered</h4>
+<p>Consistent typography, spacing, colours, and interface patterns helped establish a coherent design direction.</p>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>A design system mindset is useful even in smaller commercial websites.</p>
+</div>
+</div>
+<div class="decision-card"><h3>Decision 05 — Design for responsive shopping</h3>
+<div class="portfolio-editorial-panel portfolio-panel-problem">
+<h4>The challenge</h4>
+<p>The website needed to work across different devices.</p>
+</div>
+<div class="portfolio-editorial-panel portfolio-panel-thinking">
+<h4>My approach</h4>
+<p>I developed responsive web experiences and considered how content and shopping interactions should adapt.</p>
+</div>
+<h4>Why it mattered</h4>
+<p>Customers should be able to explore products without losing important information or context.</p>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>Responsive design requires prioritizing the information and interactions that matter most.</p>
+</div>
+</div>
+</section>
+<section class="chapter portfolio-chapter-outcome" aria-labelledby="collaboration-and-delivery"><h2 id="collaboration-and-delivery"><span class="chapter-number">08.</span>Collaboration, Iteration, and Delivery</h2>
+<h2>Moving from research to a launched storefront</h2>
+<p class="portfolio-editorial-lead">The Esah Tea USA project progressed through research, UX planning, visual design, and launch. I worked within an Agile delivery process, allowing the website to move from design work toward implementation.</p>
+<ol class="workflow-steps" role="list">
+<li><strong>Stage 1 — Understanding customers</strong><p>I conducted interviews, surveys, and card sorting with the target audience. This helped inform the direction of the experience.</p></li>
+<li><strong>Stage 2 — Structuring the website</strong><p>I translated the research into information architecture, user flows, and storyboards. These artifacts helped establish how the website should work before moving into detailed visual design.</p></li>
+<li><strong>Stage 3 — Designing the experience</strong><p>I worked on the homepage, product experience, responsive layouts, and visual style guide. The focus was on connecting brand presentation with customer shopping needs.</p></li>
+<li><strong>Stage 4 — Supporting delivery</strong><p>The project followed an Agile process through design and launch. This gave me experience working on a customer-facing product through its delivery lifecycle.</p></li>
+</ol>
+<div class="callout"><strong>What this process taught me</strong><br>I learned how research artifacts, interface design, and implementation contribute to the same product outcome. Each stage helped turn a broad business objective into a more defined customer experience.</div>
+</section>
+<section class="chapter portfolio-chapter-outcome" aria-labelledby="results-and-impact"><h2 id="results-and-impact"><span class="chapter-number">09.</span>Results and Impact</h2>
+<h2>Launching a research-led storefront for the US market</h2>
+<p class="portfolio-editorial-lead">The Esah Tea USA website was designed and launched. The work combined customer research, information architecture, UX/UI design, responsive layouts, and a new visual style guide.</p>
+<div class="callout"><strong>Reported business outcome — 68% improvement</strong><br>My project record reports a 68% improvement associated with user adoption, engagement, and website traffic following the new website experience. This result connects the design engagement with a reported business outcome.</div>
+<h3>What I delivered</h3>
+<div class="esah-project-context esah-module-layout esah-module-cards" id="esah-project-contributions"><div class="esah-launch-journey"><ol class="esah-launch-steps" role="list" aria-label="Project contributions"><li><h4>Customer research</h4><p>Interviews, surveys, and card sorting with the target audience.</p></li>
+  <li><h4>UX strategy and architecture</h4><p>Information architecture, user flows, and storyboards.</p></li>
+  <li><h4>E-commerce experience design</h4><p>A new storefront direction, including homepage and product experience improvements.</p></li>
+  <li><h4>Visual style guide</h4><p>A consistent design language for the website.</p></li>
+  <li><h4>Responsive design</h4><p>Layouts and interface patterns designed for different screen sizes.</p></li>
+  <li><h4>Product launch</h4><p>Design contribution through an Agile delivery process to the launched website.</p></li>
+</ol></div><div class="esah-overview-note"><h3>Why the project mattered</h3>
+<p>The project demonstrated how a research-led design process could support a consumer-facing brand entering a new market. It also strengthened my ability to connect user understanding with business goals and a delivered digital product.</p></div></div>
+</section>
+<section class="chapter portfolio-chapter-reflection" aria-labelledby="what-i-learned"><h2 id="what-i-learned"><span class="chapter-number">10.</span>What I Learned</h2>
+<h2>Connecting customer research, business strategy, and product design</h2>
+<div class="module-decisions">
+  <div class="decision-card"><p><strong>1. Research makes design decisions more purposeful</strong></p><p>Interviews and surveys helped me approach the experience from the audience's perspective before defining the interface.</p></div>
+  <div class="decision-card"><p><strong>2. Different research methods answer different questions</strong></p><p>Interviews, surveys, and card sorting each contributed something distinct. Complementary methods beat expecting one activity to explain everything.</p></div>
+  <div class="decision-card"><p><strong>3. Information architecture directly influences product discovery</strong></p><p>Card sorting showed me the value of organizing information around customer expectations. Navigation is part of the shopping experience.</p></div>
+  <div class="decision-card"><p><strong>4. E-commerce design is about supporting decisions</strong></p><p>Customers move from discovering a product to understanding whether it is right for them. Product information, hierarchy, and clear interactions all serve that.</p></div>
+  <div class="decision-card"><p><strong>5. A homepage needs to serve brand and business goals</strong></p><p>It should communicate the brand while giving visitors a clear way to explore products. Visual storytelling and shopping usability work together.</p></div>
+  <div class="decision-card"><p><strong>6. Brand identity should continue through the product experience</strong></p><p>The style guide helped me think about how the brand appears across the website. Consistency supports recognition.</p></div>
+  <div class="decision-card"><p><strong>7. Responsive design is part of product strategy</strong></p><p>Customers use different devices. The experience should adapt while preserving important information and actions.</p></div>
+  <div class="decision-card"><p><strong>8. User flows help connect individual screens</strong></p><p>A website is not simply a collection of pages. Flows helped me think about transitions between discovery, evaluation, and action.</p></div>
+  <div class="decision-card"><p><strong>9. Storyboards keep the user's perspective visible</strong></p><p>They connect abstract requirements with the context in which people actually use the website.</p></div>
+  <div class="decision-card"><p><strong>10. A style guide supports consistent delivery</strong></p><p>Reusable design principles help a product stay coherent across screens. Documentation is part of the design process.</p></div>
+  <div class="decision-card"><p><strong>11. Agile delivery connects design with implementation</strong></p><p>Working through Agile gave me experience seeing how research and design contribute to a launched product.</p></div>
+  <div class="decision-card"><p><strong>12. Design outcomes should connect to business performance</strong></p><p>The reported improvement in adoption, engagement, and traffic reinforced thinking about business outcomes alongside usability.</p></div>
+</div>
+</section>
+<section class="chapter portfolio-chapter-reflection" aria-labelledby="final-reflection"><h2 id="final-reflection"><span class="chapter-number">11.</span>Final Reflection</h2>
+<h2>From understanding customers to delivering a digital shopping experience</h2><div class="esah-project-context" id="esah-final-reflection"><div class="esah-overview-lead"><p><strong>Esah Tea USA was an important project in my development as a product designer. It gave me the opportunity to work through a research-led design process for a real e-commerce business.</strong></p></div><div class="esah-overview-grid"><div><h3>From research to launch</h3><p>I conducted customer interviews, surveys, and card sorting. I translated that research into information architecture, user flows, and storyboards. I worked on the homepage and product experience, developed a new visual style guide, and contributed to the website's launch through an Agile process.</p></div><div><h3>Connecting design and business</h3><p>The project helped me understand how customer expectations, brand presentation, and shopping usability influence one another. It also showed me the importance of connecting design decisions with business objectives.</p></div></div><div class="esah-overview-note"><h3>My biggest takeaway</h3><p><strong>My biggest takeaway was that effective e-commerce design starts by understanding how customers discover, evaluate, and choose products — and then creating an experience that supports those decisions at every step.</strong></p></div><div class="esah-storefront-focus"><p>Esah Tea USA strengthened the research, visual design, and product delivery foundations that I continued developing in later enterprise and consumer product projects.</p></div></div>
+</section>
+    </article>
+  </div>
+  <section class="next-projects" aria-labelledby="next-projects-title">
+    <h2 id="next-projects-title">Explore next</h2>
+    <div class="next-project-grid" data-project-source="featured">
+      <a class="next-project" href="/jimsonporfz.github.io/work/sanyog/?from=featured">
+  <div class="format-image-slot format-related-slot" aria-hidden="true"></div>
+  <span>SANYOG <span aria-hidden="true">↗</span></span>
+</a>
+      <a class="next-project" href="/jimsonporfz.github.io/work/parking-space/?from=featured">
+  <div class="format-image-slot format-related-slot" aria-hidden="true"></div>
+  <span>Parking Space <span aria-hidden="true">↗</span></span>
+</a>
+    </div>
+    <div class="next-project-grid" data-project-source="all">
+      <a class="next-project" href="/jimsonporfz.github.io/work/takshashila/?from=all"><div class="format-image-slot format-related-slot" aria-hidden="true"></div><span>Takshashila <span aria-hidden="true">↗</span></span></a>
+      <a class="next-project" href="/jimsonporfz.github.io/work/online-admission/?from=all"><div class="format-image-slot format-related-slot" aria-hidden="true"></div><span>Online Admission Management System <span aria-hidden="true">↗</span></span></a>
+    </div>
+  </section>
+</main>
+<footer class="case-footer">
+  <a class="case-footer-brand" href="/jimsonporfz.github.io/#home" aria-label="Jimson Baro home"><img src="/jimsonporfz.github.io/favicon.png" width="40" height="40" alt=""></a>
+  <nav aria-label="Portfolio quick links">
+    <a href="/jimsonporfz.github.io/#home">Home</a>
+    <a href="/jimsonporfz.github.io/#work">Work</a>
+    <a href="/jimsonporfz.github.io/#about">About</a>
+    <a href="https://chatgpt.com/library?file_id=libfile_63afff16f79881919a841af07658d682&amp;account_id=personal">Resume</a>
+    <a href="https://in.linkedin.com/in/jimson-baro-07339016a">Let’s connect</a>
+  </nav>
+  <div class="case-footer-credit">
+    <p><span class="case-footer-signature">Custom design made with Love</span>💖</p>
+    <p>© Jimson Baro 2026</p>
+  </div>
+</footer>
+<script>
+const chapterNav = document.querySelector('nav[aria-label="Case study contents"]');
+const chapters = Array.from(chapterNav.querySelectorAll('a[href^="#"]'), link => ({
+  link,
+  heading: document.getElementById(link.hash.slice(1))
+})).filter(chapter => chapter.heading);
+
+let current;
+let pending = false;
+
+function updateChapter() {
+  pending = false;
+  const readingLine = Math.min(120, window.innerHeight * 0.22);
+  let visible = chapters[0];
+  for (const chapter of chapters) {
+    if (chapter.heading.getBoundingClientRect().top > readingLine) break;
+    visible = chapter;
+  }
+  const page = document.scrollingElement;
+  if (page.scrollTop + page.clientHeight >= page.scrollHeight - 2) {
+    visible = chapters.at(-1);
+  }
+  if (!visible || visible === current) return;
+
+  current?.link.removeAttribute('aria-current');
+  current = visible;
+  current.link.setAttribute('aria-current', 'location');
+
+  if (chapterNav.scrollHeight > chapterNav.clientHeight && !chapterNav.matches(':hover, :focus-within')) {
+    const navBounds = chapterNav.getBoundingClientRect();
+    const linkBounds = current.link.getBoundingClientRect();
+    if (linkBounds.top < navBounds.top) {
+      chapterNav.scrollTop += linkBounds.top - navBounds.top;
+    } else if (linkBounds.bottom > navBounds.bottom) {
+      chapterNav.scrollTop += linkBounds.bottom - navBounds.bottom;
+    }
+  }
+}
+
+function scheduleChapterUpdate() {
+  if (pending) return;
+  pending = true;
+  requestAnimationFrame(updateChapter);
+}
+
+window.addEventListener('scroll', scheduleChapterUpdate, { passive: true });
+window.addEventListener('resize', scheduleChapterUpdate);
+window.addEventListener('hashchange', scheduleChapterUpdate);
+window.addEventListener('pageshow', scheduleChapterUpdate);
+document.fonts?.ready.then(scheduleChapterUpdate);
+updateChapter();
+
+const siteBar = document.querySelector('.site-bar');
+let previousScroll = Math.max(0, window.scrollY);
+let scrollDirection = 0;
+let scrollDistance = 0;
+let siteBarFrame = 0;
+
+function updateSiteBar() {
+  siteBarFrame = 0;
+  const y = Math.max(0, window.scrollY);
+  const delta = y - previousScroll;
+  previousScroll = y;
+  siteBar.classList.toggle('is-scrolled', y > 12);
+  if (y <= 12) {
+    scrollDirection = scrollDistance = 0;
+    siteBar.classList.remove('is-scroll-hidden');
+    return;
+  }
+  if (!delta) return;
+
+  const direction = Math.sign(delta);
+  if (direction !== scrollDirection) scrollDistance = 0;
+  scrollDirection = direction;
+  scrollDistance += Math.abs(delta);
+  if (scrollDistance >= 10) {
+    siteBar.classList.toggle('is-scroll-hidden', direction > 0);
+  }
+}
+
+window.addEventListener('scroll', () => {
+  if (!siteBarFrame) siteBarFrame = requestAnimationFrame(updateSiteBar);
+}, { passive: true });
+window.addEventListener('pageshow', updateSiteBar);
+siteBar.addEventListener('focusin', event => {
+  if (event.target.matches(':focus-visible')) siteBar.classList.remove('is-scroll-hidden');
+});
+updateSiteBar();
+
+</script>
+<script>
+for (const carousel of document.querySelectorAll('.evos-carousel')) {
+  const track = carousel.querySelector('.evos-carousel-track');
+  const slides = Array.from(track.children);
+  const captions = slides.map(slide => slide.querySelector('figcaption'));
+  const controls = carousel.querySelector('.evos-carousel-controls');
+  const previous = controls.querySelector('[data-direction="previous"]');
+  const next = controls.querySelector('[data-direction="next"]');
+  const count = controls.querySelector('.evos-carousel-count');
+  const title = document.createElement('p');
+  title.className = 'evos-carousel-title';
+  const navigation = document.createElement('div');
+  navigation.className = 'evos-carousel-navigation';
+  navigation.append(previous, count, next);
+  controls.append(title, navigation);
+  let active = 0;
+  let requested = null;
+  let frame = 0;
+
+  const position = index => slides[index].offsetLeft - slides[0].offsetLeft;
+
+  function updateControls(index) {
+    const caption = captions[index].textContent.trim();
+    if (title.textContent !== caption) title.textContent = caption;
+    previous.setAttribute('aria-disabled', String(index === 0));
+    next.setAttribute('aria-disabled', String(index === slides.length - 1));
+    const label = (index + 1) + ' / ' + slides.length;
+    if (count.textContent !== label) count.textContent = label;
+  }
+
+  function sync() {
+    frame = 0;
+    const left = track.scrollLeft;
+    active = slides.reduce((closest, slide, index) =>
+      Math.abs(position(index) - left) < Math.abs(position(closest) - left) ? index : closest, 0);
+    if (requested !== null && Math.abs(position(requested) - left) < 2) requested = null;
+    updateControls(requested ?? active);
+  }
+
+  function move(direction) {
+    const index = requested ?? active;
+    const target = Math.max(0, Math.min(slides.length - 1, index + direction));
+    if (target === index) return;
+    requested = target;
+    updateControls(target);
+    track.scrollTo({
+      left: position(target),
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+    });
+  }
+
+  track.addEventListener('scroll', () => {
+    if (!frame) frame = requestAnimationFrame(sync);
+  }, { passive: true });
+  const releaseTarget = () => { requested = null; sync(); };
+  track.addEventListener('scrollend', releaseTarget);
+  track.addEventListener('pointerdown', releaseTarget, { passive: true });
+  track.addEventListener('wheel', releaseTarget, { passive: true });
+  track.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    move(event.key === 'ArrowLeft' ? -1 : 1);
+  });
+  previous.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  window.addEventListener('resize', releaseTarget);
+  sync();
+  for (const caption of captions) caption.hidden = true;
+  controls.hidden = false;
+}
+</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="portfolio-color-red" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.85 0.15 0 0 0  0.08 0.80 0.12 0 0  0.22 0 0.78 0 0  0 0 0 1 0"/></filter><filter id="portfolio-color-green" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.79 0.05 0.16 0 0  0.12 0.82 0.06 0 0  0 0.25 0.75 0 0  0 0 0 1 0"/></filter><filter id="portfolio-color-blue" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.76 0 0.24 0 0  0.05 0.90 0.05 0 0  0.12 0.1 0.78 0 0  0 0 0 1 0"/></filter></defs></svg>
+<script src="/jimsonporfz.github.io/work/case-study-nav.js" defer></script>
+</body>
+</html>

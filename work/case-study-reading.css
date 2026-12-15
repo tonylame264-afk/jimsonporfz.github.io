@@ -1,0 +1,13 @@
+/* Keep long narrative passages readable inside and outside callouts. */
+main article .case-reading-sequence { display: grid; gap: .65rem; margin-block: 1rem; }
+main article .case-reading-sequence > .case-reading-opening { margin: 0; max-inline-size: 68ch; font-weight: 600; line-height: 1.6; }
+main article .case-reading-group {
+  padding: clamp(.8rem, 2vw, 1.15rem);
+  border: 1px solid var(--line, #e2dce8);
+  border-inline-start: 2px solid #a991be;
+  border-radius: .65rem;
+  background: #ffffffc9;
+}
+main article .case-reading-group:nth-of-type(even) { border-inline-start-color: #85ae9b; background: #f6faf7; }
+main article .case-reading-group > p { max-inline-size: 72ch; margin: 0; line-height: 1.65; }
+main article .case-reading-group > p + p { margin-block-start: .6em; }

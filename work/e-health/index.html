@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-Health | Jimson Baro</title>
+<meta name="description" content="E-Health case study by Jimson Baro, exploring clarity and usability in digital healthcare.">
+<link rel="icon" type="image/png" sizes="64x64" href="/jimsonporfz.github.io/favicon.png?v=full-logo">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../evos/case-study.css?v=chapter-scrollbar">
+<style>
+.ehealth-hero h1 { font-size: clamp(3rem, 7vw, 6.6rem); text-wrap: balance; }
+.ehealth-screen { display: grid; align-content: center; aspect-ratio: 1306 / 816; container-type: inline-size; background: linear-gradient(135deg, #e5f2f0, #eee9f7); }
+.ehealth-screen-content { padding: 6cqi; }
+.ehealth-screen-content .eyebrow { margin: 0 0 .35em; font-size: clamp(.55rem, 2.5cqi, .9rem); }
+.ehealth-screen-title { margin: 0 0 .7em; font-size: clamp(.95rem, 5.5cqi, 2.3rem); line-height: 1.12; }
+.ehealth-areas { display: flex; flex-wrap: wrap; gap: 1.5cqi; list-style: none; margin: 0; padding: 0; }
+.ehealth-areas li { margin: 0; padding: 1.65cqi 2.2cqi; border: 1px solid #c3d5d8; border-radius: .45rem; background: #ffffffb5; font-size: clamp(.57rem, 2.8cqi, 1rem); line-height: 1.3; }
+.ehealth-areas li:last-child { background: #d7e9e6; }
+.decision-card > :last-child { margin-bottom: 0; }
+.next-project img { aspect-ratio: 640 / 300; object-fit: cover; object-position: top; }
+
+</style>
+<script>
+  if (new URLSearchParams(location.search).get('from') === 'all') {
+    document.documentElement.dataset.projectSource = 'all';
+  }
+</script>
+<style>main article :is(p,li,.case-module > h2){max-width:none}</style>
+<link rel="stylesheet" href="/jimsonporfz.github.io/work/case-study-polish.css?v=reading-layout">
+<link rel="stylesheet" href="/jimsonporfz.github.io/work/case-study-reading.css">
+<style>
+.ehealth-overview { display: grid; gap: .85rem; margin-block: 1rem 1.4rem; }
+.ehealth-overview .ehealth-context, .ehealth-overview-grid > div { padding: clamp(1rem,2vw,1.35rem); border: 1px solid #dce6e0; border-radius: .75rem; background: #fff; }
+.ehealth-overview .ehealth-context { background: #edf5f0; border-inline-start: 3px solid #91ae9c; }
+.ehealth-overview-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap: .85rem; }
+.ehealth-overview h3 { margin: 0 0 .45rem; }
+.ehealth-overview p { margin: 0; }
+.ehealth-overview p + p { margin-block-start: .6rem; }
+.ehealth-context strong { color: #304d42; font-weight: 600; }
+</style>
+<style>.ehealth-design-challenge { margin-block: 1.25rem; padding: clamp(1rem,2.5vw,1.5rem); border: 1px solid #e3daec; border-inline-start: 3px solid #af9cc0; border-radius: .75rem; background: #f4eff8; color: #493c55; }.ehealth-design-challenge h3 { margin: 0 0 .5rem; }.ehealth-design-challenge p { margin: 0; font-size: clamp(1.05rem,1rem + .4vw,1.25rem); }</style>
+<style>.ehealth-navigation h4 { margin: 0 0 .5rem; }.ehealth-navigation ul { margin: 0; padding-inline-start: 1.2rem; }.ehealth-navigation li + li { margin-block-start: .35rem; }.ehealth-navigation .ehealth-design-challenge { margin: 0; }</style>
+<link rel="stylesheet" href="/jimsonporfz.github.io/work/case-study-nav.css">
+<link rel="stylesheet" href="../case-study-hero.css?v=4">
+</head>
+<body>
+<div class="site-bar case-study-bar"><a href="/jimsonporfz.github.io/#work" class="case-study-back" aria-label="Back to Work" title="Back to Work"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14"/></svg></a><nav class="site-nav" aria-label="Primary"><a href="/jimsonporfz.github.io/#work" aria-current="page">Work</a><a href="/jimsonporfz.github.io/#about">About</a><a href="https://chatgpt.com/library?file_id=libfile_63afff16f79881919a841af07658d682&amp;account_id=personal">Resume</a><a href="https://jimson-baro-portfolio.freeartichoke16.chatgpt.site/work/#contact">Let’s connect</a><div class="nav-tools"><button class="theme-switch" type="button" aria-label="Change background color" title="Change background color"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.1a1.6 1.6 0 0 0 1.1-2.8 1.4 1.4 0 0 1 1-2.4H17a4 4 0 0 0 4-4c0-4.9-4-8.8-9-8.8Z"/><circle cx="7.5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="9" cy="7.7" r="1" fill="currentColor" stroke="none"/><circle cx="13.4" cy="7" r="1" fill="currentColor" stroke="none"/><circle cx="17" cy="10" r="1" fill="currentColor" stroke="none"/></svg></button><div class="accessibility">
+<button class="theme-switch accessibility-toggle" type="button" aria-label="Accessibility settings" title="Accessibility settings" aria-expanded="false" aria-controls="accessibility-panel">
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.2" r="2"/><path d="M4 9l8 2 8-2M12 11v4m0 0-4 6m4-6 4 6"/></svg>
+</button>
+<div id="accessibility-panel" class="accessibility-panel" role="group" aria-label="Accessibility settings" inert>
+ <div><span class="accessibility-label">Text size</span><div class="accessibility-sizes">
+  <button type="button" data-size="-1" aria-label="Decrease text size">A−</button>
+  <button type="button" data-size="1" aria-label="Increase text size">A+</button>
+ </div><output aria-live="polite">100%</output></div>
+ <div><label class="accessibility-label" for="accessibility-color">Color contrast</label>
+  <select id="accessibility-color">
+   <option value="default">Default</option><option value="contrast">High contrast</option><option value="red">Red sensitivity</option><option value="green">Green sensitivity</option><option value="blue">Blue–yellow sensitivity</option><option value="grayscale">Grayscale</option>
+  </select></div>
+ <button class="accessibility-talk" type="button" aria-pressed="false">Assistive talk <span aria-hidden="true">Off</span></button>
+</div>
+</div></div></nav></div>
+<main class="portfolio-wide-main">
+  <header class="hero evos-hero ehealth-hero">
+    <div class="evos-hero-copy">
+      <p class="eyebrow">Digital healthcare · DevOfTech</p>
+      <h1>E-Health</h1>
+      <h2>Exploring clearer and more approachable digital healthcare experiences</h2>
+    </div>
+    <figure class="evos-laptop" aria-label="E-Health design considerations">
+      <div class="evos-laptop-lid">
+        <div class="evos-laptop-screen ehealth-screen">
+          <div class="ehealth-screen-content">
+            <p class="eyebrow">Digital healthcare UX</p>
+            <p class="ehealth-screen-title"><strong>Five areas of the design</strong></p>
+            <ul class="ehealth-areas" role="list">
+              <li><strong>Navigation</strong></li><li><strong>Information hierarchy</strong></li><li><strong>Forms and input</strong></li>
+              <li><strong>Interface feedback</strong></li><li><strong>Accessibility and readability</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="evos-laptop-base" aria-hidden="true"></div>
+    </figure>
+  </header>
+  <dl class="evos-project-details case-study-details ehealth-details" aria-label="E-Health project details">
+    <div><dt>Company</dt><dd>DevOfTech</dd></div>
+    <div><dt>Role</dt><dd>UX/UI Designer</dd></div>
+    <div><dt>Company tenure</dt><dd>September 2019 – February 2021</dd></div>
+    <div><dt>Industry</dt><dd>Healthcare Technology</dd></div>
+    <div><dt>Project</dt><dd>E-Health</dd></div>
+    <div><dt>Focus</dt><dd>Digital health product UX/UI design</dd></div>
+  </dl>
+  <div class="layout portfolio-reading-layout">
+    <nav aria-label="Case study contents">
+      <p class="eyebrow">On this page</p>
+      <a href="#project-overview"><span>01</span>Project Overview</a>
+      <a href="#understanding-the-design-context"><span>02</span>Understanding the Design Context</a>
+      <a href="#my-design-approach"><span>03</span>My Design Approach</a>
+      <a href="#key-ux-design-considerations"><span>04</span>Key UX Design Considerations</a>
+      <a href="#design-decisions-and-trade-offs"><span>05</span>Design Decisions and Trade-offs</a>
+      <a href="#project-contribution"><span>06</span>Project Contribution</a>
+      <a href="#what-i-learned"><span>07</span>What I Learned</a>
+      <a href="#final-reflection"><span>08</span>Final Reflection</a>
+    </nav>
+    <article class="portfolio-editorial">
+<section class="chapter portfolio-chapter-overview" aria-labelledby="project-overview"><h2 id="project-overview"><span class="chapter-number">01.</span>Project Overview</h2>
+<h2>Bringing a user-centered perspective to digital healthcare</h2>
+<div class="ehealth-overview" id="ehealth-project-context">
+  <div class="ehealth-context"><p>Healthcare experiences often involve information that people need to understand carefully.</p><p><strong>Unlike casual digital interactions, healthcare-related tasks can require users to interpret unfamiliar terminology, navigate sensitive information, and make decisions with confidence.</strong></p></div>
+  <div class="ehealth-overview-grid">
+    <div><h3>Project and role</h3><p>E-Health was a digital healthcare product I worked on during my time at DevOfTech.</p><p>My involvement was in UX/UI design, contributing to the product's digital experience.</p></div>
+    <div><h3>What shaped my practice</h3><p>The project forms part of my early experience designing digital products and developing an understanding of how interface structure, visual hierarchy, and interaction clarity influence usability.</p></div>
+  </div>
+</div>
+<div class="ehealth-design-challenge" id="ehealth-design-challenge"><h3>The central design challenge</h3><p><strong>How can a digital healthcare experience present information and interactions in a way that feels understandable, approachable, and easy to navigate?</strong></p></div>
+</section>
+<section class="chapter portfolio-chapter-context" aria-labelledby="understanding-the-design-context"><h2 id="understanding-the-design-context"><span class="chapter-number">02.</span>Understanding the Design Context</h2>
+<h2>Healthcare information requires thoughtful presentation</h2>
+<figure class="image-slot evos-gallery" id="ehealth-information-figma">
+  <iframe title="E-Health interface designs in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/HIU5EpwZgkD4DmZLOf8v4j/E-Health-Portfolio-UI?node-id=1-2&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</figure>
+<div class="ehealth-overview" id="ehealth-ux-considerations"><div class="ehealth-context">
+<p>Digital healthcare products can bring together different kinds of information and tasks.</p>
+<p>A person using a healthcare interface may need to understand information that is unfamiliar or important to their personal circumstances.</p>
+<p>This creates particular UX considerations.</p>
+</div><div class="ehealth-overview-grid"><div><h3>Information clarity</h3>
+<p>Users need to understand what information is being presented and why it matters.</p></div>
+<div><h3>Navigation</h3>
+<p>The interface should help people recognize where to find relevant information or actions.</p></div>
+<div><h3>Readability</h3>
+<p>Typography, spacing, and grouping can influence how easily users understand content.</p></div>
+<div><h3>Interaction feedback</h3>
+<p>When users complete an action, the interface should communicate what has happened.</p></div>
+<div><h3>Accessibility</h3>
+<p>Healthcare interfaces should consider differences in users' abilities, familiarity with technology, and information needs.</p></div>
+</div><div class="ehealth-design-challenge"><h3>My design perspective</h3>
+<p>The central consideration for this type of product is reducing unnecessary complexity.</p>
+<p>A healthcare interface should not make people work harder than necessary to understand its content.</p>
+<p>This principle provides a foundation for evaluating navigation, screen structure, and interaction design.</p>
+</div></div>
+</section>
+<section class="chapter portfolio-chapter-design" aria-labelledby="my-design-approach"><h2 id="my-design-approach"><span class="chapter-number">03.</span>My Design Approach</h2>
+<h2>Using interface design to support understanding</h2><div class="ehealth-overview" id="ehealth-design-principles"><div class="ehealth-context"><p>I approached E-Health as a digital product design engagement, with UX/UI as my area of contribution.</p><p>The design considerations can be organized into four principles.</p></div><div class="ehealth-overview-grid"><div><h3>1. Make important information recognizable</h3>
+<p>Visual hierarchy should help users distinguish primary information from supporting details.</p></div>
+<div><h3>2. Organize related information</h3>
+<p>Grouping related content can make an interface easier to scan and understand.</p></div>
+<div><h3>3. Keep interactions understandable</h3>
+<p>Controls, labels, and actions should communicate their purpose.</p></div>
+<div><h3>4. Maintain visual consistency</h3>
+<p>Consistent interface patterns can reduce the effort required to learn a product.</p></div>
+</div>
+<figure class="image-slot evos-gallery" id="ehealth-principles-figma"><iframe title="E-Health interface patterns in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/HIU5EpwZgkD4DmZLOf8v4j/E-Health-Portfolio-UI?node-id=6-2&amp;embed-host=share" loading="lazy" allowfullscreen></iframe></figure>
+<div class="ehealth-design-challenge"><p>These principles are particularly relevant in healthcare, where users may be unfamiliar with the information or process.</p></div></div>
+</section>
+<section class="chapter portfolio-chapter-design" aria-labelledby="key-ux-design-considerations"><h2 id="key-ux-design-considerations"><span class="chapter-number">04.</span>Key UX Design Considerations</h2>
+<section class="case-module" aria-labelledby="design-area-01-navigation-and-information-architecture"><h3 id="design-area-01-navigation-and-information-architecture">Design Area 01 — Navigation and Information Architecture</h3><div class="ehealth-overview ehealth-navigation"><div class="ehealth-context"><h4>The challenge</h4>
+<p>A digital health product needs an understandable structure.</p>
+<p>If users cannot recognize where information belongs, even simple tasks can become difficult.</p>
+</div><div class="ehealth-overview-grid"><div><h4>Design reasoning</h4>
+<p>Navigation should reflect the user's goals rather than expose unnecessary internal complexity.</p>
+<p>Related destinations should be organized logically, and labels should communicate what users can expect.</p>
+</div><div><h4>Key considerations</h4>
+<ul><li>Recognizable navigation labels.</li><li>Clear grouping of related information.</li><li>Consistent navigation patterns.</li><li>Understandable transitions between screens.</li></ul></div></div>
+<figure class="image-slot evos-gallery" id="ehealth-navigation-figma">
+  <iframe title="E-Health navigation and screen transitions in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/HIU5EpwZgkD4DmZLOf8v4j/E-Health-Portfolio-UI?node-id=6-3&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</figure>
+<div class="ehealth-design-challenge"><h4>Design lesson</h4>
+<p>A clear information structure reduces the amount of effort required to understand a digital product.</p></div></div>
+</section>
+<section class="case-module" aria-labelledby="design-area-02-information-hierarchy"><h3 id="design-area-02-information-hierarchy">Design Area 02 — Information Hierarchy</h3><div class="ehealth-overview ehealth-navigation"><div class="ehealth-context"><h4>The challenge</h4>
+<p>Healthcare information can be dense or unfamiliar.</p>
+<p>When all content receives equal visual emphasis, users may struggle to identify what matters.</p>
+</div><div class="ehealth-overview-grid"><div><h4>Design reasoning</h4>
+<p>The interface should help users distinguish the most important information from secondary details.</p>
+<p>Typography, spacing, alignment, and grouping can establish these relationships.</p>
+</div><div><h4>Key considerations</h4><ul><li><strong>Headings</strong><p>Communicate the purpose of each section.</p></li>
+<li><strong>Supporting text</strong><p>Provide context without overwhelming the main information.</p></li>
+<li><strong>Content grouping</strong><p>Help users understand which details belong together.</p></li>
+<li><strong>Visual emphasis</strong><p>Draw attention to information or actions that require attention.</p></li>
+</ul></div></div>
+<div class="ehealth-design-challenge"><h4>Design lesson</h4>
+<p>Visual hierarchy is not only a styling decision. It influences how people understand information.</p></div></div>
+</section>
+<section class="case-module" aria-labelledby="design-area-03-forms-and-user-input"><h3 id="design-area-03-forms-and-user-input">Design Area 03 — Forms and User Input</h3><div class="ehealth-overview ehealth-navigation" id="ehealth-forms-design"><div class="ehealth-context"><h4>The challenge</h4>
+<p>Healthcare interfaces may require users to provide personal or health-related information.</p>
+<p>The design needs to make input requirements understandable.</p>
+</div><div class="ehealth-overview-grid"><div><h4>Design reasoning</h4>
+<p>Forms should guide users through the task rather than present an unstructured collection of fields.</p>
+<p>The relationship between labels, inputs, instructions, and feedback should be clear.</p>
+</div><div><h4>Key considerations</h4>
+<ul><li>Understandable field labels.</li><li>Logical grouping of inputs.</li><li>Clear distinction between required and optional information.</li><li>Helpful validation messages.</li><li>Recognizable submission actions.</li></ul></div></div>
+<figure class="image-slot evos-gallery" id="ehealth-forms-figma"><iframe title="E-Health forms and submission actions in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/HIU5EpwZgkD4DmZLOf8v4j/E-Health-Portfolio-UI?node-id=6-4&amp;embed-host=share" loading="lazy" allowfullscreen></iframe></figure>
+<div class="ehealth-design-challenge"><h4>Design lesson</h4>
+<p>Well-structured forms can make important digital tasks feel more manageable.</p></div></div>
+</section>
+<section class="case-module" aria-labelledby="design-area-04-interface-feedback"><h3 id="design-area-04-interface-feedback">Design Area 04 — Interface Feedback</h3><div class="ehealth-overview ehealth-navigation" id="ehealth-feedback-design"><div class="ehealth-context"><h4>The challenge</h4>
+<p>Users need to understand what happens after interacting with a digital product.</p>
+<p>Unclear feedback can create uncertainty.</p>
+</div><div class="ehealth-overview-grid"><div><h4>Design reasoning</h4>
+<p>The interface should communicate meaningful changes and outcomes.</p>
+<p>Feedback should be appropriate to the action and avoid ambiguous language.</p>
+</div><div><h4>Key considerations</h4>
+<ul><li>Recognizable loading states.</li><li>Clear success and error communication.</li><li>Helpful guidance when an action cannot be completed.</li><li>Consistent visual treatment of status information.</li></ul></div></div><figure class="image-slot evos-gallery" id="ehealth-status-figma"><iframe title="E-Health status information in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/HIU5EpwZgkD4DmZLOf8v4j/E-Health-Portfolio-UI?node-id=6-5&amp;embed-host=share" loading="lazy" allowfullscreen></iframe></figure><div class="ehealth-design-challenge"><h4>Design lesson</h4>
+<p>A good interaction includes both the action and the user's understanding of its result.</p></div></div>
+</section>
+<section class="case-module" aria-labelledby="design-area-05-accessibility-and-readability"><h3 id="design-area-05-accessibility-and-readability">Design Area 05 — Accessibility and Readability</h3><div class="ehealth-overview ehealth-navigation" id="ehealth-accessibility-design"><div class="ehealth-context"><h4>The challenge</h4>
+<p>Healthcare products may be used by people with different levels of digital familiarity and different accessibility needs.</p></div><div class="ehealth-overview-grid"><div><h4>Design reasoning</h4><p>The interface should support comfortable reading and recognizable interaction.</p></div><div><h4>Key considerations</h4>
+<ul><li>Readable typography.</li><li>Appropriate contrast.</li><li>Clear labels.</li><li>Consistent spacing.</li><li>Understandable interaction patterns.</li><li>Layouts that adapt to relevant devices.</li></ul></div></div>
+<figure class="image-slot evos-gallery" id="ehealth-accessibility-figma"><iframe title="E-Health accessible and responsive layouts in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/HIU5EpwZgkD4DmZLOf8v4j/E-Health-Portfolio-UI?node-id=6-6&amp;embed-host=share" loading="lazy" allowfullscreen></iframe></figure>
+<div class="ehealth-design-challenge"><h4>Design lesson</h4>
+<p>Accessibility is an important part of making healthcare experiences approachable.</p></div></div>
+</section>
+</section>
+<section class="chapter portfolio-chapter-design" aria-labelledby="design-decisions-and-trade-offs"><h2 id="design-decisions-and-trade-offs"><span class="chapter-number">05.</span>Design Decisions and Trade-offs</h2>
+<div class="decision-card"><h3>Decision 01 — Clarity over visual complexity</h3>
+<p>Healthcare interfaces benefit from restrained visual presentation.</p>
+<p>The goal is to help users understand information rather than compete for their attention.</p>
+<p><strong>Key takeaway:</strong> Visual design should make the experience easier to interpret.</p>
+</div>
+<div class="decision-card"><h3>Decision 02 — Consistency over unnecessary variation</h3>
+<p>Repeated interaction patterns help users understand how the interface behaves.</p>
+<p><strong>Key takeaway:</strong> Familiarity reduces the learning effort across related tasks.</p>
+</div>
+<div class="decision-card"><h3>Decision 03 — Context over isolated information</h3>
+<p>Information becomes more meaningful when users can understand its purpose and relationship to other details.</p>
+<p><strong>Key takeaway:</strong> Good information design communicates relationships, not just individual values.</p>
+</div>
+<div class="decision-card"><h3>Decision 04 — Feedback as part of the workflow</h3>
+<p>An interaction should communicate what happened after the user takes action.</p>
+<p><strong>Key takeaway:</strong> The result of an action is part of the user experience.</p>
+</div>
+</section>
+<section class="chapter portfolio-chapter-outcome" aria-labelledby="project-contribution"><h2 id="project-contribution"><span class="chapter-number">06.</span>Project Contribution</h2>
+<h2>Building experience in digital healthcare design</h2><div class="ehealth-overview ehealth-navigation" id="ehealth-professional-development"><div class="ehealth-context">
+<p>Through E-Health, I contributed UX/UI design work to a digital healthcare product at DevOfTech.</p>
+<p>The project broadened my experience across digital product categories and introduced healthcare as an important area of design practice.</p>
+<p>It also forms part of the foundation of my later work on more complex healthcare and wellness products.</p>
+</div><div><h3>Areas of professional development</h3><div class="ehealth-overview-grid"><div><h4>User-centered thinking</h4><p>Considering how people understand and interact with digital information.</p></div>
+<div><h4>Information hierarchy</h4><p>Recognizing the importance of organizing content clearly.</p></div>
+<div><h4>Interaction design</h4><p>Thinking about the relationship between actions and feedback.</p></div>
+<div><h4>Visual design</h4><p>Using typography, spacing, and consistency to support usability.</p></div>
+<div><h4>Healthcare context</h4><p>Developing experience within a domain where clarity and trust are especially important.</p></div>
+</div></div></div></section>
+<section class="chapter portfolio-chapter-reflection" aria-labelledby="what-i-learned"><h2 id="what-i-learned"><span class="chapter-number">07.</span>What I Learned</h2>
+<h2>Building the foundations of thoughtful digital product design</h2>
+<ul class="portfolio-summary-grid">
+<li><h3>1. Healthcare interfaces require clarity</h3>
+<p>I developed a greater appreciation for the importance of understandable information in healthcare-related experiences.</p></li>
+<li><h3>2. Visual hierarchy influences comprehension</h3>
+<p>The organization and presentation of content can make an interface easier or harder to understand.</p></li>
+<li><h3>3. Simple interfaces still require careful design</h3>
+<p>A visually minimal screen can contain important decisions about information, navigation, and interaction.</p></li>
+<li><h3>4. Consistency supports confidence</h3>
+<p>Predictable controls and layouts make digital experiences easier to learn.</p></li>
+<li><h3>5. Context matters</h3>
+<p>The same design pattern can have different implications depending on the domain and the importance of the user's task.</p></li>
+<li><h3>6. User experience extends beyond appearance</h3>
+<p>A digital product needs to help people understand what they can do and what happens after they act.</p></li>
+<li><h3>7. Accessibility should influence design thinking</h3>
+<p>Readability, contrast, labels, and understandable interactions contribute to a more inclusive experience.</p></li>
+<li><h3>8. Early projects build transferable skills</h3>
+<p>Working across different digital products at DevOfTech helped me develop principles that continued to inform my later UX/UI work.</p></li>
+</ul>
+</section>
+<section class="chapter portfolio-chapter-reflection" aria-labelledby="final-reflection"><h2 id="final-reflection"><span class="chapter-number">08.</span>Final Reflection</h2>
+<h2>Developing a foundation in healthcare UX/UI</h2><div class="ehealth-overview" id="ehealth-final-reflection"><div class="ehealth-context"><p><strong>E-Health was part of my early journey as a UX/UI designer at DevOfTech.</strong></p><p>It gave me experience contributing to a digital healthcare product and broadened the types of user experiences I was working on.</p></div><div class="ehealth-overview-grid"><div><p>The project is relevant to my portfolio because healthcare design places particular importance on information clarity, accessibility, and user confidence.</p></div><div><p>It also connects to the broader direction of my career, where I continued working on increasingly complex digital experiences.</p></div></div><div class="ehealth-design-challenge"><p><strong>The key design principle I associate with this work is that important information should feel easier to understand—not more complicated because it is presented through technology.</strong></p></div><p>E-Health represents an early part of the experience that shaped my approach to clear, purposeful digital product design.</p></div>
+</section>
+    </article>
+  </div>
+  <section class="next-projects" aria-labelledby="next-projects-title">
+    <h2 id="next-projects-title">Explore next</h2>
+    <div class="next-project-grid" data-project-source="featured">
+      <a class="next-project" href="/jimsonporfz.github.io/work/icici-bank/?from=featured">
+  <img src="../icici-bank/cover.png" width="640" height="300" alt="" loading="lazy">
+  <span>ICICI Bank CIB <span aria-hidden="true">↗</span></span>
+</a>
+      <a class="next-project" href="/jimsonporfz.github.io/work/adeia/?from=featured">
+  <img src="../adeia/screens/returning-dashboard.png" width="640" height="300" alt="" loading="lazy">
+  <span>Adeia Relevance AI <span aria-hidden="true">↗</span></span>
+</a>
+    </div>
+    <div class="next-project-grid" data-project-source="all">
+      <a class="next-project" href="/jimsonporfz.github.io/work/esah-tea-usa/?from=all"><div class="format-image-slot format-related-slot" aria-hidden="true"></div><span>Esah Tea USA <span aria-hidden="true">↗</span></span></a>
+      <a class="next-project" href="/jimsonporfz.github.io/work/takshashila/?from=all"><div class="format-image-slot format-related-slot" aria-hidden="true"></div><span>Takshashila <span aria-hidden="true">↗</span></span></a>
+    </div>
+  </section>
+</main>
+<footer class="case-footer">
+  <a class="case-footer-brand" href="/jimsonporfz.github.io/#home" aria-label="Jimson Baro home"><img src="/jimsonporfz.github.io/favicon.png" width="40" height="40" alt=""></a>
+  <nav aria-label="Portfolio quick links">
+    <a href="/jimsonporfz.github.io/#home">Home</a>
+    <a href="/jimsonporfz.github.io/#work">Work</a>
+    <a href="/jimsonporfz.github.io/#about">About</a>
+    <a href="https://chatgpt.com/library?file_id=libfile_63afff16f79881919a841af07658d682&amp;account_id=personal">Resume</a>
+    <a href="https://in.linkedin.com/in/jimson-baro-07339016a">Let’s connect</a>
+  </nav>
+  <div class="case-footer-credit">
+    <p><span class="case-footer-signature">Custom design made with Love</span>💖</p>
+    <p>© Jimson Baro 2026</p>
+  </div>
+</footer>
+<script src="../evos/chapter-nav.js?v=scroll-navigation" defer></script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="portfolio-color-red" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.85 0.15 0 0 0  0.08 0.80 0.12 0 0  0.22 0 0.78 0 0  0 0 0 1 0"/></filter><filter id="portfolio-color-green" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.79 0.05 0.16 0 0  0.12 0.82 0.06 0 0  0 0.25 0.75 0 0  0 0 0 1 0"/></filter><filter id="portfolio-color-blue" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.76 0 0.24 0 0  0.05 0.90 0.05 0 0  0.12 0.1 0.78 0 0  0 0 0 1 0"/></filter></defs></svg>
+<script src="/jimsonporfz.github.io/work/case-study-nav.js" defer></script>
+</body>
+</html>

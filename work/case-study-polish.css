@@ -1,0 +1,104 @@
+main article .decision-card,
+main article .portfolio-summary-grid > li {
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  border: 1px solid var(--line);
+  border-radius: .9rem;
+  background: #ffffffa6;
+}
+main article .portfolio-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1rem;
+  padding: 0;
+  margin: clamp(1.25rem, 4vw, 2rem) 0;
+  list-style: none;
+}
+main article .portfolio-summary-grid > li { margin: 0; }
+main article .portfolio-summary-grid > li > :first-child { margin-top: 0; }
+main article :is(.portfolio-summary-grid > li, .portfolio-reasoning, .portfolio-reflection-panel) > :last-child { margin-bottom: 0; }
+main article .portfolio-reasoning,
+main article .portfolio-reflection-panel {
+  margin-block: 1rem 1.5rem;
+  padding: clamp(1rem, 2.5vw, 1.65rem);
+  border-inline-start: 3px solid var(--accent);
+  border-radius: 0 .85rem .85rem 0;
+  background: color-mix(in srgb, var(--accent) 8%, white);
+}
+main article .portfolio-reflection-panel { padding: clamp(1.15rem, 3.5vw, 2.25rem); }
+main article .portfolio-reflection-panel > p:first-child { font-size: 1.125em; color: var(--ink); }
+main article .portfolio-reflection-panel .callout { margin-block: 1.25rem; }
+main article .decision-card > ul,
+main article .portfolio-summary-grid > li > ul { margin-block-end: 0; }
+
+/* Editorial treatment for the remaining portfolio case studies. */
+.portfolio-editorial > .chapter > h2 + h2 { max-inline-size:42ch; text-wrap:balance; }
+.portfolio-editorial :is(.chapter,.case-module) > :is(p,ul,ol) { line-height:1.7; }
+.portfolio-editorial .portfolio-editorial-lead { max-inline-size:70ch; font-size:1.08em; line-height:1.65; }
+.portfolio-editorial .portfolio-editorial-panel { margin-block:1rem; padding:clamp(1rem,2.5vw,1.5rem); border:1px solid var(--line); border-inline-start:3px solid #a691c3; border-radius:.8rem; background:#faf5fc; }
+.portfolio-editorial .portfolio-editorial-panel:nth-of-type(even) { border-inline-start-color:#8cb5a3; background:#f1f8f4; }
+.portfolio-editorial .portfolio-editorial-panel > :first-child { margin-block-start:0; }
+.portfolio-editorial .portfolio-editorial-panel > :last-child { margin-block-end:0; }
+.portfolio-editorial .portfolio-editorial-panel p { max-inline-size:72ch; line-height:1.65; }
+.portfolio-editorial .decision-card { background:#fff; border-block-start:2px solid #ad99c7; }
+.portfolio-editorial .decision-card:nth-child(even) { border-block-start-color:#91b9a7; }
+.portfolio-editorial .portfolio-summary-grid > li:nth-child(3n+1) { background:#faf5fc; }
+.portfolio-editorial .portfolio-summary-grid > li:nth-child(3n+2) { background:#f1f8f4; }
+.portfolio-editorial .portfolio-summary-grid > li:nth-child(3n) { background:#fff6ed; }
+.portfolio-editorial :is(.journey,.workflow-steps) > li { border-color:#ded3e9; background:#faf5fc; }
+.portfolio-editorial :is(.journey,.workflow-steps) > li:nth-child(even) { border-color:#d6e5dd; background:#f1f8f4; }
+
+/* Reading layout shared by the editorial case studies. */
+.portfolio-reading-layout > article { min-width: 0; font-size: clamp(1rem, .96rem + .22vw, 1.125rem); overflow-wrap: anywhere; }
+.portfolio-reading-layout > article :is(p, li) { max-width: none; line-height: 1.7; }
+.portfolio-reading-layout > article > .chapter { margin-block-end: 0; padding-block: clamp(1.75rem, 4vw, 3.5rem); }
+.portfolio-reading-layout :is(.chapter,.case-module) > p + p { margin-block-start: .85em; }
+.portfolio-reading-layout > nav a { min-height: 2.25rem; padding: .45rem .55rem; border-radius: .5rem; line-height: 1.35; }
+.portfolio-reading-layout > nav a[aria-current="location"] { background: color-mix(in srgb, var(--accent) 11%, transparent); }
+@media (min-width: 761px) {
+  main.portfolio-wide-main { max-width: none; padding-inline: clamp(1rem, 2vw, 2rem); }
+  .portfolio-wide-main > :not(.portfolio-reading-layout) { max-width: 76rem; margin-inline: auto; }
+  .layout.portfolio-reading-layout { grid-template-columns: minmax(10rem,14rem) minmax(0,1fr); gap: clamp(1.25rem,2vw,2.5rem); }
+  .portfolio-reading-layout > nav { position: sticky; top: 4.25rem; max-height: calc(100vh - 5.5rem); overflow-y: auto; }
+}
+@media (min-width: 1280px) {
+  .layout.portfolio-reading-layout { grid-template-columns: minmax(13rem,1fr) minmax(0,min(68rem,calc(100% - 30rem))) minmax(13rem,1fr); }
+  .portfolio-reading-layout > nav { width: min(100%,16rem); }
+  .portfolio-reading-layout > article { grid-column: 2; }
+}
+@media (max-width: 760px) {
+  .layout.portfolio-reading-layout { grid-template-columns: minmax(0,1fr); gap: .75rem; }
+  .portfolio-reading-layout > nav { position: static; max-height: none; overflow: visible; border-block-end: 1px solid var(--line); }
+  .portfolio-reading-layout > nav a { min-height: 2.75rem; }
+}
+
+/* Section-specific layouts for the editorial case studies. */
+.portfolio-editorial .portfolio-chapter-intro {
+  margin-block: 1rem 1.35rem;
+  padding: clamp(1rem, 3vw, 1.65rem);
+  border: 1px solid var(--line);
+  border-radius: .85rem;
+  background: #faf5fc;
+}
+.portfolio-editorial .portfolio-chapter-intro > p { max-inline-size: 72ch; line-height: 1.65; }
+.portfolio-editorial .portfolio-chapter-intro > :first-child { margin-block-start: 0; }
+.portfolio-editorial .portfolio-chapter-intro > :last-child { margin-block-end: 0; }
+.portfolio-editorial .portfolio-chapter-context .portfolio-chapter-intro { background: #fff6ed; }
+.portfolio-editorial .portfolio-chapter-outcome .portfolio-chapter-intro { background: #f1f8f4; }
+.portfolio-editorial .portfolio-panel-problem { background: #fff; border-inline-start-color: #ad99c7; }
+.portfolio-editorial .portfolio-panel-thinking { background: #faf5fc; border-inline-start-color: #ad99c7; }
+.portfolio-editorial .portfolio-panel-journey { background: #f1f8f4; border-inline-start-color: #85b4a0; }
+.portfolio-editorial .portfolio-panel-lesson { background: #fff6ed; border-inline-start-color: #d1a380; }
+.portfolio-editorial .portfolio-chapter-steps {
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  border: 1px solid #ded3e9;
+  border-radius: .85rem;
+  background: #faf5fc;
+}
+.portfolio-editorial .portfolio-chapter-design .decision-card > :first-child { margin-block-start: 0; }
+.portfolio-editorial .portfolio-chapter-outcome .callout { background: #f1f8f4; border-inline-start-color: #85b4a0; }
+.portfolio-editorial .portfolio-chapter-reflection .portfolio-reflection-panel {
+  background: #faf5fc;
+  border-inline-start-color: #ad99c7;
+}
+.portfolio-editorial .portfolio-chapter-reflection .portfolio-reflection-panel > p { max-inline-size: 72ch; }
+.portfolio-editorial .portfolio-chapter-reflection .portfolio-reflection-panel .callout { font-size: clamp(1.05rem, 1rem + .45vw, 1.35rem); }

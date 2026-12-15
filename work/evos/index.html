@@ -1,0 +1,1338 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EVOS | Jimson Baro</title><meta name="description" content="How Jimson Baro designed and delivered enterprise strategy workflows for NCS MULTISTAGE."><link rel="icon" type="image/png" sizes="64x64" href="/jimsonporfz.github.io/favicon.png?v=full-logo"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap"><link rel="stylesheet" href="case-study.css?v=chapter-scrollbar"><script>
+  if (new URLSearchParams(location.search).get('from') === 'all') {
+    document.documentElement.dataset.projectSource = 'all';
+  }
+</script><style>main article :is(p,li,.case-module > h2){max-width:none}</style>
+<link rel="stylesheet" href="/jimsonporfz.github.io/work/case-study-polish.css">
+<style>
+@media(min-width:761px){
+  .evos-main{max-width:none;padding-inline:clamp(1rem,2vw,2rem)}
+  .evos-main > :not(.evos-layout){max-width:76rem;margin-inline:auto}
+  .evos-layout{grid-template-columns:minmax(10rem,14rem) minmax(0,1fr);gap:clamp(1.25rem,2vw,2.5rem)}
+  .evos-layout > article{min-width:0}
+}
+@media(min-width:1280px){
+  .evos-layout{grid-template-columns:minmax(13rem,1fr) minmax(0,min(68rem,calc(100% - 30rem))) minmax(13rem,1fr)}
+  .evos-layout > nav{width:min(100%,16rem)}
+  .evos-layout > article{grid-column:2}
+}
+.evos-layout > nav a {
+  min-height: 2.25rem;
+  padding: .45rem .55rem;
+  border-radius: .5rem;
+  line-height: 1.35;
+}
+.evos-layout > nav a[aria-current="location"] {
+  background: color-mix(in srgb, var(--accent) 11%, transparent);
+}
+@media (max-width: 760px) {
+  .evos-layout > nav { border-block-end: 1px solid var(--line); }
+  .evos-layout > nav a { min-height: 2.75rem; }
+}
+</style>
+
+<style>
+.evos-overview-story{margin:1.35rem 0 2.4rem}
+.evos-overview-intro{padding:clamp(1.3rem,4vw,3rem);border:1px solid var(--line);border-radius:1rem;background:linear-gradient(125deg,color-mix(in srgb,var(--accent) 11%,transparent),transparent 75%)}
+.evos-overview-intro h2{max-inline-size:21ch;margin:0 0 .85rem;font-size:clamp(1.8rem,1.3rem + 2vw,3.2rem);line-height:1.06;text-wrap:balance}
+.evos-overview-intro p{max-inline-size:62ch;margin:0;font-size:clamp(1rem,.94rem + .35vw,1.2rem);line-height:1.62}
+.evos-overview-context{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,3vw,2.25rem);margin:1.6rem 0 1.9rem}
+.evos-overview-context>div{border-block-start:2px solid var(--line);padding-top:.9rem;min-width:0}
+.evos-overview-context h3,.evos-overview-build h3{font-size:1.1rem;margin:0 0 .55rem}
+.evos-overview-context p,.evos-overview-build p,.evos-overview-turn p{margin:0;line-height:1.6}
+.evos-overview-context p+p,.evos-overview-build p+p,.evos-overview-turn p+p{margin-top:.6rem}
+.evos-overview-turn{padding:clamp(1.15rem,3vw,2rem);border:1px solid var(--line);border-radius:1rem;background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.evos-overview-turn h3{margin:0 0 .7rem;font-size:clamp(1.25rem,1rem + .7vw,1.75rem)}
+.evos-overview-turn>p{max-inline-size:66ch}
+.evos-overview-stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin:1.35rem 0 0;padding:0;list-style:none}
+.evos-overview-stages>li{min-width:0;position:relative;max-inline-size:none;padding:.9rem;border-radius:.7rem;border:1px solid var(--line);background:color-mix(in srgb,var(--accent) 4%,transparent)}
+.evos-overview-stages>li:not(:last-child)::after{content:"";position:absolute;inset:1.8rem -.8rem auto auto;width:.8rem;border-block-start:1px solid var(--accent)}
+.evos-overview-stages strong{display:block;margin-bottom:.25rem;font-size:1.18rem}
+.evos-overview-stages p{font-size:.93rem}
+.evos-stage-mark{display:flex;align-items:center;gap:.25rem;height:1.1rem;margin-bottom:.6rem;color:var(--accent)}
+.evos-stage-mark i{width:.55rem;height:.55rem;border:1px solid currentColor;border-radius:50%}
+.evos-overview-stages li:first-child i:first-child,.evos-overview-stages li:nth-child(2) i:nth-child(2),.evos-overview-stages li:last-child i:last-child{background:currentColor}
+.evos-overview-stages li:last-child i{border-radius:.1rem}
+.evos-overview-build{margin-top:1.5rem;padding:.25rem 0 .25rem 1rem;border-inline-start:2px solid var(--accent)}
+.evos-overview-build p{max-inline-size:69ch}
+@media(max-width:820px){.evos-overview-context,.evos-overview-stages{grid-template-columns:1fr}.evos-overview-stages>li:not(:last-child)::after{inset:auto auto -.8rem 1.2rem;width:0;height:.8rem;border:0;border-inline-start:1px solid var(--accent)}}
+</style>
+
+<style>
+.evos-contribution-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;margin:1rem 0 1.25rem}
+.evos-contribution-card{min-width:0;padding:clamp(.95rem,2.3vw,1.45rem);border:1px solid var(--line);border-radius:.8rem}
+.evos-contribution-card:nth-child(2){background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.evos-contribution-card:last-child{grid-column:1/-1}
+.evos-contribution-card h4{margin:0 0 .55rem;font-size:1.08rem}
+.evos-contribution-card ul{margin:0;padding-inline-start:1.15rem}
+.evos-contribution-card li+li{margin-top:.4rem}
+.evos-contribution-art{display:flex;align-items:center;gap:.3rem;min-height:1.8rem;margin-bottom:.65rem;color:var(--accent)}
+.evos-contribution-art i{display:block;width:.9rem;height:.9rem;border:1px solid currentColor;border-radius:.2rem}
+.evos-contribution-art--modules i:nth-child(2){background:color-mix(in srgb,currentColor 28%,transparent);transform:translateY(-.2rem)}
+.evos-contribution-art--platform i:nth-child(2){width:.7rem;height:1px;border:0;background:currentColor}
+.evos-contribution-art--frontend i:first-child{width:1.35rem;height:1rem;background:color-mix(in srgb,currentColor 18%,transparent)}
+.evos-contribution-art--frontend i:nth-child(2),.evos-contribution-art--frontend i:nth-child(3){width:.4rem;height:.4rem;border-radius:50%}
+.evos-contribution-takeaway{padding:.8rem 1rem;border-inline-start:2px solid var(--accent);background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.evos-contribution-takeaway p{margin:0;max-inline-size:70ch}
+@media(max-width:680px){.evos-contribution-grid{grid-template-columns:1fr}}
+</style>
+
+<style>
+.evos-problem-workflow{margin:1.3rem 0 1.8rem;padding:clamp(1rem,2.6vw,1.65rem);border:1px solid var(--line);border-radius:.9rem;background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.evos-problem-workflow h3,.evos-contribution-takeaway h3{margin:0 0 .5rem;font-size:1.15rem}
+.evos-problem-workflow p{margin:0;max-inline-size:68ch}
+.evos-problem-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.55rem;counter-reset:evos-problem;margin:1rem 0 0;padding:0;list-style:none}
+.evos-problem-steps>li{display:grid;gap:.35rem;align-content:start;position:relative;min-width:0;padding:.6rem;border:1px solid var(--line);border-radius:.55rem;font-size:.88rem;line-height:1.35;counter-increment:evos-problem}
+.evos-problem-steps>li::before{content:counter(evos-problem);font-weight:700;color:var(--accent)}
+.evos-problem-steps>li:not(:last-child)::after{content:"";position:absolute;inset:1.1rem -.55rem auto auto;width:.55rem;border-block-start:1px solid var(--accent)}
+.evos-problem-steps>li:last-child{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.evos-problem-roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin:1rem 0 1.35rem}
+.evos-problem-roles>div{min-width:0;padding:clamp(.85rem,2vw,1.25rem);border:1px solid var(--line);border-radius:.75rem}
+.evos-problem-roles h4{margin:0 0 .4rem}
+.evos-problem-roles p{margin:0;line-height:1.55}
+.evos-role-art{display:flex;align-items:center;gap:.3rem;min-height:1.6rem;margin-bottom:.55rem;color:var(--accent)}
+.evos-role-art i{display:block;width:.75rem;height:.75rem;border:1px solid currentColor;border-radius:.15rem}
+.evos-role-art--evidence i:first-child{width:1.1rem;background:color-mix(in srgb,currentColor 24%,transparent)}
+.evos-role-art--compare i:nth-child(2){height:1rem}
+.evos-role-art--priority i:last-child{background:currentColor}
+@media(max-width:900px){.evos-problem-steps{grid-template-columns:1fr}.evos-problem-steps>li{grid-template-columns:1rem 1fr}.evos-problem-steps>li:not(:last-child)::after{inset:auto auto -.55rem 1rem;width:0;height:.55rem;border:0;border-inline-start:1px solid var(--accent)}}
+@media(max-width:680px){.evos-problem-roles{grid-template-columns:1fr}}
+</style>
+
+<style>
+.evos-problem-index-grid,.evos-discovery-questions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:1.2rem 0 1.7rem}
+.evos-problem-index-grid{list-style:none;padding:0}
+.evos-problem-index-grid>li,.evos-discovery-questions>div{min-width:0;padding:clamp(.9rem,2vw,1.35rem);border:1px solid var(--line);border-radius:.75rem}
+.evos-problem-index-grid>li{display:grid;align-items:start;grid-template-columns:1.8rem minmax(0,1fr);gap:.65rem;max-inline-size:none;margin:0}
+.evos-problem-index-grid>li:last-child{grid-column:1/-1;background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.evos-problem-index{display:grid;place-items:center;width:1.7rem;height:1.7rem;border:1px solid var(--line);border-radius:50%;color:var(--accent);font-weight:700;font-size:.85rem}
+.evos-problem-index-grid h4,.evos-discovery-questions h4{margin:0 0 .55rem;font-size:1.05rem;line-height:1.35}
+.evos-problem-index-grid p{margin:0}
+.evos-problem-index-grid p+p{margin-top:.55rem}
+.evos-discovery-questions ul{margin:0;padding-inline-start:1.15rem}
+.evos-discovery-questions li+li{margin-top:.35rem}
+.evos-central-challenge{margin-block:1.3rem 1.75rem;padding:clamp(1rem,3vw,2rem);border-inline-start:3px solid var(--accent);border-radius:0 .75rem .75rem 0;background:color-mix(in srgb,var(--accent) 9%,transparent)}
+.evos-central-challenge h3{margin:0 0 .6rem;font-size:1rem}
+.evos-central-challenge p{margin:0;max-inline-size:52ch;font-size:clamp(1.12rem,1rem + .55vw,1.55rem);line-height:1.4;text-wrap:balance}
+@media(max-width:760px){.evos-problem-index-grid,.evos-discovery-questions{grid-template-columns:1fr}}
+</style>
+
+<style>
+.evos-approach-intro{margin-block:1.25rem 1.5rem}
+.evos-approach-intro>p{max-inline-size:70ch}
+.evos-approach-shift{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-block:1rem 1.25rem}
+.evos-approach-shift>div{position:relative;min-width:0;padding:clamp(1rem,2.4vw,1.5rem);border:1px solid var(--line);border-radius:.8rem}
+.evos-approach-shift>div:last-child{background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.evos-approach-shift>div:first-child::after{content:"";position:absolute;inset:2rem -1rem auto auto;width:1rem;border-block-start:1px solid var(--accent)}
+.evos-approach-shift h3{margin:.65rem 0 .45rem;font-size:1.1rem}
+.evos-approach-shift p{margin:0;line-height:1.6}
+.evos-approach-mark{display:flex;align-items:center;gap:.5rem;height:1.65rem;color:var(--accent)}
+.evos-approach-mark i{position:relative;width:.95rem;height:.95rem;border:1px solid currentColor;border-radius:.25rem}
+.evos-approach-mark--connected i{background:color-mix(in srgb,currentColor 20%,transparent)}
+.evos-approach-mark--connected i:not(:last-child)::after{content:"";position:absolute;inset:50% -.5rem auto auto;width:.5rem;border-block-start:1px solid currentColor}
+.evos-approach-transition{margin:0;font-weight:650}
+@media(max-width:680px){.evos-approach-shift{grid-template-columns:1fr}.evos-approach-shift>div:first-child::after{inset:auto auto -1rem 1.4rem;width:0;height:1rem;border:0;border-inline-start:1px solid var(--accent)}}
+</style>
+
+<style>
+.evos-roadmap-structure{margin-block:1rem 1.25rem}
+.evos-roadmap-structure>li:nth-last-child(2){background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.evos-roadmap-compare,.evos-roadmap-evolution,.evos-roadmap-journey{display:grid;gap:.75rem;margin:1rem 0 1.5rem;padding:0}
+.evos-roadmap-compare{grid-template-columns:repeat(2,minmax(0,1fr))}
+.evos-roadmap-evolution{grid-template-columns:repeat(3,minmax(0,1fr));list-style:none}
+.evos-roadmap-compare>div,.evos-roadmap-evolution>li{min-width:0;border:1px solid var(--line);border-radius:.75rem;padding:clamp(.85rem,2vw,1.25rem)}
+.evos-roadmap-compare>div:last-child,.evos-roadmap-evolution>li:last-child{background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.evos-roadmap-compare h4,.evos-roadmap-evolution h4,.evos-roadmap-outcome h3{margin:0 0 .5rem}
+.evos-roadmap-compare p,.evos-roadmap-evolution p{margin:0;line-height:1.55}
+.evos-roadmap-evolution p+p{margin-top:.5rem}
+.evos-roadmap-journey{grid-template-columns:repeat(6,minmax(0,1fr));counter-reset:roadmap-journey;list-style:none}
+.evos-roadmap-journey>li{min-width:0;position:relative;display:grid;align-content:start;gap:.45rem;padding:.75rem;border:1px solid var(--line);border-radius:.62rem;font-size:.9rem;line-height:1.45;counter-increment:roadmap-journey}
+.evos-roadmap-journey>li::before{content:counter(roadmap-journey);color:var(--accent);font-weight:700}
+.evos-roadmap-journey>li:not(:last-child)::after{content:"";position:absolute;inset:1.35rem -.75rem auto auto;width:.75rem;border-block-start:1px solid var(--accent)}
+.evos-roadmap-journey>li:last-child{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.evos-roadmap-outcome{padding:clamp(1rem,2.5vw,1.6rem);margin-block:1.4rem;border:1px solid var(--line);border-radius:.85rem}
+.evos-roadmap-outcome .evos-contribution-takeaway{margin-top:1rem}
+@media(max-width:1050px){.evos-roadmap-journey{grid-template-columns:1fr}.evos-roadmap-journey>li{grid-template-columns:1rem 1fr}.evos-roadmap-journey>li:not(:last-child)::after{inset:auto auto -.75rem 1rem;width:0;height:.75rem;border:0;border-inline-start:1px solid var(--accent)}}
+@media(max-width:760px){.evos-roadmap-compare,.evos-roadmap-evolution{grid-template-columns:1fr}}
+</style>
+
+<style>
+.evos-scenario-opening{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:clamp(1rem,3vw,2.1rem);padding:clamp(1rem,3vw,2rem);margin-block:1.3rem 1.75rem;border:1px solid var(--line);border-radius:1rem;background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 8%,transparent),transparent 80%)}
+.evos-scenario-opening h3{margin:0 0 .7rem;font-size:clamp(1.3rem,1.05rem + 1vw,2rem);line-height:1.15;text-wrap:balance}
+.evos-scenario-opening p,.evos-scenario-bridge p{margin:0;line-height:1.6}
+.evos-scenario-opening p+p{margin-top:.55rem}
+.evos-scenario-graphic{display:grid;grid-template-columns:repeat(2,2.1rem);grid-template-rows:repeat(2,1.35rem);gap:.45rem;place-content:center;min-height:7rem;border-radius:.6rem;color:var(--accent);background:repeating-linear-gradient(0deg,transparent 0 15px,color-mix(in srgb,var(--accent) 8%,transparent) 15px 16px),repeating-linear-gradient(90deg,transparent 0 15px,color-mix(in srgb,var(--accent) 8%,transparent) 15px 16px)}
+.evos-scenario-graphic i{border:1px solid currentColor;border-radius:.3rem}
+.evos-scenario-graphic i:first-child{border-style:dashed}
+.evos-scenario-graphic i:nth-child(2){border-radius:1rem}
+.evos-scenario-graphic i:nth-child(3){background:color-mix(in srgb,currentColor 15%,transparent)}
+.evos-scenario-graphic i:last-child{background:color-mix(in srgb,currentColor 36%,transparent)}
+.evos-scenario-bridge,.evos-scenario-framework{display:grid;gap:.75rem;margin:1rem 0 1.35rem}
+.evos-scenario-bridge{grid-template-columns:repeat(2,minmax(0,1fr))}
+.evos-scenario-framework{grid-template-columns:repeat(3,minmax(0,1fr))}
+.evos-scenario-bridge>div,.evos-scenario-framework>div{min-width:0;position:relative;border:1px solid var(--line);border-radius:.7rem;padding:clamp(.85rem,2vw,1.2rem)}
+.evos-scenario-bridge>div:last-child{background:color-mix(in srgb,var(--accent) 9%,transparent)}
+.evos-scenario-bridge>div:first-child::after{content:"";position:absolute;inset:1.65rem -.75rem auto auto;width:.75rem;border-block-start:1px solid var(--accent)}
+.evos-scenario-framework>div{border-block-start:2px solid var(--accent)}
+.evos-scenario-bridge h4,.evos-scenario-framework h4{margin:0 0 .45rem}
+.evos-scenario-framework ul{margin:0;padding-inline-start:1.05rem}
+.evos-scenario-framework li+li{margin-top:.35rem}
+.evos-scenario-outcome{background:color-mix(in srgb,var(--accent) 4%,transparent)}
+@media(max-width:900px){.evos-scenario-framework{grid-template-columns:1fr}}
+@media(max-width:680px){.evos-scenario-opening,.evos-scenario-bridge{grid-template-columns:1fr}.evos-scenario-bridge>div:first-child::after{inset:auto auto -.75rem 1rem;width:0;height:.75rem;border:0;border-inline-start:1px solid var(--accent)}}
+</style>
+
+<style>
+.evos-asset-workspace{margin:1.35rem 0 1.8rem;overflow:hidden;border:1px solid var(--line);border-radius:.9rem}
+.evos-asset-context{padding:.9rem clamp(1rem,2.3vw,1.5rem);background:color-mix(in srgb,var(--accent) 10%,transparent);border-block-end:1px solid var(--line)}
+.evos-asset-context h4,.evos-asset-views h4{margin:0 0 .45rem}
+.evos-asset-context p,.evos-asset-views p{margin:0;line-height:1.58}
+.evos-asset-views p+p{margin-top:.5rem}
+.evos-asset-views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.evos-asset-views>div{min-width:0;padding:clamp(1rem,2.4vw,1.5rem)}
+.evos-asset-views>div+div{border-inline-start:1px solid var(--line)}
+.evos-asset-art{position:relative;height:5.25rem;margin-block-end:.75rem;overflow:hidden;border-radius:.55rem;color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.evos-asset-art--map{background:repeating-radial-gradient(ellipse at 35% 75%,transparent 0 14px,color-mix(in srgb,var(--accent) 16%,transparent) 15px 16px),color-mix(in srgb,var(--accent) 7%,transparent)}
+.evos-asset-art--map i{position:absolute;top:34%;left:32%;width:.55rem;height:.55rem;border:1px solid currentColor;border-radius:50%}
+.evos-asset-art--map i:nth-child(2){top:57%;left:47%;background:currentColor}
+.evos-asset-art--map i:last-child{top:43%;left:65%}
+.evos-asset-art--table{display:grid;align-content:center;gap:.32rem;padding-inline:18%}
+.evos-asset-art--table i{height:.65rem;border:1px solid currentColor;border-radius:.16rem;background:repeating-linear-gradient(90deg,transparent 0 calc(33.33% - 1px),color-mix(in srgb,currentColor 55%,transparent) calc(33.33% - 1px) 33.33%)}
+.evos-asset-art--table i:nth-child(2){background-color:color-mix(in srgb,currentColor 24%,transparent)}
+.evos-asset-method p{max-inline-size:68ch}
+.evos-layout .evos-asset-journey{grid-template-columns:repeat(7,minmax(0,1fr))}
+@media(max-width:1150px){.evos-layout .evos-asset-journey{grid-template-columns:1fr}.evos-asset-journey>li{grid-template-columns:1rem 1fr}.evos-asset-journey>li:not(:last-child)::after{inset:auto auto -.75rem 1rem;width:0;height:.75rem;border:0;border-inline-start:1px solid var(--accent)}}
+@media(max-width:680px){.evos-asset-views{grid-template-columns:1fr}.evos-asset-views>div+div{border-inline-start:0;border-block-start:1px solid var(--line)}}
+</style>
+
+<style>
+.evos-entry-roles{position:relative;margin-block-end:0;padding-block-end:.85rem}
+.evos-entry-roles>div{display:flex;flex-direction:column;position:relative}
+.evos-entry-roles>div::after{content:"";position:absolute;inset:auto auto -.85rem 50%;height:.85rem;border-inline-start:1px solid var(--accent);opacity:.65}
+.evos-entry-detail{margin-top:auto;padding-top:.8rem}
+.evos-entry-detail p{padding:.6rem .65rem;border-radius:.45rem;background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.evos-entry-detail strong{display:block;margin-bottom:.2rem}
+.evos-entry-platform{padding:.85rem 1rem;margin-bottom:1.6rem;border:1px solid var(--line);border-block-start:2px solid var(--accent);border-radius:.65rem;background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.evos-entry-platform p{margin:.3rem 0 0;max-inline-size:68ch}
+.evos-entry-shift h4{margin:0 0 .45rem}
+@media(max-width:680px){.evos-entry-roles>div:not(:last-child)::after{content:none}}
+</style>
+
+<style>
+.evos-redesign-reasoning,.evos-frontend-states{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;margin-block:1.2rem}
+.evos-redesign-reasoning>div,.evos-frontend-states>div{min-width:0;padding:clamp(.95rem,2.25vw,1.5rem);border:1px solid var(--line);border-radius:.8rem}
+.evos-redesign-reasoning>div:last-child,.evos-frontend-states>div:nth-child(even){background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.evos-redesign-reasoning h3,.evos-frontend-states h4,.evos-redesign-journey h3{margin:0 0 .65rem;line-height:1.3}
+.evos-redesign-reasoning p,.evos-frontend-states p,.evos-redesign-journey p{margin:0;line-height:1.6}
+.evos-redesign-reasoning p+p,.evos-redesign-journey p+p{margin-top:.55rem}
+.evos-redesign-concept{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;list-style:none;margin:1rem 0 1.5rem;padding:0}
+.evos-redesign-concept>li{position:relative;min-width:0;padding:.65rem .8rem;border-block-start:2px solid var(--accent);border-radius:.45rem;background:color-mix(in srgb,var(--accent) 7%,transparent);font-size:.92rem;font-weight:650}
+.evos-redesign-sequence{counter-reset:evos-redesign-step}
+.evos-redesign-sequence>li{counter-increment:evos-redesign-step;border-block-start:0;border:1px solid var(--line);background:transparent}
+.evos-redesign-sequence>li::before{content:counter(evos-redesign-step);display:block;color:var(--accent);margin-bottom:.2rem}
+.evos-redesign-sequence>li:not(:last-child)::after{content:"";position:absolute;inset:1.05rem -.55rem auto auto;width:.55rem;border-block-start:1px solid var(--accent)}
+.evos-redesign-journey{margin:1.25rem 0 1.5rem;padding:clamp(1rem,2.5vw,1.5rem);border:1px solid var(--line);border-radius:.8rem}
+.evos-overview-turn .evos-overview-stages+p{margin-top:1.1rem}
+@media(max-width:760px){.evos-redesign-reasoning,.evos-frontend-states,.evos-redesign-concept{grid-template-columns:1fr}.evos-redesign-sequence>li:not(:last-child)::after{inset:auto auto -.55rem 1rem;width:0;height:.55rem;border:0;border-inline-start:1px solid var(--accent)}}
+</style>
+
+<style>
+.evos-editorial-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:1rem 0 1.45rem}
+.evos-editorial-grid--three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.evos-editorial-grid>div{min-width:0;padding:clamp(.9rem,2vw,1.35rem);border:1px solid var(--line);border-radius:.75rem}
+.evos-editorial-grid--three>div{border-block-start:2px solid var(--accent)}
+.evos-editorial-grid :is(h3,h4){margin:0 0 .5rem;font-size:1.03rem;line-height:1.35}
+.evos-editorial-grid p{margin:0;line-height:1.58}
+.evos-editorial-grid p+p{margin-top:.55rem}
+.evos-frontend-lessons>div:nth-child(even),.evos-results-cards>div:last-child{background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.evos-results-cards>div:last-child{grid-column:1/-1}
+.evos-results-cards strong{display:block;margin-bottom:.3rem}
+.evos-illustrative-intro{margin-block:1.25rem;padding:clamp(.95rem,2.3vw,1.45rem);border:1px solid var(--line);border-radius:.8rem;background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.evos-illustrative-intro h3{margin:0 0 .45rem}
+.evos-illustrative-intro p{margin:0;max-inline-size:69ch}
+.evos-investigation-story{display:grid;gap:.75rem;list-style:none;margin:1.1rem 0 1.75rem;padding:0;counter-reset:evos-investigation}
+.evos-investigation-story>li{position:relative;display:grid;gap:.4rem;max-inline-size:none;padding:0 0 0 2.6rem;counter-increment:evos-investigation}
+.evos-investigation-story>li::before{content:counter(evos-investigation);position:absolute;inset:.45rem auto auto 0;display:grid;place-items:center;width:1.8rem;height:1.8rem;border:1px solid var(--accent);border-radius:50%;color:var(--accent);font-size:.85rem;font-weight:700}
+.evos-investigation-story>li:not(:last-child)::after{content:"";position:absolute;inset:2.55rem auto -.35rem .9rem;border-inline-start:1px solid var(--accent);opacity:.6}
+.evos-investigation-story>li>div{padding:.85rem 1rem;border:1px solid var(--line);border-radius:.72rem}
+.evos-investigation-story h3{margin:0 0 .5rem;font-size:1.08rem}
+.evos-investigation-story p{margin:0;max-inline-size:70ch}
+.evos-investigation-story p+p{margin-top:.45rem}
+.evos-story-phase{color:var(--accent);font-weight:700;font-size:.88rem}
+.evos-investigation-story>li:has(.evos-story-phase)>div{background:color-mix(in srgb,var(--accent) 5%,transparent)}
+.evos-lessons-intro{margin-block:1.1rem 1.5rem}
+.evos-lessons-intro p+p{margin-top:.55rem}
+@media(max-width:900px){.evos-editorial-grid--three{grid-template-columns:1fr}}
+@media(max-width:680px){.evos-editorial-grid{grid-template-columns:1fr}}
+</style>
+
+<style>
+.evos-final-reflection{margin-block:1.25rem 2rem;border:1px solid var(--line);border-radius:1rem;overflow:hidden}
+.evos-final-opening,.evos-final-progression,.evos-final-principle{padding:clamp(1.1rem,3vw,2rem)}
+.evos-final-opening{background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 12%,transparent),transparent 85%);border-block-end:1px solid var(--line)}
+.evos-final-opening h2{margin:0 0 .55rem;max-inline-size:22ch;font-size:clamp(1.7rem,1.25rem + 1.6vw,2.8rem);line-height:1.12;text-wrap:balance}
+.evos-final-progression{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,2.8vw,2rem)}
+.evos-final-progression h3{margin:0 0 .5rem;font-size:1.08rem}
+.evos-final-reflection p{margin:0;line-height:1.6}
+.evos-final-reflection p+p{margin-top:.64rem}
+.evos-final-decisions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;list-style:none;padding:0;margin:0 clamp(1.1rem,3vw,2rem)}
+.evos-final-decisions>li{position:relative;display:grid;gap:.15rem;min-width:0;margin:0;padding:.65rem .8rem;border-block-start:2px solid var(--accent);border-radius:.48rem;background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.evos-final-decisions>li:not(:last-child)::after{content:"";position:absolute;inset:1.1rem -.65rem auto auto;width:.65rem;border-block-start:1px solid var(--accent)}
+.evos-final-decisions span{font-size:.9rem}
+.evos-final-build{margin:1rem clamp(1.1rem,3vw,2rem) 1.35rem;max-inline-size:65ch}
+.evos-final-principle{border-block-start:1px solid var(--line);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.evos-final-principle strong{display:block;max-inline-size:47ch;margin:.45rem 0 .75rem;font-size:clamp(1.2rem,1rem + .85vw,1.85rem);line-height:1.35;text-wrap:balance}
+.evos-final-principle p+p{max-inline-size:67ch}
+@media(max-width:680px){.evos-final-progression,.evos-final-decisions{grid-template-columns:1fr}.evos-final-decisions>li:not(:last-child)::after{inset:auto auto -.65rem 1rem;width:0;height:.65rem;border:0;border-inline-start:1px solid var(--accent)}}
+</style>
+<link rel="stylesheet" href="/jimsonporfz.github.io/work/case-study-reading.css">
+<link rel="stylesheet" href="/jimsonporfz.github.io/work/case-study-nav.css">
+<link rel="stylesheet" href="../case-study-hero.css?v=4">
+</head><body><div class="site-bar case-study-bar"><a href="/jimsonporfz.github.io/#work" class="case-study-back" aria-label="Back to Work" title="Back to Work"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14"/></svg></a><nav class="site-nav" aria-label="Primary"><a href="/jimsonporfz.github.io/#work" aria-current="page">Work</a><a href="/jimsonporfz.github.io/#about">About</a><a href="https://chatgpt.com/library?file_id=libfile_63afff16f79881919a841af07658d682&amp;account_id=personal">Resume</a><a href="https://jimson-baro-portfolio.freeartichoke16.chatgpt.site/work/#contact">Let’s connect</a><div class="nav-tools"><button class="theme-switch" type="button" aria-label="Change background color" title="Change background color"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.1a1.6 1.6 0 0 0 1.1-2.8 1.4 1.4 0 0 1 1-2.4H17a4 4 0 0 0 4-4c0-4.9-4-8.8-9-8.8Z"/><circle cx="7.5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="9" cy="7.7" r="1" fill="currentColor" stroke="none"/><circle cx="13.4" cy="7" r="1" fill="currentColor" stroke="none"/><circle cx="17" cy="10" r="1" fill="currentColor" stroke="none"/></svg></button><div class="accessibility">
+<button class="theme-switch accessibility-toggle" type="button" aria-label="Accessibility settings" title="Accessibility settings" aria-expanded="false" aria-controls="accessibility-panel">
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.2" r="2"/><path d="M4 9l8 2 8-2M12 11v4m0 0-4 6m4-6 4 6"/></svg>
+</button>
+<div id="accessibility-panel" class="accessibility-panel" role="group" aria-label="Accessibility settings" inert>
+ <div><span class="accessibility-label">Text size</span><div class="accessibility-sizes">
+  <button type="button" data-size="-1" aria-label="Decrease text size">A−</button>
+  <button type="button" data-size="1" aria-label="Increase text size">A+</button>
+ </div><output aria-live="polite">100%</output></div>
+ <div><label class="accessibility-label" for="accessibility-color">Color contrast</label>
+  <select id="accessibility-color">
+   <option value="default">Default</option><option value="contrast">High contrast</option><option value="red">Red sensitivity</option><option value="green">Green sensitivity</option><option value="blue">Blue–yellow sensitivity</option><option value="grayscale">Grayscale</option>
+  </select></div>
+ <button class="accessibility-talk" type="button" aria-pressed="false">Assistive talk <span aria-hidden="true">Off</span></button>
+</div>
+</div></div></nav></div><main class="evos-main"><header class="hero evos-hero"><div class="evos-hero-copy"><p class="eyebrow">Enterprise strategy · NCS MULTISTAGE</p><h1 id="evos">EVOS</h1>
+<h2 id="transforming-a-complex-enterprise-intelligence-platform-into-a-connected-strategy-to-execution-experience">Transforming a complex enterprise intelligence platform into a connected strategy-to-execution experience</h2>
+
+</div><figure class="evos-laptop" aria-label="EVOS dashboard on a laptop"><div class="evos-laptop-lid"><div class="evos-laptop-screen"><img src="screens/evos-vision-dashboard-hero.png?v=original-dashboard" width="1911" height="904" fetchpriority="high" alt="EVOS Vision dashboard for NCS Multistage, showing Vision, Focus, and Results scores above a quarterly performance chart"></div></div><div class="evos-laptop-base" aria-hidden="true"></div></figure></header>
+<dl class="evos-project-details case-study-details" aria-label="EVOS project details">
+<div><dt>Company</dt><dd>Rapid Alpha, Inc.</dd></div>
+<div><dt>Client</dt><dd>NCS MULTISTAGE</dd></div>
+<div><dt>Role</dt><dd>Lead Product Designer, Web Management</dd></div>
+<div><dt>Tenure</dt><dd>August 2025 – May 2026</dd></div>
+<div><dt>Platform</dt><dd>Enterprise Strategy, Innovation &amp; Intelligence</dd></div>
+<div><dt>Responsibilities</dt><dd>Product strategy translation, requirements analysis, information architecture, UX workflows, wireframing, UI design, dashboards, navigation, design language, stakeholder reviews, design iteration, and hands-on frontend development.</dd></div>
+</dl><div class="layout evos-layout"><nav aria-label="Case study contents"><p class="eyebrow">On this page</p><a href="#project-overview"><span>01</span>Project Overview</a>
+<a href="#understanding-the-problem"><span>02</span>Understanding the Problem</a>
+<a href="#my-design-approach"><span>03</span>My Design Approach</a>
+<a href="#designing-and-evolving-the-core-modules"><span>04</span>Designing and Evolving the Core Modules</a>
+<a href="#the-turning-point-rethinking-the-platform"><span>05</span>The Turning Point — Rethinking the Platform</a>
+<a href="#designing-the-visionfocusresults-experience"><span>06</span>Designing the Vision–Focus–Results Experience</a>
+<a href="#building-the-working-frontend"><span>07</span>Building the Working Frontend</a>
+<a href="#bringing-the-user-journeys-together"><span>08</span>Bringing the User Journeys Together</a>
+<a href="#collaboration-feedback-and-iteration"><span>09</span>Collaboration, Feedback, and Iteration</a>
+<a href="#results-and-impact"><span>10</span>Results and Impact</a>
+<a href="#what-i-learned"><span>11</span>What I Learned</a>
+<a href="#final-reflection"><span>12</span>Final Reflection</a></nav><article><section class="chapter" aria-labelledby="project-overview"><h2 id="project-overview"><span class="chapter-number"><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z M8 9h8 M8 13h5"/></svg>01.</span>Project Overview</h2>
+
+<div class="evos-overview-story">
+  <header class="evos-overview-intro"><h2 id="from-individual-enterprise-tools-to-one-connected-decision-making-platform">From individual enterprise tools to one connected decision-making platform</h2><p>EVOS is an enterprise strategy and intelligence platform designed to help organizations identify market opportunities, evaluate technical solutions, understand where those solutions could apply, and translate promising opportunities into actionable product roadmaps.</p></header>
+  <div class="evos-overview-context">
+    <div><h3>The platform I joined</h3><div class="case-reading-sequence">
+<p class="case-reading-opening">When I joined the project at Rapid Alpha, EVOS was already an established product with multiple information sources, specialized capabilities, and existing workflows.</p>
+<div class="case-reading-group">
+<p>The platform had valuable functionality, but its structure presented a larger design opportunity.</p>
+<p>Users needed to move between strategic planning, technical analysis, natural resource intelligence, and execution planning. Each activity served a purpose, but understanding how they connected was not always straightforward.</p>
+</div>
+</div>
+</div>
+    <div><h3>What I designed and delivered</h3><p>My involvement began with designing and improving individual modules, including Product Roadmap, Scenario Planning, Natural Resources, dashboards, and navigation.</p><p>These modules progressed through wireframes, Figma designs, client and CEO reviews, engineering implementation, and delivery to NCS MULTISTAGE.</p></div>
+  </div>
+  <section class="evos-overview-turn" aria-labelledby="evos-overview-turn-title">
+    <h3 id="evos-overview-turn-title">Organizing EVOS around strategic decisions</h3>
+    <p>As my understanding of the product deepened, I began looking beyond individual screens.</p><p>I recognized that the platform could become more understandable if its primary workflows followed the way users approached strategic decisions rather than requiring users to understand the internal organization of its tools.</p><p>That thinking led to a broader redesign structured around three connected stages:</p>
+    <ol class="evos-overview-stages" role="list"><li><div class="evos-stage-mark" aria-hidden="true"><i></i><i></i><i></i></div><strong>Vision</strong><p>Identify what is worth pursuing.</p></li><li><div class="evos-stage-mark" aria-hidden="true"><i></i><i></i><i></i></div><strong>Focus</strong><p>Investigate where an opportunity applies and validate its potential.</p></li><li><div class="evos-stage-mark" aria-hidden="true"><i></i><i></i><i></i></div><strong>Results</strong><p>Turn validated opportunities into decisions, commitments, and measurable progress.</p></li></ol>
+  </section>
+  <div class="evos-overview-build">
+    <h3>From redesign to a working frontend</h3>
+    <p>I established a new design language, reorganized the platform navigation, and personally developed a working frontend using Figma-based workflows and Claude Code.</p><p>I also prepared representative data, event records, evidence, and functional content to demonstrate how the redesigned experience worked across modules.</p>
+  </div>
+</div>
+<h3 id="my-contribution-at-a-glance">My contribution at a glance</h3>
+<div class="evos-contribution-grid"><div class="evos-contribution-card">
+      <div class="evos-contribution-art evos-contribution-art--modules" aria-hidden="true"><i></i><i></i><i></i></div>
+      <h4>Module design and delivery</h4><ul><li>Designed and iterated Product Roadmap, Scenario Planning, Natural Resources, dashboards, and navigation.</li><li>Translated complex technical and business requirements into understandable user workflows.</li><li>Worked through client and CEO feedback to refine the product experience.</li></ul>
+    </div><div class="evos-contribution-card">
+      <div class="evos-contribution-art evos-contribution-art--platform" aria-hidden="true"><i></i><i></i><i></i></div>
+      <h4>Platform architecture</h4><ul><li>Designed the Vision–Focus–Results platform architecture.</li><li>Reorganized navigation while preserving access to specialized and advanced functionality.</li><li>Established a new visual and interaction language.</li><li>Designed connected workflows across opportunity discovery, validation, and execution.</li></ul>
+    </div><div class="evos-contribution-card">
+      <div class="evos-contribution-art evos-contribution-art--frontend" aria-hidden="true"><i></i><i></i><i></i></div>
+      <h4>Working frontend and demo data</h4><ul><li>Built a working frontend to demonstrate the redesigned experience.</li><li>Prepared representative datasets and evidence to make the interactions meaningful.</li></ul>
+    </div></div>
+<div class="evos-contribution-takeaway"><p>The project became an opportunity to work at two levels: solving individual workflow problems and shaping how those workflows formed a complete enterprise product.</p></div>
+</section>
+<section class="chapter" aria-labelledby="understanding-the-problem"><h2 id="understanding-the-problem"><span class="chapter-number"><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 15.5 20 20 M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z"/></svg>02.</span>Understanding the Problem</h2>
+<h2 id="a-powerful-platform-with-complex-relationships-between-its-capabilities">A powerful platform with complex relationships between its capabilities</h2>
+<p>EVOS supported strategic planning and intelligence work that involved multiple kinds of information.</p>
+<div class="evos-problem-workflow">
+  <h3>From market problem to investment decision</h3>
+  <p>A team might begin with a market problem, investigate a technical need, explore potential solutions, examine real-world assets, and decide whether an opportunity deserved further investment.</p>
+  <ol class="evos-problem-steps" role="list"><li>Market problem</li><li>Technical need</li><li>Potential solutions</li><li>Real-world assets</li><li>Investment decision</li></ol>
+</div>
+<h3>Three perspectives on the same decision</h3>
+<p>Different users approached these activities from different perspectives.</p>
+<div class="evos-problem-roles"><div><div class="evos-role-art evos-role-art--evidence" aria-hidden="true"><i></i><i></i><i></i></div><h4>Analyst</h4><p>An analyst might need to investigate asset records and supporting evidence.</p></div><div><div class="evos-role-art evos-role-art--compare" aria-hidden="true"><i></i><i></i><i></i></div><h4>Product or strategy manager</h4><p>A product or strategy manager might need to compare potential solutions, understand technical requirements, and evaluate risks.</p></div><div><div class="evos-role-art evos-role-art--priority" aria-hidden="true"><i></i><i></i><i></i></div><h4>Executive</h4><p>An executive might need to understand strategic priorities, investment decisions, and the progress of ongoing initiatives.</p></div></div>
+<div class="evos-contribution-takeaway"><h3>The design challenge</h3><p>The challenge was that these activities were interconnected, but the product experience did not always communicate those relationships clearly.</p></div>
+<h3 id="the-problems-i-needed-to-address">The problems I needed to address</h3>
+<figure class="image-slot legacy-modules" aria-labelledby="legacy-modules-title"><div class="image-slot-frame"><ul class="legacy-module-grid" role="list">
+<li><svg class="case-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2 4 14h7l-1 8 10-12h-7z"/></svg><span>Shortcuts</span></li>
+<li><svg class="case-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z M8 9h8 M8 12h6"/></svg><span>Chat</span></li>
+<li><svg class="case-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 8h14v11H5z M12 4v4 M9 13h.01 M15 13h.01 M9 16h6"/></svg><span>AI Agents</span></li>
+<li><svg class="case-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16v14H4z M8 9l3 3-3 3 M13 15h3"/></svg><span>Prompts</span></li>
+<li><svg class="case-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7c0-4 16-4 16 0v10c0 4-16 4-16 0z M4 7c0 4 16 4 16 0 M4 12c0 4 16 4 16 0"/></svg><span>Datasets</span></li>
+<li><svg class="case-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3h10l4 4v14H5z M14 3v5h5 M8 12h8 M8 16h6"/></svg><span>Report Builder</span></li>
+<li><svg class="case-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h7l2 3h9v11H3z"/></svg><span>Projects</span></li>
+<li><svg class="case-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 12 4 4 4-4m-4 4V5m5 14h7M15 8h5m-7 5h7"/></svg><span>Evidence</span></li>
+<li><svg class="case-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16v14H4z M4 10h16 M9 10v9"/></svg><span>Master</span></li>
+<li><svg class="case-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 4v16h18 M6 15l4-5 4 3 5-7"/></svg><span>Behavior Analysis</span></li>
+<li><svg class="case-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3h10l4 4v14H5z M14 3v5h5 M8 17v-3 M12 17v-5 M16 17v-2"/></svg><span>Patent Analytics</span></li>
+<li><svg class="case-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 5h18v14H3z M6 15l4-4 4 2 4-5"/></svg><span>Markets</span></li>
+<li><svg class="case-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20V6h10v14 M14 10h6v10 M2 20h20 M8 9h2 M8 13h2 M8 17h2"/></svg><span>Organisation</span></li>
+<li><svg class="case-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 9 4-9 4-9-4z M3 7v10l9 4 9-4V7 M12 11v10"/></svg><span>Products or Services</span></li>
+<li><svg class="case-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10H7z M9 3v4 M15 3v4 M9 17v4 M15 17v4 M3 9h4 M3 15h4 M17 9h4 M17 15h4"/></svg><span>Technology</span></li>
+<li><svg class="case-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3h10l4 4v14H5z M14 3v5h5 M8 13h8 M8 17h5"/></svg><span>Patents</span></li>
+<li><svg class="case-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 9h5v6H3z M16 9h5v6h-5z M8 12h8 M13 9l3 3-3 3"/></svg><span>Value Chain</span></li>
+<li><svg class="case-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 8 5-8 5-8-5z M4 12l8 5 8-5 M4 16l8 5 8-5"/></svg><span>Anatomy of Technology</span></li>
+<li><svg class="case-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 20V9l6 4V9l6 4V6h5v14z"/></svg><span>Industries</span></li>
+<li><svg class="case-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16 M5 6v14h14V6 M8 15h8 M9 10h6"/></svg><span>Markets</span></li>
+<li><svg class="case-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z M5 20v-2c0-3 3-5 7-5s7 2 7 5v2"/></svg><span>Users</span></li>
+<li><svg class="case-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h18v12H3z M8 8V5h8v3 M3 13h18 M10 13v2h4v-2"/></svg><span>Clients</span></li>
+</ul></div><figcaption><p class="eyebrow">01 · Legacy</p><strong id="legacy-modules-title">The platform I inherited</strong><p>Use one original dashboard or navigation screenshot showing where planning and analysis began.</p></figcaption></figure>
+<ol class="evos-problem-index-grid" role="list"><li><span class="evos-problem-index" aria-hidden="true">1</span><div><h4>Complex information architecture</h4><p>The existing platform contained multiple modules, information sources, and specialized capabilities.</p>
+<p>Some functionality was less visible in the navigation, making it difficult to understand where particular tasks belonged.</p></div></li><li><span class="evos-problem-index" aria-hidden="true">2</span><div><h4>Workflows crossing module boundaries</h4><p>A user investigating a market opportunity might need information from several areas of the product.</p>
+<p>Moving between them could require the user to reconstruct the context of the original investigation.</p></div></li><li><span class="evos-problem-index" aria-hidden="true">3</span><div><h4>Different levels of information for different users</h4><p>Executives, managers, and analysts needed different levels of detail.</p>
+<p>The interface needed to support high-level decision-making without compromising the depth required for technical investigation.</p></div></li><li><span class="evos-problem-index" aria-hidden="true">4</span><div><h4>Data-heavy analysis</h4><p>Natural resource intelligence involved geographic, operational, geological, lifecycle, and evidence-related information.</p>
+<p>The design needed to make complex datasets understandable and actionable.</p></div></li><li><span class="evos-problem-index" aria-hidden="true">5</span><div><h4>Translating intelligence into execution</h4><p>Discovering a potential opportunity was only part of the process.</p>
+<p>Teams also needed to evaluate feasibility, establish priorities, assign responsibility, and track progress.</p></div></li></ol>
+<h3 id="my-initial-thinking">My initial thinking</h3>
+<p>I began by understanding the purpose of the existing modules and the relationships between them.</p>
+<p>Rather than immediately proposing a new navigation structure, I needed to understand what each capability contributed to the user's work.</p>
+<p>I looked at the platform through practical questions:</p><div class="evos-discovery-questions"><div><h4>Understand the task</h4><ul><li>What is the user trying to accomplish?</li><li>What information do they need before making a decision?</li><li>Which module provides that information?</li></ul></div><div><h4>Follow the work across modules</h4><ul><li>What happens after the user completes the current task?</li><li>What context should carry forward?</li><li>Which specialized capabilities still need to remain accessible?</li></ul></div></div>
+<p>This helped me recognize that the design challenge was not simply about simplifying the interface.</p>
+<p>It was about making the relationship between information, analysis, and decisions easier to understand.</p>
+<div class="evos-central-challenge"><h3 id="the-central-design-challenge">The central design challenge</h3>
+<p><strong>How might I help enterprise teams move from identifying an opportunity to validating its potential and turning it into a trackable strategic commitment, without losing the information and reasoning gathered along the way?</strong></p>
+</div>
+</section>
+<section class="chapter" aria-labelledby="my-design-approach"><h2 id="my-design-approach"><span class="chapter-number"><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16 M4 12h16 M4 17h16 M8 5v4 M15 10v4 M10 15v4"/></svg>03.</span>My Design Approach</h2>
+<h2 id="designing-the-system-around-how-people-make-strategic-decisions">Designing the system around how people make strategic decisions</h2>
+<div class="evos-approach-intro">
+  <p>My approach evolved as the project progressed.</p>
+  <div class="evos-approach-shift">
+    <div><div class="evos-approach-mark" aria-hidden="true"><i></i><i></i><i></i></div><h3>Improve individual workflows</h3><p>Initially, I focused on understanding and improving individual workflows.</p></div>
+    <div><div class="evos-approach-mark evos-approach-mark--connected" aria-hidden="true"><i></i><i></i><i></i></div><h3>Connect decisions across workflows</h3><p>As those workflows became clearer, I started identifying the relationships between them and the information that needed to move from one stage to another.</p></div>
+  </div>
+  <p class="evos-approach-transition">This led me to organize my thinking around five principles.</p>
+</div>
+<div class="editorial-cards"><div class="point-card"><h3 id="understand-the-existing-system-before-changing-it"><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 15.5 20 20 M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z"/></svg>1. Understand the existing system before changing it</h3>
+<p>EVOS already contained valuable capabilities.</p>
+<p>I did not want to simplify the product by removing functionality that specialized users might still need.</p>
+<p>Instead, I focused on understanding which workflows deserved greater prominence and where advanced capabilities could remain accessible.</p>
+</div>
+<div class="point-card"><h3 id="organize-information-around-user-decisions"><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16 M4 12h16 M4 17h16 M8 5v4 M15 10v4 M10 15v4"/></svg>2. Organize information around user decisions</h3>
+<p>A roadmap, scenario, and validation workspace contain different kinds of information because they support different decisions.</p>
+<p>I used those decisions to determine what each interface should prioritize.</p>
+</div>
+<div class="point-card"><h3 id="preserve-context-across-workflows"><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h5a3 3 0 0 1 3 3v6a3 3 0 0 0 3 3h5 M16 14l4 4-4 4"/></svg>3. Preserve context across workflows</h3>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">A scenario should carry the technical criteria required for validation.</p>
+<div class="case-reading-group">
+<p>Validation should preserve the evidence behind a shortlisted opportunity.</p>
+<p>A roadmap should retain the rationale that explains why an opportunity was selected.</p>
+</div>
+<div class="case-reading-group">
+<p>This continuity became central to the redesign.</p>
+</div>
+</div>
+</div>
+<div class="point-card"><h3 id="use-progressive-disclosure-for-complex-information"><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 5-8 5-8-5z M4 12l8 5 8-5 M4 16l8 5 8-5"/></svg>4. Use progressive disclosure for complex information</h3>
+<p>Enterprise products often contain more information than users need at a single moment.</p>
+<p>I wanted the experience to offer a clear starting point while allowing users to explore greater detail when necessary.</p>
+<p>This principle influenced dashboards, navigation, filters, tables, record details, and the broader platform structure.</p>
+</div>
+<div class="point-card"><h3 id="treat-design-and-implementation-as-connected-activities"><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-6 6 6 6 m6-12 6 6-6 6"/></svg>5. Treat design and implementation as connected activities</h3>
+<p>During the later redesign, I moved beyond static interface design and personally built the working frontend.</p>
+<p>This allowed me to explore navigation transitions, interface states, data relationships, and interactions directly.</p>
+<p>It also helped me identify questions that are difficult to resolve through isolated screens.</p>
+</div></div></section>
+<section class="chapter" aria-labelledby="designing-and-evolving-the-core-modules"><h2 id="designing-and-evolving-the-core-modules"><span class="chapter-number"><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 5-8 5-8-5z M4 12l8 5 8-5 M4 16l8 5 8-5"/></svg>04.</span>Designing and Evolving the Core Modules</h2>
+<h2 id="stage-one-improving-the-existing-evos-experience">Stage One — Improving the existing EVOS experience</h2>
+<p>Before redesigning the entire platform, I worked on the individual capabilities that supported strategic planning and analysis.</p>
+<p>These modules helped me understand the product's complexity and established the foundations for the later platform redesign.</p>
+<hr />
+<section class="case-module"><h2 id="module-01-product-roadmap"><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 5-8 5-8-5z M4 12l8 5 8-5 M4 16l8 5 8-5"/></svg>Module 01 — Product Roadmap</h2>
+<figure class="image-slot evos-gallery"><div class="evos-media evos-carousel" role="group" aria-label="Design screens 1">
+<div class="evos-carousel-track" id="evos-screens-1" tabindex="0" role="group" aria-label="Horizontally scrollable design screens">
+<figure class="evos-screen"><a href="screens/evos-082335.png" target="_blank" rel="noopener" aria-label="Open full-size Product Roadmap presentation scaffold"><img src="screens/evos-082335.png" alt="Product Roadmap presentation scaffold" loading="lazy" decoding="async" width="2048" height="1152"></a><figcaption>Product Roadmap presentation scaffold</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-092435.png" target="_blank" rel="noopener" aria-label="Open full-size Delivered roadmap canvas"><img src="screens/evos-092435.png" alt="Delivered roadmap canvas" loading="lazy" decoding="async" width="2048" height="1380"></a><figcaption>Delivered roadmap canvas</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-082357.png" target="_blank" rel="noopener" aria-label="Open full-size Opportunity view in the presentation scaffold"><img src="screens/evos-082357.png" alt="Opportunity view in the presentation scaffold" loading="lazy" decoding="async" width="2048" height="1152"></a><figcaption>Opportunity view in the presentation scaffold</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-092345.png" target="_blank" rel="noopener" aria-label="Open full-size Delivered roadmap card layout"><img src="screens/evos-092345.png" alt="Delivered roadmap card layout" loading="lazy" decoding="async" width="2048" height="1294"></a><figcaption>Delivered roadmap card layout</figcaption></figure>
+</div>
+<div class="evos-carousel-controls" hidden><button type="button" class="evos-carousel-button" data-direction="previous" aria-label="Previous screen" aria-disabled="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><span class="evos-carousel-count" aria-live="polite">1 / 4</span><button type="button" class="evos-carousel-button" data-direction="next" aria-label="Next screen" aria-disabled="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button></div></div><figcaption><p class="eyebrow">02 · Draft and iteration</p><strong>How the roadmap evolved</strong><p>The presentation scaffold, interface drafts, and delivered roadmap views show how the planning structure moved into the product.</p></figcaption></figure>
+<div class="evos-central-challenge"><h3 id="the-problem-a-roadmap-needed-to-explain-more-than-timing-and-status">The problem: A roadmap needed to explain more than timing and status</h3>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">A conventional roadmap can communicate what a team plans to build and when.</p>
+<div class="case-reading-group">
+<p>For EVOS, that was not enough.</p>
+<p>The platform supported decisions about technologies, markets, and potential product investments.</p>
+</div>
+<div class="case-reading-group">
+<p>A roadmap item needed to connect to the business problem and technical requirements that justified its inclusion.</p>
+<p>Without that context, a roadmap could show a proposed solution without clearly communicating why it mattered.</p>
+</div>
+</div>
+</div>
+<h3 id="my-thinking-start-with-the-need-before-committing-to-a-solution">My thinking: Start with the need before committing to a solution</h3>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">I approached the roadmap as a strategic reasoning tool rather than simply a scheduling interface.</p>
+<div class="case-reading-group">
+<p>A market problem can lead to several possible technical solutions.</p>
+<p>If the workflow begins with a solution, the team may commit too early to one approach without clearly defining what it needs to achieve.</p>
+</div>
+<div class="case-reading-group">
+<p>I therefore organized the planning structure around a progression:</p>
+</div>
+</div>
+<ol class="evos-problem-steps evos-roadmap-structure" role="list" aria-label="Roadmap planning structure"><li>Industry</li><li>Market</li><li>Pain Point</li><li>Technical Need</li><li>Candidate Solution</li></ol>
+<p>This distinction was important.</p><div class="evos-roadmap-compare"><div><h4>Technical need</h4><p>A technical need defines the problem a solution must address, including relevant operating conditions or performance requirements.</p></div><div><h4>Candidate solution</h4><p>A candidate solution represents one possible way of satisfying those requirements.</p></div></div>
+<p>Keeping them separate allows teams to compare alternatives against a consistent objective.</p>
+<h3 id="key-design-decisions">Key design decisions</h3>
+<div class="module-decisions"><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 1: Establish a hierarchy from market context to technical solution.</strong></p>
+<p>I organized the roadmap so users could understand how a proposed initiative related to the market and technical problem it addressed.</p>
+<p>This made the roadmap more than a list of disconnected initiatives.</p>
+</div><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 2: Separate technical needs from candidate solutions.</strong></p>
+<p>Rather than treating a proposed technology as the starting point, the structure gave teams a way to define the required performance first.</p>
+<p>This supported comparison between alternative solutions.</p>
+</div><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 3: Connect roadmap planning with scenarios.</strong></p>
+<p>A roadmap item needed a route into deeper investigation.</p>
+<p>I designed the relationship between the strategic outline and associated Scenario Plans so users could move from a broad opportunity into its specific requirements.</p>
+</div><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 4: Account for different planning horizons.</strong></p>
+<p>Not every opportunity belongs to the same timeframe.</p>
+<p>The roadmap model considered near-term and longer-term planning so feasibility and timing could inform prioritization.</p>
+</div></div>
+<h3 id="how-the-design-evolved">How the design evolved</h3><ol class="evos-roadmap-evolution" role="list"><li><h4>Structure the workflow</h4><p>I began by translating the planning requirements into a structured workflow.</p><p>Wireframes helped me organize the relationship between the industry, market, pain point, technical need, and proposed solution.</p></li><li><h4>Refine the Figma design</h4><p>I then developed the interface in Figma and refined it through client and CEO reviews.</p></li><li><h4>Extend the planning hierarchy</h4><p>As additional functional requirements emerged, the design needed to accommodate them without weakening the underlying planning hierarchy.</p><p>The important design judgment was to keep the relationships between planning objects understandable as the scope expanded.</p></li></ol>
+<h3 id="the-resulting-user-journey">The resulting user journey</h3>
+<ol class="evos-roadmap-journey" role="list">
+<li>The user identifies an industry and market.</li>
+<li>They define the pain point or opportunity.</li>
+<li>They describe the technical need.</li>
+<li>They identify possible solutions.</li>
+<li>They connect relevant Scenario Plans.</li>
+<li>They review the opportunity within an appropriate planning horizon.</li>
+</ol>
+<div class="evos-roadmap-outcome"><h3 id="what-this-module-contributed">What this module contributed</h3>
+<p>The Product Roadmap gave strategic planning a clearer structure.</p>
+<p>It helped connect proposed work to the market problems, technical needs, and scenarios behind it.</p>
+<p>The module progressed through design iteration, implementation, and client use as part of the earlier EVOS delivery.</p>
+<div class="evos-contribution-takeaway"><p><strong>What I learned:</strong> A useful roadmap should explain not only what an organization plans to pursue, but also the reasoning that makes the initiative worth considering.</p></div></div>
+<hr />
+</section>
+<section class="case-module"><h2 id="module-02-scenario-planning"><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 5-8 5-8-5z M4 12l8 5 8-5 M4 16l8 5 8-5"/></svg>Module 02 — Scenario Planning</h2>
+<figure class="image-slot evos-gallery"><div class="evos-media evos-carousel" role="group" aria-label="Design screens 2">
+<div class="evos-carousel-track" id="evos-screens-2" tabindex="0" role="group" aria-label="Horizontally scrollable design screens">
+<figure class="evos-screen"><a href="screens/evos-090554.png" target="_blank" rel="noopener" aria-label="Open full-size Create a scenario plan"><img src="screens/evos-090554.png" alt="Create a scenario plan" loading="lazy" decoding="async" width="2048" height="1443"></a><figcaption>Create a scenario plan</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-090839.png" target="_blank" rel="noopener" aria-label="Open full-size Scenario setup with additional fields"><img src="screens/evos-090839.png" alt="Scenario setup with additional fields" loading="lazy" decoding="async" width="2048" height="1995"></a><figcaption>Scenario setup with additional fields</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-090912.png" target="_blank" rel="noopener" aria-label="Open full-size Scenario Plan library"><img src="screens/evos-090912.png" alt="Scenario Plan library" loading="lazy" decoding="async" width="2048" height="1581"></a><figcaption>Scenario Plan library</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-091008.png" target="_blank" rel="noopener" aria-label="Open full-size Scenario results in the table"><img src="screens/evos-091008.png" alt="Scenario results in the table" loading="lazy" decoding="async" width="2048" height="1831"></a><figcaption>Scenario results in the table</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-091100.png" target="_blank" rel="noopener" aria-label="Open full-size Scenario results with scope and filters"><img src="screens/evos-091100.png" alt="Scenario results with scope and filters" loading="lazy" decoding="async" width="2048" height="1661"></a><figcaption>Scenario results with scope and filters</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-091138.png" target="_blank" rel="noopener" aria-label="Open full-size Scenario filter drawer"><img src="screens/evos-091138.png" alt="Scenario filter drawer" loading="lazy" decoding="async" width="2048" height="1042"></a><figcaption>Scenario filter drawer</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-091401.png" target="_blank" rel="noopener" aria-label="Open full-size Detailed validation criteria"><img src="screens/evos-091401.png" alt="Detailed validation criteria" loading="lazy" decoding="async" width="2035" height="2048"></a><figcaption>Detailed validation criteria</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-091452.png" target="_blank" rel="noopener" aria-label="Open full-size Scenario planning map"><img src="screens/evos-091452.png" alt="Scenario planning map" loading="lazy" decoding="async" width="1878" height="2048"></a><figcaption>Scenario planning map</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-091555.png" target="_blank" rel="noopener" aria-label="Open full-size Scenario results list"><img src="screens/evos-091555.png" alt="Scenario results list" loading="lazy" decoding="async" width="2048" height="1577"></a><figcaption>Scenario results list</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-091624.png" target="_blank" rel="noopener" aria-label="Open full-size Supporting evidence table"><img src="screens/evos-091624.png" alt="Supporting evidence table" loading="lazy" decoding="async" width="2048" height="1348"></a><figcaption>Supporting evidence table</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-091712.png" target="_blank" rel="noopener" aria-label="Open full-size Edit scenario plan"><img src="screens/evos-091712.png" alt="Edit scenario plan" loading="lazy" decoding="async" width="2048" height="1366"></a><figcaption>Edit scenario plan</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-091727.png" target="_blank" rel="noopener" aria-label="Open full-size Scenario record editing"><img src="screens/evos-091727.png" alt="Scenario record editing" loading="lazy" decoding="async" width="2048" height="2042"></a><figcaption>Scenario record editing</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-091815.png" target="_blank" rel="noopener" aria-label="Open full-size Scenario details and criteria"><img src="screens/evos-091815.png" alt="Scenario details and criteria" loading="lazy" decoding="async" width="1016" height="2048"></a><figcaption>Scenario details and criteria</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-091921.png" target="_blank" rel="noopener" aria-label="Open full-size Extended scenario detail"><img src="screens/evos-091921.png" alt="Extended scenario detail" loading="lazy" decoding="async" width="1016" height="2048"></a><figcaption>Extended scenario detail</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-092033.png" target="_blank" rel="noopener" aria-label="Open full-size Scenario validation form"><img src="screens/evos-092033.png" alt="Scenario validation form" loading="lazy" decoding="async" width="1335" height="2048"></a><figcaption>Scenario validation form</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-092114.png" target="_blank" rel="noopener" aria-label="Open full-size Scenario planning iteration"><img src="screens/evos-092114.png" alt="Scenario planning iteration" loading="lazy" decoding="async" width="1907" height="2048"></a><figcaption>Scenario planning iteration</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-092141.png" target="_blank" rel="noopener" aria-label="Open full-size Scenario planning with candidate records"><img src="screens/evos-092141.png" alt="Scenario planning with candidate records" loading="lazy" decoding="async" width="1907" height="2048"></a><figcaption>Scenario planning with candidate records</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-092219.png" target="_blank" rel="noopener" aria-label="Open full-size Scenario record review"><img src="screens/evos-092219.png" alt="Scenario record review" loading="lazy" decoding="async" width="1540" height="2048"></a><figcaption>Scenario record review</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-092247.png" target="_blank" rel="noopener" aria-label="Open full-size Scenario planning form refinement"><img src="screens/evos-092247.png" alt="Scenario planning form refinement" loading="lazy" decoding="async" width="1660" height="2048"></a><figcaption>Scenario planning form refinement</figcaption></figure>
+</div>
+<div class="evos-carousel-controls" hidden><button type="button" class="evos-carousel-button" data-direction="previous" aria-label="Previous screen" aria-disabled="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><span class="evos-carousel-count" aria-live="polite">1 / 19</span><button type="button" class="evos-carousel-button" data-direction="next" aria-label="Next screen" aria-disabled="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button></div></div><figcaption><p class="eyebrow">03 · Journey</p><strong>From idea to a testable scenario</strong><p>The Scenario Planning flow shows setup, criteria, candidate review, and supporting evidence.</p></figcaption></figure>
+<div class="evos-scenario-opening"><div><h3 id="the-problem-turning-promising-ideas-into-testable-opportunities">The problem: Turning promising ideas into testable opportunities</h3><p>A potential solution may appear valuable at a strategic level, but teams need more specific information before evaluating it.</p><p>They need to understand where the solution would be used, what conditions it must satisfy, how performance could be assessed, and what risks remain.</p><p>Without a consistent scenario structure, these considerations can become scattered across documents, discussions, and separate tools.</p></div><div class="evos-scenario-graphic" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+<h3 id="my-thinking-give-every-proposed-solution-a-clear-investigation-framework">My thinking: Give every proposed solution a clear investigation framework</h3><p>I approached Scenario Planning as the bridge between strategic intent and practical validation.</p><div class="evos-scenario-bridge"><div><h4>Roadmap</h4><p>The roadmap identifies a potential opportunity.</p></div><div><h4>Scenario</h4><p>The scenario explains what that opportunity would mean in a real-world context.</p></div></div><p>I organized the experience around questions that could guide an investigation:</p><div class="evos-scenario-framework"><div><h4>Define the scenario</h4><ul><li>What is the use case?</li><li>What problem is the proposed solution addressing?</li></ul></div><div><h4>Set the test criteria</h4><ul><li>What performance does it need to achieve?</li><li>How could it be tested?</li></ul></div><div><h4>Evaluate feasibility</h4><ul><li>What risks and alternatives should be considered?</li><li>What commercial or market considerations influence feasibility?</li></ul></div></div><p>This helped turn a broad idea into a more structured proposal.</p>
+<h3 id="key-design-decisions-1">Key design decisions</h3>
+<div class="module-decisions"><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 1: Organize scenario inputs around the investigation.</strong></p>
+<p>I structured the workflow around use cases, performance indicators, field trials, risks, alternatives, and go-to-market considerations.</p>
+<p>The objective was to make the scenario understandable as a complete investigation rather than a collection of unrelated fields.</p>
+</div><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 2: Connect scenario requirements to later validation.</strong></p>
+<p>The information captured during planning needed to remain useful when analysts investigated where the solution could apply.</p>
+<p>Performance criteria and operating conditions therefore became important elements of the scenario structure.</p>
+</div><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 3: Accommodate business and technical considerations.</strong></p>
+<p>The scenario model included relevant commercial, financial, Voice of Customer, and intellectual property considerations.</p>
+<p>This helped connect technical feasibility with broader product and business decisions.</p>
+</div><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 4: Support evolving requirements without fragmenting the workflow.</strong></p>
+<p>As client and CEO reviews introduced additional functionality, I worked to incorporate those requirements into the existing structure.</p>
+<p>The goal was to preserve a coherent experience even as the scenario became more comprehensive.</p>
+</div></div>
+<h3 id="how-the-design-evolved-1">How the design evolved</h3><ol class="evos-roadmap-evolution evos-scenario-evolution" role="list"><li><h4>Wireframes</h4><p>I worked through wireframes to establish the information structure and the sequence of user decisions.</p></li><li><h4>Figma and stakeholder review</h4><p>The designs then progressed into Figma interfaces and stakeholder reviews.</p><p>Those reviews helped clarify the functionality required for the scenario workflow.</p></li><li><h4>Refine the workflow</h4><p>I refined the designs as the requirements evolved, keeping the relationship between scenario definition and later analysis central to the experience.</p></li></ol>
+<h3 id="the-resulting-user-journey-1">The resulting user journey</h3>
+<ol class="evos-roadmap-journey evos-scenario-journey" role="list">
+<li>The user selects or creates a scenario associated with a technical need.</li>
+<li>They define the intended use case.</li>
+<li>They specify operating and performance requirements.</li>
+<li>They document potential trials and evaluation criteria.</li>
+<li>They review risks, alternatives, and commercial considerations.</li>
+<li>The structured scenario becomes the basis for further investigation.</li>
+</ol>
+<div class="evos-roadmap-outcome evos-scenario-outcome"><h3 id="what-this-module-contributed-1">What this module contributed</h3>
+<p>Scenario Planning created a more concrete connection between a strategic opportunity and the evidence needed to evaluate it.</p>
+<p>It helped establish the criteria that could later guide asset matching and opportunity validation.</p>
+<div class="evos-contribution-takeaway"><p><strong>What I learned:</strong> A planning experience becomes more valuable when the information users enter has a clear purpose in the next stage of their work.</p></div></div>
+<hr />
+</section>
+<section class="case-module"><h2 id="module-03-natural-resources"><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 5-8 5-8-5z M4 12l8 5 8-5 M4 16l8 5 8-5"/></svg>Module 03 — Natural Resources</h2>
+<figure class="image-slot evos-gallery"><div class="evos-media evos-carousel" role="group" aria-label="Design screens 3">
+<div class="evos-carousel-track" id="evos-screens-3" tabindex="0" role="group" aria-label="Horizontally scrollable design screens">
+<figure class="evos-screen"><a href="screens/evos-085918.png" target="_blank" rel="noopener" aria-label="Open full-size Natural Resources intake table"><img src="screens/evos-085918.png" alt="Natural Resources intake table" loading="lazy" decoding="async" width="2048" height="1082"></a><figcaption>Natural Resources intake table</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-090037.png" target="_blank" rel="noopener" aria-label="Open full-size Natural Resources map"><img src="screens/evos-090037.png" alt="Natural Resources map" loading="lazy" decoding="async" width="2048" height="1319"></a><figcaption>Natural Resources map</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-085643.png" target="_blank" rel="noopener" aria-label="Open full-size Organizational data intake"><img src="screens/evos-085643.png" alt="Organizational data intake" loading="lazy" decoding="async" width="2048" height="1536"></a><figcaption>Organizational data intake</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-085834.png" target="_blank" rel="noopener" aria-label="Open full-size Add an FNR record"><img src="screens/evos-085834.png" alt="Add an FNR record" loading="lazy" decoding="async" width="2048" height="1536"></a><figcaption>Add an FNR record</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-085834.png" target="_blank" rel="noopener" aria-label="Open full-size Add an FNR record"><img src="screens/evos-085834.png" alt="Add an FNR record" loading="lazy" decoding="async" width="2048" height="1536"></a><figcaption>Add an FNR record</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-085941.png" target="_blank" rel="noopener" aria-label="Open full-size Upload files"><img src="screens/evos-085941.png" alt="Upload files" loading="lazy" decoding="async" width="2048" height="1082"></a><figcaption>Upload files</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-090102.png" target="_blank" rel="noopener" aria-label="Open full-size Map filters"><img src="screens/evos-090102.png" alt="Map filters" loading="lazy" decoding="async" width="2048" height="1514"></a><figcaption>Map filters</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-090110.png" target="_blank" rel="noopener" aria-label="Open full-size Switch between table and map"><img src="screens/evos-090110.png" alt="Switch between table and map" loading="lazy" decoding="async" width="340" height="156"></a><figcaption>Switch between table and map</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-090129.png" target="_blank" rel="noopener" aria-label="Open full-size Asset overview"><img src="screens/evos-090129.png" alt="Asset overview" loading="lazy" decoding="async" width="2048" height="1235"></a><figcaption>Asset overview</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-090219.png" target="_blank" rel="noopener" aria-label="Open full-size Asset lifecycle timeline"><img src="screens/evos-090219.png" alt="Asset lifecycle timeline" loading="lazy" decoding="async" width="2048" height="1235"></a><figcaption>Asset lifecycle timeline</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-090219.png" target="_blank" rel="noopener" aria-label="Open full-size Asset lifecycle timeline"><img src="screens/evos-090219.png" alt="Asset lifecycle timeline" loading="lazy" decoding="async" width="2048" height="1235"></a><figcaption>Asset lifecycle timeline</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-090345.png" target="_blank" rel="noopener" aria-label="Open full-size Asset detail tab"><img src="screens/evos-090345.png" alt="Asset detail tab" loading="lazy" decoding="async" width="2048" height="1914"></a><figcaption>Asset detail tab</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-090421.png" target="_blank" rel="noopener" aria-label="Open full-size Asset evidence detail"><img src="screens/evos-090421.png" alt="Asset evidence detail" loading="lazy" decoding="async" width="2048" height="1914"></a><figcaption>Asset evidence detail</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-090445.png" target="_blank" rel="noopener" aria-label="Open full-size Saved view settings"><img src="screens/evos-090445.png" alt="Saved view settings" loading="lazy" decoding="async" width="2048" height="1914"></a><figcaption>Saved view settings</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-090507.png" target="_blank" rel="noopener" aria-label="Open full-size Saving a map view"><img src="screens/evos-090507.png" alt="Saving a map view" loading="lazy" decoding="async" width="2048" height="1914"></a><figcaption>Saving a map view</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-090646.png" target="_blank" rel="noopener" aria-label="Open full-size Asset production details"><img src="screens/evos-090646.png" alt="Asset production details" loading="lazy" decoding="async" width="2048" height="1235"></a><figcaption>Asset production details</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-090701.png" target="_blank" rel="noopener" aria-label="Open full-size Alternate asset detail"><img src="screens/evos-090701.png" alt="Alternate asset detail" loading="lazy" decoding="async" width="2048" height="1235"></a><figcaption>Alternate asset detail</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-090737.png" target="_blank" rel="noopener" aria-label="Open full-size Saved view confirmation"><img src="screens/evos-090737.png" alt="Saved view confirmation" loading="lazy" decoding="async" width="2048" height="1243"></a><figcaption>Saved view confirmation</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-090803.png" target="_blank" rel="noopener" aria-label="Open full-size Saved views"><img src="screens/evos-090803.png" alt="Saved views" loading="lazy" decoding="async" width="2048" height="1233"></a><figcaption>Saved views</figcaption></figure>
+</div>
+<div class="evos-carousel-controls" hidden><button type="button" class="evos-carousel-button" data-direction="previous" aria-label="Previous screen" aria-disabled="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><span class="evos-carousel-count" aria-live="polite">1 / 19</span><button type="button" class="evos-carousel-button" data-direction="next" aria-label="Next screen" aria-disabled="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button></div></div><figcaption><p class="eyebrow">04 · Iteration</p><strong>Reviewing uncertain matches</strong><p>These Natural Resources designs show intake, map and table exploration, asset details, and saved views.</p></figcaption></figure>
+<div class="evos-central-challenge"><h3 id="the-problem-making-complex-asset-intelligence-useful-for-opportunity-validation">The problem: Making complex asset intelligence useful for opportunity validation</h3>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">Natural resource opportunities depend on several interconnected factors.</p>
+<div class="case-reading-group">
+<p>An asset may be relevant because of its location, operator, geological characteristics, lifecycle stage, operating conditions, or future development activity.</p>
+<p>Analysts need to investigate these relationships before determining whether a proposed technology could apply.</p>
+</div>
+<div class="case-reading-group">
+<p>The challenge was to make geographically distributed and technically detailed information understandable within one investigation.</p>
+</div>
+</div>
+</div>
+<h3 id="my-thinking-geography-and-structured-comparison-solve-different-parts-of-the-problem">My thinking: Geography and structured comparison solve different parts of the problem</h3><p>I considered how analysts would investigate potential assets.</p><p>This led me to design a workspace that combined both forms of exploration.</p>
+<div class="evos-asset-workspace">
+  <div class="evos-asset-context"><h4>Shared investigation context</h4><p>Filters and evidence would connect them to the same investigation.</p></div>
+  <div class="evos-asset-views">
+    <div><div class="evos-asset-art evos-asset-art--map" aria-hidden="true"><i></i><i></i><i></i></div><h4>Map</h4><p>The map would support spatial understanding.</p><p>A geographic view can help someone understand where opportunities are concentrated and how assets relate spatially.</p><p>However, a map alone is not ideal for comparing numerous technical attributes.</p></div>
+    <div><div class="evos-asset-art evos-asset-art--table" aria-hidden="true"><i></i><i></i><i></i></div><h4>Table</h4><p>The table would support structured comparison.</p><p>A table supports detailed comparison, but it can make geographic relationships harder to recognize.</p></div>
+  </div>
+</div>
+<h3 id="key-design-decisions-2">Key design decisions</h3>
+<div class="module-decisions"><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 1: Combine map and table exploration.</strong></p>
+<p>I wireframed a workspace that supported geographic exploration alongside detailed asset comparison.</p>
+<p>The two views served complementary purposes.</p>
+</div><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 2: Use shared filtering context.</strong></p>
+<p>Region, lifecycle stage, and time horizon were important criteria for narrowing candidate assets.</p>
+<p>I designed the experience around consistent filters so users could understand which records belonged to the current investigation.</p>
+</div><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 3: Preserve selection and investigation context.</strong></p>
+<p>A user examining an asset should understand why it appeared in the result set.</p>
+<p>The relationship between active filters, selected records, and the broader investigation needed to remain clear.</p>
+</div><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 4: Provide access to supporting evidence.</strong></p>
+<p>A potential asset match should not be treated as self-explanatory.</p>
+<p>I included routes to supporting records so analysts could investigate the basis of a result.</p>
+</div><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 5: Account for observed and forecast conditions.</strong></p>
+<p>A recorded event and a forecast describe different kinds of information.</p>
+<p>The experience needed to support inspection of those distinctions when evaluating whether a candidate was relevant.</p>
+</div></div>
+<h3 id="how-the-design-evolved-2">How the design evolved</h3><div class="evos-asset-method"><div class="case-reading-sequence">
+<p class="case-reading-opening">I began by understanding the types of information analysts needed to compare.</p>
+<div class="case-reading-group">
+<p>That helped me identify the complementary roles of the map, table, filters, and asset details.</p>
+<p>I explored the workspace through wireframes and developed the UI in Figma.</p>
+</div>
+<div class="case-reading-group">
+<p>The design required attention to interactions between components.</p>
+</div>
+</div>
+</div><ol class="evos-roadmap-evolution evos-asset-interactions" role="list"><li><h4>Change a filter</h4><p>Changing a filter could affect both the geographic and tabular results.</p></li><li><h4>Select an asset</h4><p>Selecting a record could change the context of the investigation.</p></li><li><h4>Open supporting evidence</h4><p>Opening supporting evidence needed to provide greater detail without making the user lose track of the selected asset.</p></li></ol><p>These relationships became important considerations during design reviews and implementation discussions.</p>
+<h3 id="the-resulting-user-journey-2">The resulting user journey</h3>
+<ol class="evos-roadmap-journey evos-asset-journey" role="list">
+<li>The analyst enters Natural Resources with an investigation or scenario in mind.</li>
+<li>They define the geographic region and relevant criteria.</li>
+<li>The map provides a spatial view of candidate assets.</li>
+<li>The table supports comparison of asset characteristics.</li>
+<li>The analyst selects a record for closer inspection.</li>
+<li>Supporting evidence helps them evaluate the candidate.</li>
+<li>Relevant assets can inform the next stage of opportunity assessment.</li>
+</ol>
+<div class="evos-roadmap-outcome"><h3 id="what-this-module-contributed-2">What this module contributed</h3>
+<p>Natural Resources connected technical scenarios to real-world asset intelligence.</p>
+<p>The map-and-table approach gave analysts complementary ways to explore and compare candidates while retaining the evidence needed for review.</p>
+<div class="evos-contribution-takeaway"><p><strong>What I learned:</strong> Data-heavy interfaces become more useful when different visualizations serve distinct analytical purposes while sharing a consistent underlying context.</p></div></div>
+<hr />
+</section>
+<section class="case-module"><h2 id="module-04-dashboards-and-navigation"><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 5-8 5-8-5z M4 12l8 5 8-5 M4 16l8 5 8-5"/></svg>Module 04 — Dashboards and Navigation</h2>
+<figure class="image-slot evos-gallery"><div class="evos-media evos-carousel" role="group" aria-label="Design screens 4">
+<div class="evos-carousel-track" id="evos-screens-4" tabindex="0" role="group" aria-label="Horizontally scrollable design screens">
+<figure class="evos-screen"><a href="screens/evos-082621.svg" target="_blank" rel="noopener" aria-label="Open full-size Earlier navigation and Roadmap entry point"><img src="screens/evos-082621.svg" alt="Earlier navigation and Roadmap entry point" loading="lazy" decoding="async" width="1440" height="944"></a><figcaption>Earlier navigation and Roadmap entry point</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-094757.png" target="_blank" rel="noopener" aria-label="Open full-size Redesigned role-based “View as” selector"><img src="screens/evos-094757.png" alt="Redesigned role-based “View as” selector" loading="lazy" decoding="async" width="1234" height="599"></a><figcaption>Redesigned role-based “View as” selector</figcaption></figure>
+</div>
+<div class="evos-carousel-controls" hidden><button type="button" class="evos-carousel-button" data-direction="previous" aria-label="Previous screen" aria-disabled="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><span class="evos-carousel-count" aria-live="polite">1 / 2</span><button type="button" class="evos-carousel-button" data-direction="next" aria-label="Next screen" aria-disabled="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button></div></div><figcaption><p class="eyebrow">05 · Navigation and final UI</p><strong>Different starting points</strong><p>The original navigation and redesigned role selector show two ways users enter the platform.</p></figcaption></figure>
+<div class="evos-central-challenge"><h3 id="the-problem-different-users-needed-different-entry-points-into-a-complex-product">The problem: Different users needed different entry points into a complex product</h3><p>EVOS served users with different responsibilities.</p><p>A single undifferentiated dashboard could struggle to support all these objectives.</p><p>The navigation also needed to accommodate primary workflows alongside specialized tools.</p></div>
+<h3 id="my-thinking-organize-entry-points-around-what-users-want-to-accomplish">My thinking: Organize entry points around what users want to accomplish</h3><div class="case-reading-sequence">
+<p class="case-reading-opening">I approached the dashboard as a way to help users orient themselves and continue their work.</p>
+<div class="case-reading-group">
+<p>The first question was not simply which metrics should appear.</p>
+<p>It was what users needed to understand or act upon when entering the platform.</p>
+</div>
+<div class="case-reading-group">
+<p>This led me to consider different levels of information:</p>
+</div>
+</div>
+<div class="evos-problem-roles evos-entry-roles"><div><div class="evos-role-art evos-role-art--priority" aria-hidden="true"><i></i><i></i><i></i></div><h4>Executive</h4><p>An executive might want a high-level view of strategic priorities.</p><div class="evos-entry-detail"><p><strong>Executive level:</strong> Strategic priorities, progress, and performance.</p></div></div><div><div class="evos-role-art evos-role-art--compare" aria-hidden="true"><i></i><i></i><i></i></div><h4>Manager</h4><p>A manager might need to understand the status of active initiatives.</p><div class="evos-entry-detail"><p><strong>Management level:</strong> Active initiatives, opportunities, and work requiring attention.</p></div></div><div><div class="evos-role-art evos-role-art--evidence" aria-hidden="true"><i></i><i></i><i></i></div><h4>Analyst</h4><p>An analyst might need to return to a particular investigation or inspect detailed evidence.</p><div class="evos-entry-detail"><p><strong>Analyst level:</strong> Detailed workspaces, records, evidence, and investigations.</p></div></div></div>
+<div class="evos-entry-platform"><strong>Shared EVOS capabilities</strong><p>The navigation needed to make these different starting points understandable while preserving access to the same underlying product capabilities.</p></div>
+<h3 id="key-design-decisions-3">Key design decisions</h3>
+<div class="module-decisions"><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 1: Prioritize useful entry points.</strong></p>
+<p>The dashboard needed to help users identify where to begin or resume work.</p>
+</div><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 2: Balance summary and detail.</strong></p>
+<p>High-level information could provide orientation, while direct routes to modules allowed users to investigate further.</p>
+</div><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 3: Preserve access to specialized capabilities.</strong></p>
+<p>Less frequently used features still served important purposes.</p>
+<p>I treated discoverability as an information architecture problem rather than assuming those features should be removed.</p>
+</div><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 4: Maintain recognizable workflow relationships.</strong></p>
+<p>The dashboard and navigation needed to support movement between planning, analysis, and review.</p>
+</div></div>
+<h3 id="how-the-design-evolved-3">How the design evolved</h3><p>Working on dashboards and navigation exposed a broader challenge.</p><div class="evos-approach-shift evos-entry-shift"><div><h4>Make modules easier to reach</h4><p>Improving entry points made individual modules easier to reach, but it did not fully explain how the modules formed a connected strategic process.</p></div><div><h4>Show how the modules work together</h4><p>This became one of the insights that informed the later platform-level redesign.</p></div></div>
+<div class="evos-roadmap-outcome"><h3 id="what-this-module-contributed-3">What this module contributed</h3>
+<p>The dashboard and navigation work improved the organization of the existing experience and helped establish the foundation for a more comprehensive information architecture.</p>
+<div class="evos-contribution-takeaway"><p><strong>What I learned:</strong> Improving navigation is not only about making features easier to find. It is also about helping users understand how different parts of a product relate to their goals.</p></div></div>
+</section></section>
+<section class="chapter" aria-labelledby="the-turning-point-rethinking-the-platform"><h2 id="the-turning-point-rethinking-the-platform"><span class="chapter-number"><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h7a3 3 0 0 0 3-3V6 M10 10l4-4 4 4"/></svg>05.</span>The Turning Point — Rethinking the Platform</h2>
+<h2 id="from-designing-modules-to-designing-the-complete-strategic-journey">From designing modules to designing the complete strategic journey</h2><div class="evos-overview-context"><div><h3>What working across modules revealed</h3><p>Working across Product Roadmap, Scenario Planning, Natural Resources, and dashboards gave me a broader understanding of EVOS.</p><p>Each module supported an important part of the strategic process.</p><p>However, the relationships between those modules suggested an opportunity to rethink the platform as a whole.</p></div><div><h3>Follow the decisions users make</h3><div class="case-reading-sequence">
+<p class="case-reading-opening">A team might begin by identifying a market need, investigate possible technologies, examine relevant assets, and eventually decide whether to pursue a product initiative.</p>
+<div class="case-reading-group">
+<p>These activities were connected by a sequence of decisions.</p>
+<p>I began thinking about how the product could reflect that sequence more clearly.</p>
+</div>
+<div class="case-reading-group">
+<p>Instead of organizing the primary experience around separate tools, I wanted to organize it around the questions users were trying to answer.</p>
+</div>
+</div>
+</div></div><div class="evos-overview-turn"><h3 id="the-architectural-decision">The architectural decision</h3><p>I structured the redesigned experience around three areas.</p><ol class="evos-overview-stages" role="list"><li><div class="evos-stage-mark" aria-hidden="true"><i></i><i></i><i></i></div><strong>Vision</strong><p>What should we pursue, and why?</p></li><li><div class="evos-stage-mark" aria-hidden="true"><i></i><i></i><i></i></div><strong>Focus</strong><p>Where does the opportunity apply, and what evidence supports it?</p></li><li><div class="evos-stage-mark" aria-hidden="true"><i></i><i></i><i></i></div><strong>Results</strong><p>What should we commit to, and how will we track progress?</p></li></ol><div class="case-reading-sequence">
+<p class="case-reading-opening">This created a more recognizable relationship between strategic thinking, validation, and execution.</p>
+<div class="case-reading-group">
+<p>The structure also allowed specialized tools to remain available within the contexts where they were useful.</p>
+<p>The objective was not to reduce EVOS to three simple features.</p>
+</div>
+<div class="case-reading-group">
+<p>It was to give a complex enterprise platform a clearer organizing logic.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="chapter" aria-labelledby="designing-the-visionfocusresults-experience"><h2 id="designing-the-visionfocusresults-experience"><span class="chapter-number"><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h5a3 3 0 0 1 3 3v6a3 3 0 0 0 3 3h5 M16 14l4 4-4 4"/></svg>06.</span>Designing the Vision–Focus–Results Experience</h2>
+<section class="case-module"><h2 id="module-05-vision-client-context-and-strategic-intelligence"><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 5-8 5-8-5z M4 12l8 5 8-5 M4 16l8 5 8-5"/></svg>Module 05 — Vision: Client Context and Strategic Intelligence</h2>
+<figure class="image-slot evos-gallery"><div class="evos-media evos-carousel" role="group" aria-label="Design screens 5">
+<div class="evos-carousel-track" id="evos-screens-5" tabindex="0" role="group" aria-label="Horizontally scrollable design screens">
+<figure class="evos-screen"><a href="screens/evos-094002.png" target="_blank" rel="noopener" aria-label="Open full-size Vision, Focus, and Results score overview"><img src="screens/evos-094002.png" alt="Vision, Focus, and Results score overview" loading="lazy" decoding="async" width="1918" height="908"></a><figcaption>Vision, Focus, and Results score overview</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-094030.png" target="_blank" rel="noopener" aria-label="Open full-size Vision dashboard view"><img src="screens/evos-094030.png" alt="Vision dashboard view" loading="lazy" decoding="async" width="1916" height="906"></a><figcaption>Vision dashboard view</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-094055.png" target="_blank" rel="noopener" aria-label="Open full-size Focus view in the overview"><img src="screens/evos-094055.png" alt="Focus view in the overview" loading="lazy" decoding="async" width="1916" height="905"></a><figcaption>Focus view in the overview</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-094110.png" target="_blank" rel="noopener" aria-label="Open full-size Results view in the overview"><img src="screens/evos-094110.png" alt="Results view in the overview" loading="lazy" decoding="async" width="1918" height="907"></a><figcaption>Results view in the overview</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-094555.png" target="_blank" rel="noopener" aria-label="Open full-size Dedicated Focus dashboard"><img src="screens/evos-094555.png" alt="Dedicated Focus dashboard" loading="lazy" decoding="async" width="1233" height="743"></a><figcaption>Dedicated Focus dashboard</figcaption></figure>
+</div>
+<div class="evos-carousel-controls" hidden><button type="button" class="evos-carousel-button" data-direction="previous" aria-label="Previous screen" aria-disabled="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><span class="evos-carousel-count" aria-live="polite">1 / 5</span><button type="button" class="evos-carousel-button" data-direction="next" aria-label="Next screen" aria-disabled="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button></div></div><figcaption><p class="eyebrow">06 · Final designs</p><strong>Vision, Focus, and Results</strong><p>The redesigned dashboard shows how the three stages are surfaced within the working frontend.</p></figcaption></figure>
+<div class="evos-redesign-reasoning"><div><h3 id="the-problem-strategic-recommendations-need-organizational-context">The problem: Strategic recommendations need organizational context</h3>
+<p>A potential market opportunity may look promising in isolation but may not align with an organization's capabilities, products, resources, or strategic priorities.</p>
+<p>Before evaluating an opportunity, teams need to understand the organization and the external conditions influencing its decisions.</p>
+</div><div><h3 id="my-thinking-establish-context-before-asking-users-to-prioritize-opportunities">My thinking: Establish context before asking users to prioritize opportunities</h3>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">I approached Vision as the starting point for understanding what an organization might pursue.</p>
+<div class="case-reading-group">
+<p>The experience needed to combine internal context with external signals.</p>
+<p>Internal context could include existing products, capabilities, staffing, and capacity.</p>
+</div>
+<div class="case-reading-group">
+<p>External context could include market developments, technology changes, regulatory shifts, and emerging industry needs.</p>
+<p>Together, these inputs could help teams frame opportunities more meaningfully.</p>
+</div>
+</div>
+</div></div>
+<ul class="evos-redesign-concept " role="list"><li>Organizational context</li><li>External signals</li><li>Strategic priorities</li></ul><h3 id="key-design-decisions-4">Key design decisions</h3>
+<div class="module-decisions"><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 1: Introduce structured client context intake.</strong></p>
+<p>The workflow provided a way to establish relevant organizational information before deeper strategy work.</p>
+</div><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 2: Connect internal capabilities with external signals.</strong></p>
+<p>Visioning needed to support the relationship between what the organization could do and what the market might require.</p>
+</div><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 3: Support different starting points.</strong></p>
+<p>Some users arrive with a clearly defined technical need.</p>
+<p>Others begin with a broad market signal or emerging opportunity.</p>
+<p>The architecture needed to accommodate both.</p>
+</div><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 4: Give exploration a route into structured planning.</strong></p>
+<p>Discovering an opportunity should lead naturally into defining a technical need or Scenario Plan.</p>
+</div></div>
+<div class="evos-redesign-journey"><h3 id="the-resulting-journey">The resulting journey</h3>
+<ul class="evos-redesign-concept evos-redesign-sequence" role="list"><li>Establish context</li><li>Review signals</li><li>Frame an opportunity</li></ul><p>The user establishes organizational context, reviews relevant strategic signals, identifies a potential opportunity, and begins shaping it into a more concrete investigation.</p>
+</div>
+<div class="evos-roadmap-outcome"><h3 id="what-this-module-contributed-4">What this module contributed</h3>
+<p>Vision provided a strategic starting point that connected organizational context and market intelligence with the planning workflows that followed.</p><div class="evos-contribution-takeaway"><p><strong>What I learned:</strong> Good strategic planning experiences need to account for both the opportunity being investigated and the organization's ability to act on it.</p></div></div>
+<hr />
+<div class="evos-media evos-carousel" role="group" aria-label="Design screens 6">
+<div class="evos-carousel-track" id="evos-screens-6" tabindex="0" role="group" aria-label="Horizontally scrollable design screens">
+<figure class="evos-screen"><a href="screens/evos-094143.png" target="_blank" rel="noopener" aria-label="Open full-size Vision Landscape overview"><img src="screens/evos-094143.png" alt="Vision Landscape overview" loading="lazy" decoding="async" width="1918" height="906"></a><figcaption>Vision Landscape overview</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-094202.png" target="_blank" rel="noopener" aria-label="Open full-size Client context"><img src="screens/evos-094202.png" alt="Client context" loading="lazy" decoding="async" width="1916" height="905"></a><figcaption>Client context</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-094228.png" target="_blank" rel="noopener" aria-label="Open full-size Client context and portfolio lifecycle"><img src="screens/evos-094228.png" alt="Client context and portfolio lifecycle" loading="lazy" decoding="async" width="1918" height="909"></a><figcaption>Client context and portfolio lifecycle</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-094324.png" target="_blank" rel="noopener" aria-label="Open full-size Markets and geography"><img src="screens/evos-094324.png" alt="Markets and geography" loading="lazy" decoding="async" width="1231" height="894"></a><figcaption>Markets and geography</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-094357.png" target="_blank" rel="noopener" aria-label="Open full-size Industry landscape"><img src="screens/evos-094357.png" alt="Industry landscape" loading="lazy" decoding="async" width="1232" height="891"></a><figcaption>Industry landscape</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-094424.png" target="_blank" rel="noopener" aria-label="Open full-size Value-chain matrix"><img src="screens/evos-094424.png" alt="Value-chain matrix" loading="lazy" decoding="async" width="1236" height="890"></a><figcaption>Value-chain matrix</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-094442.png" target="_blank" rel="noopener" aria-label="Open full-size Markets and segments"><img src="screens/evos-094442.png" alt="Markets and segments" loading="lazy" decoding="async" width="1233" height="891"></a><figcaption>Markets and segments</figcaption></figure>
+</div>
+<div class="evos-carousel-controls" hidden><button type="button" class="evos-carousel-button" data-direction="previous" aria-label="Previous screen" aria-disabled="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><span class="evos-carousel-count" aria-live="polite">1 / 7</span><button type="button" class="evos-carousel-button" data-direction="next" aria-label="Next screen" aria-disabled="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button></div></div></section>
+<section class="case-module"><h2 id="module-06-innovation-catalog"><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 5-8 5-8-5z M4 12l8 5 8-5 M4 16l8 5 8-5"/></svg>Module 06 — Innovation Catalog</h2>
+<div class="evos-redesign-reasoning"><div><h3 id="the-problem-users-may-recognize-an-opportunity-before-they-know-which-solution-to-pursue">The problem: Users may recognize an opportunity before they know which solution to pursue</h3>
+<p>Not every strategic investigation begins with a defined technical requirement.</p>
+<p>Sometimes a user begins with an emerging technology, a research development, a patent, or an example of innovation in another market.</p>
+<p>The challenge is to support exploration without leaving users disconnected from the product's planning workflows.</p>
+</div><div><h3 id="my-thinking-give-exploratory-users-a-meaningful-route-toward-action">My thinking: Give exploratory users a meaningful route toward action</h3>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">I treated the Innovation Catalog as a discovery experience.</p>
+<div class="case-reading-group">
+<p>It could bring together relevant material such as experiments, research signals, patents, and earlier industry activity.</p>
+<p>However, the catalog needed to do more than display information.</p>
+</div>
+<div class="case-reading-group">
+<p>Its value came from helping users recognize which discoveries might relate to a business problem or technical need.</p>
+</div>
+</div>
+</div></div>
+<ul class="evos-redesign-concept " role="list"><li>Research and patents</li><li>Relevant innovations</li><li>Market or technical needs</li></ul><h3 id="key-design-decisions-5">Key design decisions</h3>
+<div class="module-decisions"><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 1: Support exploratory discovery.</strong></p>
+<p>Users could begin with available innovation information even when they had not yet defined a specific scenario.</p>
+</div><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 2: Preserve the context behind an innovation.</strong></p>
+<p>Research and prior activity become more meaningful when users can understand their relationship to a possible use case.</p>
+</div><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 3: Connect discovery with Scenario Planning.</strong></p>
+<p>When an idea became sufficiently clear, the user needed a route to turn it into a structured investigation.</p>
+</div><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 4: Avoid forcing every user through the same starting sequence.</strong></p>
+<p>The Vision architecture supported both direct scenario creation and exploration through the catalog.</p>
+</div></div>
+<div class="evos-redesign-journey"><h3 id="the-resulting-journey-1">The resulting journey</h3>
+<ul class="evos-redesign-concept evos-redesign-sequence" role="list"><li>Explore innovations</li><li>Relate an idea to a need</li><li>Build a Scenario Plan</li></ul><p>A user explores relevant innovations, identifies an idea worth investigating, relates it to a market or technical need, and develops it into a Scenario Plan.</p>
+</div>
+<div class="evos-roadmap-outcome"><h3 id="what-this-module-contributed-5">What this module contributed</h3>
+<p>The Innovation Catalog provided a discovery pathway for users who were still forming their strategic questions.</p><div class="evos-contribution-takeaway"><p><strong>What I learned:</strong> Enterprise workflows should support different levels of user readiness while still giving users a clear route toward the next meaningful action.</p></div></div>
+<hr />
+</section>
+<section class="case-module"><h2 id="module-07-focus-natural-resources-and-data-intelligence"><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 5-8 5-8-5z M4 12l8 5 8-5 M4 16l8 5 8-5"/></svg>Module 07 — Focus: Natural Resources and Data Intelligence</h2>
+<div class="evos-redesign-reasoning"><div><h3 id="the-problem-strategic-ideas-need-to-be-tested-against-real-world-conditions">The problem: Strategic ideas need to be tested against real-world conditions</h3>
+<p>A promising scenario does not automatically represent a viable opportunity.</p>
+<p>Teams need to determine where the proposed solution could apply and whether the available data supports that assessment.</p>
+<p>This requires combining scenario criteria with asset intelligence and supporting records.</p>
+</div><div><h3 id="my-thinking-carry-the-scenario-into-validation-instead-of-starting-a-separate-investigation">My thinking: Carry the scenario into validation instead of starting a separate investigation</h3>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">The earlier Natural Resources work helped establish the importance of geographic and structured comparison.</p>
+<div class="case-reading-group">
+<p>In the redesigned platform, I considered how that capability could become part of a broader validation journey.</p>
+<p>The scenario defines what the team is looking for.</p>
+</div>
+<div class="case-reading-group">
+<p>Focus provides the environment for investigating where those conditions may exist.</p>
+<p>This relationship influenced the way I organized the validation workspace.</p>
+</div>
+</div>
+</div></div>
+<ul class="evos-redesign-concept " role="list"><li>Scenario criteria</li><li>Matching assets</li><li>Supporting evidence</li></ul><h3 id="key-design-decisions-6">Key design decisions</h3>
+<div class="module-decisions"><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 1: Connect scenario criteria with asset investigation.</strong></p>
+<p>The selected scenario needed to provide context for the validation process.</p>
+</div><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 2: Preserve map-and-table exploration.</strong></p>
+<p>The combined workspace remained valuable because users needed both spatial understanding and structured comparison.</p>
+</div><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 3: Introduce structured data intake.</strong></p>
+<p>The broader design included uploading datasets, mapping fields, and validating incoming records.</p>
+<p>This supported the preparation of data before it informed analysis.</p>
+</div><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 4: Make evidence accessible at the record level.</strong></p>
+<p>Users needed a route to inspect the information behind a potential match.</p>
+</div><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 5: Distinguish observed conditions from forecasts.</strong></p>
+<p>The source and nature of the evidence influence how a candidate should be interpreted.</p>
+</div></div>
+<h3 id="the-resulting-journey-2">The resulting journey</h3>
+<ol class="evos-roadmap-journey" role="list">
+<li>The analyst begins with a selected scenario.</li>
+<li>They review the relevant validation criteria.</li>
+<li>They narrow candidate assets using filters.</li>
+<li>The map and table present the matching investigation context.</li>
+<li>They inspect individual records and supporting evidence.</li>
+<li>Relevant candidates can be selected for further opportunity review.</li>
+</ol>
+<div class="evos-roadmap-outcome"><h3 id="what-this-module-contributed-6">What this module contributed</h3>
+<p>Focus connected strategic hypotheses with structured data investigation.</p><p>It provided a bridge between the questions defined in Vision and the evidence required before making a commitment.</p><div class="evos-contribution-takeaway"><p><strong>What I learned:</strong> Validation experiences should preserve the original question being investigated so that users can interpret results in the context of the decision they are trying to make.</p></div></div>
+<hr />
+</section>
+<section class="case-module"><h2 id="module-08-opportunity-sets-and-opportunity-tracker"><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 5-8 5-8-5z M4 12l8 5 8-5 M4 16l8 5 8-5"/></svg>Module 08 — Opportunity Sets and Opportunity Tracker</h2>
+<div class="evos-redesign-reasoning"><div><h3 id="the-problem-a-potential-match-is-not-yet-a-strategic-commitment">The problem: A potential match is not yet a strategic commitment</h3>
+<p>Finding assets that satisfy certain criteria is an important step, but it does not mean every candidate should become a roadmap initiative.</p>
+<p>Teams may need to compare several candidates, investigate risks, gather customer input, and determine which opportunities deserve further attention.</p>
+</div><div><h3 id="my-thinking-separate-discovering-a-candidate-from-deciding-to-pursue-it">My thinking: Separate discovering a candidate from deciding to pursue it</h3>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">I treated opportunity evaluation as a distinct stage between validation and execution.</p>
+<div class="case-reading-group">
+<p>The validation workspace identifies potential matches.</p>
+<p>An Opportunity Set provides a way to preserve selected candidates.</p>
+</div>
+<div class="case-reading-group">
+<p>The Opportunity Tracker supports continued evaluation.</p>
+<p>This distinction helps avoid treating every technical match as an approved business opportunity.</p>
+</div>
+</div>
+</div></div>
+<ul class="evos-redesign-concept " role="list"><li>Potential matches</li><li>Opportunity Set</li><li>Opportunity Tracker</li></ul><h3 id="key-design-decisions-7">Key design decisions</h3>
+<div class="module-decisions"><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 1: Introduce Opportunity Sets.</strong></p>
+<p>Users needed a way to group relevant candidates for continued investigation.</p>
+</div><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 2: Keep evaluation separate from initial matching.</strong></p>
+<p>A candidate could satisfy certain technical criteria while still requiring commercial, operational, or strategic assessment.</p>
+</div><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 3: Support comparison of criteria and risks.</strong></p>
+<p>The tracker needed to provide a structured basis for reviewing the opportunities under consideration.</p>
+</div><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 4: Include customer input where available.</strong></p>
+<p>Voice of Customer findings could contribute to determining whether an opportunity merited further work.</p>
+</div></div>
+<div class="evos-redesign-journey"><h3 id="the-resulting-journey-3">The resulting journey</h3>
+<ul class="evos-redesign-concept evos-redesign-sequence" role="list"><li>Identify candidates</li><li>Save selected opportunities</li><li>Evaluate before advancing</li></ul><p>The analyst identifies relevant candidates, saves them into an Opportunity Set, and reviews them through the Opportunity Tracker.</p>
+<p>The team can compare performance criteria, risks, and available customer information before deciding which opportunities should advance.</p>
+</div>
+<div class="evos-roadmap-outcome"><h3 id="what-this-module-contributed-7">What this module contributed</h3>
+<p>The workflow created a distinction between evidence-supported candidates and opportunities selected for further investment.</p><div class="evos-contribution-takeaway"><p><strong>What I learned:</strong> Enterprise decision-making often requires intermediate states. Designing those states clearly helps users distinguish exploration, evaluation, and commitment.</p></div></div>
+<hr />
+</section>
+<section class="case-module"><h2 id="module-09-results-product-roadmap-and-execution-planning"><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 5-8 5-8-5z M4 12l8 5 8-5 M4 16l8 5 8-5"/></svg>Module 09 — Results: Product Roadmap and Execution Planning</h2>
+<div class="evos-redesign-reasoning"><div><h3 id="the-problem-validated-opportunities-need-ownership-and-follow-through">The problem: Validated opportunities need ownership and follow-through</h3>
+<p>A strategic opportunity has limited value if the team cannot translate it into actionable work.</p>
+<p>Once an opportunity has been evaluated, the organization needs to decide what to pursue, when to pursue it, and how progress should be tracked.</p>
+</div><div><h3 id="my-thinking-the-roadmap-should-preserve-the-reasoning-behind-the-commitment">My thinking: The roadmap should preserve the reasoning behind the commitment</h3>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">The earlier Product Roadmap work helped me understand the importance of connecting initiatives to market needs and technical requirements.</p>
+<div class="case-reading-group">
+<p>In the redesigned platform, I extended that thinking.</p>
+<p>A roadmap item should not appear as an isolated commitment.</p>
+</div>
+<div class="case-reading-group">
+<p>It should remain connected to the scenario, validation findings, and opportunity evaluation that informed the decision.</p>
+<p>This would allow reviewers to understand not only what the team planned to do, but why.</p>
+</div>
+</div>
+</div></div>
+<ul class="evos-redesign-concept " role="list"><li>Scenario and validation</li><li>Roadmap commitment</li><li>Ownership and milestones</li></ul><h3 id="key-design-decisions-8">Key design decisions</h3>
+<div class="module-decisions"><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 1: Connect selected opportunities to roadmap initiatives.</strong></p>
+<p>The Results layer provided a route from opportunity evaluation into execution planning.</p>
+</div><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 2: Include ownership and milestones.</strong></p>
+<p>A commitment needs identifiable responsibility and a way to track progress.</p>
+</div><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 3: Introduce decision gates.</strong></p>
+<p>The roadmap model included decisions such as Go, Wait, and Archive.</p>
+<p>These states help distinguish active commitments from opportunities that should be delayed or discontinued.</p>
+</div><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 4: Reflect the product development lifecycle.</strong></p>
+<p>The roadmap model included stages such as observation, research, productization, Voice of Customer, development, pre-sales, and launch.</p>
+</div><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 5: Preserve upstream rationale.</strong></p>
+<p>The roadmap needed to retain a relationship with the technical need, scenario, and supporting evidence.</p>
+</div></div>
+<div class="evos-redesign-journey"><h3 id="the-resulting-journey-4">The resulting journey</h3>
+<ul class="evos-redesign-concept evos-redesign-sequence" role="list"><li>Choose an opportunity</li><li>Set ownership and milestones</li><li>Review progress at decision gates</li></ul><p>The team selects an opportunity for further action, creates or updates the roadmap initiative, establishes ownership and milestones, and uses decision gates to manage its progress.</p>
+<p>Reviewers can return to the supporting rationale when evaluating the initiative later.</p>
+</div>
+<div class="evos-roadmap-outcome"><h3 id="what-this-module-contributed-8">What this module contributed</h3>
+<p>Results connected opportunity investigation with execution planning and strategic accountability.</p><div class="evos-contribution-takeaway"><p><strong>What I learned:</strong> A roadmap becomes more valuable when it preserves the reasoning behind a commitment and provides a structure for revisiting that decision over time.</p></div></div>
+<hr />
+</section>
+<section class="case-module"><h2 id="module-10-strategic-performance-and-executive-reporting"><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 5-8 5-8-5z M4 12l8 5 8-5 M4 16l8 5 8-5"/></svg>Module 10 — Strategic Performance and Executive Reporting</h2>
+<div class="evos-redesign-reasoning"><div><h3 id="the-problem-executives-need-decision-ready-information-not-every-underlying-detail">The problem: Executives need decision-ready information, not every underlying detail</h3>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">The platform contained information useful to analysts, managers, and executives.</p>
+<div class="case-reading-group">
+<p>However, these audiences did not need to interact with the same level of detail.</p>
+<p>An executive reviewing strategic performance may need to understand portfolio priorities, readiness, investment considerations, and progress.</p>
+</div>
+<div class="case-reading-group">
+<p>They should also be able to investigate the reasoning behind an important recommendation when necessary.</p>
+</div>
+</div>
+</div><div><h3 id="my-thinking-summarize-complexity-without-disconnecting-it-from-evidence">My thinking: Summarize complexity without disconnecting it from evidence</h3>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">I approached executive reporting as a different level of the same strategic information.</p>
+<div class="case-reading-group">
+<p>The objective was to help leaders understand the state of the portfolio and identify decisions requiring attention.</p>
+<p>The broader product model included Strategic Performance Indicators such as technology readiness, return on investment, and portfolio health.</p>
+</div>
+<div class="case-reading-group">
+<p>It also included executive briefs, opportunity lists, and evidence packs.</p>
+</div>
+</div>
+</div></div>
+<ul class="evos-redesign-concept " role="list"><li>Portfolio overview</li><li>Decisions needing attention</li><li>Supporting evidence</li></ul><h3 id="key-design-decisions-9">Key design decisions</h3>
+<div class="module-decisions"><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 1: Organize reporting around strategic questions.</strong></p>
+<p>The experience needed to communicate priorities, progress, and potential areas requiring review.</p>
+</div><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 2: Separate summary information from detailed analysis.</strong></p>
+<p>High-level reporting should support orientation, with routes to deeper investigation when necessary.</p>
+</div><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 3: Maintain connections to underlying opportunities.</strong></p>
+<p>Executive reporting becomes more useful when users can trace important information back to its source.</p>
+</div><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 4: Support different reporting needs.</strong></p>
+<p>The broader design considered dashboards, briefs, opportunity lists, and evidence packs as complementary ways to communicate strategic information.</p>
+</div></div>
+<div class="evos-redesign-journey"><h3 id="the-resulting-experience">The resulting experience</h3>
+<ul class="evos-redesign-concept evos-redesign-sequence" role="list"><li>Review the portfolio</li><li>Identify an initiative</li><li>Inspect supporting detail</li></ul><p>An executive can review portfolio-level information, identify important initiatives or opportunities, and investigate supporting details where needed.</p>
+</div>
+<div class="evos-roadmap-outcome"><h3 id="what-this-module-contributed-9">What this module contributed</h3>
+<p>The reporting architecture connected detailed strategic work with higher-level communication and review.</p><div class="evos-contribution-takeaway"><p><strong>What I learned:</strong> Executive experiences should simplify interpretation, not erase the information required to explain an important decision.</p></div></div>
+<hr />
+</section>
+<section class="case-module"><h2 id="module-11-ai-assisted-exploration"><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 5-8 5-8-5z M4 12l8 5 8-5 M4 16l8 5 8-5"/></svg>Module 11 — AI-Assisted Exploration</h2>
+<div class="evos-redesign-reasoning"><div><h3 id="the-problem-complex-platforms-can-require-users-to-understand-too-many-tools-before-beginning">The problem: Complex platforms can require users to understand too many tools before beginning</h3>
+<p>EVOS contained multiple information sources and specialized analytical capabilities.</p>
+<p>A user might know the question they wanted to investigate without knowing which module, dataset, or filter combination would help answer it.</p>
+</div><div><h3 id="my-thinking-let-users-begin-with-a-question-then-move-into-structured-analysis">My thinking: Let users begin with a question, then move into structured analysis</h3>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">I considered conversational AI as an alternative entry point into the platform.</p>
+<div class="case-reading-group">
+<p>A user could describe an investigation in natural language.</p>
+<p>The system could interpret that request and connect it to structured filters, relevant records, and supporting evidence.</p>
+</div>
+<div class="case-reading-group">
+<p>However, a conversational response alone would not be sufficient for a decision-critical enterprise workflow.</p>
+<p>Users needed to understand what the system interpreted and retain the ability to inspect and adjust the investigation.</p>
+</div>
+</div>
+</div></div>
+<ul class="evos-redesign-concept " role="list"><li>Natural-language question</li><li>Reviewable criteria</li><li>Structured investigation</li></ul><h3 id="key-design-decisions-10">Key design decisions</h3>
+<div class="module-decisions"><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 1: Use natural language as an entry point.</strong></p>
+<p>The AI experience could help users begin an investigation without requiring them to navigate directly to a specialized tool.</p>
+</div><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 2: Translate the request into visible criteria.</strong></p>
+<p>The structured workspace needed to show how the system interpreted the question.</p>
+</div><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 3: Connect AI responses to evidence.</strong></p>
+<p>Users needed access to the underlying records supporting the result.</p>
+</div><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 4: Preserve user control.</strong></p>
+<p>The experience needed to allow users to review, confirm, or adjust the interpreted criteria.</p>
+</div><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 5: Respect data and permission boundaries.</strong></p>
+<p>The broader product requirements included evidence-grounded responses and access scoped to available data and user permissions.</p>
+</div></div>
+<div class="evos-redesign-journey"><h3 id="the-resulting-journey-5">The resulting journey</h3>
+<ul class="evos-redesign-concept evos-redesign-sequence" role="list"><li>Ask a question</li><li>Inspect the interpretation</li><li>Adjust and continue</li></ul><p>A user asks a strategic or analytical question.</p>
+<p>The AI experience interprets the request and guides the user into an appropriate structured workspace.</p>
+<p>The user can inspect the resulting criteria, review the records, adjust the investigation, and continue through the relevant workflow.</p>
+</div>
+<div class="evos-roadmap-outcome"><h3 id="what-this-module-contributed-10">What this module contributed</h3>
+<p>The AI design introduced a more approachable way to begin complex investigations while preserving the structured analysis required for enterprise decisions.</p><div class="evos-contribution-takeaway"><p><strong>What I learned:</strong> Conversational AI is most useful when it helps users reach understandable, reviewable actions rather than becoming an opaque replacement for the product's underlying workflows.</p></div></div>
+<hr />
+<div class="evos-media evos-carousel" role="group" aria-label="Design screens 7">
+<div class="evos-carousel-track" id="evos-screens-7" tabindex="0" role="group" aria-label="Horizontally scrollable design screens">
+<figure class="evos-screen"><a href="screens/evos-094829.png" target="_blank" rel="noopener" aria-label="Open full-size Start a new Ask conversation"><img src="screens/evos-094829.png" alt="Start a new Ask conversation" loading="lazy" decoding="async" width="1233" height="599"></a><figcaption>Start a new Ask conversation</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-094846.png" target="_blank" rel="noopener" aria-label="Open full-size Conversation context"><img src="screens/evos-094846.png" alt="Conversation context" loading="lazy" decoding="async" width="1235" height="600"></a><figcaption>Conversation context</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-094906.png" target="_blank" rel="noopener" aria-label="Open full-size Dataset side panel"><img src="screens/evos-094906.png" alt="Dataset side panel" loading="lazy" decoding="async" width="1236" height="600"></a><figcaption>Dataset side panel</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-094921.png" target="_blank" rel="noopener" aria-label="Open full-size Actions side panel"><img src="screens/evos-094921.png" alt="Actions side panel" loading="lazy" decoding="async" width="1234" height="600"></a><figcaption>Actions side panel</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-095007.png" target="_blank" rel="noopener" aria-label="Open full-size Select data"><img src="screens/evos-095007.png" alt="Select data" loading="lazy" decoding="async" width="1235" height="723"></a><figcaption>Select data</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-095022.png" target="_blank" rel="noopener" aria-label="Open full-size Review data selection"><img src="screens/evos-095022.png" alt="Review data selection" loading="lazy" decoding="async" width="1234" height="724"></a><figcaption>Review data selection</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-095039.png" target="_blank" rel="noopener" aria-label="Open full-size Select scope"><img src="screens/evos-095039.png" alt="Select scope" loading="lazy" decoding="async" width="1234" height="720"></a><figcaption>Select scope</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-095120.png" target="_blank" rel="noopener" aria-label="Open full-size Select an action"><img src="screens/evos-095120.png" alt="Select an action" loading="lazy" decoding="async" width="1918" height="942"></a><figcaption>Select an action</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-095143.png" target="_blank" rel="noopener" aria-label="Open full-size Confirm the action"><img src="screens/evos-095143.png" alt="Confirm the action" loading="lazy" decoding="async" width="1918" height="944"></a><figcaption>Confirm the action</figcaption></figure>
+</div>
+<div class="evos-carousel-controls" hidden><button type="button" class="evos-carousel-button" data-direction="previous" aria-label="Previous screen" aria-disabled="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><span class="evos-carousel-count" aria-live="polite">1 / 9</span><button type="button" class="evos-carousel-button" data-direction="next" aria-label="Next screen" aria-disabled="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button></div></div></section>
+<section class="case-module"><h2 id="module-12-platform-navigation-and-design-language"><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 5-8 5-8-5z M4 12l8 5 8-5 M4 16l8 5 8-5"/></svg>Module 12 — Platform Navigation and Design Language</h2>
+<div class="evos-redesign-reasoning"><div><h3 id="the-problem-a-new-architecture-needed-a-coherent-interface-system">The problem: A new architecture needed a coherent interface system</h3>
+<p>Reorganizing the platform around Vision, Focus, and Results introduced a new way of understanding EVOS.</p>
+<p>However, changing the navigation alone would not create a consistent experience.</p>
+<p>The product also needed a recognizable visual language and interaction patterns that could work across planning, analysis, validation, and reporting.</p>
+</div><div><h3 id="my-thinking-make-the-primary-journey-clear-while-preserving-enterprise-depth">My thinking: Make the primary journey clear while preserving enterprise depth</h3>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">I approached the redesign with two competing needs.</p>
+<div class="case-reading-group">
+<p>The primary experience needed to be understandable and easy to navigate.</p>
+<p>At the same time, EVOS contained advanced capabilities that specialized users still needed.</p>
+</div>
+<div class="case-reading-group">
+<p>I did not want the new architecture to simplify the interface at the expense of important functionality.</p>
+<p>Instead, I organized the primary navigation around the three strategic areas and considered how secondary capabilities could remain available in the contexts where they served a purpose.</p>
+</div>
+</div>
+</div></div>
+<ul class="evos-redesign-concept " role="list"><li>Vision</li><li>Focus</li><li>Results</li></ul><h3 id="key-design-decisions-11">Key design decisions</h3>
+<div class="module-decisions"><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 1: Use Vision, Focus, and Results as primary navigation concepts.</strong></p>
+<p>These areas represented the major stages of strategic decision-making.</p>
+</div><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 2: Preserve advanced functionality.</strong></p>
+<p>Specialized tools remained part of the platform architecture rather than being removed solely to simplify the navigation.</p>
+</div><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 3: Establish a consistent design language.</strong></p>
+<p>I developed a new visual and interaction direction to make the redesigned experience feel coherent across modules.</p>
+</div><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 4: Support continuity across workspaces.</strong></p>
+<p>The interface needed recognizable patterns for navigating, filtering, reviewing information, and moving between related tasks.</p>
+</div><div class="decision-card"><p><strong><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>Decision 5: Account for broader enterprise capabilities.</strong></p>
+<p>The platform plan also considered saved views, data and app discovery, companion apps, reporting, exports, audit and versioning, and customer entitlements.</p>
+<p>These capabilities needed to remain connected to the workflows where users would need them.</p>
+</div></div>
+<div class="evos-redesign-journey"><h3 id="how-the-design-evolved-4">How the design evolved</h3>
+<ul class="evos-redesign-concept evos-redesign-sequence" role="list"><li>Redesign interfaces</li><li>Build the frontend</li><li>Evaluate with representative data</li></ul><p>I translated the new architecture into redesigned interfaces and navigation.</p>
+<p>The work required balancing high-level organization with the detailed needs of individual modules.</p>
+<p>I then moved into hands-on frontend development to explore the experience beyond static screens.</p>
+<p>This made it possible to evaluate how navigation, interface states, and representative data worked together.</p>
+</div>
+<div class="evos-roadmap-outcome"><h3 id="what-this-module-contributed-11">What this module contributed</h3>
+<p>The redesigned architecture and design language gave EVOS a more coherent primary experience while maintaining the flexibility required by a complex enterprise platform.</p><div class="evos-contribution-takeaway"><p><strong>What I learned:</strong> A successful platform redesign does not simply reduce the number of visible features. It creates a hierarchy that helps users understand what matters first and where to find greater depth.</p></div></div>
+<div class="evos-media evos-carousel" role="group" aria-label="Design screens 8">
+<div class="evos-carousel-track" id="evos-screens-8" tabindex="0" role="group" aria-label="Horizontally scrollable design screens">
+<figure class="evos-screen"><a href="screens/evos-094705.png" target="_blank" rel="noopener" aria-label="Open full-size Classify schemas"><img src="screens/evos-094705.png" alt="Classify schemas" loading="lazy" decoding="async" width="1237" height="599"></a><figcaption>Classify schemas</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-094719.png" target="_blank" rel="noopener" aria-label="Open full-size Classify datasets"><img src="screens/evos-094719.png" alt="Classify datasets" loading="lazy" decoding="async" width="1235" height="598"></a><figcaption>Classify datasets</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-094735.png" target="_blank" rel="noopener" aria-label="Open full-size Classify models"><img src="screens/evos-094735.png" alt="Classify models" loading="lazy" decoding="async" width="1235" height="598"></a><figcaption>Classify models</figcaption></figure>
+</div>
+<div class="evos-carousel-controls" hidden><button type="button" class="evos-carousel-button" data-direction="previous" aria-label="Previous screen" aria-disabled="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><span class="evos-carousel-count" aria-live="polite">1 / 3</span><button type="button" class="evos-carousel-button" data-direction="next" aria-label="Next screen" aria-disabled="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button></div></div></section></section>
+<section class="chapter" aria-labelledby="building-the-working-frontend"><h2 id="building-the-working-frontend"><span class="chapter-number"><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-6 6 6 6 m6-12 6 6-6 6"/></svg>07.</span>Building the Working Frontend</h2>
+<h2 id="moving-from-static-design-decisions-to-interactive-product-behavior">Moving from static design decisions to interactive product behavior</h2><div class="evos-redesign-reasoning"><div><h3>From Figma to a working frontend</h3><p>One of the most significant parts of my EVOS work was personally developing the working frontend for the redesigned platform.</p><p>I used Figma-based workflows and Claude Code to translate the design into an interactive experience.</p><p>This changed how I evaluated the product.</p></div><div><h3>Make the behavior explicit</h3><p>In Figma, I could design how a screen should look and describe how it should behave.</p><p>In the frontend, those behaviors needed to become explicit.</p></div></div><div class="evos-frontend-states"><div><h4>Navigation</h4><p>A navigation action needed a destination.</p></div><div><h4>Filters</h4><p>A filter needed a state.</p></div><div><h4>Record selection</h4><p>A selected record needed a relationship to the information displayed elsewhere.</p></div><div><h4>Context across modules</h4><p>A transition between modules needed to preserve or update the relevant context.</p></div></div>
+<h3 id="preparing-representative-data">Preparing representative data</h3><p>To demonstrate the redesigned workflows, I prepared representative datasets, event records, evidence, and functional content.</p><p>This helped the interfaces communicate meaningful relationships rather than relying on empty layouts or disconnected placeholder text.</p><div class="evos-editorial-grid evos-editorial-grid--three"><div><h4>Asset records and evidence</h4><p>For example, an asset investigation could be demonstrated using records with relevant attributes and evidence.</p></div><div><h4>Scenario criteria</h4><p>A scenario could provide criteria that influenced the investigation.</p></div><div><h4>Roadmap context</h4><p>A roadmap could represent the later stage of the strategic process.</p></div></div>
+<h3 id="what-building-the-frontend-taught-me">What building the frontend taught me</h3><div class="evos-editorial-grid evos-frontend-lessons"><div><p><strong>1. Interaction states expose design questions.</strong></p><p>A static screen may appear complete while leaving unanswered questions about filters, selection, navigation, and returning to previous work.</p></div><div><p><strong>2. Data relationships influence interface quality.</strong></p><p>The experience becomes more coherent when the information displayed in different modules has understandable relationships.</p></div><div><p><strong>3. Functional demonstrations reveal gaps earlier.</strong></p><p>Moving through the experience made it easier to inspect transitions that were difficult to evaluate through separate design frames.</p></div><div><p><strong>4. Design and development can reinforce one another.</strong></p><p>Implementing the frontend helped me refine the precision of my interaction thinking and better understand the practical implications of design decisions.</p></div></div>
+<div class="evos-roadmap-outcome"><h3 id="the-resulting-contribution">The resulting contribution</h3>
+<p>I produced a working frontend that demonstrated the Vision–Focus–Results architecture with representative data and interactions.</p>
+<p>This complemented the earlier module work that had progressed through team implementation, delivery, and client use.</p>
+</div>
+</section>
+<section class="chapter" aria-labelledby="bringing-the-user-journeys-together"><h2 id="bringing-the-user-journeys-together"><span class="chapter-number"><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h5a3 3 0 0 1 3 3v6a3 3 0 0 0 3 3h5 M16 14l4 4-4 4"/></svg>08.</span>Bringing the User Journeys Together</h2>
+<h2 id="from-an-initial-market-question-to-a-strategic-commitment">From an initial market question to a strategic commitment</h2>
+<figure class="image-slot evos-gallery"><div class="evos-media evos-carousel" role="group" aria-label="Design screens 9">
+<div class="evos-carousel-track" id="evos-screens-9" tabindex="0" role="group" aria-label="Horizontally scrollable design screens">
+<figure class="evos-screen"><a href="screens/evos-094202.png" target="_blank" rel="noopener" aria-label="Open full-size Vision — client context"><img src="screens/evos-094202.png" alt="Vision — client context" loading="lazy" decoding="async" width="1916" height="905"></a><figcaption>Vision — client context</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-094555.png" target="_blank" rel="noopener" aria-label="Open full-size Focus — portfolio and decision overview"><img src="screens/evos-094555.png" alt="Focus — portfolio and decision overview" loading="lazy" decoding="async" width="1233" height="743"></a><figcaption>Focus — portfolio and decision overview</figcaption></figure>
+<figure class="evos-screen"><a href="screens/evos-094110.png" target="_blank" rel="noopener" aria-label="Open full-size Results — strategic performance view"><img src="screens/evos-094110.png" alt="Results — strategic performance view" loading="lazy" decoding="async" width="1918" height="907"></a><figcaption>Results — strategic performance view</figcaption></figure>
+</div>
+<div class="evos-carousel-controls" hidden><button type="button" class="evos-carousel-button" data-direction="previous" aria-label="Previous screen" aria-disabled="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><span class="evos-carousel-count" aria-live="polite">1 / 3</span><button type="button" class="evos-carousel-button" data-direction="next" aria-label="Next screen" aria-disabled="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button></div></div><figcaption><p class="eyebrow">07 · End-to-end journey</p><strong>One decision across the platform</strong><p>Representative screens illustrate context gathering, candidate investigation, and results review across the redesigned platform.</p></figcaption></figure>
+<p>The redesigned platform was organized around a connected decision-making journey.</p>
+<div class="evos-illustrative-intro"><h3>Illustrative investigation</h3><p>Consider an illustrative investigation involving a potential sealing technology for high-temperature, high-pressure applications in steam-assisted gravity drainage.</p></div>
+<ol class="evos-investigation-story" role="list"><li><span class="evos-story-phase">Vision</span><div><h3 id="step-1-identify-the-opportunity-in-vision">Step 1 — Identify the opportunity in Vision</h3>
+<p>The team begins by understanding the market problem and technical need.</p>
+<p>They define the intended use case, performance requirements, potential trials, and risks through Scenario Planning.</p>
+</div></li><li><div><h3 id="step-2-explore-possible-approaches">Step 2 — Explore possible approaches</h3>
+<p>The team can investigate relevant technologies or prior innovation through the Innovation Catalog.</p>
+<p>Potential solutions can be evaluated against the technical need.</p>
+</div></li><li><span class="evos-story-phase">Focus</span><div><h3 id="step-3-investigate-applicability-in-focus">Step 3 — Investigate applicability in Focus</h3>
+<p>The analyst carries the scenario into the validation workspace.</p>
+<p>They use geographic, lifecycle, and time-horizon criteria to narrow the relevant asset records.</p>
+<p>The map provides spatial understanding, while the table supports detailed comparison.</p>
+</div></li><li><div><h3 id="step-4-inspect-supporting-evidence">Step 4 — Inspect supporting evidence</h3>
+<p>The analyst examines candidate records and supporting information.</p>
+<p>They consider whether the available evidence supports the potential match and what uncertainties remain.</p>
+</div></li><li><div><h3 id="step-5-evaluate-the-opportunity">Step 5 — Evaluate the opportunity</h3>
+<p>Relevant candidates can be organized into an Opportunity Set.</p>
+<p>The team can compare technical criteria, risks, and available customer input through the Opportunity Tracker.</p>
+</div></li><li><span class="evos-story-phase">Results</span><div><h3 id="step-6-make-a-commitment-in-results">Step 6 — Make a commitment in Results</h3>
+<p>A selected opportunity can move into the Product Roadmap.</p>
+<p>The team establishes ownership, milestones, and decision gates.</p>
+<p>The roadmap retains the relationship to the technical need, scenario, and evidence behind the decision.</p>
+</div></li><li><div><h3 id="step-7-review-strategic-performance">Step 7 — Review strategic performance</h3>
+<p>Managers and executives can examine the progress of initiatives and return to supporting information when evaluating priorities.</p>
+</div></li></ol><h3 id="why-this-connected-journey-mattered">Why this connected journey mattered</h3><p>Each stage answers a different question.</p><div class="evos-editorial-grid evos-editorial-grid--three"><div><h4>Vision</h4><p>Vision helps the team understand what might be worth pursuing.</p></div><div><h4>Focus</h4><p>Focus helps them investigate whether the opportunity is supported by relevant conditions and evidence.</p></div><div><h4>Results</h4><p>Results helps them decide what to do and track the resulting commitment.</p></div></div><div class="evos-contribution-takeaway"><p>The relationship between these stages was the central organizing principle of the redesign.</p></div>
+</section>
+<section class="chapter" aria-labelledby="collaboration-feedback-and-iteration"><h2 id="collaboration-feedback-and-iteration"><span class="chapter-number"><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z M3 19v-2a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v2 M16 6a3 3 0 0 1 0 6 M16 14h2a3 3 0 0 1 3 3v2"/></svg>09.</span>Collaboration, Feedback, and Iteration</h2>
+<h2 id="designing-through-evolving-requirements-and-cross-functional-input">Designing through evolving requirements and cross-functional input</h2><div class="evos-overview-context"><div><h3>Cross-functional collaboration</h3><p>EVOS involved collaboration across product architecture, analysis, frontend, backend, and AI and API work.</p><p>The project also included reviews with the client and Rapid Alpha's CEO.</p></div><div><h3>Translate and refine requirements</h3><p>During the earlier module phase, I translated requirements into workflows, developed wireframes, and refined the interfaces in Figma.</p><p>Design reviews helped clarify the intended functionality and introduced additional requirements.</p><p>I revised the relevant workflows as those requirements became clearer.</p></div></div><div class="evos-editorial-grid evos-editorial-grid--three"><div><h3>Natural Resources</h3><p>The Natural Resources module illustrates the importance of connecting design decisions with technical understanding.</p><p>A shared map-and-table experience depends on how asset attributes, filters, geographic information, and supporting evidence relate to one another.</p><p>The design needed to communicate those relationships clearly while remaining compatible with the information available to the system.</p></div><div><h3>Scenario Planning</h3><p>Similarly, Scenario Planning required a structure that could accommodate technical, commercial, and strategic considerations without becoming a disconnected collection of fields.</p></div><div><h3>Product Roadmap</h3><p>The Product Roadmap required relationships between market needs, technical requirements, candidate solutions, and planning horizons.</p></div></div><div class="evos-contribution-takeaway"><p>These were not isolated interface problems.</p><p>They required understanding the product's information model and how users would move between different levels of detail.</p></div>
+<h3 id="how-my-role-evolved">How my role evolved</h3><div class="evos-approach-shift evos-entry-shift"><div><h4>Earlier module delivery</h4><p>During the earlier phase, my responsibility centered on designing modules, refining workflows, and supporting implementation through the team.</p></div><div><h4>Later platform redesign</h4><p>During the later redesign, my contribution expanded into platform-level information architecture, design language, connected workflow design, and frontend development.</p></div></div><p>This progression gave me a more complete view of the product, from individual interactions to the relationships between modules.</p>
+</section>
+<section class="chapter" aria-labelledby="results-and-impact"><h2 id="results-and-impact"><span class="chapter-number"><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16 M7 15v-3 M12 15V9 M17 15V5"/></svg>10.</span>Results and Impact</h2>
+<h2 id="delivering-enterprise-workflows-and-demonstrating-a-connected-platform-direction">Delivering enterprise workflows and demonstrating a connected platform direction</h2>
+<p>My EVOS contribution produced two significant bodies of work.</p>
+<div class="editorial-cards"><div class="point-card"><h3 id="designed-and-delivered-core-enterprise-modules"><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16 M7 15v-3 M12 15V9 M17 15V5"/></svg>1. Designed and delivered core enterprise modules</h3>
+<p>Product Roadmap, Scenario Planning, Natural Resources, and dashboard and navigation improvements progressed through design reviews, engineering implementation, delivery to NCS MULTISTAGE, and client use.</p>
+<p>These workflows supported strategic planning, scenario definition, asset investigation, and access to enterprise intelligence.</p>
+</div>
+<div class="point-card"><h3 id="developed-a-broader-platform-redesign"><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 5-8 5-8-5z M4 12l8 5 8-5 M4 16l8 5 8-5"/></svg>2. Developed a broader platform redesign</h3>
+<p>I designed the Vision–Focus–Results architecture, reorganized the navigation, and established a new design language.</p>
+<p>The redesigned experience connected strategic context, opportunity discovery, scenario planning, validation, opportunity tracking, roadmaps, and reporting within a clearer conceptual structure.</p>
+</div>
+<div class="point-card"><h3 id="built-a-working-frontend"><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-6 6 6 6 m6-12 6 6-6 6"/></svg>3. Built a working frontend</h3>
+<p>I personally developed an interactive frontend and prepared representative data to demonstrate the connected workflows.</p>
+<p>This allowed the platform direction to be explored through functioning navigation, interface states, and contextual information rather than static screens alone.</p>
+</div></div><h3 id="what-the-work-contributed">What the work contributed</h3><div class="evos-editorial-grid evos-results-cards"><div><p><strong>Clearer strategic structure:</strong> The redesign organized primary workflows around Vision, Focus, and Results.</p></div><div><p><strong>Connected decision-making:</strong> The experience linked market needs, scenarios, validation, opportunities, and execution planning.</p></div><div><p><strong>Improved information hierarchy:</strong> Primary tasks became more prominent while specialized capabilities remained part of the architecture.</p></div><div><p><strong>Evidence-aware workflows:</strong> Asset investigation and opportunity evaluation emphasized access to supporting information.</p></div><div><p><strong>A demonstrable product experience:</strong> The working frontend made it possible to explore the redesigned interactions with representative content.</p></div></div><div class="evos-contribution-takeaway"><p>The broader objective was to help enterprise teams make strategic decisions with clearer context and maintain continuity from investigation to execution.</p></div>
+</section>
+<section class="chapter" aria-labelledby="what-i-learned"><h2 id="what-i-learned"><span class="chapter-number"><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h5a2 2 0 0 1 2 2v13a4 4 0 0 0-4-3H5z M19 5h-5a2 2 0 0 0-2 2v13a4 4 0 0 1 4-3h3z"/></svg>11.</span>What I Learned</h2>
+<div class="evos-overview-intro evos-lessons-intro"><h2 id="from-designing-individual-features-to-understanding-the-complete-product-system">From designing individual features to understanding the complete product system</h2>
+<p>EVOS was one of the projects that significantly expanded the way I approached product design.</p>
+<p>My involvement began with individual enterprise modules and developed into designing the structure of the platform itself.</p>
+<p>Several lessons shaped my thinking.</p>
+</div>
+<div class="editorial-cards"><div class="point-card"><h3 id="a-good-feature-is-only-one-part-of-a-good-product"><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h5a2 2 0 0 1 2 2v13a4 4 0 0 0-4-3H5z M19 5h-5a2 2 0 0 0-2 2v13a4 4 0 0 1 4-3h3z"/></svg>1. A good feature is only one part of a good product</h3>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">When I worked on Product Roadmap, Scenario Planning, and Natural Resources individually, I focused on making each workflow understandable.</p>
+<div class="case-reading-group">
+<p>As I learned more about the product, I realized that the relationships between those workflows were just as important.</p>
+<p>A well-designed scenario becomes more valuable when its criteria can support validation.</p>
+</div>
+<div class="case-reading-group">
+<p>A validation workspace becomes more useful when its findings can inform opportunity evaluation.</p>
+<p>A roadmap becomes more meaningful when it retains the reasoning behind a commitment.</p>
+</div>
+<div class="case-reading-group">
+<p>This changed how I approached the redesign.</p>
+<p>I began thinking less about individual screens and more about the information and decisions that connected them.</p>
+</div>
+</div>
+</div>
+<div class="point-card"><h3 id="simplifying-an-enterprise-product-does-not-mean-removing-complexity"><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4 M12 17v4 M3 12h4 M17 12h4 M8 12l4-4 4 4-4 4z"/></svg>2. Simplifying an enterprise product does not mean removing complexity</h3>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">EVOS contained specialized tools and detailed information that users needed for legitimate tasks.</p>
+<div class="case-reading-group">
+<p>The challenge was to make the product easier to understand without compromising that depth.</p>
+<p>I learned to distinguish between unnecessary interface complexity and necessary functional complexity.</p>
+</div>
+<div class="case-reading-group">
+<p>This influenced the Vision–Focus–Results navigation and the way advanced capabilities remained accessible.</p>
+</div>
+</div>
+</div>
+<div class="point-card"><h3 id="information-architecture-should-reflect-how-users-think-about-their-work"><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16 M4 12h16 M4 17h16 M8 5v4 M15 10v4 M10 15v4"/></svg>3. Information architecture should reflect how users think about their work</h3>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">The original modules helped me understand what the platform could do.</p>
+<div class="case-reading-group">
+<p>The redesign made me consider how users understood their objectives.</p>
+<p>Vision, Focus, and Results became a way to connect the product's capabilities to recognizable stages of strategic decision-making.</p>
+</div>
+<div class="case-reading-group">
+<p>I learned that information architecture is not only about grouping features. It is about creating a structure that helps users predict where to begin and how to continue.</p>
+</div>
+</div>
+</div>
+<div class="point-card"><h3 id="good-decisions-depend-on-preserving-context"><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h5a3 3 0 0 1 3 3v6a3 3 0 0 0 3 3h5 M16 14l4 4-4 4"/></svg>4. Good decisions depend on preserving context</h3>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">Across the project, I repeatedly encountered relationships between information gathered at one stage and decisions made later.</p>
+<div class="case-reading-group">
+<p>A technical need provides the basis for comparing solutions.</p>
+<p>A scenario defines criteria for investigation.</p>
+</div>
+<div class="case-reading-group">
+<p>Evidence helps determine whether a candidate deserves further attention.</p>
+<p>A roadmap records what the team intends to pursue.</p>
+</div>
+<div class="case-reading-group">
+<p>I learned to design these relationships so users could understand why an item appeared in a particular workflow and what information supported it.</p>
+</div>
+</div>
+</div>
+<div class="point-card"><h3 id="different-representations-can-support-the-same-investigation"><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h5a2 2 0 0 1 2 2v13a4 4 0 0 0-4-3H5z M19 5h-5a2 2 0 0 0-2 2v13a4 4 0 0 1 4-3h3z"/></svg>5. Different representations can support the same investigation</h3>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">Natural Resources showed me how a map and a table could support different aspects of the same task.</p>
+<div class="case-reading-group">
+<p>The map helped communicate spatial relationships.</p>
+<p>The table supported structured comparison.</p>
+</div>
+<div class="case-reading-group">
+<p>Their value came from sharing a consistent investigation context.</p>
+<p>This reinforced my understanding that the best visualization depends on the question the user needs to answer.</p>
+</div>
+</div>
+</div>
+<div class="point-card"><h3 id="the-distinction-between-a-candidate-and-a-commitment-matters"><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4 M12 17v4 M3 12h4 M17 12h4 M8 12l4-4 4 4-4 4z"/></svg>6. The distinction between a candidate and a commitment matters</h3>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">An asset matching certain criteria is not automatically a business opportunity.</p>
+<div class="case-reading-group">
+<p>An opportunity worth investigating is not automatically an approved roadmap initiative.</p>
+<p>Designing Opportunity Sets, tracking, and decision gates helped me think more carefully about these different levels of commitment.</p>
+</div>
+<div class="case-reading-group">
+<p>I learned that enterprise workflows often need clear intermediate states so teams can make decisions progressively.</p>
+</div>
+</div>
+</div>
+<div class="point-card"><h3 id="designing-with-data-requires-understanding-what-the-data-represents"><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16 M4 12h16 M4 17h16 M8 5v4 M15 10v4 M10 15v4"/></svg>7. Designing with data requires understanding what the data represents</h3>
+<p>The Natural Resources and validation workflows involved different kinds of information, including asset attributes, lifecycle conditions, observed events, forecasts, and supporting evidence.</p>
+<p>These distinctions matter because users may interpret the information differently depending on its source and meaning.</p>
+<p>I learned to treat data semantics as part of the design problem rather than simply deciding how to display the values.</p>
+</div>
+<div class="point-card"><h3 id="ai-experiences-should-make-their-interpretation-understandable"><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h5a3 3 0 0 1 3 3v6a3 3 0 0 0 3 3h5 M16 14l4 4-4 4"/></svg>8. AI experiences should make their interpretation understandable</h3>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">The AI-assisted exploration concept introduced a different way for users to begin an investigation.</p>
+<div class="case-reading-group">
+<p>However, natural-language interaction also raised questions about how the system interpreted a request.</p>
+<p>I learned to think about the transition from a conversational question into visible filters, records, and evidence.</p>
+</div>
+<div class="case-reading-group">
+<p>The goal was to help users understand and control the investigation rather than relying on an unexplained answer.</p>
+</div>
+</div>
+</div>
+<div class="point-card"><h3 id="building-the-frontend-made-my-design-thinking-more-precise"><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h5a2 2 0 0 1 2 2v13a4 4 0 0 0-4-3H5z M19 5h-5a2 2 0 0 0-2 2v13a4 4 0 0 1 4-3h3z"/></svg>9. Building the frontend made my design thinking more precise</h3>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">Personally developing the redesigned frontend was a major learning experience.</p>
+<div class="case-reading-group">
+<p>It forced me to consider how screens behaved when users interacted with them.</p>
+<p>Filters, selections, navigation, data relationships, and transitions needed to work together.</p>
+</div>
+<div class="case-reading-group">
+<p>This helped me recognize design questions that might remain hidden in static interface files.</p>
+<p>I became more attentive to the behavior of the complete experience, not only the appearance of individual screens.</p>
+</div>
+</div>
+</div>
+<div class="point-card"><h3 id="stakeholder-feedback-is-most-valuable-when-it-improves-the-underlying-workflow"><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4 M12 17v4 M3 12h4 M17 12h4 M8 12l4-4 4 4-4 4z"/></svg>10. Stakeholder feedback is most valuable when it improves the underlying workflow</h3>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">Client and CEO reviews introduced additional requirements throughout the project.</p>
+<div class="case-reading-group">
+<p>I learned that accommodating feedback is not simply about adding fields, controls, or screens.</p>
+<p>The more important task is understanding where a new requirement belongs and how it affects the user's journey.</p>
+</div>
+<div class="case-reading-group">
+<p>This helped me preserve a coherent structure as the functionality evolved.</p>
+</div>
+</div>
+</div>
+<div class="point-card"><h3 id="designing-for-different-stakeholders-requires-different-levels-of-detail"><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16 M4 12h16 M4 17h16 M8 5v4 M15 10v4 M10 15v4"/></svg>11. Designing for different stakeholders requires different levels of detail</h3>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">Analysts, managers, and executives approach the same information with different objectives.</p>
+<div class="case-reading-group">
+<p>An analyst may need to inspect evidence.</p>
+<p>A manager may need to compare opportunities.</p>
+</div>
+<div class="case-reading-group">
+<p>An executive may need to understand priorities and progress.</p>
+<p>I learned to think about how the same underlying information could support these different decisions without requiring everyone to work through the same level of detail.</p>
+</div>
+</div>
+</div>
+<div class="point-card"><h3 id="product-ownership-grows-through-understanding-the-complete-lifecycle"><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h5a3 3 0 0 1 3 3v6a3 3 0 0 0 3 3h5 M16 14l4 4-4 4"/></svg>12. Product ownership grows through understanding the complete lifecycle</h3>
+<p>My responsibilities evolved from wireframing and designing individual modules to shaping the platform architecture and building a working frontend.</p>
+<p>That progression taught me to consider design, information structure, implementation, and the resulting user experience as connected responsibilities.</p>
+<p>It strengthened my ability to move between detailed interaction problems and broader product-level decisions.</p>
+</div></div></section>
+<section class="chapter" aria-labelledby="final-reflection"><h2 id="final-reflection"><span class="chapter-number"><svg class="case-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4 M12 17v4 M3 12h4 M17 12h4 M8 12l4-4 4 4-4 4z"/></svg>12.</span>Final Reflection</h2>
+
+<div class="evos-final-reflection">
+  <header class="evos-final-opening"><h2 id="designing-for-the-decisions-that-connect-a-product">Designing for the decisions that connect a product</h2><p>EVOS changed how I think about complex enterprise product design.</p></header>
+  <div class="evos-final-progression">
+    <div><h3>From individual modules</h3><p>I began by improving individual modules that supported planning, analysis, and strategic intelligence.</p><p>As my understanding of the product grew, I started recognizing how those modules contributed to a larger decision-making process.</p></div>
+    <div><h3>To a connected platform</h3><p>That understanding led me to rethink the platform around Vision, Focus, and Results.</p><p>The redesign was not simply a new navigation structure or visual direction.</p><p>It was an attempt to make the relationship between strategic intent, real-world evidence, and execution more understandable.</p></div>
+  </div>
+  <ol class="evos-final-decisions" role="list" aria-label="From strategic intent to execution"><li><strong>Vision</strong><span>Strategic intent</span></li><li><strong>Focus</strong><span>Real-world evidence</span></li><li><strong>Results</strong><span>Execution</span></li></ol>
+  <div class="evos-final-build"><p>Working on the frontend reinforced that thinking by requiring the interactions and transitions between those stages to become concrete.</p></div>
+  <div class="evos-final-principle"><p>The most important lesson I carried forward was that <strong>the quality of a complex product depends not only on how well its individual features work, but on how effectively those features help people carry their understanding from one decision to the next.</strong></p><p>EVOS gave me the opportunity to grow from designing enterprise workflows into shaping a connected product experience and demonstrating that experience through hands-on development.</p></div>
+</div>
+
+</section></article></div><section class="next-projects" aria-labelledby="next-projects-title">
+  <h2 id="next-projects-title">Explore next</h2>
+  <div class="next-project-grid" data-project-source="featured">
+    <a class="next-project" href="/jimsonporfz.github.io/work/adeia/?from=featured">
+      <img src="previews/adeia.png" width="640" height="300" alt="" loading="lazy">
+      <span>Adeia Relevance AI <span aria-hidden="true">↗</span></span>
+    </a>
+    <a class="next-project" href="/jimsonporfz.github.io/?featured-project=deluxe#work">
+      <img src="previews/deluxe.png" width="640" height="300" alt="" loading="lazy">
+      <span>Deluxe Media <span aria-hidden="true">↗</span></span>
+    </a>
+  </div>
+  <div class="next-project-grid" data-project-source="all">
+      <a class="next-project" href="/jimsonporfz.github.io/work/synthetic-data-classifier/?from=all"><img src="/jimsonporfz.github.io/work/evos/previews/synthetic-data.png" alt="" loading="lazy"><span>Synthetic Data Classifier <span aria-hidden="true">↗</span></span></a>
+      <a class="next-project" href="/jimsonporfz.github.io/work/kichcharge-creative/?from=all"><img src="/jimsonporfz.github.io/work/evos/previews/kichcharge.png" alt="" loading="lazy"><span>Kichcharge Creative <span aria-hidden="true">↗</span></span></a>
+  </div>
+</section>
+</main>
+<footer class="case-footer">
+  <a class="case-footer-brand" href="/jimsonporfz.github.io/#home" aria-label="Jimson Baro home"><img src="/jimsonporfz.github.io/favicon.png" width="40" height="40" alt=""></a>
+  <nav aria-label="Portfolio quick links">
+    <a href="/jimsonporfz.github.io/#home">Home</a>
+    <a href="/jimsonporfz.github.io/#work">Work</a>
+    <a href="/jimsonporfz.github.io/#about">About</a>
+    <a href="https://chatgpt.com/library?file_id=libfile_63afff16f79881919a841af07658d682&amp;account_id=personal">Resume</a>
+    <a href="https://in.linkedin.com/in/jimson-baro-07339016a">Let’s connect</a>
+  </nav>
+  <div class="case-footer-credit">
+    <p><span class="case-footer-signature">Custom design made with Love</span>💖</p>
+    <p>© Jimson Baro 2026</p>
+  </div>
+</footer><script src="chapter-nav.js?v=scroll-navigation" defer></script><script src="screen-carousel.js?v=gallery-footer" defer></script><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="portfolio-color-red" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.85 0.15 0 0 0  0.08 0.80 0.12 0 0  0.22 0 0.78 0 0  0 0 0 1 0"/></filter><filter id="portfolio-color-green" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.79 0.05 0.16 0 0  0.12 0.82 0.06 0 0  0 0.25 0.75 0 0  0 0 0 1 0"/></filter><filter id="portfolio-color-blue" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.76 0 0.24 0 0  0.05 0.90 0.05 0 0  0.12 0.1 0.78 0 0  0 0 0 1 0"/></filter></defs></svg>
+<script src="/jimsonporfz.github.io/work/case-study-nav.js" defer></script>
+</body></html>

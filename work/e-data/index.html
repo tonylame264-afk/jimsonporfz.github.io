@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-Data | Jimson Baro</title>
+<meta name="description" content="E-Data case study by Jimson Baro, designing a mobile school management experience for teachers, parents, and students.">
+<link rel="icon" type="image/png" sizes="64x64" href="/jimsonporfz.github.io/favicon.png?v=full-logo">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../evos/case-study.css?v=chapter-scrollbar">
+<style>
+.edata-hero h1 { font-size: clamp(3rem, 7vw, 6.6rem); text-wrap: balance; }
+.edata-screen { display: grid; align-content: center; aspect-ratio: 1306 / 816; container-type: inline-size; background: linear-gradient(135deg, #e8e8fa, #e8f3ef); }
+.edata-screen-content { padding: 6cqi; }
+.edata-screen-content .eyebrow { margin: 0 0 .35em; font-size: clamp(.55rem, 2.5cqi, .9rem); }
+.edata-screen-title { margin: 0 0 .65em; font-size: clamp(.95rem, 5.1cqi, 2.15rem); line-height: 1.16; }
+.edata-roles { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.5cqi; list-style: none; margin: 0; padding: 0; }
+.edata-roles li { display: grid; align-content: start; gap: .2em; min-width: 0; margin: 0; padding: 2cqi; border: 1px solid #c8cadc; border-radius: .5rem; background: #ffffffb5; color: var(--muted); font-size: clamp(.55rem, 2.7cqi, .95rem); line-height: 1.3; overflow-wrap: anywhere; }
+.edata-stats { display: flex; flex-wrap: wrap; gap: .25em 1em; margin: 3cqi 0 0; font-size: clamp(.55rem, 2.7cqi, .98rem); }
+.decision-card > :last-child { margin-bottom: 0; }
+.next-project img { aspect-ratio: 640 / 300; object-fit: cover; object-position: top; }
+@media (min-width: 1150px) { .edata-details { grid-template-columns: repeat(6,minmax(0,1fr)) minmax(0,2fr); } }
+@media (min-width: 591px) and (max-width: 1149px) { .edata-details { grid-template-columns: repeat(4,minmax(0,1fr)); } .edata-details > div:last-child { grid-column: span 2; } }
+@media (max-width: 590px) { .edata-details > div:last-child { grid-column: 1 / -1; } }
+</style>
+<script>
+  if (new URLSearchParams(location.search).get('from') === 'all') {
+    document.documentElement.dataset.projectSource = 'all';
+  }
+</script>
+<style>main article :is(p,li,.case-module > h2){max-width:none}</style>
+<link rel="stylesheet" href="/jimsonporfz.github.io/work/case-study-polish.css?v=reading-layout">
+<link rel="stylesheet" href="/jimsonporfz.github.io/work/case-study-reading.css">
+<style id="edata-overview-design">
+.edata-overview { display: grid; gap: .9rem; margin-block: 1rem 1.4rem; }
+.edata-overview :is(.edata-overview-lead,.edata-overview-role,.edata-overview-audiences > li) {
+  margin: 0;
+  padding: clamp(.9rem,2.3vw,1.3rem);
+  border: 1px solid #dde7e2;
+  border-radius: .7rem;
+  background: #fff;
+}
+.edata-overview .edata-overview-lead { background: #edf5f0; border-inline-start: 3px solid #91ae9c; }
+.edata-overview-lead > p:first-child { color: #345344; font-weight: 600; }
+.edata-overview-audiences {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,14rem),1fr));
+  gap: .75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.edata-overview .edata-overview-audiences > li:first-child { border-block-start: 2px solid #91ae9c; }
+.edata-overview .edata-overview-audiences > li:nth-child(2) { border-block-start: 2px solid #9aacc4; }
+.edata-overview .edata-overview-audiences > li:last-child { border-block-start: 2px solid #af9cc0; }
+.edata-overview :is(.edata-overview-work,.edata-overview-team) { margin-block-start: .7rem; padding: .7rem .85rem; border-radius: .5rem; }
+.edata-overview-work { background: #edf4fa; border-inline-start: 2px solid #9aacc4; }
+.edata-overview-team { background: #f4eff8; border-inline-start: 2px solid #af9cc0; }
+.edata-overview h3 { margin: 0 0 .45rem; }
+.edata-overview p { margin: 0; }
+.edata-overview p + p { margin-block-start: .5rem; }
+.edata-challenge {
+  margin-block: 1rem;
+  padding: clamp(1rem,2.5vw,1.5rem);
+  border: 1px solid #e3daec;
+  border-inline-start: 3px solid #af9cc0;
+  border-radius: .7rem;
+  background: #f4eff8;
+}
+.edata-challenge h3 { margin: 0 0 .5rem; }
+.edata-challenge .edata-challenge-question { margin: 0; color: #493c55; font-size: clamp(1.05rem,1rem + .4vw,1.25rem); font-weight: 600; }
+.edata-challenge-context { margin-block-start: .75rem; padding-block-start: .65rem; border-block-start: 1px solid #e0d5e8; }
+.edata-challenge-context p { margin: 0; }
+.edata-challenge-context p + p { margin-block-start: .4rem; }
+</style>
+<style id="edata-research-design">
+.edata-research .edata-research-stat {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .2rem .65rem;
+  padding-block-end: .65rem;
+  border-block-end: 1px solid #cfded5;
+}
+.edata-research-stat > strong {
+  font-size: clamp(2rem,1.4rem + 2vw,3rem);
+  font-weight: 700;
+  line-height: 1.05;
+}
+.edata-research-stat > span { font-size: 1.05rem; font-weight: 550; }
+.edata-research h4 { margin: 0 0 .45rem; }
+.edata-research .edata-overview-role > h4 { margin-block-start: .85rem; }
+.edata-research-methods { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: 0; padding: 0; }
+.edata-research-methods > li { margin: 0; padding: .3rem .65rem; border: 1px solid #dbe6ef; border-radius: .45rem; background: #edf4fa; }
+.edata-research .edata-challenge { margin: 0; }
+.edata-research .edata-overview-audiences > li:nth-child(n) {
+  border-block-start: 1px solid #dde7e2;
+  border-inline-start: 3px solid #89aa98;
+  background: #fff;
+}
+.edata-research .edata-overview-audiences > li:nth-child(2) { border-inline-start-color: #8faac7; }
+.edata-research .edata-overview-audiences > li:nth-child(3) { border-inline-start-color: #ad98bf; }
+</style>
+<style id="edata-mvp-feature-accents">
+.edata-mvp .edata-overview-audiences { grid-template-columns: repeat(auto-fit,minmax(min(100%,18rem),1fr)); }
+.edata-mvp .edata-overview-audiences > li:nth-child(n) {
+  border-block-start: 1px solid #dde7e2;
+  border-inline-start: 3px solid #89aa98;
+  background: #fff;
+}
+.edata-mvp .edata-overview-audiences > li:nth-child(2) { border-inline-start-color: #8faac7; }
+.edata-mvp .edata-overview-audiences > li:nth-child(3) { border-inline-start-color: #ad98bf; }
+.edata-mvp .edata-overview-audiences > li:nth-child(4) { border-inline-start-color: #c39e80; }
+</style>
+<style id="edata-architecture-design">
+.edata-architecture { padding: clamp(.85rem,2.5vw,1.4rem); border: 1px solid #dce6e0; border-radius: .8rem; background: #f5f8f6; }
+.edata-architecture > h3 { display: inline-block; margin: 0; padding: .55rem .8rem; border-radius: .45rem; background: #345344; color: #fff; }
+.edata-architecture > ul { margin: 0 0 0 1rem; padding: .8rem 0 0 1.2rem; border-inline-start: 2px solid #91ae9c; list-style: none; }
+.edata-architecture > ul > li { position: relative; margin: 0 0 .6rem; padding: .65rem .85rem; border: 1px solid #dce6e0; border-radius: .5rem; background: #fff; }
+.edata-architecture > ul > li:last-child { margin-block-end: 0; }
+.edata-architecture > ul > li::before { content: ""; position: absolute; inset-inline-end: 100%; inset-block-start: 1.25rem; inline-size: calc(1.2rem + 2px); border-block-start: 2px solid #91ae9c; }
+.edata-architecture li h3 { font-size: 1rem; margin: 0 0 .3rem; color: #345344; }
+</style>
+<style id="edata-attendance-accents">
+:is(#edata-attendance-design,#edata-test-records,#edata-learning-materials,#edata-specialized-functions,#edata-cross-platform) .edata-overview-audiences > li {
+  border-block-start: 1px solid #dde7e2;
+  border-inline-start: 3px solid #89aa98;
+}
+:is(#edata-attendance-design,#edata-test-records,#edata-learning-materials,#edata-specialized-functions,#edata-cross-platform) .edata-overview-audiences > li:nth-child(2) {
+  border-inline-start-color: #8faac7;
+}
+</style>
+<style>#edata-test-records li h4 { margin: 0 0 .45rem; }</style>
+<style>.edata-design-work li h4 { margin: 0 0 .45rem; }</style>
+<style>
+.edata-process, .edata-process ol { list-style: none; padding: 0; }
+.edata-process { margin: 1.2rem 0; }
+.edata-process > li {
+  --phase: #eaf4ee;
+  position: relative;
+  margin: 0 0 1.5rem;
+  padding: clamp(.85rem,2vw,1.25rem);
+  border: 1px solid #dce6e0;
+  border-radius: .8rem;
+  background: var(--phase);
+}
+.edata-process > li:nth-child(2) { --phase: #edf4fa; }
+.edata-process > li:nth-child(3) { --phase: #f4eff8; }
+.edata-process > li:nth-child(4) { --phase: #faf2e9; }
+.edata-process > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: 50%;
+  block-size: 1.5rem;
+  border-inline-start: 2px solid #91ae9c;
+}
+.edata-process > li > h3 { margin: 0 0 .65rem; }
+.edata-process ol { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap: .65rem; margin: 0; }
+.edata-process ol > li { margin: 0; padding: .8rem; background: #fff; border-radius: .55rem; border: 1px solid #dce6e0; }
+.edata-process ol span { display: inline-block; padding: .15rem .4rem; border-radius: .3rem; background: var(--phase); color: #345344; font-size: .8rem; font-weight: 700; }
+.edata-process ol h4 { margin: .35rem 0 .25rem; font-size: 1.05rem; }
+.edata-process p { margin: 0; }
+</style>
+<link rel="stylesheet" href="/jimsonporfz.github.io/work/case-study-nav.css">
+<link rel="stylesheet" href="../case-study-hero.css?v=4">
+</head>
+<body>
+<div class="site-bar case-study-bar"><a href="/jimsonporfz.github.io/#work" class="case-study-back" aria-label="Back to Work" title="Back to Work"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14"/></svg></a><nav class="site-nav" aria-label="Primary"><a href="/jimsonporfz.github.io/#work" aria-current="page">Work</a><a href="/jimsonporfz.github.io/#about">About</a><a href="https://chatgpt.com/library?file_id=libfile_63afff16f79881919a841af07658d682&amp;account_id=personal">Resume</a><a href="https://jimson-baro-portfolio.freeartichoke16.chatgpt.site/work/#contact">Let’s connect</a><div class="nav-tools"><button class="theme-switch" type="button" aria-label="Change background color" title="Change background color"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.1a1.6 1.6 0 0 0 1.1-2.8 1.4 1.4 0 0 1 1-2.4H17a4 4 0 0 0 4-4c0-4.9-4-8.8-9-8.8Z"/><circle cx="7.5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="9" cy="7.7" r="1" fill="currentColor" stroke="none"/><circle cx="13.4" cy="7" r="1" fill="currentColor" stroke="none"/><circle cx="17" cy="10" r="1" fill="currentColor" stroke="none"/></svg></button><div class="accessibility">
+<button class="theme-switch accessibility-toggle" type="button" aria-label="Accessibility settings" title="Accessibility settings" aria-expanded="false" aria-controls="accessibility-panel">
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.2" r="2"/><path d="M4 9l8 2 8-2M12 11v4m0 0-4 6m4-6 4 6"/></svg>
+</button>
+<div id="accessibility-panel" class="accessibility-panel" role="group" aria-label="Accessibility settings" inert>
+ <div><span class="accessibility-label">Text size</span><div class="accessibility-sizes">
+  <button type="button" data-size="-1" aria-label="Decrease text size">A−</button>
+  <button type="button" data-size="1" aria-label="Increase text size">A+</button>
+ </div><output aria-live="polite">100%</output></div>
+ <div><label class="accessibility-label" for="accessibility-color">Color contrast</label>
+  <select id="accessibility-color">
+   <option value="default">Default</option><option value="contrast">High contrast</option><option value="red">Red sensitivity</option><option value="green">Green sensitivity</option><option value="blue">Blue–yellow sensitivity</option><option value="grayscale">Grayscale</option>
+  </select></div>
+ <button class="accessibility-talk" type="button" aria-pressed="false">Assistive talk <span aria-hidden="true">Off</span></button>
+</div>
+</div></div></nav></div>
+<main class="portfolio-wide-main">
+  <header class="hero evos-hero edata-hero">
+    <div class="evos-hero-copy">
+      <p class="eyebrow">Education technology · DevOfTech</p>
+      <h1>E-Data</h1>
+      <h2>Designing a connected school management experience for teachers, parents, and students</h2>
+    </div>
+    <figure class="evos-laptop" aria-label="E-Data school management roles and project scope">
+      <div class="evos-laptop-lid">
+        <div class="evos-laptop-screen edata-screen">
+          <div class="edata-screen-content">
+            <p class="eyebrow">School management</p>
+            <p class="edata-screen-title"><strong>Three roles, one school experience</strong></p>
+            <ul class="edata-roles" role="list">
+              <li><strong>Teachers</strong><span>Attendance and academic records</span></li>
+              <li><strong>Parents</strong><span>Progress and school updates</span></li>
+              <li><strong>Students</strong><span>Classes and learning materials</span></li>
+            </ul>
+            <p class="edata-stats"><span><strong>60+</strong> research participants</span><span><strong>50+</strong> screens designed</span></p>
+          </div>
+        </div>
+      </div>
+      <div class="evos-laptop-base" aria-hidden="true"></div>
+    </figure>
+  </header>
+  <dl class="evos-project-details case-study-details edata-details" aria-label="E-Data project details">
+    <div><dt>Company</dt><dd>DevOfTech</dd></div>
+    <div><dt>Role</dt><dd>Chief Product Designer</dd></div>
+    <div><dt>Project duration</dt><dd>December 2020 – January 2021</dd></div>
+    <div><dt>Team</dt><dd>1 Designer + 3 Developers</dd></div>
+    <div><dt>Platforms</dt><dd>Android and iOS</dd></div>
+    <div><dt>Industry</dt><dd>Education Technology</dd></div>
+    <div><dt>Scope</dt><dd>User Research, UX Strategy, Information Architecture, Wireframing, UI Design, Prototyping, and Interaction Evaluation</dd></div>
+  </dl>
+  <div class="layout portfolio-reading-layout">
+    <nav aria-label="Case study contents">
+      <p class="eyebrow">On this page</p>
+      <a href="#project-overview"><span>01</span>Project Overview</a>
+      <a href="#understanding-the-problem"><span>02</span>Understanding the Problem</a>
+      <a href="#research-and-discovery"><span>03</span>Research and Discovery</a>
+      <a href="#synthesizing-research-into-product-requirements"><span>04</span>Synthesizing Research Into Product Requirements</a>
+      <a href="#mvp-prioritization"><span>05</span>MVP Prioritization</a>
+      <a href="#information-architecture"><span>06</span>Information Architecture</a>
+      <a href="#attendance-management"><span>07</span>Attendance Management</a>
+      <a href="#student-biodata-and-class-information"><span>08</span>Student Biodata and Class Information</a>
+      <a href="#test-records-and-academic-information"><span>09</span>Test Records and Academic Information</a>
+      <a href="#learning-resources"><span>10</span>Learning Resources</a>
+      <a href="#school-communication-and-events"><span>11</span>School Communication and Events</a>
+      <a href="#chatbot-and-teacher-information"><span>12</span>Chatbot and Teacher Information</a>
+      <a href="#wireframing-and-interaction-design"><span>13</span>Wireframing and Interaction Design</a>
+      <a href="#designing-for-android-and-ios"><span>14</span>Designing for Android and iOS</a>
+      <a href="#collaboration-with-developers"><span>15</span>Collaboration With Developers</a>
+      <a href="#my-design-process"><span>16</span>My Design Process</a>
+      <a href="#project-outcomes"><span>17</span>Project Outcomes</a>
+      <a href="#what-i-learned"><span>18</span>What I Learned</a>
+      <a href="#final-reflection"><span>19</span>Final Reflection</a>
+    </nav>
+    <article class="portfolio-editorial">
+<section class="chapter portfolio-chapter-overview" aria-labelledby="project-overview"><h2 id="project-overview"><span class="chapter-number">01.</span>Project Overview</h2>
+<h2>Making everyday school activities easier to manage and access</h2>
+<div class="edata-overview">
+  <div class="edata-overview-lead"><p>School management involves a continuous exchange of information between teachers, students, and parents.</p><p>E-Data was designed to bring these connected needs into a mobile experience.</p></div>
+  <ul class="edata-overview-audiences" role="list" aria-label="E-Data users">
+    <li><h3>Teachers</h3><p>Teachers maintain attendance, academic records, classroom information, and other administrative details.</p></li>
+    <li><h3>Parents</h3><p>Parents need visibility into their children's academic activities and important school updates.</p></li>
+    <li><h3>Students</h3><p>Students need access to information related to their classes, subjects, and learning activities.</p></li>
+  </ul>
+  <section class="edata-overview-role" aria-labelledby="edata-overview-role">
+    <h3 id="edata-overview-role">My contribution</h3>
+    <p>As Chief Product Designer at DevOfTech, I worked on understanding the needs of these different users and translating those findings into a structured product experience.</p>
+    <div class="edata-overview-work"><p>My work included conducting and synthesizing research involving more than 60 participants, prioritizing the MVP, simplifying the product architecture, creating more than 50 interface and interaction screens, and evaluating wireframes and interactions.</p></div>
+    <div class="edata-overview-team"><p>I collaborated with three developers throughout the project.</p></div>
+  </section>
+</div>
+<section class="edata-challenge" aria-labelledby="edata-design-challenge"><h3 id="edata-design-challenge">The design challenge</h3><p class="edata-challenge-question">How might we make school information and everyday academic activities easier to manage, discover, and understand for teachers, parents, and students?</p><div class="edata-challenge-context"><p>The challenge was not simply to bring school records into a mobile application.</p><p>It was to understand how different people interact with the same educational environment and organize the experience around their responsibilities.</p></div></section>
+</section>
+<section class="chapter portfolio-chapter-context" aria-labelledby="understanding-the-problem"><h2 id="understanding-the-problem"><span class="chapter-number">02.</span>Understanding the Problem</h2>
+<figure class="image-slot evos-gallery" id="edata-problem-figma">
+  <iframe title="E-Data Understanding the Problem in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/oMvUaCuBhYKv6XItr9us5r/E-Data-Portfolio-UI?node-id=1-2&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</figure>
+<h2>One school ecosystem. Three different user perspectives.</h2><div class="edata-overview"><div class="edata-overview-lead">
+<p>A school generates different types of information throughout the academic year.</p>
+<p>Attendance, student records, subjects, tests, events, meetings, learning resources, and communication all contribute to the daily experience.</p>
+<p>However, not everyone interacts with this information in the same way.</p>
+</div><ul class="edata-overview-audiences" role="list" aria-label="School user perspectives"><li>
+<h3>Teachers</h3>
+<p>Teachers are responsible for maintaining and managing academic information.</p>
+<p>They need interfaces that support recurring administrative activities without making routine tasks unnecessarily complicated.</p>
+</li>
+<li>
+<h3>Parents</h3>
+<p>Parents need to understand information related to their children.</p>
+<p>Their experience is primarily about accessing relevant records, updates, and learning information.</p>
+</li>
+<li>
+<h3>Students</h3>
+<p>Students need access to academic and school-related information that supports their learning experience.</p>
+</li></ul><div class="edata-challenge">
+<h3>My initial design focus</h3>
+<p>I needed to understand where these audiences shared information and where their workflows differed.</p>
+<p>This distinction was important because designing one identical interface for all three audiences would not necessarily support their different needs.</p>
+</div></div>
+</section>
+<section class="chapter portfolio-chapter-context" aria-labelledby="research-and-discovery"><h2 id="research-and-discovery"><span class="chapter-number">03.</span>Research and Discovery</h2>
+<h2>Understanding how people interact with school information</h2>
+<figure class="image-slot evos-gallery" id="edata-research-figma">
+  <iframe title="E-Data research on school information in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/oMvUaCuBhYKv6XItr9us5r/E-Data-Portfolio-UI?node-id=2-1974&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</figure>
+<div class="edata-overview edata-research">
+  <div class="edata-overview-lead"><p class="edata-research-stat"><strong>60+</strong> <span>interviews across teachers, parents, and students</span></p><p>Research was a significant part of my contribution.</p><p>I conducted and worked with findings from more than 60 interviews involving teachers, parents, and students, across participants aged approximately 7 to 50.</p><p>The research helped inform how the product's workflows should be organized.</p></div>
+  <section aria-labelledby="edata-research-questions"><h3 id="edata-research-questions">What I wanted to understand</h3>
+    <ul class="edata-overview-audiences" role="list"><li><h4>For teachers</h4><p>How do teachers work with attendance, student information, classroom activities, and academic records?</p></li>
+<li><h4>For parents</h4><p>What school information do parents need to access, and how do they understand it?</p></li>
+<li><h4>For students</h4><p>Which academic activities and information should be accessible through the application?</p></li></ul>
+  </section>
+  <div class="edata-overview-role"><h3>From interviews to design direction</h3><p>The research was not treated as a collection of isolated opinions.</p><p>I used affinity mapping and behavioral synthesis to organize findings and identify patterns that could inform the product.</p><p>This helped connect research with the subsequent MVP and interface design work.</p>
+    <h4>Research methods</h4><ul class="edata-research-methods" role="list"><li>User interviews</li><li>Affinity mapping</li><li>Behavioral synthesis</li><li>Workflow exploration</li><li>Wireframe and interaction evaluation</li></ul>
+  </div>
+  <div class="edata-challenge"><h3>My design learning</h3><p class="edata-challenge-question">Research becomes useful when it changes how the product is organized and what the team chooses to design.</p></div>
+</div>
+</section>
+<section class="chapter portfolio-chapter-context" aria-labelledby="synthesizing-research-into-product-requirements"><h2 id="synthesizing-research-into-product-requirements"><span class="chapter-number">04.</span>Synthesizing Research Into Product Requirements</h2>
+<h2>Moving from individual needs to a shared product structure</h2><div class="edata-overview" id="edata-shared-structure"><div class="edata-overview-lead">
+<p>With three user groups, the challenge was to create a product that supported different activities without losing consistency.</p>
+<p>The research synthesis helped me consider the product through two lenses.</p>
+</div><ul class="edata-overview-audiences" role="list" aria-label="Research synthesis lenses"><li><h3>Shared information</h3>
+<p>Some information is relevant to multiple audiences.</p>
+<p>For example, attendance and academic records can matter to both teachers and parents, although their reasons for accessing them differ.</p></li><li><h3>Role-specific activities</h3>
+<p>Other functions are associated with particular responsibilities.</p>
+<p>Teachers may need to maintain classroom records, while parents primarily need to access information about their children.</p></li></ul><div class="edata-challenge"><h3>The UX challenge</h3>
+<p>The interface needed to support these different purposes while remaining part of one coherent application.</p></div></div>
+<div class="portfolio-editorial-panel portfolio-panel-thinking">
+<h3>My approach</h3>
+<p>I worked on simplifying the information architecture and prioritizing the functionality required for the MVP.</p>
+<p>The objective was to turn the research findings into a manageable product structure that could guide screen design and development.</p>
+</div>
+</section>
+<section class="chapter portfolio-chapter-flow" aria-labelledby="mvp-prioritization"><h2 id="mvp-prioritization"><span class="chapter-number">05.</span>MVP Prioritization</h2>
+<h2>Defining a manageable first product experience</h2><div class="edata-overview edata-mvp" id="edata-mvp-scope"><div class="edata-overview-lead"><p>E-Data included a broad range of potential functionality.</p>
+<p>The documented feature scope covered academic records, attendance, communication, learning resources, and school information.</p>
+<p>Designing all these capabilities required thinking about how they fit together.</p>
+</div><ul class="edata-overview-audiences" role="list" aria-label="E-Data feature groups"><li><h3>Core academic information</h3>
+<p>Student biodata, class lists, subjects, attendance, and test records.</p></li>
+<li><h3>Learning resources</h3>
+<p>Books and parent-accessible recordings.</p></li>
+<li><h3>School communication</h3>
+<p>School information, contact details, meetings, and events.</p></li>
+<li><h3>Supporting functionality</h3>
+<p>Chatbot interactions and teachers' monthly earnings information.</p></li></ul><div class="edata-overview-role"><h3>My design responsibility</h3>
+<p>I contributed to MVP prioritization and simplified the architecture before developing the detailed interface designs.</p>
+</div>
+<figure class="image-slot evos-gallery" id="edata-mvp-figma">
+  <iframe title="E-Data MVP prioritization and product architecture in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/oMvUaCuBhYKv6XItr9us5r/E-Data-Portfolio-UI?node-id=5-31&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</figure>
+<div class="edata-challenge"><h3>Why this mattered</h3>
+<p>A product with multiple user types and modules needs a clear structure.</p>
+<p>Prioritization helps the team focus on the essential experience rather than treating every feature as equally important.</p>
+</div></div>
+</section>
+<section class="chapter portfolio-chapter-flow" aria-labelledby="information-architecture"><h2 id="information-architecture"><span class="chapter-number">06.</span>Information Architecture</h2>
+<h2>Organizing school information around recognizable tasks</h2><div class="edata-overview"><div class="edata-overview-lead"><p>The product needed to bring together several different types of content and functionality.</p>
+<p>I worked on simplifying the architecture to support the MVP.</p>
+<p>A useful way to present the resulting product scope is through five functional groups.</p>
+</div><div class="edata-architecture" id="edata-architecture"><h3>E-Data mobile app</h3><ul role="list" aria-label="Functional groups"><li><h3>01 — Academic management</h3>
+<p>Student biodata, class information, subjects, attendance, and test records.</p>
+</li>
+<li><h3>02 — Learning resources</h3>
+<p>Books and recordings.</p>
+</li>
+<li><h3>03 — School communication</h3>
+<p>School information, contacts, meetings, and events.</p>
+</li>
+<li><h3>04 — Teacher information</h3>
+<p>Teacher-related administrative information, including monthly earnings.</p>
+</li>
+<li><h3>05 — Assistance</h3>
+<p>Chatbot functionality.</p>
+</li></ul></div><div class="edata-challenge"><h3 id="edata-architecture-takeaway">The underlying UX consideration</h3>
+<p>These modules should not be understood as unrelated features.</p>
+<p>They represent different activities within the same educational environment.</p>
+<p class="edata-challenge-question"><strong>The design needed to make them understandable within a connected mobile product.</strong></p>
+</div></div>
+</section>
+<section class="chapter portfolio-chapter-design" aria-labelledby="attendance-management"><h2 id="attendance-management"><span class="chapter-number">07.</span>Attendance Management</h2>
+<h2>Designing around a recurring academic activity</h2>
+<div class="edata-overview" id="edata-attendance-design">
+  <div class="edata-overview-lead"><p>Attendance was one of the documented functional areas of E-Data.</p>
+<p>The product scope included attendance and class attendance.</p>
+</div>
+  <div class="edata-overview-role"><h3>The design challenge</h3>
+<p>Attendance information needs to be recognizable in the context of students and classes.</p>
+<p>Teachers and parents may interact with this information for different purposes.</p>
+</div>
+  <ul class="edata-overview-audiences" role="list" aria-label="Attendance perspectives">
+    <li><h3>Teacher perspective</h3>
+<p>Attendance is connected to classroom administration.</p>
+</li>
+    <li><h3>Parent perspective</h3>
+<p>Attendance is information related to their child's school activity.</p>
+</li>
+  </ul>
+  <div class="edata-overview-role"><h3>My UX consideration</h3>
+<p>The same underlying information can support different experiences depending on the user's role.</p>
+<p>This is an important consideration when organizing attendance-related screens.</p>
+</div>
+<figure class="image-slot evos-gallery" id="edata-attendance-figma">
+  <iframe title="E-Data attendance screens in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/oMvUaCuBhYKv6XItr9us5r/E-Data-Portfolio-UI?node-id=1-1867&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</figure>
+
+  <div class="edata-challenge"><h3>What this module demonstrates</h3>
+<p>The importance of designing around user responsibilities rather than treating a data record as the entire user experience.</p>
+</div>
+</div>
+</section>
+<section class="chapter portfolio-chapter-design" aria-labelledby="student-biodata-and-class-information"><h2 id="student-biodata-and-class-information"><span class="chapter-number">08.</span>Student Biodata and Class Information</h2>
+<h2>Giving academic records a recognizable structure</h2><div class="edata-overview" id="edata-academic-records"><div class="edata-overview-lead"><p>E-Data included student biodata, subjects, and class lists.</p>
+<p>These features form an important part of the school's information environment.</p>
+</div><ul class="edata-overview-audiences" role="list" aria-label="Academic record types"><li><h3>Student biodata</h3>
+<p>A student's personal and academic information needs a structured presentation.</p></li>
+<li><h3>Subjects</h3>
+<p>Subjects provide an academic context for learning and classroom activities.</p></li>
+<li><h3>Class lists</h3>
+<p>Class information helps organize students within their academic groups.</p></li>
+</ul><div class="edata-challenge"><h3>My design consideration</h3>
+<p>A record-oriented interface needs to make important details recognizable without overwhelming the user.</p>
+<p>The design should reflect the relationships between students, classes, and subjects.</p>
+</div>
+<figure class="image-slot evos-gallery" id="edata-records-figma">
+  <iframe title="E-Data student, class, and subject records in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/oMvUaCuBhYKv6XItr9us5r/E-Data-Portfolio-UI?node-id=38-12&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</figure>
+</div>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h3>What I learned</h3>
+<p>Understanding how information is connected is essential when designing academic management interfaces.</p>
+</div>
+</section>
+<section class="chapter portfolio-chapter-design" aria-labelledby="test-records-and-academic-information"><h2 id="test-records-and-academic-information"><span class="chapter-number">09.</span>Test Records and Academic Information</h2>
+<h2>Making academic records easier to understand</h2>
+<div class="edata-overview" id="edata-test-records">
+  <div class="edata-overview-lead"><p>Test records were another part of the E-Data feature scope.</p></div>
+  <div class="edata-overview-role"><h3>The challenge</h3><p>Academic information can contain multiple records and details.</p><p>The experience needs to make that information understandable for the intended audience.</p></div>
+  <section aria-labelledby="edata-test-perspectives">
+    <h3 id="edata-test-perspectives">Different perspectives</h3>
+    <ul class="edata-overview-audiences" role="list">
+      <li><h4>Teacher perspective</h4><p>A teacher may approach test records as part of academic administration.</p></li>
+      <li><h4>Parent perspective</h4><p>A parent may approach the same information to understand their child's academic activity.</p></li>
+    </ul>
+  </section>
+  <div class="edata-overview-role"><h3>UX consideration</h3><p>The presentation should account for the user's purpose and the context in which they access the information.</p></div>
+<figure class="image-slot evos-gallery" id="edata-test-records-figma">
+  <iframe title="E-Data test records in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/oMvUaCuBhYKv6XItr9us5r/E-Data-Portfolio-UI?node-id=38-14&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</figure>
+  <div class="edata-challenge"><h3>What this taught me</h3><p>Information design is not only about arranging fields.</p><p>It also requires understanding why a user needs the information.</p></div>
+</div>
+</section>
+<section class="chapter portfolio-chapter-design" aria-labelledby="learning-resources"><h2 id="learning-resources"><span class="chapter-number">10.</span>Learning Resources</h2>
+<h2>Connecting classroom learning with accessible materials</h2><div class="edata-overview" id="edata-learning-materials"><div class="edata-overview-lead"><p>The product included books and recordings accessible to parents.</p>
+<p>These features extended the experience beyond administrative records.</p>
+</div><ul class="edata-overview-audiences" role="list" aria-label="Learning materials"><li><h3>Books</h3>
+<p>A dedicated area for learning materials.</p></li>
+<li><h3>Recordings</h3>
+<p>Access to recorded learning-related content for parents.</p></li>
+</ul><div class="edata-overview-role"><h3>The design challenge</h3>
+<p>Learning resources are different from academic records.</p>
+<p>They need to be recognizable as content that users can access and consume.</p>
+</div><div class="edata-challenge"><h3>My design consideration</h3>
+<p>Separating learning materials from administrative information can help users understand the purpose of each area.</p></div>
+<figure class="image-slot evos-gallery" id="edata-learning-figma">
+  <iframe title="E-Data learning materials in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/oMvUaCuBhYKv6XItr9us5r/E-Data-Portfolio-UI?node-id=1-1910&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</figure>
+</div>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h3>What I learned</h3>
+<p>Educational products often need to support both information management and content consumption.</p>
+<p>These experiences benefit from different interface priorities.</p>
+</div>
+</section>
+<section class="chapter portfolio-chapter-design" aria-labelledby="school-communication-and-events"><h2 id="school-communication-and-events"><span class="chapter-number">11.</span>School Communication and Events</h2>
+<h2>Bringing important school information into the same experience</h2><div class="edata-overview" id="edata-school-communication"><div class="edata-overview-lead"><p>E-Data included several communication-oriented features.</p></div><ul class="edata-overview-audiences" role="list" aria-label="School communication features"><li><h3>School information and contact</h3>
+<p>Access to information about the institution and its contact details.</p></li>
+<li><h3>Meetings</h3>
+<p>Information related to school meetings.</p></li>
+<li><h3>Events</h3>
+<p>School activities and event-related information.</p></li>
+</ul><div class="edata-overview-role"><h3>The UX challenge</h3>
+<p>These modules represent different types of communication.</p>
+<p>A contact page serves an informational purpose.</p>
+<p>A meeting relates to a scheduled interaction.</p>
+<p>An event represents a school activity.</p>
+</div><div class="edata-challenge"><h3>My design consideration</h3>
+<p>The product architecture should make these distinctions clear while keeping the information accessible within the same application.</p></div>
+<figure class="image-slot evos-gallery" id="edata-communication-figma">
+  <iframe title="E-Data school communication screens in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/oMvUaCuBhYKv6XItr9us5r/E-Data-Portfolio-UI?node-id=1-1923&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</figure>
+</div>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h3>What I learned</h3>
+<p>A connected product can support different communication needs without requiring every feature to use the same interaction pattern.</p>
+</div>
+</section>
+<section class="chapter portfolio-chapter-design" aria-labelledby="chatbot-and-teacher-information"><h2 id="chatbot-and-teacher-information"><span class="chapter-number">12.</span>Chatbot and Teacher Information</h2>
+<h2>Supporting specialized functions within the wider application</h2><div class="edata-overview" id="edata-specialized-functions"><div class="edata-overview-lead"><p>The documented scope also included chatbot functionality and teachers' monthly earnings.</p></div><ul class="edata-overview-audiences" role="list" aria-label="Specialized functions"><li><h3>Chatbot</h3>
+<p>A conversational assistance feature introduces a different interaction model from standard navigation and record-based interfaces.</p></li>
+<li><h3>Teacher earnings</h3>
+<p>Monthly earnings information is a specialized feature associated with teachers.</p></li>
+</ul><div class="edata-overview-role"><h3>The design challenge</h3>
+<p>Both features serve distinct purposes.</p>
+<p>The chatbot is interaction-oriented, while earnings information is record-oriented.</p>
+</div>
+<figure class="image-slot evos-gallery" id="edata-specialized-figma">
+  <iframe title="E-Data chatbot and teacher earnings screens in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/oMvUaCuBhYKv6XItr9us5r/E-Data-Portfolio-UI?node-id=1-1919&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+</figure>
+<div class="edata-challenge"><h3>My design consideration</h3>
+<p>Specialized features need to remain understandable within the broader product without losing the interaction patterns appropriate to their purpose.</p></div></div>
+</section>
+<section class="chapter portfolio-chapter-design" aria-labelledby="wireframing-and-interaction-design"><h2 id="wireframing-and-interaction-design"><span class="chapter-number">13.</span>Wireframing and Interaction Design</h2>
+<h2>Turning the architecture into usable mobile screens</h2>
+<div class="edata-overview edata-mvp edata-design-work" id="edata-mobile-design">
+  <div class="edata-overview-lead"><p>After research synthesis and MVP planning, I worked on translating the product requirements into interface designs.</p><p>The project involved <strong>more than 50</strong> interface and interaction screens.</p></div>
+  <section aria-labelledby="edata-design-activities">
+    <h3 id="edata-design-activities">My design work</h3>
+    <ul class="edata-overview-audiences" role="list">
+<li><h4>Wireframing</h4><p>Exploring how information and functionality should be arranged.</p></li>
+<li><h4>Interaction design</h4><p>Considering how users move between tasks and screens.</p></li>
+<li><h4>Screen design</h4><p>Developing the mobile interface across the documented modules.</p></li>
+<li><h4>Evaluation</h4><p>Reviewing wireframes and interactions as part of the design process.</p></li>
+    </ul>
+  </section>
+  <div class="edata-overview-role"><h3>Why this mattered</h3>
+<p>A multi-module education product needs more than a set of independent screens.</p>
+<p>Users should be able to recognize the relationship between different areas and move through the experience coherently.</p></div>
+  <div class="edata-challenge"><h3>My design principle</h3><p class="edata-challenge-question"><strong>The interface should make the underlying workflow understandable, not simply display all available information.</strong></p></div>
+</div>
+</section>
+<section class="chapter portfolio-chapter-design" aria-labelledby="designing-for-android-and-ios"><h2 id="designing-for-android-and-ios"><span class="chapter-number">14.</span>Designing for Android and iOS</h2>
+<h2>Creating a connected experience across mobile platforms</h2><div class="edata-overview" id="edata-cross-platform"><div class="edata-overview-lead"><p>E-Data was designed for <strong>Android and iOS</strong>.</p></div><ul class="edata-overview-audiences" role="list" aria-label="Cross-platform design"><li><h3>The challenge</h3>
+<p>The product contained different types of interfaces:</p>
+<p>Academic records, attendance information, learning resources, school updates, and specialized functionality.</p>
+<p>These needed to be organized into a coherent mobile experience.</p>
+</li><li><h3>My design focus</h3>
+<p>I worked on the interface and interaction screens for the mobile product.</p>
+<p>The cross-platform context made consistency and clarity important design considerations.</p>
+</li></ul></div>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h3>What I learned</h3>
+<p>Designing a broad mobile application requires attention to the relationship between individual screens and the overall experience.</p>
+</div>
+</section>
+<section class="chapter portfolio-chapter-design" aria-labelledby="collaboration-with-developers"><h2 id="collaboration-with-developers"><span class="chapter-number">15.</span>Collaboration With Developers</h2>
+<h2>Connecting design work with implementation needs</h2>
+<div class="edata-overview edata-mvp" id="edata-team-collaboration">
+  <div class="edata-overview-lead"><p>The project team consisted of <strong>one designer and three developers</strong>.</p><p>As Chief Product Designer, I worked on the product's research-driven design direction and interface deliverables.</p></div>
+  <section aria-labelledby="edata-team-contributions">
+    <h3 id="edata-team-contributions">My contribution</h3>
+    <ul class="edata-overview-audiences" role="list"><li>User research and synthesis.</li><li>MVP prioritization.</li><li>Simplified information architecture.</li><li>Wireframes.</li><li>Interface and interaction designs.</li><li>Evaluation of wireframes and interactions.</li><li>Design collaboration within the product team.</li></ul>
+  </section>
+  <div class="edata-challenge"><h3>What this experience developed</h3>
+<p>Working in a small multidisciplinary team strengthened my understanding of how product design decisions need to be communicated clearly.</p>
+<p>The relationship between the product structure, screens, and interactions was particularly important.</p></div>
+</div>
+</section>
+<section class="chapter portfolio-chapter-flow" aria-labelledby="my-design-process"><h2 id="my-design-process"><span class="chapter-number">16.</span>My Design Process</h2>
+<h2 id="edata-design-process">Research &rarr; Synthesis &rarr; Prioritization &rarr; Architecture &rarr; Design &rarr; Evaluation</h2><ol class="edata-process" role="list" aria-labelledby="edata-design-process"><li><h3>Research</h3><ol role="list" start="1"><li><span aria-hidden="true">01</span>
+<h4>Discover</h4>
+<p>Conduct interviews with teachers, parents, and students to understand their needs and activities.</p>
+</li><li><span aria-hidden="true">02</span>
+<h4>Synthesize</h4>
+<p>Use affinity mapping and behavioral synthesis to organize research findings.</p>
+</li></ol></li>
+<li><h3>Product structure</h3><ol role="list" start="3"><li><span aria-hidden="true">03</span>
+<h4>Define</h4>
+<p>Translate research into product requirements and identify priorities for the MVP.</p>
+</li><li><span aria-hidden="true">04</span>
+<h4>Architect</h4>
+<p>Simplify the product structure around its academic, communication, and supporting functions.</p>
+</li></ol></li>
+<li><h3>Interface design</h3><ol role="list" start="5"><li><span aria-hidden="true">05</span>
+<h4>Explore</h4>
+<p>Develop wireframes and interaction approaches.</p>
+</li><li><span aria-hidden="true">06</span>
+<h4>Design</h4>
+<p>Create more than 50 interface and interaction screens for the mobile experience.</p>
+</li></ol></li>
+<li><h3>Evaluation and handoff</h3><ol role="list" start="7"><li><span aria-hidden="true">07</span>
+<h4>Evaluate</h4>
+<p>Review wireframes and interactions to inform design refinement.</p>
+</li><li><span aria-hidden="true">08</span>
+<h4>Collaborate</h4>
+<p>Work with the development team to support a shared understanding of the product experience.</p>
+</li></ol></li></ol>
+</section>
+<section class="chapter portfolio-chapter-outcome" aria-labelledby="project-outcomes"><h2 id="project-outcomes"><span class="chapter-number">17.</span>Project Outcomes</h2>
+<h2>Translating research into a structured mobile product design</h2><div class="edata-overview" id="edata-outcomes"><div class="edata-overview-lead"><p>The project produced a research-informed design foundation for E-Data.</p></div><ul class="edata-overview-audiences" role="list" aria-label="E-Data project outcomes"><li><h3>Research</h3>
+<p><strong>More than 60</strong> interviews involving teachers, parents, and students.</p></li>
+<li><h3>Product definition</h3>
+<p>MVP prioritization informed by research and behavioral synthesis.</p></li>
+<li><h3>Experience architecture</h3>
+<p>A simplified structure for the product's different functional areas.</p></li>
+<li><h3>Interface design</h3>
+<p><strong>More than 50</strong> interface and interaction screens.</p></li>
+<li><h3>Platform coverage</h3>
+<p>Mobile experience design for Android and iOS.</p></li>
+<li><h3>Collaboration</h3>
+<p>Design work carried out alongside a three-developer team.</p></li>
+</ul></div>
+<div class="decision-card">
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h3>My contribution</h3>
+<p>I connected research, product planning, information architecture, and detailed interface design within a single project.</p>
+</div>
+</div>
+</section>
+<section class="chapter portfolio-chapter-reflection" aria-labelledby="what-i-learned"><h2 id="what-i-learned"><span class="chapter-number">18.</span>What I Learned</h2>
+<h2>Designing for education means understanding everyone involved in the learning environment</h2>
+<ul class="portfolio-summary-grid">
+<li><h3>1. Research helps reveal differences between users</h3>
+<p>Teachers, parents, and students interact with school information for different reasons.</p></li>
+<li><h3>2. Multiple user groups require thoughtful product architecture</h3>
+<p>A shared application should support different responsibilities without becoming unnecessarily complicated.</p></li>
+<li><h3>3. Affinity mapping helps connect research with decisions</h3>
+<p>Organizing interview findings creates a foundation for identifying patterns and product priorities.</p></li>
+<li><h3>4. MVP prioritization is a design responsibility</h3>
+<p>Deciding what belongs in the initial experience is as important as designing the individual screens.</p></li>
+<li><h3>5. Simplifying architecture improves the design process</h3>
+<p>A clearer structure makes it easier to understand how modules and workflows connect.</p></li>
+<li><h3>6. Academic information needs context</h3>
+<p>Attendance, test records, subjects, and class information are related but serve different purposes.</p></li>
+<li><h3>7. The same information can support different user intentions</h3>
+<p>Teachers and parents may need access to similar records for different reasons.</p></li>
+<li><h3>8. Administrative and learning experiences need different patterns</h3>
+<p>Record management and learning-resource consumption involve different activities.</p></li>
+<li><h3>9. Complex products need consistent interaction design</h3>
+<p>More than 50 screens require attention to how the overall experience fits together.</p></li>
+<li><h3>10. Wireframe evaluation is an important part of design</h3>
+<p>Reviewing early interactions helps refine the experience before treating the interface as complete.</p></li>
+<li><h3>11. Working with a small team strengthens collaboration</h3>
+<p>A designer needs to communicate both the interface and the thinking behind it.</p></li>
+<li><h3>12. Product design extends beyond visual execution</h3>
+<p>The E-Data project involved research, synthesis, prioritization, architecture, and interaction design.</p></li>
+</ul>
+</section>
+<section class="chapter portfolio-chapter-reflection" aria-labelledby="final-reflection"><h2 id="final-reflection"><span class="chapter-number">19.</span>Final Reflection</h2>
+<h2>Turning different educational needs into one connected experience</h2>
+<div class="edata-overview" id="edata-final-reflection">
+  <div class="edata-overview-lead"><p><strong>E-Data was an important early product design project because it allowed me to work across multiple stages of the UX process.</strong></p></div>
+  <div class="edata-overview-role"><h3>From research to mobile design</h3><p>I researched the needs of teachers, parents, and students, synthesized findings, contributed to MVP prioritization, simplified the information architecture, and designed <strong>more than 50</strong> interface and interaction screens.</p><p>The project taught me to think beyond individual screens and understand how different users interact with a shared system.</p></div>
+  <div class="edata-challenge"><h3>My biggest learning</h3><p class="edata-challenge-question">My biggest learning was that a useful product begins with understanding people's responsibilities and translating those differences into a clear, connected experience.</p></div>
+  <div class="edata-overview-role"><h3>Skills I developed</h3><p>E-Data strengthened my foundation in user research, information architecture, product prioritization, mobile UX/UI design, and cross-functional collaboration.</p></div>
+</div>
+</section>
+    </article>
+  </div>
+  <section class="next-projects" aria-labelledby="next-projects-title">
+    <h2 id="next-projects-title">Explore next</h2>
+    <div class="next-project-grid" data-project-source="featured">
+      <a class="next-project" href="/jimsonporfz.github.io/work/icici-bank/?from=featured">
+  <img src="../icici-bank/cover.png" width="640" height="300" alt="" loading="lazy">
+  <span>ICICI Bank CIB <span aria-hidden="true">↗</span></span>
+</a>
+      <a class="next-project" href="/jimsonporfz.github.io/work/adeia/?from=featured">
+  <img src="../adeia/screens/returning-dashboard.png" width="640" height="300" alt="" loading="lazy">
+  <span>Adeia Relevance AI <span aria-hidden="true">↗</span></span>
+</a>
+    </div>
+    <div class="next-project-grid" data-project-source="all">
+      <a class="next-project" href="/jimsonporfz.github.io/work/e-health/?from=all"><div class="format-image-slot format-related-slot" aria-hidden="true"></div><span>E-Health <span aria-hidden="true">↗</span></span></a>
+      <a class="next-project" href="/jimsonporfz.github.io/work/esah-tea-usa/?from=all"><div class="format-image-slot format-related-slot" aria-hidden="true"></div><span>Esah Tea USA <span aria-hidden="true">↗</span></span></a>
+    </div>
+  </section>
+</main>
+<footer class="case-footer">
+  <a class="case-footer-brand" href="/jimsonporfz.github.io/#home" aria-label="Jimson Baro home"><img src="/jimsonporfz.github.io/favicon.png" width="40" height="40" alt=""></a>
+  <nav aria-label="Portfolio quick links">
+    <a href="/jimsonporfz.github.io/#home">Home</a>
+    <a href="/jimsonporfz.github.io/#work">Work</a>
+    <a href="/jimsonporfz.github.io/#about">About</a>
+    <a href="https://chatgpt.com/library?file_id=libfile_63afff16f79881919a841af07658d682&amp;account_id=personal">Resume</a>
+    <a href="https://in.linkedin.com/in/jimson-baro-07339016a">Let’s connect</a>
+  </nav>
+  <div class="case-footer-credit">
+    <p><span class="case-footer-signature">Custom design made with Love</span>💖</p>
+    <p>© Jimson Baro 2026</p>
+  </div>
+</footer>
+<script src="../evos/chapter-nav.js?v=scroll-navigation" defer></script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="portfolio-color-red" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.85 0.15 0 0 0  0.08 0.80 0.12 0 0  0.22 0 0.78 0 0  0 0 0 1 0"/></filter><filter id="portfolio-color-green" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.79 0.05 0.16 0 0  0.12 0.82 0.06 0 0  0 0.25 0.75 0 0  0 0 0 1 0"/></filter><filter id="portfolio-color-blue" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.76 0 0.24 0 0  0.05 0.90 0.05 0 0  0.12 0.1 0.78 0 0  0 0 0 1 0"/></filter></defs></svg>
+<script src="/jimsonporfz.github.io/work/case-study-nav.js" defer></script>
+</body>
+</html>
