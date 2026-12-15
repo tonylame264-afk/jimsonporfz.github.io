@@ -1604,12 +1604,23 @@ const reveal = () => {
   loader.classList.add('out');
   setTimeout(() => loader.remove(), reduceMotion.matches ? 0 : 950);
 };
+const unlockParams = new URLSearchParams(window.top.location.search);
+const requestedProject = unlockParams.get('unlock-project');
+const unlockProject = ['icici-bank', 'ingage'].includes(requestedProject) ? requestedProject : null;
+const unlockKey = unlockProject ? 'portfolio-project-unlocked:' + unlockProject : 'portfolio-home-unlocked';
+function openUnlockedProject() {
+  const destination = new URL('work/' + unlockProject + '/', window.top.location.href);
+  destination.search = unlockParams.get('project-query') || '';
+  destination.hash = unlockParams.get('project-anchor') || '';
+  window.top.location.replace(destination.href);
+}
 let homeGatePassed=false;
-try{homeGatePassed=sessionStorage.getItem('portfolio-home-unlocked')==='yes'}catch{}
+try{homeGatePassed=sessionStorage.getItem(unlockKey)==='yes'}catch{}
 const blockedSections=[...document.body.children].filter(element=>
  element!==loader&&element!==landing&&element.matches('section,main,footer,header')&&!element.inert);
 if(homeGatePassed){
- setTimeout(reveal,reduceMotion.matches?300:3000);
+ if(unlockProject) openUnlockedProject();
+ else setTimeout(reveal,reduceMotion.matches?300:3000);
 }else{
  blockedSections.forEach(element=>{element.inert=true});
  setTimeout(()=>{
@@ -1617,7 +1628,11 @@ if(homeGatePassed){
   const ribbonRoot=ribbon.attachShadow({mode:'open'});
   ribbonRoot.append(document.getElementById('home-voice-template').content.cloneNode(true));
   const finishHomeUnlock=()=>{
-   try{sessionStorage.setItem('portfolio-home-unlocked','yes')}catch{}
+   try{sessionStorage.setItem(unlockKey,'yes')}catch{}
+   if(unlockProject){
+    openUnlockedProject();
+    return;
+   }
    blockedSections.forEach(element=>{element.inert=false});
    reveal();
   };
