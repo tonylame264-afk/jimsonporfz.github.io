@@ -1,0 +1,1544 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gratia HRMS | Case Study</title>
+<meta name="description" content="Designing connected HR and payroll workflows while leading product delivery">
+<style>
+:root {
+  color-scheme: light;
+  --ink: #1c2430;
+  --muted: #555e6b;
+  --accent: #554287;
+  --line: #ded8eb;
+  font-family: "Instrument Sans", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: #fff; }
+a { color: var(--accent); text-underline-offset: .2em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.site-bar, footer { max-width: 84rem; margin: auto; padding: 1.4rem clamp(1.2rem, 5vw, 4rem); }
+.site-bar { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--line); }
+.site-bar a { font-size: .9rem; font-weight: 650; text-decoration: none; }
+main { max-width: 84rem; margin: auto; padding: 0 clamp(1.2rem, 5vw, 4rem); }
+.hero { padding: clamp(3rem, 9vw, 7rem) 0 clamp(2rem, 6vw, 4rem); }
+.hero h1 { font-size: clamp(3.3rem, 9vw, 8rem); line-height: .97; letter-spacing: -.075em; margin: 0 0 .28em; }
+.hero h2 { font-size: clamp(1.45rem, 3.7vw, 3rem); max-width: 24ch; color: var(--muted); font-weight: 450; }
+.layout { display: grid; grid-template-columns: minmax(10rem, 15rem) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4.5rem); align-items: start; }
+.layout nav { position: sticky; top: 1.25rem; display: grid; gap: .25rem; padding: 1rem 0; font-size: .9rem; }
+.layout nav a { display: grid; grid-template-columns: 1.6rem 1fr; gap: .4rem; text-decoration: none; padding: .4rem 0; }
+.layout nav span, .chapter-number { color: var(--accent); font-variant-numeric: tabular-nums; }
+section { padding: clamp(1.5rem, 4vw, 3rem) 0; border-top: 1px solid var(--line); }
+section h2 { scroll-margin-top: 1.5rem; font-size: clamp(1.65rem, 3.4vw, 2.65rem); }
+.chapter-number { font-size: .58em; display: block; margin-bottom: .55rem; }
+h2, h3, h4 { line-height: 1.15; letter-spacing: -.032em; margin: 0 0 .7em; text-wrap: balance; }
+h3 { font-size: clamp(1.25rem, 2.5vw, 1.8rem); margin-top: 2rem; }
+h4 { font-size: 1.2rem; margin-top: 1.7rem; }
+p, li, td, th { line-height: 1.65; }
+p, li { max-width: 68ch; }
+p { margin: 0 0 1.05rem; color: var(--muted); }
+strong { color: var(--ink); }
+li + li { margin-top: .32rem; }
+ul, ol { padding-inline-start: 1.4rem; }
+table { width: 100%; border-collapse: collapse; margin: 1.6rem 0; text-align: left; font-size: .92rem; }
+td, th { padding: .75rem; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+th { background: #eee9f6; }
+td:first-child { width: 25%; }
+.eyebrow { color: var(--accent); text-transform: uppercase; font-size: .77rem; letter-spacing: .09em; font-weight: 700; margin-bottom: .6rem; }
+.journey { display: grid; gap: .8rem; }
+.journey { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 1.5rem 0 2.5rem; }
+.journey > div { border: 1px solid var(--line); border-radius: 1rem; background: #ffffffb8; padding: 1rem; overflow-wrap: anywhere; }
+.journey h3 { margin-top: 0; font-size: 1.18rem; }
+.journey li { font-size: .92rem; }
+.journey em { font-size: .8rem; }
+footer { border-top: 1px solid var(--line); }
+@media (max-width: 760px) {
+  .layout { grid-template-columns: 1fr; gap: .75rem; }
+  .layout nav { position: static; }
+}
+@media (max-width: 570px) {
+  .journey { grid-template-columns: 1fr; }
+}
+.callout { border-inline-start: 3px solid #8a73b8; padding: .8rem 1rem; border-radius: 0 .65rem .65rem 0; }
+
+
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 0 0, #e9dafc 0, transparent 56%),
+    radial-gradient(ellipse at 100% 5%, #fbd6e7aa 0, transparent 46%),
+    radial-gradient(ellipse at 8% 100%, #fde0d0a6 0, transparent 49%),
+    radial-gradient(ellipse at 100% 100%, #fbeecbbf 0, transparent 47%);
+}
+body { isolation: isolate; }
+.site-bar, footer { border-color: #1c243018; }
+.hero h1 { font-weight: 650; }
+.hero h2 { margin: 0; }
+.layout nav > .eyebrow { margin-bottom: .45rem; }
+.layout nav a, .layout nav a span { color: #666477; }
+.layout nav a:hover, .layout nav a:focus-visible,
+.layout nav a:hover span, .layout nav a:focus-visible span { color: var(--accent); }
+.layout nav a[aria-current="location"], .layout nav a[aria-current="location"] span { color: var(--accent); font-weight: 700; }
+.layout nav a:focus-visible { outline-offset: -2px; }
+.chapter { margin-bottom: clamp(.4rem, 2vw, 1.35rem); }
+.chapter-number { letter-spacing: .09em; font-size: .48em; }
+.image-slot { margin: 1.25rem 0 2rem; border: 1px solid #55428726; border-radius: 1rem; background: #ffffffa8; overflow: hidden; }
+.image-slot-frame { display: grid; place-items: center; min-height: 6rem; aspect-ratio: 4 / 1; background: linear-gradient(120deg, #e9dafc61, #fbd6e74d 55%, #fbeecb55); }
+.image-slot-frame > span { color: #554287; font-size: .75rem; letter-spacing: .07em; }
+figcaption { padding: .9rem 1rem; }
+figcaption .eyebrow { margin-bottom: .25rem; }
+figcaption > p:last-child { margin: .25rem 0 0; font-size: .9rem; }
+/* Cards and visual walkthroughs */
+.journey, .point-cards, .workflow-steps, .decision-points { list-style: none; padding: 0; }
+.journey { counter-reset: journey; gap: 1.35rem; }
+.journey > li, .point-cards > li {
+  position: relative;
+  margin: 0;
+  max-width: none;
+  padding: clamp(.9rem, 2vw, 1.25rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+.journey > li { counter-increment: journey; }
+.journey > li::before {
+  content: "0" counter(journey);
+  display: grid;
+  place-items: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  margin-bottom: .7rem;
+  border-radius: 50%;
+  background: #eee6f9;
+  color: var(--accent);
+  font-size: .75rem;
+  font-weight: 700;
+}
+.journey > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 2rem;
+  left: 100%;
+  width: 1.35rem;
+  border-top: 1px solid #9c89bc;
+}
+.journey > li > p:last-child { margin-bottom: 0; }
+.point-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+  margin: 1rem 0 1.75rem;
+}
+.point-cards-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.point-cards > li, .workflow-steps > li, .decision-points > li { color: var(--muted); }
+.point-cards > li > strong, .workflow-steps > li > strong { display: block; margin-bottom: .25rem; }
+.decision-card {
+  margin: 1rem 0;
+  padding: clamp(1rem, 3vw, 1.6rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+.decision-card h3 { margin: 0 0 1rem; }
+.decision-points {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .7rem 1.2rem;
+  margin: 0;
+}
+.decision-points > li { margin: 0; }
+.decision-points > li > strong { display: block; }
+.decision-points > .decision-choice { padding: .55rem .7rem; background: #eee6f9a6; border-radius: .55rem; }
+.workflow-steps { counter-reset: workflow; margin: 1.4rem 0; }
+.workflow-steps > li {
+  counter-increment: workflow;
+  position: relative;
+  margin: 0 0 0 .95rem;
+  padding: 0 0 1.35rem 1.8rem;
+  border-inline-start: 1px solid #9c89bc;
+}
+.workflow-steps > li:last-child { border-color: transparent; padding-bottom: 0; }
+.workflow-steps > li::before {
+  content: "0" counter(workflow);
+  position: absolute;
+  inset: 0 auto auto -.95rem;
+  display: grid;
+  place-items: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #f4eefb;
+  color: var(--accent);
+  font-size: .75rem;
+  font-weight: 700;
+}
+@media (max-width: 880px) {
+  .point-cards-three { grid-template-columns: 1fr; }
+}
+@media (max-width: 650px) {
+  .journey, .point-cards, .decision-points { grid-template-columns: 1fr; }
+  .journey > li:not(:last-child)::after {
+    left: 2rem;
+    top: 100%;
+    height: 1.35rem;
+    border-top: 0;
+    border-inline-start: 1px solid #9c89bc;
+  }
+}
+.hero h2 { margin-bottom: 1.5rem; }
+.hero > p:last-child { max-width: 66ch; }
+.layout nav { max-height: calc(100vh - 2.5rem); overflow-y: auto; }
+.layout nav[aria-label="Case study contents"] {
+  scrollbar-width: thin;
+  scrollbar-color: #8c7ba98c transparent;
+}
+@supports not (scrollbar-width: thin) {
+  .layout nav[aria-label="Case study contents"]::-webkit-scrollbar { width: 5px; }
+  .layout nav[aria-label="Case study contents"]::-webkit-scrollbar-track { background: transparent; }
+  .layout nav[aria-label="Case study contents"]::-webkit-scrollbar-thumb { border-radius: 1rem; background: #8c7ba98c; }
+  .layout nav[aria-label="Case study contents"]::-webkit-scrollbar-button { display: none; }
+}
+.chapter > h2 + h2 { font-size: clamp(1.12rem, 2.2vw, 1.55rem); color: var(--muted); font-weight: 500; }
+.case-module { margin-top: 2.25rem; padding-top: clamp(1.5rem, 4vw, 2.5rem); }
+.case-module > h2 { max-width: 28ch; }
+.case-module > hr { display: none; }
+article hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
+.module-decisions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin: 1rem 0 1.6rem; }
+.module-decisions > .decision-card { margin: 0; padding: clamp(.85rem, 2vw, 1.3rem); }
+.module-decisions .decision-card > p:first-child { line-height: 1.35; }
+.module-decisions .decision-card > p:last-child, .narrative-journey > li > p:last-child { margin-bottom: 0; }
+.narrative-journey > li > h3 { margin: 0 0 .55rem; font-size: clamp(1.08rem, 2vw, 1.45rem); text-wrap: initial; }
+@media (max-width: 760px) { .layout nav { max-height: none; overflow: visible; } }
+@media (max-width: 650px) { .module-decisions { grid-template-columns: 1fr; } }
+.case-icon {
+  inline-size: 1.3rem;
+  block-size: 1.3rem;
+  display: inline-block;
+  vertical-align: -.2em;
+  margin-inline-end: .5rem;
+  color: var(--accent);
+}
+.chapter-number { display: flex; align-items: center; gap: .6rem; }
+.chapter-number .case-icon { margin: 0; }
+.editorial-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .85rem;
+  margin-block: 1.35rem 2rem;
+}
+.point-card {
+  padding: clamp(1rem, 2.7vw, 1.5rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+.point-card h3 { margin: 0 0 .7rem; font-size: clamp(1.1rem, 2vw, 1.38rem); text-wrap: initial; }
+.point-card h3 .case-icon { display: block; margin: 0 0 .6rem; }
+.point-card > p:last-child { margin-bottom: 0; }
+.module-decisions .case-icon { inline-size: 1rem; block-size: 1rem; }
+@media (max-width: 650px) { .editorial-cards { grid-template-columns: 1fr; } }
+.legacy-modules .image-slot-frame { display: block; aspect-ratio: auto; padding: clamp(.75rem, 3vw, 1.5rem); }
+.legacy-modules .image-slot-frame { container-type: inline-size; }
+.legacy-module-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .8rem .5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.legacy-module-grid > li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: .55rem;
+  min-width: 0;
+  margin: 0;
+  padding: .65rem .35rem;
+  background: transparent;
+  color: var(--ink);
+  text-align: center;
+  font-size: .9rem;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.legacy-module-grid .case-icon { inline-size: 1.35rem; block-size: 1.35rem; margin: 0; background: transparent; }
+@media (max-width: 800px) { .legacy-module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (width < 36rem) { .legacy-module-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container (width < 25rem) { .legacy-module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.evos-media { display: grid; gap: .9rem; padding: clamp(.65rem, 2vw, 1.25rem); background: linear-gradient(120deg, #e9dafc61, #fbd6e74d 55%, #fbeecb55); }
+.case-module > .evos-media { border: 1px solid var(--line); border-radius: 1rem; margin: 1.5rem 0; }
+.evos-screen { min-width: 0; margin: 0; border: 1px solid var(--line); border-radius: .7rem; overflow: hidden; background: #fff; }
+.evos-screen a { display: block; background: #f7f5fa; }
+.evos-screen a:focus-visible { outline-offset: -3px; }
+.evos-screen img { display: block; width: 100%; height: auto; max-height: 32rem; object-fit: contain; }
+.evos-screen figcaption { padding: .6rem .75rem; font-size: .85rem; color: var(--muted); }
+.evos-gallery, .case-module > .evos-carousel {
+  background: linear-gradient(145deg, #ffffff66, #f6efff36);
+  border-color: #ffffffa6;
+  box-shadow: 0 .45rem 1.4rem #55428712;
+  backdrop-filter: blur(14px) saturate(125%);
+  -webkit-backdrop-filter: blur(14px) saturate(125%);
+}
+.evos-carousel, .evos-carousel .evos-screen, .evos-carousel .evos-screen a { background: transparent; }
+.evos-carousel { display: block; min-width: 0; }
+.evos-carousel-track {
+  display: flex;
+  align-items: flex-start;
+  overflow-y: hidden;
+  min-width: 0;
+  gap: .75rem;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.evos-carousel-track > .evos-screen {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  border: 0;
+  border-radius: 0;
+}
+.evos-carousel-track::-webkit-scrollbar { display: none; }
+.evos-carousel.evos-media { padding: 0; overflow: hidden; }
+.evos-carousel .evos-screen a {
+  display: block;
+  block-size: clamp(12rem, 58vh, 36rem);
+  block-size: clamp(12rem, 58svh, 36rem);
+  overflow-y: auto;
+  overflow-x: hidden;
+  cursor: zoom-in;
+}
+.evos-carousel .evos-screen img { display: block; width: 100%; height: auto; max-height: none; }
+.evos-carousel-controls:not([hidden]) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: clamp(.5rem, 2vw, 1rem);
+  padding: .35rem clamp(.5rem, 2vw, 1rem);
+}
+.evos-carousel-title {
+  min-width: 0;
+  margin: 0;
+  color: var(--ink);
+  font-size: .9rem;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.evos-carousel-navigation {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: .2rem;
+}
+.evos-carousel-count { min-width: 3.25rem; text-align: center; font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.evos-carousel-button {
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  background: transparent;
+  border: 0;
+  border-radius: .35rem;
+  color: var(--accent);
+  cursor: pointer;
+}
+.evos-carousel-button:hover { background: #5542870d; }
+.evos-carousel-button[aria-disabled="true"] { opacity: .42; cursor: default; background: transparent; }
+.evos-carousel-button:focus-visible, .evos-carousel-track:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.evos-hero {
+  display: grid;
+  grid-template-columns: minmax(0, clamp(18rem, 38vw, 33rem)) minmax(0, 1fr);
+  align-items: start;
+  padding-block: clamp(2rem, 5vw, 5rem) clamp(1.2rem, 2.5vw, 1.85rem);
+  column-gap: clamp(2.5rem, 5vw, 5rem);
+}
+.evos-hero-copy { min-width: 0; }
+.evos-hero-copy > p:last-child { margin-bottom: 0; }
+.evos-hero h2 { max-width: 35ch; font-size: clamp(1.35rem, 2.65vw, 2.25rem); line-height: 1.2; }
+.evos-laptop { position: relative; min-width: 0; margin: 0; width: min(92%, 65rem); justify-self: end; }
+@media (min-width: 851px) {
+  .evos-laptop { margin-block-start: 1.85rem; }
+  .evos-hero { margin-inline-end: clamp(-18rem, calc((100% - 100vw) / 2 + clamp(1.25rem, 2vw, 2rem)), 0px); }
+}
+.evos-laptop-lid {
+  position: relative;
+  width: 95%;
+  margin-inline: auto;
+  padding: 2.15% 1.35% 1.35%;
+  background: #191d27;
+  border: 1px solid #666975;
+  border-radius: clamp(.45rem, 1.5vw, 1.05rem) clamp(.45rem, 1.5vw, 1.05rem) .25rem .25rem;
+  box-shadow: 0 1.1rem 2.5rem #26203528;
+}
+.evos-laptop-lid::before {
+  content: "";
+  position: absolute;
+  top: 2.4%;
+  left: 50%;
+  width: clamp(2px, .35vw, 5px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #777d8d;
+  translate: -50% 0;
+}
+.evos-laptop-screen { display: block; aspect-ratio: 1911 / 904; border-radius: .25rem; overflow: clip; }
+.evos-laptop-screen img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.evos-laptop-base {
+  position: relative;
+  height: clamp(.42rem, 1.35vw, .92rem);
+  background: linear-gradient(#e6e7ed 0%, #aaaeba 50%, #646977 100%);
+  border-radius: .15rem .15rem 50% 50% / .15rem .15rem 85% 85%;
+  box-shadow: 0 .55rem 1rem #26203525;
+}
+.evos-laptop-base::before {
+  content: "";
+  display: block;
+  width: 13%;
+  height: 42%;
+  margin-inline: auto;
+  border-radius: 0 0 .3rem .3rem;
+  background: #8b8f9d;
+}
+@media (max-width: 850px) {
+  .evos-hero { grid-template-columns: 1fr; row-gap: 2rem; }
+  .evos-laptop { width: min(100%, 42rem); justify-self: center; }
+}
+.evos-project-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .65rem;
+  margin: 0 0 clamp(1.5rem, 3.5vw, 3rem);
+}
+.evos-project-details > div {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: .7rem;
+  padding: .75rem .85rem;
+  background: transparent;
+}
+.evos-project-details dt {
+  color: var(--accent);
+  font-size: .77rem;
+  font-weight: 700;
+  margin: 0 0 .3rem;
+}
+.evos-project-details dd {
+  margin: 0;
+  color: var(--ink);
+  font-size: .9rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 1150px) {
+  .evos-project-details {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 2.25fr);
+  }
+}
+@media (max-width: 590px) { .evos-project-details { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.journey > li,
+.point-cards > li,
+.decision-card,
+.point-card,
+.callout {
+  background: linear-gradient(145deg, #ffffff3d, #f6efff24);
+  box-shadow: inset 0 1px 0 #ffffff8c, 0 .35rem 1.2rem #5542870c;
+  -webkit-backdrop-filter: blur(14px) saturate(125%);
+  backdrop-filter: blur(14px) saturate(125%);
+}
+
+.site-bar {
+  position: sticky;
+  inset-block-start: .5rem;
+  z-index: 10;
+  width: calc(100% - 2 * clamp(.6rem, 5vw, 5rem));
+  max-width: 88rem;
+  padding: .38rem clamp(.65rem, 1.65vw, 1.5rem);
+  border: 1px solid transparent;
+  border-radius: 1rem;
+  transition: transform .28s ease, opacity .24s ease, background-color .24s ease;
+}
+.site-bar.is-scrolled {
+  background: #fdf8ffdc;
+  border-color: #ffffffb8;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 8px 26px #3924470e;
+}
+.site-bar.is-scroll-hidden:not(:has(:focus-visible)) {
+  transform: translateY(calc(-100% - 1rem));
+  opacity: 0;
+  pointer-events: none;
+}
+.site-bar a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--ink); }
+@media (max-width: 480px) {
+  .site-bar { width: calc(100% - .9rem); padding-inline: .55rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-bar { transition: none; }
+}
+.site-bar a:hover, .case-footer a:hover { text-decoration: underline; }
+section h2 { scroll-margin-top: 4.25rem; }
+@media (min-width: 761px) {
+  .layout nav { top: 4.25rem; max-height: calc(100vh - 5.5rem); }
+}
+
+.next-projects { margin-block: 1.5rem clamp(2rem, 5vw, 4rem); }
+.next-project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.next-project-grid[data-project-source="all"],
+html[data-project-source="all"] .next-project-grid[data-project-source="featured"] { display: none; }
+html[data-project-source="all"] .next-project-grid[data-project-source="all"] { display: grid; }
+.next-project {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: #fff9;
+  color: var(--ink);
+  text-decoration: none;
+}
+.next-project:hover { border-color: var(--accent); }
+.next-project img { display: block; width: 100%; height: auto; }
+.next-project > span {
+  display: flex;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .9rem 1.1rem;
+  font-weight: 650;
+}
+.next-project > span > span { color: var(--accent); }
+
+.case-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem clamp(1rem, 3vw, 2.75rem);
+}
+.case-footer-brand { display: inline-flex; }
+.case-footer nav { display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
+.case-footer nav a { color: var(--ink); font-size: .85rem; text-decoration: none; }
+.case-footer-credit { margin-inline-start: auto; font-size: .78rem; text-align: end; }
+.case-footer-credit p { margin: 0; }
+.case-footer-signature { color: #6e3d60; }
+@supports (background-clip: text) {
+  .case-footer-signature {
+    background-image: linear-gradient(110deg, #a94b12, #b02e58 35%, #623671 65%, #076966);
+    background-clip: text;
+    color: transparent;
+  }
+}
+@media (max-width: 600px) {
+  .next-project-grid { grid-template-columns: 1fr; }
+  .case-footer-credit { flex-basis: 100%; margin: 0; text-align: start; }
+}
+</style>
+<style>
+.gratia-hero h1 { font-size: clamp(3rem, 7vw, 6.6rem); text-wrap: balance; }
+.evos-project-details > div:last-child { grid-column: 1 / -1; }
+.next-project img { aspect-ratio: 640 / 300; object-fit: cover; object-position: top; }
+.evos-carousel .gratia-portrait img { width: min(100%, 26rem); margin-inline: auto; }
+</style>
+<script>
+  if (new URLSearchParams(location.search).get('from') === 'all') {
+    document.documentElement.dataset.projectSource = 'all';
+  }
+</script>
+<style>
+.format-image-slot {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: .84rem;
+  background: linear-gradient(145deg, #f5effd, #fff8f1);
+}
+.format-cover-slot { width: 100%; height: 100%; }
+.format-gallery-slot {
+  min-height: clamp(12rem, 58vh, 36rem);
+  min-height: clamp(12rem, 58svh, 36rem);
+}
+.format-related-slot { width: 100%; aspect-ratio: 640 / 300; }
+.case-footer-brand > span {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  font-weight: 700;
+}
+</style>
+<link rel="icon" type="image/png" sizes="64x64" href="/jimsonporfz.github.io/favicon.png?v=full-logo">
+<style>main article :is(p,li,.case-module > h2){max-width:none}</style>
+<link rel="stylesheet" href="/jimsonporfz.github.io/work/case-study-polish.css?v=reading-layout">
+<link rel="stylesheet" href="/jimsonporfz.github.io/work/case-study-reading.css">
+<style id="gratia-overview-design">
+.gratia-overview {
+  display: grid;
+  gap: 1rem;
+  margin-block: 1rem;
+}
+.gratia-overview .gratia-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,18rem),1fr));
+  gap: .85rem;
+}
+.gratia-overview :is(.gratia-overview-lead,.gratia-overview-grid > div,.gratia-contribution,.gratia-overview-challenge) {
+  padding: clamp(1rem,2.6vw,1.45rem);
+  border: 1px solid #dce6e0;
+  border-radius: .75rem;
+  background: #fff;
+}
+.gratia-overview .gratia-overview-lead { background: #eef5f1; border-inline-start: 3px solid #8eae9f; }
+.gratia-overview .gratia-overview-lead > p:first-child { color: #304d42; font-size: 1.14em; font-weight: 600; }
+.gratia-overview .gratia-contribution .gratia-overview-grid > div:first-child { background: #f1f6fb; border-color: #dbe6ef; }
+.gratia-overview .gratia-contribution .gratia-overview-grid > div:last-child { background: #f6f1f8; border-color: #e5daec; }
+.gratia-overview .gratia-overview-note { margin-block-start: 1rem; padding-inline-start: .85rem; border-inline-start: 2px solid #a5b8ae; }
+.gratia-overview .gratia-overview-challenge { background: #f7f2ea; border-color: #e9ddcb; border-inline-start: 3px solid #b89169; }
+.gratia-overview .gratia-overview-challenge strong { font-weight: 550; }
+.gratia-overview :is(h3,h4) { margin: 0 0 .55rem; }
+.gratia-overview p { margin: 0; }
+.gratia-overview p + p { margin-block-start: .65rem; }
+.gratia-results-intro .gratia-overview-lead > h2 { margin: 0 0 .65rem; color: #304d42; }
+</style>
+<style id="gratia-workforce-design">
+.gratia-workforce { display: grid; gap: .9rem; margin-block: 1rem 1.4rem; }
+.gratia-workforce-lead {
+  padding: .85rem 1rem;
+  border-inline-start: 3px solid #8eae9f;
+  border-radius: .5rem;
+  background: #eef5f1;
+  color: #304d42;
+  font-weight: 550;
+}
+.gratia-workforce-roles, .gratia-workforce-challenges {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,14rem),1fr));
+  gap: .75rem;
+}
+.gratia-workforce-roles { list-style: none; margin: 0; padding: 0; }
+.gratia-workforce-roles > li, .gratia-workforce-challenges > .point-card {
+  margin: 0;
+  padding: .9rem 1rem;
+  border: 1px solid #dce6e0;
+  border-radius: .65rem;
+  background: #fff;
+}
+.gratia-workforce-roles > li { background: #f1f6fb; border-color: #dbe6ef; }
+.gratia-workforce-roles > li:nth-child(even) { background: #f6f1f8; border-color: #e5daec; }
+.gratia-workforce > .gratia-workforce-roles:not(.gratia-thinking-questions) > li {
+  background: #fff;
+  border-block-start: 2px solid #96aec5;
+}
+.gratia-workforce > .gratia-workforce-roles:not(.gratia-thinking-questions) > li:nth-child(even) {
+  border-block-start-color: #ae9bbf;
+}
+.gratia-workforce-challenges > .point-card { border-block-start: 2px solid #9bb3a7; }
+.gratia-workforce-note { padding: .35rem .85rem; border-inline-start: 2px solid #a5b8ae; }
+.gratia-workforce :is(h3,h4) { margin: 0 0 .45rem; font-size: 1.05rem; }
+.gratia-workforce p { margin: 0; }
+.gratia-workforce.gratia-thinking > h3 { font-size: 1.25rem; margin: 0; }
+.gratia-workforce.gratia-thinking :is(.gratia-workforce-lead,.gratia-thinking-questions > li) { background: #fff; }
+.gratia-workforce .gratia-thinking-questions > li:nth-child(n) {
+  border-color: #e1e8e4;
+  border-inline-start: 2px solid #9bb3a7;
+}
+.gratia-workforce .gratia-thinking-questions > li:nth-child(3n + 2) { border-inline-start-color: #9eafc4; }
+.gratia-workforce .gratia-thinking-questions > li:nth-child(3n) { border-inline-start-color: #b6a7c3; }
+</style>
+<style id="gratia-principles-design">
+.gratia-principles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,18rem),1fr));
+  gap: .75rem;
+  list-style: none;
+  margin: .85rem 0 1.25rem;
+  padding: 0;
+}
+.gratia-principles > li {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr);
+  align-items: start;
+  gap: .65rem;
+  border: 1px solid #dce6e0;
+  border-block-start: 2px solid #9bb3a7;
+  border-radius: .65rem;
+  background: #fff;
+  padding: .9rem 1rem;
+  margin: 0;
+}
+.gratia-principles > li:nth-child(even) { border-block-start-color: #a8a0bc; }
+.gratia-principle-number { color: #49665a; font-size: .82rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.gratia-principles h4 { margin: 0 0 .3rem; }
+.gratia-principles p { margin: 0; }
+</style>
+<style id="gratia-dashboard-design">
+.gratia-dashboard-decisions h5 { margin: 0 0 .3rem; font-size: 1rem; }
+.gratia-dashboard-journey {
+  --gratia-stop-size: 2.35rem;
+  --gratia-route-ink: #426959;
+  --gratia-route-line: #91ac9f;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(8.5rem,1fr);
+  gap: .75rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #98aea2 transparent;
+  list-style: none;
+  margin: .7rem 0 1rem;
+  padding: .95rem .85rem;
+  border-radius: .65rem;
+  background: #f1f7f3;
+}
+.gratia-dashboard-journey > li {
+  position: relative;
+  display: grid;
+  grid-template-rows: var(--gratia-stop-size) 1fr;
+  gap: .65rem;
+  margin: 0;
+}
+.gratia-dashboard-journey > li > span {
+  display: grid;
+  place-items: center;
+  inline-size: var(--gratia-stop-size);
+  block-size: var(--gratia-stop-size);
+  border: 1px solid var(--gratia-route-line);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--gratia-route-ink);
+  font-size: .8rem;
+  font-weight: 700;
+  box-sizing: border-box;
+}
+.gratia-dashboard-journey > li:last-child > span {
+  background: var(--gratia-route-ink);
+  border-color: var(--gratia-route-ink);
+  color: #fff;
+}
+.gratia-dashboard-journey > li > p {
+  margin: 0;
+  padding: .65rem;
+  border: 1px solid #dbe6e0;
+  border-radius: .5rem;
+  background: #fff;
+}
+.gratia-dashboard-journey > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-block-start: calc(var(--gratia-stop-size) / 2);
+  inset-inline: var(--gratia-stop-size) -.75rem;
+  border-block-start: 2px solid var(--gratia-route-line);
+}
+.gratia-dashboard-contribution {
+  padding: .85rem 1rem;
+  border-radius: .55rem;
+  border-inline-start: 3px solid #9eafc4;
+  background: #f1f6fb;
+}
+.gratia-dashboard-contribution > h4 { margin: 0 0 .35rem; }
+.gratia-dashboard-contribution > p { margin: 0; }
+.gratia-journey-panel {
+  margin-block: 1.2rem;
+  padding: clamp(.85rem,2vw,1.25rem);
+  border: 1px solid #dce6e0;
+  border-radius: .85rem;
+  background: linear-gradient(130deg,#edf5f0,#f4eff8);
+}
+.gratia-journey-panel > h4 { margin: 0; }
+.gratia-journey-panel > .gratia-dashboard-journey {
+  grid-auto-columns: minmax(7.75rem,1fr);
+  background: transparent;
+  border-radius: 0;
+  margin: .8rem 0 0;
+  padding: .1rem 0 .45rem;
+}
+.gratia-journey-panel .gratia-dashboard-journey > li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  inset-block-start: calc(var(--gratia-stop-size) / 2 - .19rem);
+  inset-inline-end: -.45rem;
+  inline-size: .38rem;
+  block-size: .38rem;
+  border-block-start: 2px solid var(--gratia-route-line);
+  border-inline-end: 2px solid var(--gratia-route-line);
+  transform: rotate(45deg);
+}
+.gratia-journey-panel .gratia-dashboard-journey > li > p { line-height: 1.45; }
+.gratia-results-outcome { padding: clamp(1rem,2.6vw,1.45rem); }
+.gratia-results-outcome > h3 { margin: 0 0 .55rem; color: #2d4b66; }
+.gratia-results-outcome > p + p { margin-block-start: .65rem; }
+</style>
+<style id="gratia-directory-guide-design">
+.gratia-directory-guide {
+  list-style: none;
+  margin: .75rem 0 1.2rem;
+  padding: clamp(.65rem,2vw,1rem);
+  border: 1px solid #e4e0ea;
+  border-radius: .8rem;
+  background: linear-gradient(140deg,#e9dafc8c,#fff6ef9c);
+}
+.gratia-directory-guide > li {
+  display: grid;
+  grid-template-columns: 1.8rem minmax(0,1fr);
+  gap: .65rem;
+  margin: 0;
+  padding: .75rem .85rem;
+  border: 1px solid #e6e2ea;
+  border-radius: .55rem;
+  background: #fff;
+}
+.gratia-directory-guide > li + li { margin-block-start: .55rem; }
+.gratia-directory-guide > li:last-child { border-inline-start: 3px solid #ab98bd; }
+.gratia-directory-guide h5 { margin: 0 0 .3rem; font-size: 1rem; }
+.gratia-directory-guide p { margin: 0; }
+</style>
+<style id="gratia-profile-design">
+.gratia-workforce.gratia-profile-thinking > h4 { margin: 0; }
+.gratia-workforce > .gratia-workforce-roles.gratia-profile-needs > li { background: #fff; }
+.gratia-profile-needs h5 { margin: 0 0 .4rem; font-size: 1rem; }
+</style>
+<style id="gratia-delivery-intro-design">
+.gratia-delivery-intro .gratia-delivery-work {
+  padding: clamp(1rem,2.6vw,1.45rem);
+  border: 1px solid #dce6e0;
+  border-radius: .75rem;
+  background: #fff;
+}
+.gratia-delivery-points {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,16rem),1fr));
+  gap: .55rem;
+  margin: .9rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.gratia-delivery-points > li {
+  margin: 0;
+  padding: .5rem .7rem;
+  border-inline-start: 2px solid #9eafc4;
+  border-radius: .4rem;
+  background: #f1f6fb;
+}
+.gratia-delivery-points > li:nth-child(even) { background: #f1f7f3; border-inline-start-color: #9bb3a7; }
+</style>
+<style id="gratia-reflection-design">
+.gratia-overview.gratia-reflection .gratia-overview-lead > p:first-child {
+  font-size: clamp(1rem,.96rem + .3vw,1.15rem);
+  font-weight: 550;
+}
+.gratia-reflection .gratia-overview-grid > div:first-child { border-block-start: 2px solid #9eafc4; }
+.gratia-reflection .gratia-overview-grid > div:last-child { border-block-start: 2px solid #9bb3a7; }
+.gratia-overview .gratia-reflection-takeaway {
+  background: #f4eff8;
+  border-color: #e3d9eb;
+  border-inline-start: 3px solid #aa95ba;
+}
+.gratia-reflection .gratia-overview-note { margin-block-start: 0; }
+</style>
+<link rel="stylesheet" href="/jimsonporfz.github.io/work/case-study-nav.css">
+<link rel="stylesheet" href="../case-study-hero.css?v=4">
+</head>
+<body>
+<div class="site-bar case-study-bar"><a href="/jimsonporfz.github.io/#work" class="case-study-back" aria-label="Back to Work" title="Back to Work"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14"/></svg></a><nav class="site-nav" aria-label="Primary"><a href="/jimsonporfz.github.io/#work" aria-current="page">Work</a><a href="/jimsonporfz.github.io/#about">About</a><a href="https://chatgpt.com/library?file_id=libfile_63afff16f79881919a841af07658d682&amp;account_id=personal">Resume</a><a href="https://jimson-baro-portfolio.freeartichoke16.chatgpt.site/work/#contact">Let’s connect</a><div class="nav-tools"><button class="theme-switch" type="button" aria-label="Change background color" title="Change background color"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.1a1.6 1.6 0 0 0 1.1-2.8 1.4 1.4 0 0 1 1-2.4H17a4 4 0 0 0 4-4c0-4.9-4-8.8-9-8.8Z"/><circle cx="7.5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="9" cy="7.7" r="1" fill="currentColor" stroke="none"/><circle cx="13.4" cy="7" r="1" fill="currentColor" stroke="none"/><circle cx="17" cy="10" r="1" fill="currentColor" stroke="none"/></svg></button><div class="accessibility">
+<button class="theme-switch accessibility-toggle" type="button" aria-label="Accessibility settings" title="Accessibility settings" aria-expanded="false" aria-controls="accessibility-panel">
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.2" r="2"/><path d="M4 9l8 2 8-2M12 11v4m0 0-4 6m4-6 4 6"/></svg>
+</button>
+<div id="accessibility-panel" class="accessibility-panel" role="group" aria-label="Accessibility settings" inert>
+ <div><span class="accessibility-label">Text size</span><div class="accessibility-sizes">
+  <button type="button" data-size="-1" aria-label="Decrease text size">A−</button>
+  <button type="button" data-size="1" aria-label="Increase text size">A+</button>
+ </div><output aria-live="polite">100%</output></div>
+ <div><label class="accessibility-label" for="accessibility-color">Color contrast</label>
+  <select id="accessibility-color">
+   <option value="default">Default</option><option value="contrast">High contrast</option><option value="red">Red sensitivity</option><option value="green">Green sensitivity</option><option value="blue">Blue–yellow sensitivity</option><option value="grayscale">Grayscale</option>
+  </select></div>
+ <button class="accessibility-talk" type="button" aria-pressed="false">Assistive talk <span aria-hidden="true">Off</span></button>
+</div>
+</div></div></nav></div>
+<main class="portfolio-wide-main">
+  <header class="hero evos-hero gratia-hero">
+    <div class="evos-hero-copy">
+      <p class="eyebrow">Enterprise HR &amp; payroll · Gratia Technology</p>
+      <h1>Gratia HRMS</h1>
+      <h2>Designing connected HR and payroll workflows while leading product delivery</h2>
+    </div>
+    <figure class="evos-laptop">
+      <div class="evos-laptop-lid">
+        <div class="evos-laptop-screen"><div class="format-image-slot format-cover-slot">Cover image placeholder</div></div>
+      </div>
+      <div class="evos-laptop-base" aria-hidden="true"></div>
+    </figure>
+  </header>
+  <dl class="evos-project-details case-study-details" aria-label="Gratia HRMS project details">
+    <div><dt>Company</dt><dd>Gratia Technology Pvt. Ltd.</dd></div>
+    <div><dt>Role</dt><dd>UI/UX Designer with Product Lead responsibilities</dd></div>
+    <div><dt>Tenure</dt><dd>August 2022 – October 2023</dd></div>
+    <div><dt>Industry</dt><dd>Enterprise Software / HRTech</dd></div>
+    <div><dt>Product</dt><dd>Human Resource Management System</dd></div>
+    <div><dt>Scope</dt><dd>Product requirements, user journeys, information architecture, UX/UI design, wireframes, interface standards, engineering coordination, Agile delivery, prioritization, and release planning.</dd></div>
+    <div><dt>Focus</dt><dd>Connected HR and payroll operations, role-based experiences, employee records, attendance and leave workflows, payroll processing, reusable interface patterns, frontend and remote backend coordination, and product delivery ownership.</dd></div>
+  </dl>
+  <div class="layout portfolio-reading-layout">
+    <nav aria-label="Case study contents">
+      <p class="eyebrow">On this page</p>
+      <a href="#project-overview"><span>01</span>Project Overview</a>
+      <a href="#understanding-the-problem"><span>02</span>Understanding the Problem</a>
+      <a href="#my-design-approach"><span>03</span>My Design Approach</a>
+      <a href="#designing-the-product-experience"><span>04</span>Designing the Product Experience</a>
+      <a href="#bringing-the-journeys-together"><span>05</span>Bringing the Journeys Together</a>
+      <a href="#product-leadership-and-delivery"><span>06</span>Product Leadership &amp; Delivery</a>
+      <a href="#results-and-impact"><span>07</span>Results and Impact</a>
+      <a href="#what-i-learned"><span>08</span>What I Learned</a>
+      <a href="#final-reflection"><span>09</span>Final Reflection</a>
+    </nav>
+    <article class="portfolio-editorial">
+<section class="chapter portfolio-chapter-overview" aria-labelledby="project-overview"><h2 id="project-overview"><span class="chapter-number">01.</span>Project Overview</h2>
+<h2>Designing the experience behind everyday workforce operations</h2>
+<div class="gratia-overview">
+  <div class="gratia-overview-lead">
+    <p>Managing employees involves much more than maintaining a list of people.</p>
+    <p>Organizations need to maintain accurate employee records, manage attendance and leave, support HR activities, and coordinate payroll processes. These activities are closely connected.</p>
+  </div>
+  <div class="gratia-overview-grid">
+    <div><h3>How workforce operations connect</h3><p>An employee's information may influence payroll. Attendance and leave records may affect salary calculations. Administrative changes can have consequences across several parts of the system.</p></div>
+    <div><h3>The product and my role</h3><p>Gratia HRMS was an HR and payroll software initiative at Gratia Technology. I worked on the product's UX/UI design and took on product leadership responsibilities, coordinating the development lifecycle with frontend and remote backend engineers.</p><p>My role extended from understanding requirements and designing interfaces to helping the team make implementation decisions, manage constraints, and prioritize releases.</p></div>
+  </div>
+  <section class="gratia-contribution" aria-labelledby="gratia-contribution">
+    <h3 id="gratia-contribution">My contribution</h3>
+    <div class="gratia-overview-grid">
+      <div><h4>Product design</h4><p>I was responsible for translating HR and payroll requirements into understandable product experiences. I worked on information architecture, workflows, wireframes, interface design, and reusable patterns.</p></div>
+      <div><h4>Engineering coordination and delivery</h4><p>Alongside design, I coordinated frontend and backend development, helped manage priorities, and supported the product through Agile delivery.</p></div>
+    </div>
+    <div class="gratia-overview-note"><p>This required me to think about more than what a screen should look like. I needed to understand how information moved through the product, how different functions depended on one another, and how the team could implement the experience.</p></div>
+  </section>
+  <div class="gratia-overview-challenge"><h3>The central design challenge</h3><p><strong>How might I make interconnected HR and payroll operations easier to understand and manage while ensuring the product remains practical to build, maintain, and extend?</strong></p></div>
+</div>
+</section>
+<section class="chapter portfolio-chapter-context" aria-labelledby="understanding-the-problem"><h2 id="understanding-the-problem"><span class="chapter-number">02.</span>Understanding the Problem</h2>
+<h2>HR workflows are connected, but users experience them as separate tasks</h2>
+<figure class="image-slot evos-gallery" id="gratia-problem-landscape">
+  <iframe title="Gratia HRMS problem landscape in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/z8nVxYnO19DxlSoEDzZ9vf/HRMS-Portfolio-UI?node-id=0-1&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">The problem landscape</p><strong>Related information, experienced as separate tasks</strong></figcaption>
+</figure>
+<div class="gratia-workforce" id="gratia-workforce">
+  <div class="gratia-workforce-lead"><p>HR software brings together activities that happen throughout the employee lifecycle.</p></div>
+  <ul class="gratia-workforce-roles" aria-label="Workforce roles" role="list"><li><h4>HR administrators</h4><p>An HR administrator may need to maintain employee records.</p></li>
+<li><h4>Managers</h4><p>A manager may need to review attendance or leave information.</p></li>
+<li><h4>Payroll administrators</h4><p>A payroll administrator may need reliable employee and attendance data before processing salaries.</p></li>
+<li><h4>Employees</h4><p>Employees may need access to their own information.</p></li></ul>
+  <div class="gratia-workforce-note"><p>These users interact with related information, but they do not all need the same level of access or detail.</p></div>
+  <div class="gratia-workforce-challenges">
+  <div class="point-card"><h3>Fragmented information</h3><p>Employee records, attendance, leave, and payroll can become difficult to manage when information is distributed across separate processes.</p></div>
+  <div class="point-card"><h3>Different user responsibilities</h3><p>Administrators, managers, and employees have different tasks and need different views of the same workforce information.</p></div>
+  <div class="point-card"><h3>Data dependencies</h3><p>Changes in employee information or attendance can affect downstream HR and payroll activities.</p></div>
+  <div class="point-card"><h3>Information-heavy interfaces</h3><p>HR systems contain forms, tables, dates, statuses, calculations, and historical records. Poor hierarchy can make everyday work unnecessarily difficult.</p></div>
+  <div class="point-card"><h3>Technical and delivery constraints</h3><p>Product decisions needed to account for engineering dependencies, available development capacity, and release priorities.</p></div>
+</div>
+</div>
+<section class="gratia-workforce gratia-thinking" aria-labelledby="gratia-initial-thinking">
+  <h3 id="gratia-initial-thinking">My initial thinking</h3>
+  <div class="gratia-workforce-lead"><p>I started approaching the product as a connected operational system rather than a collection of HR screens.</p></div>
+  <p>The most important questions were not only what information belongs on the employee page, or what the payroll dashboard should look like. I also needed to ask:</p>
+  <ul class="gratia-workforce-roles gratia-thinking-questions" role="list"><li><h4>Information sources</h4><p>Where does the information originate?</p></li>
+<li><h4>Edit permissions</h4><p>Who can change it?</p></li>
+<li><h4>Module dependencies</h4><p>Which other modules depend on it?</p></li>
+<li><h4>Record updates</h4><p>What happens when a record is updated?</p></li>
+<li><h4>Workflow handoffs</h4><p>What information does the next person in the workflow need?</p></li>
+<li><h4>Incremental delivery</h4><p>How can the team build the experience incrementally without creating inconsistencies?</p></li></ul>
+  <div class="gratia-workforce-note"><p>These questions helped shape my approach to product design and delivery.</p></div>
+</section>
+</section>
+<section class="chapter portfolio-chapter-design" aria-labelledby="my-design-approach"><h2 id="my-design-approach"><span class="chapter-number">03.</span>My Design Approach</h2>
+<h2>Understanding the system before designing individual screens</h2>
+<p class="portfolio-editorial-lead">I approached Gratia HRMS through three connected layers.</p>
+<ul class="journey" role="list">
+<li><h3>People and responsibilities</h3><p>An HR administrator maintains workforce information. A manager reviews team-related activities. A payroll administrator needs accurate information for salary processing. An employee needs a clear way to understand personal records and requests. These responsibilities informed navigation, information visibility, and task prioritization.</p></li>
+<li><h3>Connected information</h3><p>Employee records, attendance, leave, and payroll relate to one another. The same information may be needed in several workflows, which made consistency and reliable data presentation important design considerations.</p></li>
+<li><h3>Product implementation</h3><p>I worked with frontend and remote backend engineers to connect the intended experience with development requirements — understanding technical dependencies, coordinating implementation, and considering which functionality should be prioritized.</p></li>
+</ul>
+<h3 id="gratia-guiding-principles">My guiding principles</h3><ol class="gratia-principles" role="list" aria-labelledby="gratia-guiding-principles"><li><span class="gratia-principle-number" aria-hidden="true">01</span><div><h4>Design around tasks, not database structures</h4><p>The interface should reflect what users are trying to accomplish.</p></div></li>
+<li><span class="gratia-principle-number" aria-hidden="true">02</span><div><h4>Keep related information connected</h4><p>Users should not need to reconstruct the same employee context across unrelated screens.</p></div></li>
+<li><span class="gratia-principle-number" aria-hidden="true">03</span><div><h4>Make operational states visible</h4><p>Requests, records, and processes should communicate their current condition.</p></div></li>
+<li><span class="gratia-principle-number" aria-hidden="true">04</span><div><h4>Design reusable interaction patterns</h4><p>Forms, tables, filters, and status indicators should behave consistently.</p></div></li>
+<li><span class="gratia-principle-number" aria-hidden="true">05</span><div><h4>Balance ambition with delivery feasibility</h4><p>The design should support meaningful releases rather than depend on every planned capability being completed simultaneously.</p></div></li></ol>
+</section>
+<section class="chapter portfolio-chapter-design" aria-labelledby="designing-the-product-experience"><h2 id="designing-the-product-experience"><span class="chapter-number">04.</span>Designing the Product Experience</h2>
+<h2>Ten modules, one connected operational system</h2>
+<p class="portfolio-editorial-lead">The following modules describe the HRMS design reasoning and workflow model. They are organized around the product's HR and payroll scope; specific feature implementation details remain to be matched against the original screens.</p>
+<section class="case-module" aria-labelledby="module-01-hr-dashboard"><h3 id="module-01-hr-dashboard">Module 01 — HR Dashboard and Workforce Overview</h3>
+<figure class="image-slot evos-gallery">
+  <iframe title="Gratia HRMS dashboard and workforce overview in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/z8nVxYnO19DxlSoEDzZ9vf/HRMS-Portfolio-UI?node-id=30-283&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">Operational entry point</p><strong>HR dashboard and workforce overview</strong></figcaption>
+</figure>
+<div class="portfolio-editorial-panel portfolio-panel-problem">
+<h4>The problem</h4>
+<p>HR administrators need to understand workforce activity without opening every module individually. A dashboard should provide a useful starting point for daily operations.</p>
+</div>
+<div class="portfolio-editorial-panel portfolio-panel-thinking">
+<h4>My thinking</h4>
+<p>I considered the dashboard an operational entry point rather than a place to display every available metric. A dashboard becomes useful when it helps someone understand the current situation and identify the next action. For an HRMS, this means separating high-level workforce information from activities requiring attention.</p>
+</div>
+<h4 id="gratia-dashboard-decisions">Key design decisions</h4>
+<ol class="gratia-principles gratia-dashboard-decisions" role="list" aria-labelledby="gratia-dashboard-decisions"><li><span class="gratia-principle-number" aria-hidden="true">01</span><div><h5>Prioritize actionable information</h5><p>Give greater visual importance to information that helps an administrator decide what to do next.</p></div></li>
+<li><span class="gratia-principle-number" aria-hidden="true">02</span><div><h5>Organize information into recognizable groups</h5><p>Workforce summaries, attendance information, leave activity, and payroll-related information should be visually distinguishable.</p></div></li>
+<li><span class="gratia-principle-number" aria-hidden="true">03</span><div><h5>Connect summaries to detailed records</h5><p>A summary is most useful when users can move from it to the underlying information.</p></div></li>
+<li><span class="gratia-principle-number" aria-hidden="true">04</span><div><h5>Maintain a consistent visual hierarchy</h5><p>Headings, metrics, labels, and supporting details should communicate their relative importance.</p></div></li></ol>
+<div class="gratia-journey-panel"><h4 id="gratia-dashboard-journey">The resulting user journey</h4>
+<ol class="gratia-dashboard-journey" role="list" tabindex="0" aria-labelledby="gratia-dashboard-journey"><li><span aria-hidden="true">01</span><p>Enter the HRMS.</p></li>
+<li><span aria-hidden="true">02</span><p>Review the workforce overview.</p></li>
+<li><span aria-hidden="true">03</span><p>Identify the area requiring attention.</p></li>
+<li><span aria-hidden="true">04</span><p>Open the relevant module.</p></li>
+<li><span aria-hidden="true">05</span><p>Inspect the detailed records.</p></li>
+<li><span aria-hidden="true">06</span><p>Complete the necessary task.</p></li></ol></div>
+<div class="gratia-dashboard-contribution"><h4>What this module contributes</h4><p>A central entry point for understanding workforce activity and navigating operational responsibilities.</p></div>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>Dashboards should help users make decisions, not simply demonstrate how much information the system contains.</p>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-02-employee-directory"><h3 id="module-02-employee-directory">Module 02 — Employee Directory and Workforce Records</h3>
+<figure class="image-slot evos-gallery">
+  <iframe title="Gratia HRMS employee directory and records in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/z8nVxYnO19DxlSoEDzZ9vf/HRMS-Portfolio-UI?node-id=36-284&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">Workforce foundation</p><strong>Employee directory and records</strong></figcaption>
+</figure>
+<div class="portfolio-editorial-panel portfolio-panel-problem">
+<h4>The problem</h4>
+<p>Employee information forms the foundation of HR operations. The system needs a structured way to locate, review, and maintain employee records.</p>
+</div>
+<div class="portfolio-editorial-panel portfolio-panel-thinking">
+<h4>My thinking</h4>
+<p>I approached employee information as a shared resource used by multiple workflows. An employee record is not an isolated profile. It can contain information relevant to HR administration, organizational reporting, and payroll. I therefore considered how the same information could remain understandable when accessed for different purposes.</p>
+</div>
+<h4 id="gratia-directory-decisions">Key design decisions</h4>
+<ol class="gratia-directory-guide" role="list" aria-labelledby="gratia-directory-decisions"><li><span class="gratia-principle-number" aria-hidden="true">01</span><div><h5>Separate employee discovery from detailed editing</h5><p>A directory helps administrators find the correct employee. A detail view helps them inspect and maintain the record.</p></div></li>
+<li><span class="gratia-principle-number" aria-hidden="true">02</span><div><h5>Use structured tables for workforce information</h5><p>Tabular layouts support scanning and comparison when users review multiple records.</p></div></li>
+<li><span class="gratia-principle-number" aria-hidden="true">03</span><div><h5>Group related employee information</h5><p>Personal, organizational, employment, and payroll-related information should have recognizable sections.</p></div></li>
+<li><span class="gratia-principle-number" aria-hidden="true">04</span><div><h5>Make record actions contextual</h5><p>Actions should appear in relation to the employee or information they affect.</p></div></li>
+<li><span class="gratia-principle-number" aria-hidden="true">05</span><div><h5>Consider how changes affect other workflows</h5><p>Editing an employee record should be treated as an action that may have consequences beyond the current screen.</p></div></li></ol>
+<div class="gratia-journey-panel"><h4 id="gratia-directory-journey">The resulting user journey</h4>
+<ol class="gratia-dashboard-journey" role="list" tabindex="0" aria-labelledby="gratia-directory-journey"><li><span aria-hidden="true">01</span><p>Open the employee directory.</p></li>
+<li><span aria-hidden="true">02</span><p>Search or browse for an employee.</p></li>
+<li><span aria-hidden="true">03</span><p>Open the employee record.</p></li>
+<li><span aria-hidden="true">04</span><p>Review the relevant information.</p></li>
+<li><span aria-hidden="true">05</span><p>Make an authorized update if needed.</p></li></ol></div>
+<div class="gratia-dashboard-contribution"><h4>What this module contributes</h4><p>A structured foundation for managing employee information across the HRMS.</p></div>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>The quality of a workforce management system depends heavily on the clarity and consistency of its underlying employee records.</p>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-03-employee-profile"><h3 id="module-03-employee-profile">Module 03 — Employee Profile and Information Management</h3>
+<figure class="image-slot evos-gallery">
+  <iframe title="Gratia HRMS employee profile and information management in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/z8nVxYnO19DxlSoEDzZ9vf/HRMS-Portfolio-UI?node-id=47-304&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">Progressive disclosure</p><strong>Employee profile and information management</strong></figcaption>
+</figure>
+<div class="portfolio-editorial-panel portfolio-panel-problem">
+<h4>The problem</h4>
+<p>Employee records can contain substantial information. Presenting everything on one screen can make it difficult to locate and update specific details.</p>
+</div>
+<div class="gratia-workforce gratia-profile-thinking">
+  <h4 id="gratia-profile-thinking">My thinking</h4>
+  <p>I considered the employee profile as a long-term record that different users may access for different reasons.</p>
+  <ul class="gratia-workforce-roles gratia-profile-needs" role="list"><li><h5>Contact information</h5><p>Someone might need contact information.</p></li>
+<li><h5>Employment details</h5><p>Another person might need employment details.</p></li>
+<li><h5>Payroll information</h5><p>A payroll administrator might need information relevant to salary processing.</p></li></ul>
+  <div class="gratia-workforce-note"><p>The interface needed to support these different intentions without turning the profile into a dense form.</p></div>
+</div>
+<h4 id="gratia-profile-decisions">Key design decisions</h4>
+<ol class="gratia-directory-guide" role="list" aria-labelledby="gratia-profile-decisions"><li><span class="gratia-principle-number" aria-hidden="true">01</span><div><h5>Establish a recognizable employee header</h5><p>Essential identity and employment context should be easy to identify.</p></div></li>
+<li><span class="gratia-principle-number" aria-hidden="true">02</span><div><h5>Divide information into meaningful sections</h5><p>Related details should be grouped according to their purpose.</p></div></li>
+<li><span class="gratia-principle-number" aria-hidden="true">03</span><div><h5>Distinguish viewing from editing</h5><p>Reading information and changing information are different tasks.</p></div></li>
+<li><span class="gratia-principle-number" aria-hidden="true">04</span><div><h5>Use consistent form structures</h5><p>Labels, fields, validation, and actions should follow reusable patterns.</p></div></li>
+<li><span class="gratia-principle-number" aria-hidden="true">05</span><div><h5>Consider record history and accuracy</h5><p>Changes to important employee information should be understandable within the broader operational process.</p></div></li></ol>
+<div class="gratia-journey-panel"><h4 id="gratia-profile-journey">The resulting user journey</h4>
+<ol class="gratia-dashboard-journey" role="list" tabindex="0" aria-labelledby="gratia-profile-journey"><li><span aria-hidden="true">01</span><p>Open an employee profile.</p></li>
+<li><span aria-hidden="true">02</span><p>Navigate to the relevant information section.</p></li>
+<li><span aria-hidden="true">03</span><p>Review the details.</p></li>
+<li><span aria-hidden="true">04</span><p>Open the appropriate editing view if an update is needed.</p></li></ol></div>
+<div class="gratia-dashboard-contribution"><h4>What this module contributes</h4><p>A manageable way to work with detailed employee information while maintaining a clear relationship with the broader HR system.</p></div>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>Progressive disclosure is valuable in enterprise products because it helps users work with large amounts of information without losing the surrounding context.</p>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-04-attendance"><h3 id="module-04-attendance">Module 04 — Attendance Management</h3>
+<figure class="image-slot evos-gallery">
+  <iframe title="Gratia HRMS attendance management in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/z8nVxYnO19DxlSoEDzZ9vf/HRMS-Portfolio-UI?node-id=28-282&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">Time-based operations</p><strong>Attendance management</strong></figcaption>
+</figure>
+<div class="portfolio-editorial-panel portfolio-panel-problem">
+<h4>The problem</h4>
+<p>Attendance information is important for workforce monitoring and may affect payroll operations. Users need to understand attendance records across employees and time periods.</p>
+</div>
+<div class="portfolio-editorial-panel portfolio-panel-thinking">
+<h4>My thinking</h4>
+<p>I approached attendance as time-based operational information. A single record may be meaningful on its own, but HR administrators often need to examine patterns across days, employees, or teams. The interface therefore needs to support both overview and detail.</p>
+</div>
+<h4 id="gratia-attendance-decisions">Key design decisions</h4>
+<ol class="gratia-directory-guide" role="list" aria-labelledby="gratia-attendance-decisions"><li><span class="gratia-principle-number" aria-hidden="true">01</span><div><h5>Make the time period explicit</h5><p>Users should understand which date or period they are reviewing.</p></div></li>
+<li><span class="gratia-principle-number" aria-hidden="true">02</span><div><h5>Use recognizable attendance statuses</h5><p>Different attendance conditions should be distinguishable through clear labels and visual patterns.</p></div></li>
+<li><span class="gratia-principle-number" aria-hidden="true">03</span><div><h5>Support structured record comparison</h5><p>Tables or calendar-based layouts help users inspect attendance over time.</p></div></li>
+<li><span class="gratia-principle-number" aria-hidden="true">04</span><div><h5>Connect attendance information with employee context</h5><p>A record should be understandable in relation to the employee it belongs to.</p></div></li>
+<li><span class="gratia-principle-number" aria-hidden="true">05</span><div><h5>Consider downstream payroll dependencies</h5><p>Attendance information should be presented in a way that supports accurate interpretation when used by other processes.</p></div></li></ol>
+<div class="gratia-journey-panel"><h4 id="gratia-attendance-journey">The resulting user journey</h4>
+<ol class="gratia-dashboard-journey" role="list" tabindex="0" aria-labelledby="gratia-attendance-journey"><li><span aria-hidden="true">01</span><p>Open Attendance.</p></li>
+<li><span aria-hidden="true">02</span><p>Select the relevant time period.</p></li>
+<li><span aria-hidden="true">03</span><p>Review employee attendance information.</p></li>
+<li><span aria-hidden="true">04</span><p>Locate the record.</p></li>
+<li><span aria-hidden="true">05</span><p>Inspect the details needed for the task.</p></li></ol></div>
+<div class="gratia-dashboard-contribution"><h4>What this module contributes</h4><p>A structured way to understand workforce attendance and its relationship with other HR activities.</p></div>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>Time-based data becomes easier to use when the interface makes the reporting period, record status, and employee context immediately recognizable.</p>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-05-leave-management"><h3 id="module-05-leave-management">Module 05 — Leave Management and Approval Workflows</h3>
+<figure class="image-slot evos-gallery">
+  <iframe title="Gratia HRMS leave management and approvals in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/z8nVxYnO19DxlSoEDzZ9vf/HRMS-Portfolio-UI?node-id=47-343&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">Multi-user workflow</p><strong>Leave management and approvals</strong></figcaption>
+</figure>
+<div class="portfolio-editorial-panel portfolio-panel-problem">
+<h4>The problem</h4>
+<p>Leave management involves both requests and decisions. Employees may need to request time away, while managers or administrators need to review the request and understand its status.</p>
+</div>
+<div class="portfolio-editorial-panel portfolio-panel-thinking">
+<h4>My thinking</h4>
+<p>I approached leave as a workflow involving more than one participant. Submitting a request is only the beginning. The request may need review, approval, rejection, or another action depending on the organization's process. I considered how each participant would understand what had happened and what they needed to do next.</p>
+</div>
+<h4 id="gratia-leave-decisions">Key design decisions</h4>
+<ol class="gratia-directory-guide" role="list" aria-labelledby="gratia-leave-decisions"><li><span class="gratia-principle-number" aria-hidden="true">01</span><div><h5>Separate request creation from request review</h5><p>The employee's task is different from the manager's task.</p></div></li>
+<li><span class="gratia-principle-number" aria-hidden="true">02</span><div><h5>Make leave dates and duration clear</h5><p>Users should understand the period covered by a request.</p></div></li>
+<li><span class="gratia-principle-number" aria-hidden="true">03</span><div><h5>Represent the current request status</h5><p>Pending, approved, and rejected are examples of states that need distinct communication.</p></div></li>
+<li><span class="gratia-principle-number" aria-hidden="true">04</span><div><h5>Keep the decision context available</h5><p>A reviewer should have access to the information necessary to evaluate the request.</p></div></li>
+<li><span class="gratia-principle-number" aria-hidden="true">05</span><div><h5>Connect the outcome to the employee's record</h5><p>The result of a leave request may affect other HR activities.</p></div></li></ol>
+<div class="gratia-journey-panel"><h4 id="gratia-leave-journey">The resulting user journey</h4>
+<ol class="gratia-dashboard-journey" role="list" tabindex="0" aria-labelledby="gratia-leave-journey"><li><span aria-hidden="true">01</span><p><strong>Employee</strong><br>Submit a leave request with the relevant information.</p></li>
+<li><span aria-hidden="true">02</span><p><strong>Reviewer</strong><br>Review the request and take the appropriate action.</p></li>
+<li><span aria-hidden="true">03</span><p><strong>Employee</strong><br>Check the request status.</p></li></ol></div>
+<div class="gratia-dashboard-contribution"><h4>What this module contributes</h4><p>A clear model for connecting employee requests with managerial decisions.</p></div>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>Multi-user workflows need to be designed from both sides. The person submitting a request and the person reviewing it have different information needs.</p>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-06-payroll"><h3 id="module-06-payroll">Module 06 — Payroll Management</h3>
+<figure class="image-slot evos-gallery">
+  <iframe title="Gratia HRMS payroll management in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/z8nVxYnO19DxlSoEDzZ9vf/HRMS-Portfolio-UI?node-id=47-360&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">Highest-consequence area</p><strong>Payroll management</strong></figcaption>
+</figure>
+<div class="portfolio-editorial-panel portfolio-panel-problem">
+<h4>The problem</h4>
+<p>Payroll combines employee information, time-based records, salary components, and financial calculations. The experience needs to help administrators understand the information used in payroll processing.</p>
+</div>
+<div class="portfolio-editorial-panel portfolio-panel-thinking">
+<h4>My thinking</h4>
+<p>I treated payroll as one of the most consequential areas of an HRMS. An unclear interaction in a general information screen may cause inconvenience. An unclear interaction in payroll can affect how financial information is interpreted or processed. This made information hierarchy, accuracy, and review particularly important.</p>
+</div>
+<h4 id="gratia-payroll-decisions">Key design decisions</h4>
+<ol class="gratia-directory-guide" role="list" aria-labelledby="gratia-payroll-decisions"><li><span class="gratia-principle-number" aria-hidden="true">01</span><div><h5>Establish the payroll period clearly</h5><p>Users should always know which period they are working with.</p></div></li>
+<li><span class="gratia-principle-number" aria-hidden="true">02</span><div><h5>Organize financial information into understandable categories</h5><p>Earnings, deductions, adjustments, and totals should be distinguishable where applicable.</p></div></li>
+<li><span class="gratia-principle-number" aria-hidden="true">03</span><div><h5>Keep employee context visible</h5><p>Payroll information should remain connected to the correct employee record.</p></div></li>
+<li><span class="gratia-principle-number" aria-hidden="true">04</span><div><h5>Support review before consequential actions</h5><p>Administrators benefit from being able to inspect payroll information before finalizing a process.</p></div></li>
+<li><span class="gratia-principle-number" aria-hidden="true">05</span><div><h5>Represent processing states clearly</h5><p>The interface should distinguish preparation, review, completion, and other applicable conditions.</p></div></li></ol>
+<div class="gratia-journey-panel"><h4 id="gratia-payroll-journey">The resulting user journey</h4>
+<ol class="gratia-dashboard-journey" role="list" tabindex="0" aria-labelledby="gratia-payroll-journey"><li><span aria-hidden="true">01</span><p>Select a payroll period.</p></li>
+<li><span aria-hidden="true">02</span><p>Review the relevant employee information.</p></li>
+<li><span aria-hidden="true">03</span><p>Inspect the payroll details.</p></li>
+<li><span aria-hidden="true">04</span><p>Complete the required review or processing actions.</p></li></ol></div>
+<div class="gratia-dashboard-contribution"><h4>What this module contributes</h4><p>A structured experience for working with payroll information while maintaining its relationship with employee records.</p></div>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>Financial workflows require careful presentation of context, calculations, and process states because the consequences of misunderstanding can be significant.</p>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-07-employee-self-service"><h3 id="module-07-employee-self-service">Module 07 — Employee Self-Service</h3>
+
+<div class="portfolio-editorial-panel portfolio-panel-problem">
+<h4>The problem</h4>
+<p>Not every HR activity should require an administrator to perform an action on behalf of an employee. Employees may need access to their own information and relevant HR services.</p>
+</div>
+<div class="portfolio-editorial-panel portfolio-panel-thinking">
+<h4>My thinking</h4>
+<p>I considered how the HRMS could serve employees without exposing the complexity of administrative workflows. An employee's priorities are different from those of an HR administrator. They generally need access to their own records and actions, rather than organization-wide management tools.</p>
+</div>
+<h4 id="gratia-self-service-decisions">Key design decisions</h4>
+<ol class="gratia-directory-guide" role="list" aria-labelledby="gratia-self-service-decisions"><li><span class="gratia-principle-number" aria-hidden="true">01</span><div><h5>Prioritize personal information</h5><p>The employee-facing experience should emphasize information relevant to the account owner.</p></div></li>
+<li><span class="gratia-principle-number" aria-hidden="true">02</span><div><h5>Keep actions task-oriented</h5><p>Common employee tasks should be recognizable and easy to locate.</p></div></li>
+<li><span class="gratia-principle-number" aria-hidden="true">03</span><div><h5>Separate personal records from administrative operations</h5><p>The interface should reflect the user's responsibilities.</p></div></li>
+<li><span class="gratia-principle-number" aria-hidden="true">04</span><div><h5>Make request outcomes understandable</h5><p>Employees should be able to recognize the status of actions that require review.</p></div></li></ol>
+<div class="gratia-journey-panel"><h4 id="gratia-self-service-journey">The resulting user journey</h4>
+<ol class="gratia-dashboard-journey" role="list" tabindex="0" aria-labelledby="gratia-self-service-journey"><li><span aria-hidden="true">01</span><p>Enter the HRMS.</p></li>
+<li><span aria-hidden="true">02</span><p>Open the relevant personal information or HR function.</p></li>
+<li><span aria-hidden="true">03</span><p>Complete the task.</p></li>
+<li><span aria-hidden="true">04</span><p>Check its status when applicable.</p></li></ol></div>
+<div class="gratia-dashboard-contribution"><h4>What this module contributes</h4><p>A user-centered approach to supporting employees alongside administrative users.</p></div>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>The same enterprise system can require very different experiences depending on who is using it and what they are responsible for.</p>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-08-reports-and-tables"><h3 id="module-08-reports-and-tables">Module 08 — Reports, Search, and Data Tables</h3>
+<figure class="image-slot evos-gallery">
+  <iframe title="Gratia HRMS reports, search, and data tables in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/z8nVxYnO19DxlSoEDzZ9vf/HRMS-Portfolio-UI?node-id=47-360&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">Information-heavy workflows</p><strong>Reports, search, and data tables</strong></figcaption>
+</figure>
+<div class="portfolio-editorial-panel portfolio-panel-problem">
+<h4>The problem</h4>
+<p>HR and payroll operations generate information that users need to review across employees and time periods. Large datasets can become difficult to interpret without clear search, filtering, and reporting patterns.</p>
+</div>
+<div class="portfolio-editorial-panel portfolio-panel-thinking">
+<h4>My thinking</h4>
+<p>I approached reporting as a way to answer operational questions. Users should not have to manually inspect every employee record to find relevant information. The interface should help them narrow the data and understand the results.</p>
+</div>
+<h4 id="gratia-reports-decisions">Key design decisions</h4>
+<ol class="gratia-directory-guide" role="list" aria-labelledby="gratia-reports-decisions"><li><span class="gratia-principle-number" aria-hidden="true">01</span><div><h5>Use structured tables for detailed records</h5><p>Columns should communicate the information needed for comparison.</p></div></li>
+<li><span class="gratia-principle-number" aria-hidden="true">02</span><div><h5>Support recognizable search patterns</h5><p>Users should be able to locate records without navigating through unrelated information.</p></div></li>
+<li><span class="gratia-principle-number" aria-hidden="true">03</span><div><h5>Make filters contextual</h5><p>Filtering options should reflect the type of information being reviewed.</p></div></li>
+<li><span class="gratia-principle-number" aria-hidden="true">04</span><div><h5>Preserve the relationship between summary and detail</h5><p>A report should provide a way to understand the underlying records.</p></div></li>
+<li><span class="gratia-principle-number" aria-hidden="true">05</span><div><h5>Use consistent status and formatting patterns</h5><p>Dates, amounts, and record statuses should be presented predictably.</p></div></li></ol>
+<div class="gratia-journey-panel"><h4 id="gratia-reports-journey">The resulting user journey</h4>
+<ol class="gratia-dashboard-journey" role="list" tabindex="0" aria-labelledby="gratia-reports-journey"><li><span aria-hidden="true">01</span><p>Open a report or records view.</p></li>
+<li><span aria-hidden="true">02</span><p>Choose the relevant period or criteria.</p></li>
+<li><span aria-hidden="true">03</span><p>Review the results.</p></li>
+<li><span aria-hidden="true">04</span><p>Inspect the records needed for the task.</p></li></ol></div>
+<div class="gratia-dashboard-contribution"><h4>What this module contributes</h4><p>A more manageable approach to navigating information-heavy HR and payroll workflows.</p></div>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>Enterprise data interfaces should help people find answers, not merely display records.</p>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-09-roles-and-permissions"><h3 id="module-09-roles-and-permissions">Module 09 — Roles, Permissions, and User Responsibilities</h3>
+
+<div class="portfolio-editorial-panel portfolio-panel-problem">
+<h4>The problem</h4>
+<p>HR systems contain information with different levels of sensitivity. Different users should not necessarily have access to the same records or actions.</p>
+</div>
+<div class="portfolio-editorial-panel portfolio-panel-thinking">
+<h4>My thinking</h4>
+<p>I considered permissions as part of the experience architecture. The important question was not only which information existed, but who needed it and what they were authorized to do with it. This influenced how I thought about administrative and employee experiences.</p>
+</div>
+<h4 id="gratia-roles-decisions">Key design decisions</h4>
+<ol class="gratia-directory-guide" role="list" aria-labelledby="gratia-roles-decisions"><li><span class="gratia-principle-number" aria-hidden="true">01</span><div><h5>Organize workflows around responsibilities</h5><p>The interface should reflect the tasks associated with each user type.</p></div></li>
+<li><span class="gratia-principle-number" aria-hidden="true">02</span><div><h5>Separate viewing from modifying information</h5><p>Access to a record does not automatically imply permission to change it.</p></div></li>
+<li><span class="gratia-principle-number" aria-hidden="true">03</span><div><h5>Keep sensitive actions understandable</h5><p>Users should recognize when an action affects important workforce information.</p></div></li>
+<li><span class="gratia-principle-number" aria-hidden="true">04</span><div><h5>Coordinate permission logic with engineering</h5><p>The frontend experience needs to align with the authorization rules implemented by the system.</p></div></li></ol>
+<div class="gratia-journey-panel"><h4 id="gratia-roles-journey">The resulting user journey</h4>
+<ol class="gratia-dashboard-journey" role="list" tabindex="0" aria-labelledby="gratia-roles-journey"><li><span aria-hidden="true">01</span><p>Sign in to the HRMS.</p></li>
+<li><span aria-hidden="true">02</span><p>Open the functions relevant to your responsibilities.</p></li>
+<li><span aria-hidden="true">03</span><p>Review the information.</p></li>
+<li><span aria-hidden="true">04</span><p>Perform actions permitted by your role.</p></li></ol></div>
+<div class="gratia-dashboard-contribution"><h4>What this module contributes</h4><p>A role-aware approach to organizing HRMS interactions.</p></div>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>Permissions are not only backend rules. They influence navigation, visibility, interaction design, and the user's understanding of their responsibilities.</p>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-10-reusable-components"><h3 id="module-10-reusable-components">Module 10 — Reusable Components and Interface Consistency</h3>
+
+<div class="portfolio-editorial-panel portfolio-panel-problem">
+<h4>The problem</h4>
+<p>HRMS products contain repeated interaction patterns across many modules. Without consistent standards, forms, tables, buttons, status indicators, and navigation can become visually and behaviorally inconsistent.</p>
+</div>
+<div class="portfolio-editorial-panel portfolio-panel-thinking">
+<h4>My thinking</h4>
+<p>I wanted to avoid designing each module as an unrelated interface. A reusable approach would make the product easier for users to learn and easier for developers to implement.</p>
+</div>
+<h4 id="gratia-reuse-decisions">Key design decisions</h4>
+<ol class="gratia-directory-guide" role="list" aria-labelledby="gratia-reuse-decisions"><li><span class="gratia-principle-number" aria-hidden="true">01</span><div><h5>Establish consistent form patterns</h5><p>Labels, fields, validation, and actions should follow recognizable conventions.</p></div></li>
+<li><span class="gratia-principle-number" aria-hidden="true">02</span><div><h5>Reuse table structures</h5><p>Common patterns for search, filtering, row actions, and status presentation should remain consistent.</p></div></li>
+<li><span class="gratia-principle-number" aria-hidden="true">03</span><div><h5>Standardize visual hierarchy</h5><p>Typography, spacing, and information grouping should communicate the same relationships throughout the product.</p></div></li>
+<li><span class="gratia-principle-number" aria-hidden="true">04</span><div><h5>Consider implementation reuse</h5><p>Design patterns should be practical for frontend development.</p></div></li>
+<li><span class="gratia-principle-number" aria-hidden="true">05</span><div><h5>Maintain consistency as requirements evolve</h5><p>New functionality should extend the existing interaction language rather than introduce unnecessary alternatives.</p></div></li></ol>
+<div class="gratia-workforce gratia-profile-thinking">
+  <h4 id="gratia-reuse-experience">The resulting experience</h4>
+  <ul class="gratia-workforce-roles gratia-profile-needs" role="list" aria-labelledby="gratia-reuse-experience">
+    <li><h5>HRMS users</h5><p>Users encounter familiar controls and layouts as they move between HR modules.</p></li>
+    <li><h5>Developers</h5><p>Developers can work from consistent patterns rather than interpreting a different design approach for every screen.</p></li>
+  </ul>
+</div>
+<div class="gratia-dashboard-contribution"><h4>What this module contributes</h4><p>A foundation for scalable interface design and more coordinated implementation.</p></div>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>Reusable components are valuable because they preserve product consistency and reduce repeated design and development decisions.</p>
+</div>
+</section>
+</section>
+<section class="chapter portfolio-chapter-flow" aria-labelledby="bringing-the-journeys-together"><h2 id="bringing-the-journeys-together"><span class="chapter-number">05.</span>Bringing the Journeys Together</h2>
+<h2>Designing HRMS as a connected operational system</h2>
+<p class="portfolio-editorial-lead">The most important design consideration was understanding how one workflow affects another.</p>
+<ol class="workflow-steps portfolio-chapter-steps" role="list">
+<li><strong>Journey 1 — Employee information to payroll</strong><p>Employee record → Employment information → Relevant attendance or leave data → Payroll review → Salary-related records. The employee record provides context for downstream HR and payroll activities.</p></li>
+<li><strong>Journey 2 — Leave request to administrative decision</strong><p>Employee request → Manager or HR review → Decision → Updated request status → Relevant workforce record. This journey connects employee actions with administrative responsibilities.</p></li>
+<li><strong>Journey 3 — Attendance to workforce monitoring</strong><p>Attendance record → Period-based overview → Employee detail → Administrative review → Related HR activity. This journey connects time-based information with the broader employee context.</p></li>
+<li><strong>Journey 4 — HR overview to detailed action</strong><p>Dashboard → Relevant module → Search or filter → Record review → Authorized action. This journey connects summary information with operational work.</p></li>
+</ol>
+<div class="callout"><strong>The key insight</strong><br>The value of an HRMS comes from how accurately and consistently its modules work together. Designing each module independently could produce usable screens while still leaving gaps in the overall experience. Thinking about the connections helped me consider the product as a system.</div>
+</section>
+<section class="chapter portfolio-chapter-outcome" aria-labelledby="product-leadership-and-delivery"><h2 id="product-leadership-and-delivery"><span class="chapter-number">06.</span>Product Leadership, Collaboration, and Delivery</h2>
+<h2>Moving beyond design into product execution</h2>
+<div class="gratia-overview gratia-delivery-intro" id="gratia-delivery-intro">
+  <div class="gratia-overview-lead"><p>One of the most important aspects of Gratia HRMS was the responsibility I took on during development. Alongside UX/UI design, I coordinated the product development lifecycle.</p></div>
+  <div class="gratia-delivery-work">
+    <h3>Coordinating design and engineering</h3>
+    <p>I worked with frontend engineers and remote backend developers, helping align the intended experience with implementation requirements.</p>
+    <ul class="gratia-delivery-points" role="list"><li>Understand engineering dependencies.</li>
+<li>Balance system constraints.</li>
+<li>Manage priorities.</li>
+<li>Support release planning through an Agile process.</li></ul>
+  </div>
+</div>
+<div class="module-decisions">
+  <div class="decision-card"><p><strong>Challenge 1 — Translating design into development requirements</strong></p><p>A visual design can communicate layout and interaction, but implementation requires more information. Developers need to understand intended behavior, required data, user states, and dependencies. I learned to think more carefully about how my design decisions would translate into working functionality.</p></div>
+  <div class="decision-card"><p><strong>Challenge 2 — Coordinating frontend and remote backend work</strong></p><p>The frontend and backend teams depended on shared understanding of the product. A user interaction might require data from an API. A workflow might depend on backend processing. A screen might need to represent loading, error, or completion states. My responsibility was to help connect these concerns with the intended user experience.</p></div>
+  <div class="decision-card"><p><strong>Challenge 3 — Balancing priorities and feasibility</strong></p><p>Not every requirement could be treated as equally urgent. I needed to consider which functionality was essential to the product's immediate objectives and which work depended on other parts of the system. This strengthened my understanding of prioritization and release planning.</p></div>
+  <div class="decision-card"><p><strong>Challenge 4 — Maintaining design consistency during development</strong></p><p>As different modules progressed, maintaining consistent interaction patterns became important. I considered how reusable design standards could reduce unnecessary variation and support implementation.</p></div>
+  <div class="decision-card"><p><strong>Challenge 5 — Managing evolving requirements</strong></p><p>Enterprise software requirements can become more detailed as the team works through implementation. I learned to evaluate changes in the context of existing workflows rather than treating every new requirement as an isolated screen request.</p></div>
+  <div class="decision-card"><p><strong>How this changed my working style</strong></p><p>I became more aware of the relationship between design decisions, technical feasibility, and delivery. Instead of thinking only about the final interface, I began thinking about the steps required to turn that interface into a functioning product.</p></div>
+</div>
+</section>
+<section class="chapter portfolio-chapter-outcome" aria-labelledby="results-and-impact"><h2 id="results-and-impact"><span class="chapter-number">07.</span>Results and Impact</h2>
+<div class="gratia-overview gratia-results-intro">
+  <div class="gratia-overview-lead"><h2>Connecting design quality with product delivery</h2><p>Gratia HRMS was an important product engagement because my contribution extended across UX/UI design and development coordination.</p></div>
+</div>
+<h3 id="gratia-results-contributions">What I contributed</h3>
+<ol class="gratia-principles" role="list" aria-labelledby="gratia-results-contributions"><li><span class="gratia-principle-number" aria-hidden="true">01</span><div><h4>Product experience design</h4><p>I translated HR and payroll requirements into information architecture, user journeys, and interface designs.</p></div></li>
+<li><span class="gratia-principle-number" aria-hidden="true">02</span><div><h4>Enterprise workflow thinking</h4><p>I approached workforce information and payroll processes as connected parts of a larger system.</p></div></li>
+<li><span class="gratia-principle-number" aria-hidden="true">03</span><div><h4>Design and engineering collaboration</h4><p>I coordinated with frontend and remote backend developers to support implementation.</p></div></li>
+<li><span class="gratia-principle-number" aria-hidden="true">04</span><div><h4>Product prioritization</h4><p>I helped balance product requirements, system constraints, and release priorities.</p></div></li>
+<li><span class="gratia-principle-number" aria-hidden="true">05</span><div><h4>Agile delivery coordination</h4><p>I supported the development lifecycle and the decisions required to move the product forward.</p></div></li>
+<li><span class="gratia-principle-number" aria-hidden="true">06</span><div><h4>Interface standards</h4><p>I established reusable patterns that kept a growing product coherent as modules were added.</p></div></li></ol>
+<div class="gratia-dashboard-contribution gratia-results-outcome"><h3 id="gratia-results-outcome">The outcome</h3><p>The project strengthened the connection between product design and engineering delivery at Gratia Technology. My role expanded beyond producing screens to helping coordinate how the HR and payroll software was developed.</p><p>It demonstrated my ability to take responsibility for both the experience being designed and the practical work required to deliver it.</p></div>
+</section>
+<section class="chapter portfolio-chapter-reflection" aria-labelledby="what-i-learned"><h2 id="what-i-learned"><span class="chapter-number">08.</span>What I Learned</h2>
+<h2>Learning to think like a product owner while designing like a UX professional</h2>
+<div class="module-decisions">
+  <div class="decision-card"><p><strong>1. Product design extends beyond the interface</strong></p><p>A design is only one part of a working product. The experience also depends on system behavior, data, implementation, and delivery decisions.</p></div>
+  <div class="decision-card"><p><strong>2. Enterprise workflows must be understood as connected processes</strong></p><p>Employee information, attendance, leave, and payroll are not independent concepts. Thinking about their relationships helped me understand how decisions in one part of a product can affect another.</p></div>
+  <div class="decision-card"><p><strong>3. Technical feasibility should inform design decisions</strong></p><p>Working with engineers strengthened my ability to consider how interactions would be implemented. I learned to balance the intended experience with system constraints without losing sight of the user's task.</p></div>
+  <div class="decision-card"><p><strong>4. Frontend and backend coordination requires shared understanding</strong></p><p>A feature may appear simple on the screen while depending on several technical components. I learned to communicate user journeys and expected behavior in ways that supported both frontend and backend development.</p></div>
+  <div class="decision-card"><p><strong>5. Prioritization is a core product skill</strong></p><p>A product can contain many useful features, but delivery requires decisions about sequence and importance. I learned to consider dependencies, essential functionality, and release readiness when discussing priorities.</p></div>
+  <div class="decision-card"><p><strong>6. Designing complete states reduces ambiguity</strong></p><p>Enterprise workflows include requests, reviews, updates, processing, and completion. Thinking about these states helped me recognize that a screen should explain what has happened and what the user can do next.</p></div>
+  <div class="decision-card"><p><strong>7. Reusable patterns support both usability and implementation</strong></p><p>Consistent forms, tables, and navigation patterns make a product easier to learn. They also provide a clearer foundation for development.</p></div>
+  <div class="decision-card"><p><strong>8. Information hierarchy matters more as complexity increases</strong></p><p>HR software contains substantial information. I learned to prioritize what users need for their current task while keeping supporting details available.</p></div>
+  <div class="decision-card"><p><strong>9. Different roles require different experiences</strong></p><p>Employees, managers, HR administrators, and payroll users have different responsibilities. This reinforced the importance of designing around user intent rather than assuming everyone needs the same interface.</p></div>
+  <div class="decision-card"><p><strong>10. Product leadership involves managing dependencies</strong></p><p>Coordinating development helped me understand that product progress depends on decisions across design, frontend, backend, and release planning.</p></div>
+  <div class="decision-card"><p><strong>11. Communication is part of the design process</strong></p><p>A well-designed interface still needs clear explanation. I learned to communicate requirements, interaction behavior, and priorities so that other team members could make informed implementation decisions.</p></div>
+  <div class="decision-card"><p><strong>12. Ownership means considering what happens after handoff</strong></p><p>The project helped me move from thinking about design completion to thinking about product delivery — how requirements were implemented, how dependencies were managed, and how the team progressed toward releases.</p></div>
+</div>
+</section>
+<section class="chapter portfolio-chapter-reflection" aria-labelledby="final-reflection"><h2 id="final-reflection"><span class="chapter-number">09.</span>Final Reflection</h2>
+<h2>From designing interfaces to helping lead product delivery</h2>
+<div class="gratia-overview gratia-reflection">
+  <div class="gratia-overview-lead"><p>Gratia HRMS represented an important stage in my professional development. I worked on an enterprise HR and payroll product that required me to understand workforce operations, organize complex information, and design connected user experiences.</p></div>
+  <div class="gratia-overview-grid">
+    <div><h3>Helping lead delivery</h3><p>At the same time, I took on responsibilities beyond UX/UI design. I coordinated with frontend and remote backend engineers, helped manage priorities, and supported the development lifecycle.</p></div>
+    <div><h3>Thinking in systems</h3><p>The experience changed how I approached product design. I became more aware of the dependencies between user journeys, system behavior, engineering decisions, and release planning. It strengthened my ability to think about products as connected systems and to take responsibility for how design decisions move toward implementation.</p></div>
+  </div>
+  <div class="gratia-overview-challenge gratia-reflection-takeaway"><h3>My biggest takeaway</h3><p><strong>My biggest takeaway was that good product design is not only about defining the right experience. It is also about understanding the people, processes, and technology required to bring that experience to life.</strong></p></div>
+  <div class="gratia-overview-note"><p>Gratia HRMS helped me develop the product ownership, systems thinking, and cross-functional collaboration skills that became increasingly important in my later enterprise design work.</p></div>
+</div>
+</section>
+    </article>
+  </div>
+  <section class="next-projects" aria-labelledby="next-projects-title">
+    <h2 id="next-projects-title">Explore next</h2>
+    <div class="next-project-grid" data-project-source="featured">
+      <a class="next-project" href="/jimsonporfz.github.io/work/hoa-springfield/?from=featured">
+  <div class="format-image-slot format-related-slot" aria-hidden="true"></div>
+  <span>HOA Springfield <span aria-hidden="true">↗</span></span>
+</a>
+      <a class="next-project" href="/jimsonporfz.github.io/work/icici-bank/?from=featured">
+  <div class="format-image-slot format-related-slot" aria-hidden="true"></div>
+  <span>ICICI Bank CIB <span aria-hidden="true">↗</span></span>
+</a>
+    </div>
+    <div class="next-project-grid" data-project-source="all">
+      <a class="next-project" href="/jimsonporfz.github.io/work/gift-shop/?from=all"><div class="format-image-slot format-related-slot" aria-hidden="true"></div><span>Gift Shop <span aria-hidden="true">↗</span></span></a>
+      <a class="next-project" href="/jimsonporfz.github.io/work/internin/?from=all"><div class="format-image-slot format-related-slot" aria-hidden="true"></div><span>InternIn <span aria-hidden="true">↗</span></span></a>
+    </div>
+  </section>
+</main>
+<footer class="case-footer">
+  <a class="case-footer-brand" href="/jimsonporfz.github.io/#home" aria-label="Jimson Baro home"><img src="/jimsonporfz.github.io/favicon.png" width="40" height="40" alt=""></a>
+  <nav aria-label="Portfolio quick links">
+    <a href="/jimsonporfz.github.io/#home">Home</a>
+    <a href="/jimsonporfz.github.io/#work">Work</a>
+    <a href="/jimsonporfz.github.io/#about">About</a>
+    <a href="https://chatgpt.com/library?file_id=libfile_63afff16f79881919a841af07658d682&amp;account_id=personal">Resume</a>
+    <a href="https://in.linkedin.com/in/jimson-baro-07339016a">Let’s connect</a>
+  </nav>
+  <div class="case-footer-credit">
+    <p><span class="case-footer-signature">Custom design made with Love</span>💖</p>
+    <p>© Jimson Baro 2026</p>
+  </div>
+</footer>
+<script>
+const chapterNav = document.querySelector('nav[aria-label="Case study contents"]');
+const chapters = Array.from(chapterNav.querySelectorAll('a[href^="#"]'), link => ({
+  link,
+  heading: document.getElementById(link.hash.slice(1))
+})).filter(chapter => chapter.heading);
+
+let current;
+let pending = false;
+
+function updateChapter() {
+  pending = false;
+  const readingLine = Math.min(120, window.innerHeight * 0.22);
+  let visible = chapters[0];
+  for (const chapter of chapters) {
+    if (chapter.heading.getBoundingClientRect().top > readingLine) break;
+    visible = chapter;
+  }
+  const page = document.scrollingElement;
+  if (page.scrollTop + page.clientHeight >= page.scrollHeight - 2) {
+    visible = chapters.at(-1);
+  }
+  if (!visible || visible === current) return;
+
+  current?.link.removeAttribute('aria-current');
+  current = visible;
+  current.link.setAttribute('aria-current', 'location');
+
+  if (chapterNav.scrollHeight > chapterNav.clientHeight && !chapterNav.matches(':hover, :focus-within')) {
+    const navBounds = chapterNav.getBoundingClientRect();
+    const linkBounds = current.link.getBoundingClientRect();
+    if (linkBounds.top < navBounds.top) {
+      chapterNav.scrollTop += linkBounds.top - navBounds.top;
+    } else if (linkBounds.bottom > navBounds.bottom) {
+      chapterNav.scrollTop += linkBounds.bottom - navBounds.bottom;
+    }
+  }
+}
+
+function scheduleChapterUpdate() {
+  if (pending) return;
+  pending = true;
+  requestAnimationFrame(updateChapter);
+}
+
+window.addEventListener('scroll', scheduleChapterUpdate, { passive: true });
+window.addEventListener('resize', scheduleChapterUpdate);
+window.addEventListener('hashchange', scheduleChapterUpdate);
+window.addEventListener('pageshow', scheduleChapterUpdate);
+document.fonts?.ready.then(scheduleChapterUpdate);
+updateChapter();
+
+const siteBar = document.querySelector('.site-bar');
+let previousScroll = Math.max(0, window.scrollY);
+let scrollDirection = 0;
+let scrollDistance = 0;
+let siteBarFrame = 0;
+
+function updateSiteBar() {
+  siteBarFrame = 0;
+  const y = Math.max(0, window.scrollY);
+  const delta = y - previousScroll;
+  previousScroll = y;
+  siteBar.classList.toggle('is-scrolled', y > 12);
+  if (y <= 12) {
+    scrollDirection = scrollDistance = 0;
+    siteBar.classList.remove('is-scroll-hidden');
+    return;
+  }
+  if (!delta) return;
+
+  const direction = Math.sign(delta);
+  if (direction !== scrollDirection) scrollDistance = 0;
+  scrollDirection = direction;
+  scrollDistance += Math.abs(delta);
+  if (scrollDistance >= 10) {
+    siteBar.classList.toggle('is-scroll-hidden', direction > 0);
+  }
+}
+
+window.addEventListener('scroll', () => {
+  if (!siteBarFrame) siteBarFrame = requestAnimationFrame(updateSiteBar);
+}, { passive: true });
+window.addEventListener('pageshow', updateSiteBar);
+siteBar.addEventListener('focusin', event => {
+  if (event.target.matches(':focus-visible')) siteBar.classList.remove('is-scroll-hidden');
+});
+updateSiteBar();
+
+</script>
+<script>
+for (const carousel of document.querySelectorAll('.evos-carousel')) {
+  const track = carousel.querySelector('.evos-carousel-track');
+  const slides = Array.from(track.children);
+  const captions = slides.map(slide => slide.querySelector('figcaption'));
+  const controls = carousel.querySelector('.evos-carousel-controls');
+  const previous = controls.querySelector('[data-direction="previous"]');
+  const next = controls.querySelector('[data-direction="next"]');
+  const count = controls.querySelector('.evos-carousel-count');
+  const title = document.createElement('p');
+  title.className = 'evos-carousel-title';
+  const navigation = document.createElement('div');
+  navigation.className = 'evos-carousel-navigation';
+  navigation.append(previous, count, next);
+  controls.append(title, navigation);
+  let active = 0;
+  let requested = null;
+  let frame = 0;
+
+  const position = index => slides[index].offsetLeft - slides[0].offsetLeft;
+
+  function updateControls(index) {
+    const caption = captions[index].textContent.trim();
+    if (title.textContent !== caption) title.textContent = caption;
+    previous.setAttribute('aria-disabled', String(index === 0));
+    next.setAttribute('aria-disabled', String(index === slides.length - 1));
+    const label = (index + 1) + ' / ' + slides.length;
+    if (count.textContent !== label) count.textContent = label;
+  }
+
+  function sync() {
+    frame = 0;
+    const left = track.scrollLeft;
+    active = slides.reduce((closest, slide, index) =>
+      Math.abs(position(index) - left) < Math.abs(position(closest) - left) ? index : closest, 0);
+    if (requested !== null && Math.abs(position(requested) - left) < 2) requested = null;
+    updateControls(requested ?? active);
+  }
+
+  function move(direction) {
+    const index = requested ?? active;
+    const target = Math.max(0, Math.min(slides.length - 1, index + direction));
+    if (target === index) return;
+    requested = target;
+    updateControls(target);
+    track.scrollTo({
+      left: position(target),
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+    });
+  }
+
+  track.addEventListener('scroll', () => {
+    if (!frame) frame = requestAnimationFrame(sync);
+  }, { passive: true });
+  const releaseTarget = () => { requested = null; sync(); };
+  track.addEventListener('scrollend', releaseTarget);
+  track.addEventListener('pointerdown', releaseTarget, { passive: true });
+  track.addEventListener('wheel', releaseTarget, { passive: true });
+  track.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    move(event.key === 'ArrowLeft' ? -1 : 1);
+  });
+  previous.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  window.addEventListener('resize', releaseTarget);
+  sync();
+  for (const caption of captions) caption.hidden = true;
+  controls.hidden = false;
+}
+</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="portfolio-color-red" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.85 0.15 0 0 0  0.08 0.80 0.12 0 0  0.22 0 0.78 0 0  0 0 0 1 0"/></filter><filter id="portfolio-color-green" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.79 0.05 0.16 0 0  0.12 0.82 0.06 0 0  0 0.25 0.75 0 0  0 0 0 1 0"/></filter><filter id="portfolio-color-blue" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.76 0 0.24 0 0  0.05 0.90 0.05 0 0  0.12 0.1 0.78 0 0  0 0 0 1 0"/></filter></defs></svg>
+<script src="/jimsonporfz.github.io/work/case-study-nav.js" defer></script>
+</body>
+</html>

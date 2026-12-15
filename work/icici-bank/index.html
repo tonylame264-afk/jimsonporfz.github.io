@@ -1,0 +1,1073 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ICICI Bank CIB | Jimson Baro</title>
+<meta name="description" content="Making corporate banking transactions clearer through thoughtful UX and interaction design">
+<link rel="icon" type="image/png" sizes="64x64" href="/jimsonporfz.github.io/favicon.png?v=full-logo">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../evos/case-study.css?v=chapter-scrollbar">
+<style>
+.icici-hero h1 { font-size: clamp(3rem, 7vw, 6.6rem); text-wrap: balance; }
+.icici-hero .evos-laptop-screen { aspect-ratio: 1306 / 816; }
+.evos-project-details > div:last-child { grid-column: 1 / -1; }
+.next-project img { aspect-ratio: 640 / 300; object-fit: cover; object-position: top; }
+.evos-carousel .icici-portrait img { width: min(100%, 26rem); margin-inline: auto; }
+.icici-single-screen .evos-carousel-navigation { display: none; }
+</style>
+<script>
+  if (new URLSearchParams(location.search).get('from') === 'all') {
+    document.documentElement.dataset.projectSource = 'all';
+  }
+</script>
+<style>main article :is(p,li,.case-module > h2){max-width:none}</style>
+<link rel="stylesheet" href="/jimsonporfz.github.io/work/case-study-polish.css">
+<style>
+@media(min-width:761px){
+  .icici-main{max-width:none;padding-inline:clamp(1rem,2vw,2rem)}
+  .icici-main > :not(.icici-layout){max-width:76rem;margin-inline:auto}
+  .icici-layout{grid-template-columns:minmax(10rem,14rem) minmax(0,1fr);gap:clamp(1.25rem,2vw,2.5rem)}
+  .icici-layout > article{min-width:0}
+}
+@media(min-width:1280px){
+  .icici-layout{grid-template-columns:minmax(13rem,1fr) minmax(0,min(68rem,calc(100% - 30rem))) minmax(13rem,1fr)}
+  .icici-layout > nav{width:min(100%,16rem)}
+  .icici-layout > article{grid-column:2}
+}
+.icici-layout > article :is(p,li,.case-module > h2){max-width:none}
+/* Reading rhythm and chapter hierarchy */
+.icici-layout > article {
+  font-size: clamp(1rem, .96rem + .22vw, 1.125rem);
+  overflow-wrap: anywhere;
+}
+.icici-layout > article :is(p, li) { line-height: 1.7; }
+.icici-layout .chapter {
+  padding-block: clamp(2rem, 5vw, 4rem);
+  margin-block-end: 0;
+}
+.icici-layout .chapter > h2:first-child {
+  font-size: clamp(1.65rem, 1.25rem + 1.6vw, 2.65rem);
+  line-height: 1.15;
+  margin-block-end: .45em;
+}
+.icici-layout .chapter > h2 + h2 {
+  font-size: clamp(1.15rem, 1rem + .65vw, 1.5rem);
+  line-height: 1.4;
+  margin-block-end: 1.35rem;
+}
+.icici-layout .chapter-number {
+  font-size: .85rem;
+  font-weight: 700;
+  margin-block-end: .6rem;
+}
+.icici-layout :is(.chapter, .case-module) > :is(h3, h4) {
+  margin-block: clamp(1.5rem, 2.8vw, 2.35rem) .55rem;
+}
+.icici-layout :is(.chapter, .case-module) > p { margin-block-end: .85em; }
+.icici-layout :is(.chapter, .case-module) > :last-child { margin-block-end: 0; }
+.icici-layout .case-module { margin-block-start: clamp(1.5rem, 3vw, 2.5rem); }
+.icici-layout .point-cards > li + li { margin-block-start: 0; }
+  display: flex;
+  flex-direction: column;
+}
+.icici-layout .callout {
+  padding: 1rem clamp(1rem, 2.5vw, 1.5rem);
+  margin-block: 1.4rem;
+}
+.icici-layout > nav a {
+  min-height: 2.25rem;
+  padding: .45rem .55rem;
+  border-radius: .5rem;
+  line-height: 1.35;
+}
+.icici-layout > nav a[aria-current="location"] {
+  background: color-mix(in srgb, var(--accent) 11%, transparent);
+}
+@media (max-width: 760px) {
+  .icici-layout > nav { border-block-end: 1px solid var(--line); }
+  .icici-layout > nav a { min-height: 2.75rem; }
+}
+
+
+.icici-layout .icici-detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1rem;margin:1.5rem 0}
+.icici-layout .icici-detail-grid > .decision-card{margin:0}
+.icici-layout .icici-detail-grid .decision-card h3{margin:0 0 1rem}
+.icici-layout .icici-detail-grid .decision-card h4{margin:1rem 0 .35rem}
+.icici-layout .icici-detail-grid .decision-card > :last-child{margin-bottom:0}
+.icici-layout .icici-detail-grid .decision-card h4:nth-of-type(3)+p{padding:.75rem;border-inline-start:2px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,white)}
+.icici-layout .icici-takeaway{padding:clamp(1rem,2.5vw,1.5rem);border-inline-start:3px solid var(--accent);border-radius:0 .75rem .75rem 0;background:color-mix(in srgb,var(--accent) 12%,white);font-size:1.2em}
+
+</style>
+<style>
+main article .icici-icon-cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
+.icici-card-icon{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);border-radius:10px;color:var(--accent)}
+.icici-layout .icici-icon-cards h4{margin:.8rem 0 .4rem;color:var(--ink)}
+.icici-layout .icici-outcome-cards > li{background:color-mix(in srgb,var(--accent) 7%,white)}
+.icici-layout .icici-outcome-cards h4{font-size:clamp(1.25rem,2vw,1.65rem)}
+</style>
+<style>
+.transaction-thinking {
+  container-type:inline-size;
+  margin-block:1.25rem 2rem;
+  padding:clamp(1rem,3vw,2rem);
+  border:1px solid var(--line);
+  border-radius:1.2rem;
+  background:radial-gradient(ellipse at 8% 0%,#e9dafc85,transparent 65%),#ffffffa6;
+}
+.icici-layout .transaction-thinking-intro{color:var(--ink);font-weight:600}
+.transaction-question-flow{position:relative;display:grid;gap:.7rem;list-style:none;padding:0;margin:1.2rem 0}
+.transaction-question-flow::before{content:"";position:absolute;inset:1rem auto 1rem 1.2rem;border-inline-start:1px dashed var(--accent)}
+.transaction-question-flow > li{position:relative;display:grid;grid-template-columns:2.4rem 1fr;align-items:center;gap:.65rem;margin:0}
+.transaction-question-flow > li > span{display:grid;place-items:center;width:2.4rem;height:2.4rem;border:1px solid var(--line);border-radius:50%;background:white;color:var(--accent);font-size:.78rem;font-weight:700}
+.icici-layout .transaction-question-flow p{margin:0;padding:.65rem .8rem;border:1px solid var(--line);border-radius:.65rem;background:#ffffffe0;color:var(--ink);line-height:1.45}
+.icici-layout .transaction-thinking-summary{margin:0;padding-top:1rem;border-top:1px solid var(--line)}
+@container(min-width:50rem){
+  .transaction-question-flow{grid-template-columns:repeat(5,minmax(0,1fr));gap:.7rem}
+  .transaction-question-flow::before{inset:1.2rem 1rem auto;border-inline-start:0;border-block-start:1px dashed var(--accent)}
+  .transaction-question-flow > li{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-items:stretch}
+}
+</style>
+<style>
+.icici-principle-layers {
+  padding:clamp(1rem,3vw,1.8rem);
+  border:1px solid var(--line);
+  border-radius:1.2rem;
+  background:linear-gradient(115deg,#e9dafc65,#ffffff82);
+}
+.icici-principle-layer {
+  margin-block:.8rem 0;
+  padding:clamp(.9rem,2vw,1.3rem);
+  border-inline-start:4px solid color-mix(in srgb,var(--accent),white 20%);
+  border-radius:0 .8rem .8rem 0;
+  background:#ffffffe0;
+}
+.icici-principle-layer:nth-of-type(2){margin-inline-start:clamp(.4rem,2vw,1.5rem);border-inline-start-color:color-mix(in srgb,var(--accent),white 36%)}
+.icici-principle-layer:nth-of-type(3){margin-inline-start:clamp(.8rem,4vw,3rem);border-inline-start-color:color-mix(in srgb,var(--accent),white 52%)}
+.icici-layout .icici-principle-layer h3{margin:0 0 .55rem;font-size:clamp(1.15rem,1.8vw,1.45rem)}
+.icici-principle-layer h3 > span:first-child{display:block;margin-bottom:.3rem;color:var(--accent);font-size:.8rem;letter-spacing:.04em}
+.icici-principle-separator{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.icici-principle-layer p:last-child,.icici-design-progression li p{margin:0}
+.icici-design-progression ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.8rem;padding:0;list-style:none}
+.icici-design-progression li{margin:0;padding:1rem;border:1px solid var(--line);border-block-start:3px solid var(--accent);border-radius:.7rem;background:#ffffffa6}
+@media(max-width:520px){.icici-principle-layer:nth-of-type(n){margin-inline-start:0}}
+</style>
+<style>
+.transfer-entry-story{margin-block:1.5rem 0}
+.transfer-entry-pair,.transfer-entry-considerations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}
+.transfer-entry-pair > div,.transfer-entry-considerations > li,.transfer-entry-learning{padding:clamp(1rem,2.5vw,1.6rem);border:1px solid var(--line);border-radius:1rem;background:#ffffffa6}
+.transfer-entry-pair > div:nth-child(2){background:radial-gradient(ellipse at 100% 0%,#e9dafc9c,transparent 72%),#ffffffa6}
+.transfer-entry-story :is(h4,h5){margin-block:1.4rem .65rem;color:var(--ink)}
+.transfer-entry-pair h4,.transfer-entry-learning h4,.transfer-entry-considerations h5{margin-top:0}
+.transfer-entry-considerations h5{font-size:1rem;line-height:1.3}
+.transfer-entry-considerations{padding:0;list-style:none;margin:0}
+.transfer-entry-considerations > li{margin:0}
+.transfer-entry-story :is(.transfer-entry-pair > div,.transfer-entry-considerations > li,.transfer-entry-learning) > p:last-child{margin-bottom:0}
+.transfer-entry-journey{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.75rem;padding:0;list-style:none;margin:.75rem 0 1.25rem}
+.transfer-entry-journey li{margin:0;padding:.7rem .9rem;border-block-start:2px solid var(--accent);border-radius:.6rem;background:color-mix(in srgb,var(--accent) 7%,white)}
+.transfer-entry-journey span{color:var(--accent)}
+.transfer-entry-learning{border-inline-start:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,white)}
+@media(max-width:620px){.transfer-entry-pair,.transfer-entry-considerations{grid-template-columns:1fr}}
+</style>
+<style>
+.transfer-journey-panel{
+  margin-block:1.25rem;
+  padding:clamp(1rem,2.75vw,1.6rem);
+  border:1px solid var(--line);
+  border-radius:1rem;
+  background:radial-gradient(ellipse at 100% 0%,#e2d4fb,transparent 68%),linear-gradient(130deg,#f4f0fd,#fff5ef);
+}
+.transfer-journey-panel h4{margin-top:0}
+.transfer-journey-panel .transfer-entry-journey{margin-block-end:0}
+.transfer-journey-panel .transfer-entry-journey li{background:#ffffffd9;color:var(--ink)}
+.transfer-entry-learning{
+  margin-block-start:1rem;
+  border:1px solid #46356c;
+  background:radial-gradient(ellipse at 100% 0%,#634994,transparent 65%),linear-gradient(125deg,#30234f,#423264);
+}
+.transfer-entry-learning :is(h4,p){color:#fff}
+</style>
+<style>
+.transfer-journey-panel{container-type:inline-size}
+.transfer-journey-panel .transfer-entry-journey{display:grid;grid-template-columns:1fr;gap:0;margin-block-start:1rem}
+.transfer-journey-panel .transfer-entry-journey li{position:relative;display:grid;grid-template-columns:2.4rem minmax(0,1fr);align-items:start;gap:.75rem;padding:0 0 1rem;border:0;background:transparent}
+.transfer-journey-panel .transfer-entry-journey li:last-child{padding-bottom:0}
+.transfer-journey-panel .transfer-entry-journey li:not(:last-child)::before{content:"";position:absolute;inset-block:2.4rem 0;inset-inline-start:1.15rem;border-inline-start:2px solid var(--accent)}
+.transfer-journey-panel .transfer-entry-journey li:not(:last-child)::after{content:"";position:absolute;bottom:.3rem;left:.95rem;width:.4rem;height:.4rem;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg)}
+.transfer-journey-panel .transfer-journey-stop{display:grid;place-items:center;width:2.4rem;height:2.4rem;border:1px solid var(--accent);border-radius:50%;background:white;color:var(--accent);font-size:.8rem;font-weight:700;z-index:1}
+.transfer-journey-panel li:last-child .transfer-journey-stop{background:var(--accent);color:#fff}
+.transfer-journey-panel .transfer-journey-step{display:block;min-height:2.4rem;padding:.45rem .65rem;border:1px solid var(--line);border-radius:.6rem;background:#ffffffd9;color:var(--ink);line-height:1.4}
+@container(min-width:40rem){
+  .transfer-journey-panel .transfer-entry-journey{grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem}
+  .transfer-journey-panel .transfer-entry-journey li{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-items:stretch;padding:0}
+  .transfer-journey-panel .transfer-entry-journey li:not(:last-child)::before{inset:1.15rem -.75rem auto 2.4rem;border-inline-start:0;border-block-start:2px solid var(--accent)}
+  .transfer-journey-panel .transfer-entry-journey li:not(:last-child)::after{top:.95rem;bottom:auto;left:auto;right:-.5rem;transform:rotate(-45deg)}
+}
+</style>
+<style>
+.transaction-field-guide {
+  padding:clamp(.7rem,2vw,1.25rem);
+  margin:0 0 1.4rem;
+  list-style:none;
+  border:1px solid var(--line);
+  border-radius:1rem;
+  background:linear-gradient(140deg,#e9dafc8c,#fff6ef9c);
+}
+.transaction-field-guide > li {
+  display:grid;
+  grid-template-columns:2.75rem minmax(0,1fr);
+  align-items:start;
+  gap:.75rem;
+  margin:0;
+  padding:.8rem;
+  border:1px solid var(--line);
+  border-radius:.7rem;
+  background:#ffffffd9;
+}
+.transaction-field-guide > li + li{margin-block-start:.55rem}
+.transaction-field-guide > li:last-child{border-inline-start:3px solid var(--accent)}
+.transaction-field-number{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+.transfer-entry-story .transaction-field-guide h5{margin:0 0 .3rem;font-size:1rem}
+.transaction-field-guide p{margin:0}
+</style>
+<style>
+.recipient-context-cards > li:first-child {
+  grid-column:1 / -1;
+  border-color:color-mix(in srgb,var(--accent) 35%,var(--line));
+  background:radial-gradient(ellipse at 0 0,#e7dbf9,transparent 68%),radial-gradient(ellipse at 100% 100%,#fde7d9,transparent 62%),#ffffffb0;
+}
+.recipient-context-cards > li:last-child{grid-column:1 / -1}
+@media(min-width:1000px){
+  .recipient-context-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .recipient-context-cards > li:last-child{grid-column:auto}
+}
+</style>
+<style>
+.amount-detail-cards > li:first-child{
+  grid-column:1 / -1;
+  border-color:color-mix(in srgb,var(--accent) 32%,var(--line));
+  background:radial-gradient(ellipse at 90% 0%,#e7dbf9,transparent 70%),#ffffffba;
+}
+.amount-detail-symbol{
+  float:inline-end;
+  margin-inline-start:.75rem;
+  color:var(--accent);
+  font-size:clamp(2rem,5vw,4rem);
+  font-weight:650;
+  line-height:1;
+}
+@media(min-width:1000px){.amount-detail-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container(min-width:40rem){.transfer-journey-panel .amount-entry-journey{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<style>
+.transaction-field-guide.transaction-review-guide{background:radial-gradient(ellipse at 100% 0%,#e8dafa,transparent 75%),#ffffffb0}
+.transaction-review-check{display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:color-mix(in srgb,var(--accent) 12%,white);color:var(--accent);font-weight:700}
+.transaction-field-guide.transaction-review-guide > li:nth-child(3){border-inline-start:3px solid var(--accent);background:#faf6ff}
+.transaction-field-guide.transaction-review-guide > li:last-child{border-inline-start-width:1px}
+</style>
+<style>
+.feedback-detail-cards > li:first-child{grid-column:1 / -1;background:radial-gradient(ellipse at 95% 0%,#e6d9fa,transparent 72%),#ffffffb8}
+.feedback-detail-cards .icici-card-icon{margin-block-end:.65rem;background:#ffffffb6}
+.feedback-journey-panel .transfer-entry-journey li:nth-child(2) .transfer-journey-step{border-color:var(--accent);font-weight:650}
+</style>
+<style>
+.transaction-review-patterns{
+  margin:0;
+  border:1px solid var(--line);
+  border-radius:1rem;
+  overflow:hidden;
+  background:#ffffffb6;
+}
+.transaction-review-patterns > div{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,2fr);
+  gap:.8rem;
+  padding:clamp(.85rem,2.5vw,1.35rem);
+}
+.transaction-review-patterns > div:nth-child(odd){background:color-mix(in srgb,var(--accent) 6%,white)}
+.transaction-review-patterns > div + div{border-block-start:1px solid var(--line)}
+.transaction-review-patterns dt{font-weight:700;color:var(--ink)}
+.transaction-review-patterns dd{margin:0;color:var(--muted);line-height:1.65}
+.transfer-journey-panel > p:last-child{margin-block-end:0}
+@media(max-width:560px){.transaction-review-patterns > div{grid-template-columns:1fr;gap:.25rem}}
+</style>
+<style>
+.responsive-standard-cards > li:first-child{
+  grid-column:1 / -1;
+  background:radial-gradient(ellipse at 100% 0%,#e0d3f880,transparent 67%),#ffffffb8;
+  border-color:color-mix(in srgb,var(--accent) 32%,var(--line));
+}
+.responsive-standard-cards .icici-card-icon{margin-block-end:.65rem;background:#ffffffbc}
+@media(min-width:1200px){.responsive-standard-cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<style>
+.prototype-comparison,.prototype-notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-block:1.5rem}
+.prototype-card,.prototype-notes>div{border:1px solid rgba(127,127,127,.28);border-radius:1rem;padding:clamp(1rem,2.5vw,1.75rem)}
+.prototype-card>h3,.prototype-notes h3{margin-block:0 .75rem}
+.prototype-card>p:last-child,.prototype-notes p:last-child{margin-block-end:0}
+.prototype-reflection{background:rgba(127,127,127,.08)}
+.prototype-illustration{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1.5rem 2.5rem;gap:.5rem;padding:1rem;margin-block-end:1.25rem;border:1px solid rgba(127,127,127,.24);border-radius:.65rem;background:rgba(127,127,127,.06)}
+.prototype-illustration span{border-radius:.25rem}
+.prototype-illustration span:first-child{grid-column:1/-1}
+.prototype-illustration--wireframe span{border:1px dashed currentColor;opacity:.4}
+.prototype-illustration--finished span{background:#854b32}
+.prototype-illustration--finished span:first-child{background:#aa694c}
+.prototype-illustration--finished span:last-child{background:#d5aa94}
+@media(max-width:720px){.prototype-comparison,.prototype-notes{grid-template-columns:1fr}}
+</style>
+<style>
+.icici-reflection { margin-block:1rem; }
+.icici-reflection h2 { max-inline-size:35ch; font-size:clamp(1.5rem,1.16rem + 1.3vw,2.4rem); line-height:1.2; text-wrap:balance; }
+.icici-reflection p { max-inline-size:68ch; }
+.icici-reflection-development { margin-block:1.25rem; padding:clamp(1rem,2.5vw,1.5rem); border:1px solid var(--line); border-radius:.8rem; background:#fff; }
+.icici-reflection-development p:last-child { margin-block-end:0; }
+.icici-reflection p.icici-reflection-lesson { max-inline-size:none; margin-block:1.25rem; padding:clamp(1.15rem,3vw,1.85rem); border-inline-start:3px solid var(--accent); border-radius:0 .85rem .85rem 0; background:color-mix(in srgb,var(--accent) 8%,white); color:var(--ink); }
+.icici-reflection-lesson strong { display:block; max-inline-size:52ch; font-size:clamp(1.1rem,1rem + .6vw,1.5rem); line-height:1.45; text-wrap:pretty; }
+</style>
+<link rel="stylesheet" href="/jimsonporfz.github.io/work/case-study-reading.css">
+<link rel="stylesheet" href="/jimsonporfz.github.io/work/case-study-nav.css">
+<link rel="stylesheet" href="../case-study-hero.css?v=4">
+</head>
+<body>
+<div class="site-bar case-study-bar"><a href="/jimsonporfz.github.io/#work" class="case-study-back" aria-label="Back to Work" title="Back to Work"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14"/></svg></a><nav class="site-nav" aria-label="Primary"><a href="/jimsonporfz.github.io/#work" aria-current="page">Work</a><a href="/jimsonporfz.github.io/#about">About</a><a href="https://chatgpt.com/library?file_id=libfile_63afff16f79881919a841af07658d682&amp;account_id=personal">Resume</a><a href="https://jimson-baro-portfolio.freeartichoke16.chatgpt.site/work/#contact">Let’s connect</a><div class="nav-tools"><button class="theme-switch" type="button" aria-label="Change background color" title="Change background color"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.1a1.6 1.6 0 0 0 1.1-2.8 1.4 1.4 0 0 1 1-2.4H17a4 4 0 0 0 4-4c0-4.9-4-8.8-9-8.8Z"/><circle cx="7.5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="9" cy="7.7" r="1" fill="currentColor" stroke="none"/><circle cx="13.4" cy="7" r="1" fill="currentColor" stroke="none"/><circle cx="17" cy="10" r="1" fill="currentColor" stroke="none"/></svg></button><div class="accessibility">
+<button class="theme-switch accessibility-toggle" type="button" aria-label="Accessibility settings" title="Accessibility settings" aria-expanded="false" aria-controls="accessibility-panel">
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.2" r="2"/><path d="M4 9l8 2 8-2M12 11v4m0 0-4 6m4-6 4 6"/></svg>
+</button>
+<div id="accessibility-panel" class="accessibility-panel" role="group" aria-label="Accessibility settings" inert>
+ <div><span class="accessibility-label">Text size</span><div class="accessibility-sizes">
+  <button type="button" data-size="-1" aria-label="Decrease text size">A−</button>
+  <button type="button" data-size="1" aria-label="Increase text size">A+</button>
+ </div><output aria-live="polite">100%</output></div>
+ <div><label class="accessibility-label" for="accessibility-color">Color contrast</label>
+  <select id="accessibility-color">
+   <option value="default">Default</option><option value="contrast">High contrast</option><option value="red">Red sensitivity</option><option value="green">Green sensitivity</option><option value="blue">Blue–yellow sensitivity</option><option value="grayscale">Grayscale</option>
+  </select></div>
+ <button class="accessibility-talk" type="button" aria-pressed="false">Assistive talk <span aria-hidden="true">Off</span></button>
+</div>
+</div></div></nav></div>
+<main class="icici-main">
+  <header class="hero evos-hero icici-hero">
+    <div class="evos-hero-copy">
+      <p class="eyebrow">Corporate banking · ICICI Bank</p>
+      <h1>ICICI Bank CIB</h1>
+      <h2>Making corporate banking transactions clearer through thoughtful UX and interaction design</h2>
+    </div>
+    <figure class="evos-laptop">
+      <div class="evos-laptop-lid">
+        <div class="evos-laptop-screen"><img src="cover.png" width="1306" height="816" fetchpriority="high" alt="ICICI Bank CIB redesign cover showing the transfer workflow on desktop and mobile"></div>
+      </div>
+      <div class="evos-laptop-base" aria-hidden="true"></div>
+    </figure>
+  </header>
+  <dl class="evos-project-details case-study-details" aria-label="ICICI Bank project details">
+    <div><dt>Client</dt><dd>ICICI Bank — Corporate Internet Banking (CIB)</dd></div>
+    <div><dt>Company</dt><dd>TECHVED Consulting</dd></div>
+    <div><dt>Role</dt><dd>Senior Associate UX/UI Designer — Contract</dd></div>
+    <div><dt>Tenure</dt><dd>October – December 2021</dd></div>
+    <div><dt>Industry</dt><dd>Banking and Financial Services</dd></div>
+    <div><dt>Platform</dt><dd>Corporate Internet Banking — Responsive Web Experience</dd></div>
+    <div><dt>Focus</dt><dd>Fund transfers, transaction workflows, information hierarchy, low- and high-fidelity prototypes, responsive UI patterns, accessibility, and engineering handoff.</dd></div>
+  </dl>
+  <div class="layout icici-layout">
+    <nav aria-label="Case study contents">
+      <p class="eyebrow">On this page</p>
+      <a href="#project-overview"><span>01</span>Project Overview</a>
+      <a href="#understanding-the-problem"><span>02</span>Understanding the Problem</a>
+      <a href="#research-and-ux-strategy"><span>03</span>Research and UX Strategy</a>
+      <a href="#designing-the-transaction-experience"><span>04</span>Designing the Transaction Experience</a>
+      <a href="#from-wireframes-to-high-fidelity-design"><span>05</span>From Wireframes to High-Fidelity Design</a>
+      <a href="#connecting-the-transaction-journey"><span>06</span>Connecting the Transaction Journey</a>
+      <a href="#design-decisions-and-trade-offs"><span>07</span>Design Decisions and Trade-offs</a>
+      <a href="#collaboration-and-delivery"><span>08</span>Collaboration and Delivery</a>
+      <a href="#results-and-impact"><span>09</span>Results and Impact</a>
+      <a href="#what-i-learned"><span>10</span>What I Learned</a>
+      <a href="#final-reflection"><span>11</span>Final Reflection</a>
+    </nav>
+    <article>
+<section class="chapter" aria-labelledby="project-overview"><h2 id="project-overview"><span class="chapter-number">01.</span>Project Overview</h2>
+<h2>Designing clarity into important financial transactions</h2>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">Corporate banking is different from everyday consumer banking.</p>
+<div class="case-reading-group">
+<p>Business users interact with financial information to perform important transactions, review details, and manage banking activities.</p>
+<p>The information involved can be complex, and the consequences of misunderstanding a transaction can be significant.</p>
+</div>
+<div class="case-reading-group">
+<p>I worked on the ICICI Bank Corporate Internet Banking project during my contract engagement at TECHVED Consulting.</p>
+<p>My responsibility was to redesign fund transfer and transaction experiences, improving the clarity of the interface and making the workflows easier to understand.</p>
+</div>
+<div class="case-reading-group">
+<p>I created low-fidelity and high-fidelity prototypes, applied digital banking UX best practices, and developed responsive interface patterns.</p>
+<p>I also collaborated with designers, developers, project managers, content writers, and other stakeholders to support delivery.</p>
+</div>
+<div class="case-reading-group">
+<p>The project helped me develop a stronger understanding of enterprise financial workflows and the importance of communicating information accurately through design.</p>
+</div>
+</div>
+<h3>My contribution</h3>
+<p>I worked on:</p>
+<ul class="portfolio-summary-grid icici-icon-cards" aria-label="ICICI Bank design contribution">
+  <li>
+    <span class="icici-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l1 12H4L5 8Zm4 1V6a3 3 0 0 1 6 0v3"/></svg></span>
+    <h4>Fund transfer and transaction UX/UI redesign.</h4>
+  </li>
+  <li>
+    <span class="icici-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 15l-1 1a3.5 3.5 0 0 1-5-5l4-4a3.5 3.5 0 0 1 5 0m2 10a3.5 3.5 0 0 0 5 0l4-4a3.5 3.5 0 0 0-5-5l-1 1m-8 7 8-8"/></svg></span>
+    <h4>Workflow organization and interaction improvements.</h4>
+  </li>
+  <li>
+    <span class="icici-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5c4-1 7 0 9 2 2-2 5-3 9-2v14c-4-1-7 0-9 2-2-2-5-3-9-2V5Zm9 2v14"/></svg></span>
+    <h4>Low-fidelity wireframes and high-fidelity prototypes.</h4>
+  </li>
+  <li>
+    <span class="icici-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v14H4zM8 3v6m8-6v6M4 11h16m-12 4h2m4 0h2"/></svg></span>
+    <h4>Responsive interface patterns.</h4>
+  </li>
+  <li>
+    <span class="icici-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5zM8 17c0-4 8-4 8 0M12 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"/></svg></span>
+    <h4>Typography, spacing, iconography, and accessibility guidelines.</h4>
+  </li>
+  <li>
+    <span class="icici-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H9l-5 4V4Zm4 5h8m-8 3h5"/></svg></span>
+    <h4>Design collaboration and development handoff.</h4>
+  </li>
+</ul>
+<h3>The central design challenge</h3>
+<p><strong>How might I make corporate fund transfers easier to understand, review, and complete while preserving the accuracy and clarity required in financial transactions?</strong></p>
+</section>
+<section class="chapter" aria-labelledby="understanding-the-problem"><h2 id="understanding-the-problem"><span class="chapter-number">02.</span>Understanding the Problem</h2>
+<h2>A banking interface must support decisions, not just actions</h2>
+<figure class="image-slot" style="margin-block:clamp(1.5rem,4vw,2.5rem)">
+  <iframe title="Original ICICI Bank fund-transfer interface in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:0" src="https://embed.figma.com/design/cPYJdfrO5fFgSyzQaFlbqj/ICICI-Bank-Portfolio-UI?node-id=0-1&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">Existing experience</p><strong>The original fund-transfer interface</strong></figcaption>
+</figure>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">In a financial transaction, the user needs to understand what they are doing before they commit to it.</p>
+<div class="case-reading-group">
+<p>The interface may require users to work with recipient information, account details, amounts, payment instructions, and transaction outcomes.</p>
+<p>These details need to be presented in a way that supports careful review.</p>
+</div>
+<div class="case-reading-group">
+<p>The design challenge was not simply to reduce the number of screens.</p>
+<p>It was to make the process more understandable while maintaining the information required for the task.</p>
+</div>
+</div>
+<h3>The UX challenges</h3>
+<ul class="portfolio-summary-grid icici-icon-cards" aria-label="The UX challenges">
+  <li>
+    <span class="icici-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5zM8 17c0-4 8-4 8 0M12 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"/></svg></span>
+    <h4>Complex information</h4>
+    <p>Financial transactions involve multiple details that need to be understood together.</p>
+  </li>
+  <li>
+    <span class="icici-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg></span>
+    <h4>High-consequence actions</h4>
+    <p>Users need confidence in the information they are reviewing before proceeding.</p>
+  </li>
+  <li>
+    <span class="icici-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 15l-1 1a3.5 3.5 0 0 1-5-5l4-4a3.5 3.5 0 0 1 5 0m2 10a3.5 3.5 0 0 0 5 0l4-4a3.5 3.5 0 0 0-5-5l-1 1m-8 7 8-8"/></svg></span>
+    <h4>Workflow clarity</h4>
+    <p>The sequence of actions should be understandable.</p>
+  </li>
+  <li>
+    <span class="icici-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H9l-5 4V4Zm4 5h8m-8 3h5"/></svg></span>
+    <h4>Visual hierarchy</h4>
+    <p>Important transaction details should not be lost among supporting information.</p>
+  </li>
+  <li>
+    <span class="icici-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5c4-1 7 0 9 2 2-2 5-3 9-2v14c-4-1-7 0-9 2-2-2-5-3-9-2V5Zm9 2v14"/></svg></span>
+    <h4>Consistency</h4>
+    <p>Repeated controls and interaction patterns should behave predictably.</p>
+  </li>
+  <li>
+    <span class="icici-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v14H4zM8 3v6m8-6v6M4 11h16m-12 4h2m4 0h2"/></svg></span>
+    <h4>Responsive presentation</h4>
+    <p>The experience should preserve clarity across relevant screen sizes.</p>
+  </li>
+</ul>
+<h3>My thinking</h3>
+<div class="transaction-thinking">
+  <p class="transaction-thinking-intro">I approached the project by considering the questions a banking user needs answered during a transaction.</p>
+  <ol class="transaction-question-flow" aria-label="Questions a banking user needs answered">
+    <li><span aria-hidden="true">01</span><p>What action am I performing?</p></li>
+    <li><span aria-hidden="true">02</span><p>Which account or recipient is involved?</p></li>
+    <li><span aria-hidden="true">03</span><p>What amount am I transferring?</p></li>
+    <li><span aria-hidden="true">04</span><p>What information should I verify before proceeding?</p></li>
+    <li><span aria-hidden="true">05</span><p>How do I know what happened after submitting the transaction?</p></li>
+  </ol>
+  <p class="transaction-thinking-summary">These questions helped frame the experience around user understanding rather than interface decoration.</p>
+</div>
+</section>
+<section class="chapter" aria-labelledby="research-and-ux-strategy"><h2 id="research-and-ux-strategy"><span class="chapter-number">03.</span>Research and UX Strategy</h2>
+<h2>Applying digital banking best practices to the transaction experience</h2>
+<p>My documented work included applying digital banking UX best practices while redesigning the fund transfer and transaction interfaces.</p>
+<div class="icici-principle-layers">
+<p>I considered the experience through three important principles.</p>
+  <div class="icici-principle-layer">
+    <h3><span>Principle 1</span><span class="icici-principle-separator"> — </span>Make the current task understandable</h3>
+<p>Each screen should communicate its purpose.</p>
+<p>The user should be able to recognize whether they are entering information, reviewing a transaction, or examining an outcome.</p>
+  </div>
+  <div class="icici-principle-layer">
+    <h3><span>Principle 2</span><span class="icici-principle-separator"> — </span>Give important information appropriate emphasis</h3>
+<p>Banking interfaces contain many details, but not every detail has equal importance at every moment.</p>
+<p>The hierarchy should help users recognize the information relevant to the current decision.</p>
+  </div>
+  <div class="icici-principle-layer">
+    <h3><span>Principle 3</span><span class="icici-principle-separator"> — </span>Maintain continuity across the workflow</h3>
+<p>The experience should feel connected from beginning to end.</p>
+<p>Users should not need to reinterpret the same information every time they move to another stage.</p>
+  </div>
+</div>
+<h3>How I translated the approach into design</h3>
+<div class="icici-design-progression">
+<p>I used wireframes and prototypes to explore the arrangement of information and interactions.</p>
+<ol>
+<li><p>Low-fidelity work helped establish the structure.</p></li>
+<li><p>High-fidelity prototypes helped communicate the visual and interaction experience more precisely.</p></li>
+<li><p>Responsive patterns and design guidelines supported the transition toward implementation.</p></li>
+</ol>
+</div>
+</section>
+<section class="chapter" aria-labelledby="designing-the-transaction-experience"><h2 id="designing-the-transaction-experience"><span class="chapter-number">04.</span>Designing the Transaction Experience</h2>
+<section class="case-module" aria-labelledby="module-01-fund-transfer-entry-experience"><h3 id="module-01-fund-transfer-entry-experience">Module 01 — Fund Transfer Entry Experience</h3>
+<figure class="image-slot" style="margin-block:clamp(1.5rem,4vw,2.5rem)">
+  <iframe title="Fund Transfer Entry Experience in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:0" src="https://embed.figma.com/design/cPYJdfrO5fFgSyzQaFlbqj/ICICI-Bank-Portfolio-UI?node-id=6-83&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">Desktop design</p><strong>Finding the right transfer path</strong></figcaption>
+</figure>
+<div class="transfer-entry-story">
+  <div class="transfer-entry-pair">
+    <div><h4>The problem</h4><p>A fund transfer begins with the user identifying the action they want to perform.</p>
+<p>If the entry point is unclear, the user may struggle to understand which transaction workflow is appropriate.</p></div>
+    <div><h4>My design thinking</h4><p>I considered the entry experience as the first opportunity to establish confidence.</p>
+<p>The interface should communicate the available action clearly and guide users into the relevant workflow.</p></div>
+  </div>
+<h4>Design considerations</h4>
+  <ul class="transfer-entry-considerations">
+    <li><h5>Recognizable task labels</h5><p>Fund transfer actions should be named in understandable language.</p></li>
+    <li><h5>Clear navigation hierarchy</h5><p>The relevant transaction function should be easy to identify.</p></li>
+    <li><h5>Consistent interaction patterns</h5><p>The entry experience should align with the broader banking interface.</p></li>
+    <li><h5>Focused progression</h5><p>Once the user selects the intended task, the interface should help them proceed without unnecessary distraction.</p></li>
+  </ul>
+<div class="transfer-journey-panel">
+  <h4>The intended journey</h4>
+  <ol class="transfer-entry-journey" aria-label="Fund transfer entry journey">
+  <li><span class="transfer-journey-stop" aria-hidden="true">01</span><span class="transfer-journey-step">User enters corporate banking</span></li>
+  <li><span class="transfer-journey-stop" aria-hidden="true">02</span><span class="transfer-journey-step">Identifies the fund transfer function</span></li>
+  <li><span class="transfer-journey-stop" aria-hidden="true">03</span><span class="transfer-journey-step">Selects the relevant action</span></li>
+  <li><span class="transfer-journey-stop" aria-hidden="true">04</span><span class="transfer-journey-step">Begins the transaction.</span></li>
+</ol>
+</div>
+  <div class="transfer-entry-learning"><h4>What I learned</h4><p>The first step of a complex workflow should establish what the user is about to do.</p>
+<p>Clear entry points reduce unnecessary interpretation later.</p></div>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-02-transaction-information-entry"><h3 id="module-02-transaction-information-entry">Module 02 — Transaction Information Entry</h3>
+<figure class="image-slot" style="margin-block:clamp(1.5rem,4vw,2.5rem)">
+  <iframe title="Transaction Information Entry in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:0" src="https://embed.figma.com/design/cPYJdfrO5fFgSyzQaFlbqj/ICICI-Bank-Portfolio-UI?node-id=10-10936&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">Desktop design</p><strong>Entering and validating transaction details</strong></figcaption>
+</figure>
+<div class="transfer-entry-story">
+  <div class="transfer-entry-pair">
+    <div><h4>The problem</h4><p>A transfer requires users to provide or select important financial information.</p>
+<p>The interface must make the required details understandable and support accurate entry.</p></div>
+    <div><h4>My design thinking</h4><p>I approached information entry as a structured task.</p>
+<p>Instead of treating the form as a collection of independent fields, I considered how related information could be grouped.</p>
+<p>The user should understand what is being requested and why the information matters.</p></div>
+  </div>
+<h4>Design considerations</h4>
+  <ol class="transaction-field-guide" aria-label="Transaction form design considerations">
+    <li><span class="transaction-field-number" aria-hidden="true">01</span><div><h5>Use clear field labels</h5><p>Each field should communicate what information belongs there.</p></div></li>
+    <li><span class="transaction-field-number" aria-hidden="true">02</span><div><h5>Group related details</h5><p>Information associated with the same part of the transaction should appear together.</p></div></li>
+    <li><span class="transaction-field-number" aria-hidden="true">03</span><div><h5>Establish a logical sequence</h5><p>The form should follow a recognizable progression.</p></div></li>
+    <li><span class="transaction-field-number" aria-hidden="true">04</span><div><h5>Make required information understandable</h5><p>Users should be able to distinguish necessary inputs from supporting information.</p></div></li>
+    <li><span class="transaction-field-number" aria-hidden="true">05</span><div><h5>Consider validation and error feedback</h5><p>When information requires correction, the interface should help users understand what needs attention.</p></div></li>
+  </ol>
+  <div class="transfer-journey-panel">
+<h4>The intended journey</h4>
+    <ol class="transfer-entry-journey" aria-label="Transaction information entry journey">
+      <li><span class="transfer-journey-stop" aria-hidden="true">01</span><span class="transfer-journey-step">User begins the transfer</span></li>
+      <li><span class="transfer-journey-stop" aria-hidden="true">02</span><span class="transfer-journey-step">Provides relevant transaction details</span></li>
+      <li><span class="transfer-journey-stop" aria-hidden="true">03</span><span class="transfer-journey-step">Reviews the entered information</span></li>
+      <li><span class="transfer-journey-stop" aria-hidden="true">04</span><span class="transfer-journey-step">Continues to the next stage.</span></li>
+    </ol>
+  </div>
+  <div class="transfer-entry-learning"><h4>What I learned</h4><p>In financial workflows, clear form structure is a practical way to support accuracy.</p></div>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-03-account-and-recipient-information"><h3 id="module-03-account-and-recipient-information">Module 03 — Account and Recipient Information</h3>
+<figure class="image-slot" style="margin-block:clamp(1.5rem,4vw,2.5rem)">
+  <iframe title="Account and Recipient Information in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:0" src="https://embed.figma.com/design/cPYJdfrO5fFgSyzQaFlbqj/ICICI-Bank-Portfolio-UI?node-id=7-3303&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">Desktop design</p><strong>Selecting accounts and beneficiaries</strong></figcaption>
+</figure>
+<div class="transfer-entry-story">
+  <div class="transfer-entry-pair">
+    <div><h4>The problem</h4><p>The user needs to understand which account and recipient are associated with the transaction.</p>
+<p>This information is essential to the meaning of the transfer.</p></div>
+    <div><h4>My design thinking</h4><p>I considered account and recipient information as part of the transaction's core context.</p>
+<p>Users should not need to search through unrelated information to understand who is involved.</p></div>
+  </div>
+<h4>Design considerations</h4>
+  <ul class="transfer-entry-considerations recipient-context-cards">
+    <li><h5>Separate source and destination information</h5><p>The interface should help users distinguish where funds are coming from and where they are going.</p></li>
+    <li><h5>Use consistent formatting</h5><p>Account and recipient details should follow recognizable presentation patterns.</p></li>
+    <li><h5>Preserve important context</h5><p>Relevant details should remain understandable during transaction review.</p></li>
+    <li><h5>Avoid unnecessary visual competition</h5><p>The most important information should receive appropriate emphasis.</p></li>
+  </ul>
+  <div class="transfer-journey-panel">
+<h4>The intended journey</h4>
+    <ol class="transfer-entry-journey" aria-label="Account and recipient information journey">
+      <li><span class="transfer-journey-stop" aria-hidden="true">01</span><span class="transfer-journey-step">User identifies the relevant account</span></li>
+      <li><span class="transfer-journey-stop" aria-hidden="true">02</span><span class="transfer-journey-step">Reviews recipient information</span></li>
+      <li><span class="transfer-journey-stop" aria-hidden="true">03</span><span class="transfer-journey-step">Confirms the intended transfer context</span></li>
+      <li><span class="transfer-journey-stop" aria-hidden="true">04</span><span class="transfer-journey-step">Continues.</span></li>
+    </ol>
+  </div>
+  <div class="transfer-entry-learning"><h4>What I learned</h4><p>The relationship between financial details is as important as the individual values.</p>
+<p>Good information hierarchy helps users understand those relationships.</p></div>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-04-amount-and-transaction-details"><h3 id="module-04-amount-and-transaction-details">Module 04 — Amount and Transaction Details</h3>
+<figure class="image-slot" style="margin-block:clamp(1.5rem,4vw,2.5rem)">
+  <iframe title="Amount and Transaction Details in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:0" src="https://embed.figma.com/design/cPYJdfrO5fFgSyzQaFlbqj/ICICI-Bank-Portfolio-UI?node-id=21-758&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">Desktop design</p><strong>Amounts, scheduling and recurring payments</strong></figcaption>
+</figure>
+
+<div class="transfer-entry-story">
+  <div class="transfer-entry-pair">
+    <div><h4>The problem</h4><p>The transfer amount is one of the most important details in the transaction.</p>
+<p>It needs to be easy to identify, enter, and review.</p></div>
+    <div><h4>My design thinking</h4><p>I considered how typography, alignment, labels, and spacing could help distinguish the amount from supporting information.</p>
+<p>The user should be able to recognize the value and its context without unnecessary interpretation.</p></div>
+  </div>
+<h4>Design considerations</h4>
+  <ul class="transfer-entry-considerations amount-detail-cards">
+    <li><span class="amount-detail-symbol" aria-hidden="true">&#8377;</span><h5>Clear amount presentation</h5><p>Financial values should be readable and visually distinguishable.</p></li>
+    <li><h5>Consistent number formatting</h5><p>Amounts should follow predictable formatting conventions.</p></li>
+    <li><h5>Relevant supporting information</h5><p>Any applicable information should appear in relation to the amount it explains.</p></li>
+    <li><h5>Logical grouping</h5><p>The amount should be presented as part of the transaction context rather than an isolated field.</p></li>
+  </ul>
+  <div class="transfer-journey-panel">
+<h4>The intended journey</h4>
+    <ol class="transfer-entry-journey amount-entry-journey" aria-label="Amount and transaction details journey">
+      <li><span class="transfer-journey-stop" aria-hidden="true">01</span><span class="transfer-journey-step">User enters the amount</span></li>
+      <li><span class="transfer-journey-stop" aria-hidden="true">02</span><span class="transfer-journey-step">Reviews relevant transaction details</span></li>
+      <li><span class="transfer-journey-stop" aria-hidden="true">03</span><span class="transfer-journey-step">Continues toward confirmation.</span></li>
+    </ol>
+  </div>
+  <div class="transfer-entry-learning"><h4>What I learned</h4><p>Financial data needs careful visual treatment because small presentation ambiguities can have significant consequences.</p></div>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-05-transaction-review-and-confirmation"><h3 id="module-05-transaction-review-and-confirmation">Module 05 — Transaction Review and Confirmation</h3>
+<figure class="image-slot" style="margin-block:clamp(1.5rem,4vw,2.5rem)">
+  <iframe title="Transaction Review and Confirmation in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:0" src="https://embed.figma.com/design/cPYJdfrO5fFgSyzQaFlbqj/ICICI-Bank-Portfolio-UI?node-id=21-761&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">Desktop design</p><strong>Reviewing and authorizing a transaction</strong></figcaption>
+</figure>
+
+<div class="transfer-entry-story">
+  <div class="transfer-entry-pair">
+    <div><h4>The problem</h4><p>A user needs to understand what they are about to submit.</p>
+<p>The review stage is particularly important because it precedes a consequential financial action.</p></div>
+    <div><h4>My design thinking</h4><p>I considered the review experience as a decision point.</p>
+<p>The interface should help users inspect the most important details without forcing them to reconstruct the transaction from previous screens.</p></div>
+  </div>
+<h4>Design considerations</h4>
+  <ol class="transaction-field-guide transaction-review-guide" aria-label="Transaction review design considerations">
+    <li><span class="transaction-review-check" aria-hidden="true">&#10003;</span><div><h5>Summarize the transaction clearly</h5><p>The review should bring together the essential information.</p></div></li>
+    <li><span class="transaction-review-check" aria-hidden="true">&#10003;</span><div><h5>Establish visual hierarchy</h5><p>Account, recipient, amount, and other relevant details should be easy to locate.</p></div></li>
+    <li><span class="transaction-review-check" aria-hidden="true">&#10003;</span><div><h5>Separate review from submission</h5><p>Users should recognize when they are examining information and when they are committing to an action.</p></div></li>
+    <li><span class="transaction-review-check" aria-hidden="true">&#10003;</span><div><h5>Use clear action labels</h5><p>The primary action should communicate its purpose.</p></div></li>
+    <li><span class="transaction-review-check" aria-hidden="true">&#10003;</span><div><h5>Consider correction paths</h5><p>Where appropriate, users should be able to understand how to revise information before proceeding.</p></div></li>
+  </ol>
+  <div class="transfer-journey-panel">
+<h4>The intended journey</h4>
+    <ol class="transfer-entry-journey" aria-label="Transaction review and confirmation journey">
+      <li><span class="transfer-journey-stop" aria-hidden="true">01</span><span class="transfer-journey-step">User completes transaction entry</span></li>
+      <li><span class="transfer-journey-stop" aria-hidden="true">02</span><span class="transfer-journey-step">Reviews the summary</span></li>
+      <li><span class="transfer-journey-stop" aria-hidden="true">03</span><span class="transfer-journey-step">Verifies important details</span></li>
+      <li><span class="transfer-journey-stop" aria-hidden="true">04</span><span class="transfer-journey-step">Proceeds with the appropriate confirmation action.</span></li>
+    </ol>
+  </div>
+  <div class="transfer-entry-learning"><h4>What I learned</h4><p>A review screen should help users make an informed decision, not merely repeat the previous form.</p></div>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-06-transaction-feedback-and-status"><h3 id="module-06-transaction-feedback-and-status">Module 06 — Transaction Feedback and Status</h3>
+<figure class="image-slot" style="margin-block:clamp(1.5rem,4vw,2.5rem)">
+  <iframe title="Transaction Feedback and Status in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:0" src="https://embed.figma.com/design/cPYJdfrO5fFgSyzQaFlbqj/ICICI-Bank-Portfolio-UI?node-id=21-762&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">Desktop design</p><strong>Reading the result and next steps</strong></figcaption>
+</figure>
+<div class="transfer-entry-story">
+  <div class="transfer-entry-pair">
+    <div><h4>The problem</h4><p>After submitting a transaction, users need to understand the result.</p>
+<p>An unclear outcome can create uncertainty about whether an action has been completed.</p></div>
+    <div><h4>My design thinking</h4><p>I considered transaction feedback an essential part of the workflow.</p>
+<p>The experience should distinguish between the act of submitting information and the outcome communicated by the system.</p></div>
+  </div>
+<h4>Design considerations</h4>
+  <ul class="transfer-entry-considerations feedback-detail-cards">
+    <li><span class="icici-card-icon"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v12H9l-5 4V5zm4 6 2 2 5-5"/></svg></span><h5>Clear outcome communication</h5><p>Users should understand the transaction's reported status.</p></li>
+    <li><span class="icici-card-icon"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16M8 3v6m8 0v6m-6 0v6"/></svg></span><h5>Recognizable visual states</h5><p>Different outcomes should not appear interchangeable.</p></li>
+    <li><span class="icici-card-icon"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v13H8l-4 4zM8 9h8m-8 4h6"/></svg></span><h5>Understandable language</h5><p>Feedback should describe the situation in terms the user can understand.</p></li>
+    <li><span class="icici-card-icon"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6zm8 0v5h5M9 12h7m-7 4h7"/></svg></span><h5>Relevant transaction context</h5><p>Where appropriate, users should be able to recognize which transaction the message refers to.</p></li>
+    <li><span class="icici-card-icon"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span><h5>Clear next steps</h5><p>The interface should help users understand what they can do after the outcome.</p></li>
+  </ul>
+  <div class="transfer-journey-panel feedback-journey-panel">
+<h4>The intended journey</h4>
+    <ol class="transfer-entry-journey" aria-label="Transaction feedback and status journey">
+      <li><span class="transfer-journey-stop" aria-hidden="true">01</span><span class="transfer-journey-step">User submits the transaction</span></li>
+      <li><span class="transfer-journey-stop" aria-hidden="true">02</span><span class="transfer-journey-step">System communicates an outcome</span></li>
+      <li><span class="transfer-journey-stop" aria-hidden="true">03</span><span class="transfer-journey-step">User understands the status</span></li>
+      <li><span class="transfer-journey-stop" aria-hidden="true">04</span><span class="transfer-journey-step">Continues with the relevant next action.</span></li>
+    </ol>
+  </div>
+  <div class="transfer-entry-learning"><h4>What I learned</h4><p>A financial workflow is not complete from the user's perspective until the result is understandable.</p></div>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-07-transaction-information-and-review-patterns"><h3 id="module-07-transaction-information-and-review-patterns">Module 07 — Transaction Information and Review Patterns</h3>
+<figure class="image-slot" style="margin-block:clamp(1.5rem,4vw,2.5rem)">
+  <iframe title="Transaction Information and Review Patterns in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:0" src="https://embed.figma.com/design/cPYJdfrO5fFgSyzQaFlbqj/ICICI-Bank-Portfolio-UI?node-id=10-24189&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">Desktop design</p><strong>Transaction records and relationship manager contact</strong></figcaption>
+</figure>
+<div class="transfer-entry-story">
+  <div class="transfer-entry-pair">
+    <div><h4>The problem</h4><p>Banking users may need to review transaction-related information beyond the initial transfer action.</p>
+<p>Information-heavy layouts can make it difficult to identify relevant details.</p></div>
+    <div><h4>My design thinking</h4><p>I considered how transaction information could be presented for scanning and focused review.</p>
+<p>The interface should distinguish summary information from detailed information.</p></div>
+  </div>
+<h4>Design considerations</h4>
+  <dl class="transaction-review-patterns">
+    <div><dt>Structured information</dt><dd>Related details should be grouped consistently.</dd></div>
+    <div><dt>Readable financial values</dt><dd>Amounts, dates, and statuses should be visually understandable.</dd></div>
+    <div><dt>Consistent terminology</dt><dd>The same concept should not be described inconsistently across related screens.</dd></div>
+    <div><dt>Clear information hierarchy</dt><dd>Important details should remain recognizable among supporting information.</dd></div>
+  </dl>
+  <div class="transfer-journey-panel"><h4>What this contributes</h4><p>A design approach that supports clearer interpretation of transaction information.</p></div>
+  <div class="transfer-entry-learning"><h4>What I learned</h4><p>Enterprise banking interfaces need to help users locate information efficiently without sacrificing accuracy.</p></div>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-08-responsive-ui-and-interaction-standards"><h3 id="module-08-responsive-ui-and-interaction-standards">Module 08 — Responsive UI and Interaction Standards</h3>
+<figure class="image-slot" style="margin-block:clamp(1.5rem,4vw,2.5rem)">
+  <iframe title="Responsive UI and Interaction Standards in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:0" src="https://embed.figma.com/design/cPYJdfrO5fFgSyzQaFlbqj/ICICI-Bank-Portfolio-UI?node-id=10-26899&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">Mobile design</p><strong>The transaction journey on mobile</strong></figcaption>
+</figure>
+<div class="transfer-entry-story">
+  <div class="transfer-entry-pair">
+    <div><h4>The problem</h4><p>The redesigned experience needed responsive patterns that could support implementation across relevant screen sizes.</p>
+<p>A dense banking interface can become difficult to use when its layout is simply compressed.</p></div>
+    <div><h4>My design thinking</h4><p>I considered responsiveness as a way to preserve the meaning and usability of the workflow.</p>
+<p>The most important information and actions should remain understandable as the layout changes.</p></div>
+  </div>
+<h4>Design considerations</h4>
+  <ul class="transfer-entry-considerations responsive-standard-cards">
+    <li><span class="icici-card-icon"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v12H3zm6 16h6m-3-4v4M7 8h10m-10 4h6"/></svg></span><h5>Responsive information hierarchy</h5><p>Important transaction details should remain prominent.</p></li>
+    <li><span class="icici-card-icon"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16m-8 0v14m-4 0h8"/></svg></span><h5>Readable typography</h5><p>Text should maintain clear relationships between headings, labels, values, and supporting information.</p></li>
+    <li><span class="icici-card-icon"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v14m16-14v14M7 12h10m-7-3-3 3 3 3m4-6 3 3-3 3"/></svg></span><h5>Consistent spacing</h5><p>Spacing should communicate grouping and separation.</p></li>
+    <li><span class="icici-card-icon"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 9-9 9-9-9zM9 12l2 2 4-4"/></svg></span><h5>Recognizable iconography</h5><p>Icons should support understanding rather than require interpretation on their own.</p></li>
+    <li><span class="icici-card-icon"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12s3-6 9-6 9 6 9 6-3 6-9 6-9-6-9-6zm9-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg></span><h5>Accessible presentation</h5><p>Contrast, labels, and interaction patterns should support usability.</p></li>
+  </ul>
+  <div class="transfer-journey-panel"><h4>What this contributes</h4><p>A consistent design foundation for responsive banking interfaces and engineering handoff.</p></div>
+  <div class="transfer-entry-learning"><h4>What I learned</h4><p>Responsive design is not only a layout challenge. It is an exercise in preserving information relationships and user confidence across devices.</p></div>
+</div>
+</section>
+</section>
+<section class="chapter" aria-labelledby="from-wireframes-to-high-fidelity-design"><h2 id="from-wireframes-to-high-fidelity-design"><span class="chapter-number">05.</span>From Wireframes to High-Fidelity Design</h2>
+<h2>Exploring structure before refining the visual experience</h2>
+<figure class="image-slot" style="margin-block:clamp(1.5rem,4vw,2.5rem)">
+  <iframe title="ICICI Bank wireframes and high-fidelity designs in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:0" src="https://embed.figma.com/design/cPYJdfrO5fFgSyzQaFlbqj/ICICI-Bank-Portfolio-UI?node-id=21-3569&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">Design process</p><strong>Wireframes and high-fidelity designs</strong></figcaption>
+</figure>
+<p>One of my key contributions was producing low-fidelity and high-fidelity prototypes.</p>
+<p>These artifacts served different purposes.</p>
+<div class="prototype-comparison">
+  <div class="prototype-card">
+    <div class="prototype-illustration prototype-illustration--wireframe" aria-hidden="true"><span></span><span></span><span></span></div>
+    <h3>Low-fidelity wireframes</h3>
+<p>I used low-fidelity design to establish the structure of the transaction experience.</p>
+<p>This stage helped focus attention on layout, information grouping, and the relationship between actions.</p>
+<p>It was useful for considering how the workflow should be organized before detailed visual styling.</p>
+  </div>
+  <div class="prototype-card">
+    <div class="prototype-illustration prototype-illustration--finished" aria-hidden="true"><span></span><span></span><span></span></div>
+    <h3>High-fidelity prototypes</h3>
+<p>I developed high-fidelity prototypes to communicate the intended interface more precisely.</p>
+<p>This involved refining typography, spacing, hierarchy, interaction patterns, and responsive presentation.</p>
+<p>The prototypes helped make the design direction understandable for stakeholders and the delivery team.</p>
+  </div>
+</div>
+<div class="prototype-notes">
+  <div><h3>Design guidelines</h3>
+<p>I also worked with guidelines for accessibility, typography, spacing, iconography, and responsive behavior.</p>
+<p>These helped establish consistency across the interface.</p></div>
+  <div class="prototype-reflection"><h3>What this process taught me</h3>
+<p>Low-fidelity and high-fidelity design solve different problems.</p>
+<p>Wireframes help examine structure.</p>
+<p>High-fidelity prototypes help communicate the complete experience.</p>
+<p>Both are important when designing consequential workflows.</p></div>
+</div>
+</section>
+<section class="chapter" aria-labelledby="connecting-the-transaction-journey"><h2 id="connecting-the-transaction-journey"><span class="chapter-number">06.</span>Connecting the Transaction Journey</h2>
+<h2>Designing a coherent experience from entry to outcome</h2>
+<p>The most important UX consideration was how the transaction stages worked together.</p>
+<p>A user should be able to understand their progress without repeatedly interpreting unfamiliar layouts.</p>
+<h3>The conceptual transaction journey</h3>
+<ol class="journey" role="list">
+<li><h3>Start</h3>
+<p>Identify the appropriate fund transfer action.</p>
+</li><li><h3>Enter</h3>
+<p>Provide the required transaction information.</p>
+</li><li><h3>Review</h3>
+<p>Examine the important details.</p>
+</li><li><h3>Confirm</h3>
+<p>Proceed with the intended financial action.</p>
+</li><li><h3>Understand the outcome</h3>
+<p>Recognize the transaction status and any relevant next step.</p>
+</li></ol>
+<h3>The design principle</h3>
+<p><strong>A financial transaction should preserve clarity before, during, and after the user's decision.</strong></p>
+<p>This is why I considered information hierarchy, interaction consistency, and feedback as connected parts of the experience.</p>
+</section>
+<section class="chapter" aria-labelledby="design-decisions-and-trade-offs"><h2 id="design-decisions-and-trade-offs"><span class="chapter-number">07.</span>Design Decisions and Trade-offs</h2>
+<div class="icici-detail-grid">
+<div class="decision-card"><h3>Decision 01 — Prioritize accuracy over visual minimalism</h3>
+<h4>The challenge</h4>
+<p>A minimal interface can look attractive, but financial workflows require important information to remain available.</p>
+<h4>My design direction</h4>
+<p>I considered how to simplify presentation without removing necessary transaction context.</p>
+<h4>Why it mattered</h4>
+<p>Users need enough information to understand what they are doing.</p>
+<h4>What I learned</h4>
+<p>Good banking UX is not about displaying the fewest possible details. It is about making the necessary details understandable.</p>
+</div>
+<div class="decision-card"><h3>Decision 02 — Organize transaction details by meaning</h3>
+<h4>The challenge</h4>
+<p>Financial information can become difficult to interpret when presented without clear relationships.</p>
+<h4>My design direction</h4>
+<p>I considered grouping related details and establishing consistent hierarchy.</p>
+<h4>Why it mattered</h4>
+<p>Users should be able to understand how the information relates to the transaction.</p>
+<h4>What I learned</h4>
+<p>Information architecture matters within individual screens as much as it does across an entire product.</p>
+</div>
+<div class="decision-card"><h3>Decision 03 — Make the review stage meaningful</h3>
+<h4>The challenge</h4>
+<p>Users need an opportunity to understand a consequential action before proceeding.</p>
+<h4>My design direction</h4>
+<p>I treated transaction review as a distinct decision-making moment.</p>
+<h4>Why it mattered</h4>
+<p>A clear summary helps users inspect important details before confirmation.</p>
+<h4>What I learned</h4>
+<p>Confirmation experiences should support deliberate action rather than simply introduce another button.</p>
+</div>
+<div class="decision-card"><h3>Decision 04 — Maintain consistency across the transaction journey</h3>
+<h4>The challenge</h4>
+<p>A workflow can become confusing when related screens use different visual or interaction patterns.</p>
+<h4>My design direction</h4>
+<p>I considered reusable conventions for labels, forms, actions, and status communication.</p>
+<h4>Why it mattered</h4>
+<p>Consistency reduces the need for users to relearn the interface at each stage.</p>
+<h4>What I learned</h4>
+<p>Predictability is an important part of user confidence in financial products.</p>
+</div>
+<div class="decision-card"><h3>Decision 05 — Design for implementation</h3>
+<h4>The challenge</h4>
+<p>A prototype needs to communicate enough detail for the development team to understand the intended experience.</p>
+<h4>My design direction</h4>
+<p>I developed responsive patterns and interface guidelines alongside the prototypes.</p>
+<h4>Why it mattered</h4>
+<p>Design consistency depends on how the interface is translated into the working product.</p>
+<h4>What I learned</h4>
+<p>Clear design documentation helps connect UX intent with engineering execution.</p>
+</div>
+</div>
+</section>
+<section class="chapter" aria-labelledby="collaboration-and-delivery"><h2 id="collaboration-and-delivery"><span class="chapter-number">08.</span>Collaboration and Delivery</h2>
+<h2>Working within a multidisciplinary consulting environment</h2>
+<p>The ICICI Bank CIB engagement involved collaboration across several disciplines.</p>
+<p>During my time at TECHVED Consulting, I worked with B2B clients, designers, developers, project managers, and content writers.</p>
+<p>The project required balancing the banking experience with stakeholder expectations and delivery commitments.</p>
+<h3>My contribution to collaboration</h3>
+<ul class="portfolio-summary-grid icici-icon-cards" aria-label="My contribution to collaboration">
+  <li>
+    <span class="icici-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5zM8 17c0-4 8-4 8 0M12 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"/></svg></span>
+    <h4>Translating requirements into interface designs</h4>
+    <p>I worked on fund transfer and transaction experiences through wireframes and prototypes.</p>
+  </li>
+  <li>
+    <span class="icici-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H9l-5 4V4Zm4 5h8m-8 3h5"/></svg></span>
+    <h4>Communicating design decisions</h4>
+    <p>The prototypes helped explain the intended user experience to stakeholders and delivery teams.</p>
+  </li>
+  <li>
+    <span class="icici-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5c4-1 7 0 9 2 2-2 5-3 9-2v14c-4-1-7 0-9 2-2-2-5-3-9-2V5Zm9 2v14"/></svg></span>
+    <h4>Maintaining interface consistency</h4>
+    <p>I considered accessibility, typography, spacing, iconography, and responsive behavior.</p>
+  </li>
+  <li>
+    <span class="icici-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 15l-1 1a3.5 3.5 0 0 1-5-5l4-4a3.5 3.5 0 0 1 5 0m2 10a3.5 3.5 0 0 0 5 0l4-4a3.5 3.5 0 0 0-5-5l-1 1m-8 7 8-8"/></svg></span>
+    <h4>Supporting implementation</h4>
+    <p>I collaborated with engineering teams to support design consistency and scalable implementation.</p>
+  </li>
+  <li>
+    <span class="icici-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v14H4zM8 3v6m8-6v6M4 11h16m-12 4h2m4 0h2"/></svg></span>
+    <h4>Working within deadlines</h4>
+    <p>I contributed to the design work while meeting stakeholder and delivery commitments.</p>
+  </li>
+</ul>
+<h3>What collaboration taught me</h3>
+<p>A consulting engagement requires designers to communicate clearly with people who have different responsibilities.</p>
+<p>A design decision needs to be understandable not only to the user but also to the stakeholders and developers involved in delivery.</p>
+</section>
+<section class="chapter" aria-labelledby="results-and-impact"><h2 id="results-and-impact"><span class="chapter-number">09.</span>Results and Impact</h2>
+<h2>Improving the clarity of corporate banking transactions</h2>
+<p>My ICICI Bank CIB work focused on improving fund transfer and transaction experiences through UX/UI redesign.</p>
+<p>The engagement produced low-fidelity and high-fidelity prototypes, responsive interface patterns, and supporting design guidelines.</p>
+<h3>Reported project outcomes</h3>
+<ul class="portfolio-summary-grid icici-icon-cards icici-outcome-cards" aria-label="Reported project outcomes">
+  <li>
+    <span class="icici-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg></span>
+    <h4>98% client satisfaction</h4>
+    <p>My project record reports a 98% client satisfaction rate associated with the ICICI Bank CIB engagement.</p>
+  </li>
+  <li>
+    <span class="icici-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 15l-1 1a3.5 3.5 0 0 1-5-5l4-4a3.5 3.5 0 0 1 5 0m2 10a3.5 3.5 0 0 0 5 0l4-4a3.5 3.5 0 0 0-5-5l-1 1m-8 7 8-8"/></svg></span>
+    <h4>More than 40% improvement</h4>
+    <p>My project record also reports an improvement of more than 40% in customer understanding and satisfaction associated with the optimized UX/UI patterns.</p>
+  </li>
+</ul>
+<h3>What I delivered</h3>
+<ul class="portfolio-summary-grid icici-icon-cards" aria-label="What I delivered">
+  <li>
+    <span class="icici-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l1 12H4L5 8Zm4 1V6a3 3 0 0 1 6 0v3"/></svg></span>
+    <h4>Fund transfer and transaction redesign</h4>
+    <p>A revised UX/UI direction for corporate banking workflows.</p>
+  </li>
+  <li>
+    <span class="icici-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5c4-1 7 0 9 2 2-2 5-3 9-2v14c-4-1-7 0-9 2-2-2-5-3-9-2V5Zm9 2v14"/></svg></span>
+    <h4>Low-fidelity wireframes</h4>
+    <p>Structural explorations of the transaction experience.</p>
+  </li>
+  <li>
+    <span class="icici-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H9l-5 4V4Zm4 5h8m-8 3h5"/></svg></span>
+    <h4>High-fidelity prototypes</h4>
+    <p>Detailed representations of the intended interface.</p>
+  </li>
+  <li>
+    <span class="icici-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v14H4zM8 3v6m8-6v6M4 11h16m-12 4h2m4 0h2"/></svg></span>
+    <h4>Responsive design patterns</h4>
+    <p>Interface guidance for different screen sizes.</p>
+  </li>
+  <li>
+    <span class="icici-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5zM8 17c0-4 8-4 8 0M12 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"/></svg></span>
+    <h4>Design standards</h4>
+    <p>Guidelines covering accessibility, typography, spacing, iconography, and responsive behavior.</p>
+  </li>
+  <li>
+    <span class="icici-card-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 15l-1 1a3.5 3.5 0 0 1-5-5l4-4a3.5 3.5 0 0 1 5 0m2 10a3.5 3.5 0 0 0 5 0l4-4a3.5 3.5 0 0 0-5-5l-1 1m-8 7 8-8"/></svg></span>
+    <h4>Cross-functional collaboration</h4>
+    <p>Design work coordinated with stakeholders, developers, and the wider consulting team.</p>
+  </li>
+</ul>
+<h3>Why the project mattered</h3>
+<p>The engagement demonstrated my ability to work on enterprise financial interfaces where information clarity and interaction consistency are essential.</p>
+<p>It also strengthened my experience delivering client-facing design work in a multidisciplinary environment.</p>
+</section>
+<section class="chapter" aria-labelledby="what-i-learned"><h2 id="what-i-learned"><span class="chapter-number">10.</span>What I Learned</h2>
+<h2>Designing for trust, clarity, and precision</h2>
+<ul class="portfolio-summary-grid">
+<li><h3>1. Financial workflows demand a different level of attention to detail</h3>
+<p>ICICI Bank CIB taught me to consider the consequences of unclear information.</p>
+<p>In banking, the relationship between account details, amounts, and actions needs careful presentation.</p></li>
+<li><h3>2. Simplification should not remove necessary information</h3>
+<p>A cleaner interface is not automatically a better interface.</p>
+<p>I learned to think about simplifying the structure and presentation while preserving the details users need.</p></li>
+<li><h3>3. A transaction is a connected sequence of decisions</h3>
+<p>The experience includes more than entering information.</p>
+<p>Users also need to review, confirm, and understand the result.</p>
+<p>This strengthened my ability to think about complete workflows.</p></li>
+<li><h3>4. Information hierarchy supports user confidence</h3>
+<p>Typography, spacing, grouping, and emphasis can help users recognize important financial details.</p>
+<p>I learned to treat hierarchy as part of functional usability.</p></li>
+<li><h3>5. Wireframes help resolve structural questions early</h3>
+<p>Low-fidelity work helped focus attention on the organization of information and interactions.</p>
+<p>It reinforced the value of exploring structure before refining visual details.</p></li>
+<li><h3>6. High-fidelity prototypes improve communication</h3>
+<p>Detailed prototypes made it easier to communicate the intended experience.</p>
+<p>I learned how visual and interaction detail can support stakeholder understanding and implementation.</p></li>
+<li><h3>7. Consistency matters in high-stakes interfaces</h3>
+<p>Repeated patterns reduce the amount of interpretation required from users.</p>
+<p>This reinforced the importance of consistent labels, controls, and feedback.</p></li>
+<li><h3>8. Responsive design requires preserving context</h3>
+<p>Financial information must remain understandable across screen sizes.</p>
+<p>I learned to think about which details and relationships need to remain visible as layouts adapt.</p></li>
+<li><h3>9. Accessibility improves interaction clarity</h3>
+<p>Working with accessibility and interface guidelines strengthened my attention to readable text, recognizable controls, and understandable feedback.</p></li>
+<li><h3>10. Cross-functional communication is essential in consulting projects</h3>
+<p>I collaborated with designers, developers, project managers, content writers, and stakeholders.</p>
+<p>This helped me develop a clearer approach to communicating design decisions across disciplines.</p></li>
+<li><h3>11. Delivery constraints are part of the design process</h3>
+<p>Working within deadlines required attention to prioritization and practical implementation.</p>
+<p>I learned to connect design quality with the requirements of delivery.</p></li>
+<li><h3>12. Success includes both the user experience and stakeholder expectations</h3>
+<p>The reported client satisfaction and UX improvements reinforced the importance of balancing user needs with project objectives.</p>
+<p>I learned to evaluate design work through more than visual quality alone.</p></li>
+</ul>
+</section>
+<section class="chapter" aria-labelledby="final-reflection"><h2 id="final-reflection"><span class="chapter-number">11.</span>Final Reflection</h2>
+<div class="icici-reflection">
+<h2>Making consequential actions easier to understand</h2>
+<p>ICICI Bank CIB was an important project in my development as a UX/UI designer.</p>
+<p>It gave me experience working on corporate financial workflows where accuracy, clarity, and user confidence are essential.</p>
+<div class="icici-reflection-development">
+<div class="case-reading-sequence">
+<p class="case-reading-opening">I contributed to redesigning fund transfer and transaction experiences, created low- and high-fidelity prototypes, developed responsive interface patterns, and collaborated with a multidisciplinary delivery team.</p>
+<div class="case-reading-group">
+<p>The project strengthened my ability to organize complex information and design interactions around consequential user decisions.</p>
+<p>It also helped me understand the importance of communicating design intent clearly within a client-driven development environment.</p>
+</div>
+</div>
+</div>
+<p class="icici-reflection-lesson"><strong>My biggest takeaway was that effective financial UX does not simply make a transaction faster. It helps people understand what they are doing, verify important information, and proceed with greater confidence.</strong></p>
+<p>That principle continued to influence how I approached enterprise workflows, information-heavy interfaces, and high-responsibility user actions in later projects.</p>
+</div>
+</section>
+    </article>
+  </div>
+  <section class="next-projects" aria-labelledby="next-projects-title">
+    <h2 id="next-projects-title">Explore next</h2>
+    <div class="next-project-grid" data-project-source="featured">
+      <a class="next-project" href="/jimsonporfz.github.io/work/evos/?from=featured">
+  <img src="../evos/screens/evos-live-vision-dashboard.png" width="640" height="300" alt="" loading="lazy">
+  <span>EVOS <span aria-hidden="true">↗</span></span>
+</a>
+      <a class="next-project" href="/jimsonporfz.github.io/work/adeia/?from=featured">
+  <img src="../adeia/screens/returning-dashboard.png" width="640" height="300" alt="" loading="lazy">
+  <span>Adeia Relevance AI <span aria-hidden="true">↗</span></span>
+</a>
+    </div>
+    <div class="next-project-grid" data-project-source="all">
+      <a class="next-project" href="/jimsonporfz.github.io/work/adeia/?from=all"><img src="/jimsonporfz.github.io/work/adeia/screens/returning-dashboard.png" alt="" loading="lazy"><span>Adeia Relevance AI <span aria-hidden="true">↗</span></span></a>
+      <a class="next-project" href="/jimsonporfz.github.io/work/evos/?from=all"><img src="/jimsonporfz.github.io/work/evos/screens/evos-live-vision-dashboard.png" alt="" loading="lazy"><span>EVOS <span aria-hidden="true">↗</span></span></a>
+    </div>
+  </section>
+</main>
+<footer class="case-footer">
+  <a class="case-footer-brand" href="/jimsonporfz.github.io/#home" aria-label="Jimson Baro home"><img src="/jimsonporfz.github.io/favicon.png" width="40" height="40" alt=""></a>
+  <nav aria-label="Portfolio quick links">
+    <a href="/jimsonporfz.github.io/#home">Home</a>
+    <a href="/jimsonporfz.github.io/#work">Work</a>
+    <a href="/jimsonporfz.github.io/#about">About</a>
+    <a href="https://chatgpt.com/library?file_id=libfile_63afff16f79881919a841af07658d682&amp;account_id=personal">Resume</a>
+    <a href="https://in.linkedin.com/in/jimson-baro-07339016a">Let’s connect</a>
+  </nav>
+  <div class="case-footer-credit">
+    <p><span class="case-footer-signature">Custom design made with Love</span>💖</p>
+    <p>© Jimson Baro 2026</p>
+  </div>
+</footer>
+<script src="../evos/chapter-nav.js?v=scroll-navigation" defer></script>
+<script src="../evos/screen-carousel.js?v=gallery-footer" defer></script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="portfolio-color-red" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.85 0.15 0 0 0  0.08 0.80 0.12 0 0  0.22 0 0.78 0 0  0 0 0 1 0"/></filter><filter id="portfolio-color-green" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.79 0.05 0.16 0 0  0.12 0.82 0.06 0 0  0 0.25 0.75 0 0  0 0 0 1 0"/></filter><filter id="portfolio-color-blue" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.76 0 0.24 0 0  0.05 0.90 0.05 0 0  0.12 0.1 0.78 0 0  0 0 0 1 0"/></filter></defs></svg>
+<script src="/jimsonporfz.github.io/work/case-study-nav.js" defer></script>
+</body>
+</html>

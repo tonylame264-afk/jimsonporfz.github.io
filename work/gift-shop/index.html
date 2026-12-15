@@ -1,0 +1,1420 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gift Shop | Case Study</title>
+<meta name="description" content="Designing an intuitive and engaging online gift-shopping experience">
+<style>
+:root {
+  color-scheme: light;
+  --ink: #1c2430;
+  --muted: #555e6b;
+  --accent: #554287;
+  --line: #ded8eb;
+  font-family: "Instrument Sans", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: #fff; }
+a { color: var(--accent); text-underline-offset: .2em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.site-bar, footer { max-width: 84rem; margin: auto; padding: 1.4rem clamp(1.2rem, 5vw, 4rem); }
+.site-bar { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--line); }
+.site-bar a { font-size: .9rem; font-weight: 650; text-decoration: none; }
+main { max-width: 84rem; margin: auto; padding: 0 clamp(1.2rem, 5vw, 4rem); }
+.hero { padding: clamp(3rem, 9vw, 7rem) 0 clamp(2rem, 6vw, 4rem); }
+.hero h1 { font-size: clamp(3.3rem, 9vw, 8rem); line-height: .97; letter-spacing: -.075em; margin: 0 0 .28em; }
+.hero h2 { font-size: clamp(1.45rem, 3.7vw, 3rem); max-width: 24ch; color: var(--muted); font-weight: 450; }
+.layout { display: grid; grid-template-columns: minmax(10rem, 15rem) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4.5rem); align-items: start; }
+.layout nav { position: sticky; top: 1.25rem; display: grid; gap: .25rem; padding: 1rem 0; font-size: .9rem; }
+.layout nav a { display: grid; grid-template-columns: 1.6rem 1fr; gap: .4rem; text-decoration: none; padding: .4rem 0; }
+.layout nav span, .chapter-number { color: var(--accent); font-variant-numeric: tabular-nums; }
+section { padding: clamp(1.5rem, 4vw, 3rem) 0; border-top: 1px solid var(--line); }
+section h2 { scroll-margin-top: 1.5rem; font-size: clamp(1.65rem, 3.4vw, 2.65rem); }
+.chapter-number { font-size: .58em; display: block; margin-bottom: .55rem; }
+h2, h3, h4 { line-height: 1.15; letter-spacing: -.032em; margin: 0 0 .7em; text-wrap: balance; }
+h3 { font-size: clamp(1.25rem, 2.5vw, 1.8rem); margin-top: 2rem; }
+h4 { font-size: 1.2rem; margin-top: 1.7rem; }
+p, li, td, th { line-height: 1.65; }
+p, li { max-width: 68ch; }
+p { margin: 0 0 1.05rem; color: var(--muted); }
+strong { color: var(--ink); }
+li + li { margin-top: .32rem; }
+ul, ol { padding-inline-start: 1.4rem; }
+table { width: 100%; border-collapse: collapse; margin: 1.6rem 0; text-align: left; font-size: .92rem; }
+td, th { padding: .75rem; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+th { background: #eee9f6; }
+td:first-child { width: 25%; }
+.eyebrow { color: var(--accent); text-transform: uppercase; font-size: .77rem; letter-spacing: .09em; font-weight: 700; margin-bottom: .6rem; }
+.journey { display: grid; gap: .8rem; }
+.journey { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 1.5rem 0 2.5rem; }
+.journey > div { border: 1px solid var(--line); border-radius: 1rem; background: #ffffffb8; padding: 1rem; overflow-wrap: anywhere; }
+.journey h3 { margin-top: 0; font-size: 1.18rem; }
+.journey li { font-size: .92rem; }
+.journey em { font-size: .8rem; }
+footer { border-top: 1px solid var(--line); }
+@media (max-width: 760px) {
+  .layout { grid-template-columns: 1fr; gap: .75rem; }
+  .layout nav { position: static; }
+}
+@media (max-width: 570px) {
+  .journey { grid-template-columns: 1fr; }
+}
+.callout { border-inline-start: 3px solid #8a73b8; padding: .8rem 1rem; border-radius: 0 .65rem .65rem 0; }
+
+
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 0 0, #e9dafc 0, transparent 56%),
+    radial-gradient(ellipse at 100% 5%, #fbd6e7aa 0, transparent 46%),
+    radial-gradient(ellipse at 8% 100%, #fde0d0a6 0, transparent 49%),
+    radial-gradient(ellipse at 100% 100%, #fbeecbbf 0, transparent 47%);
+}
+body { isolation: isolate; }
+.site-bar, footer { border-color: #1c243018; }
+.hero h1 { font-weight: 650; }
+.hero h2 { margin: 0; }
+.layout nav > .eyebrow { margin-bottom: .45rem; }
+.layout nav a, .layout nav a span { color: #666477; }
+.layout nav a:hover, .layout nav a:focus-visible,
+.layout nav a:hover span, .layout nav a:focus-visible span { color: var(--accent); }
+.layout nav a[aria-current="location"], .layout nav a[aria-current="location"] span { color: var(--accent); font-weight: 700; }
+.layout nav a:focus-visible { outline-offset: -2px; }
+.chapter { margin-bottom: clamp(.4rem, 2vw, 1.35rem); }
+.chapter-number { letter-spacing: .09em; font-size: .48em; }
+.image-slot { margin: 1.25rem 0 2rem; border: 1px solid #55428726; border-radius: 1rem; background: #ffffffa8; overflow: hidden; }
+.image-slot-frame { display: grid; place-items: center; min-height: 6rem; aspect-ratio: 4 / 1; background: linear-gradient(120deg, #e9dafc61, #fbd6e74d 55%, #fbeecb55); }
+.image-slot-frame > span { color: #554287; font-size: .75rem; letter-spacing: .07em; }
+figcaption { padding: .9rem 1rem; }
+figcaption .eyebrow { margin-bottom: .25rem; }
+figcaption > p:last-child { margin: .25rem 0 0; font-size: .9rem; }
+/* Cards and visual walkthroughs */
+.journey, .point-cards, .workflow-steps, .decision-points { list-style: none; padding: 0; }
+.journey { counter-reset: journey; gap: 1.35rem; }
+.journey > li, .point-cards > li {
+  position: relative;
+  margin: 0;
+  max-width: none;
+  padding: clamp(.9rem, 2vw, 1.25rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+.journey > li { counter-increment: journey; }
+.journey > li::before {
+  content: "0" counter(journey);
+  display: grid;
+  place-items: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  margin-bottom: .7rem;
+  border-radius: 50%;
+  background: #eee6f9;
+  color: var(--accent);
+  font-size: .75rem;
+  font-weight: 700;
+}
+.journey > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 2rem;
+  left: 100%;
+  width: 1.35rem;
+  border-top: 1px solid #9c89bc;
+}
+.journey > li > p:last-child { margin-bottom: 0; }
+.point-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+  margin: 1rem 0 1.75rem;
+}
+.point-cards-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.point-cards > li, .workflow-steps > li, .decision-points > li { color: var(--muted); }
+.point-cards > li > strong, .workflow-steps > li > strong { display: block; margin-bottom: .25rem; }
+.decision-card {
+  margin: 1rem 0;
+  padding: clamp(1rem, 3vw, 1.6rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+.decision-card h3 { margin: 0 0 1rem; }
+.decision-points {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .7rem 1.2rem;
+  margin: 0;
+}
+.decision-points > li { margin: 0; }
+.decision-points > li > strong { display: block; }
+.decision-points > .decision-choice { padding: .55rem .7rem; background: #eee6f9a6; border-radius: .55rem; }
+.workflow-steps { counter-reset: workflow; margin: 1.4rem 0; }
+.workflow-steps > li {
+  counter-increment: workflow;
+  position: relative;
+  margin: 0 0 0 .95rem;
+  padding: 0 0 1.35rem 1.8rem;
+  border-inline-start: 1px solid #9c89bc;
+}
+.workflow-steps > li:last-child { border-color: transparent; padding-bottom: 0; }
+.workflow-steps > li::before {
+  content: "0" counter(workflow);
+  position: absolute;
+  inset: 0 auto auto -.95rem;
+  display: grid;
+  place-items: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #f4eefb;
+  color: var(--accent);
+  font-size: .75rem;
+  font-weight: 700;
+}
+@media (max-width: 880px) {
+  .point-cards-three { grid-template-columns: 1fr; }
+}
+@media (max-width: 650px) {
+  .journey, .point-cards, .decision-points { grid-template-columns: 1fr; }
+  .journey > li:not(:last-child)::after {
+    left: 2rem;
+    top: 100%;
+    height: 1.35rem;
+    border-top: 0;
+    border-inline-start: 1px solid #9c89bc;
+  }
+}
+.hero h2 { margin-bottom: 1.5rem; }
+.hero > p:last-child { max-width: 66ch; }
+.layout nav { max-height: calc(100vh - 2.5rem); overflow-y: auto; }
+.layout nav[aria-label="Case study contents"] {
+  scrollbar-width: thin;
+  scrollbar-color: #8c7ba98c transparent;
+}
+@supports not (scrollbar-width: thin) {
+  .layout nav[aria-label="Case study contents"]::-webkit-scrollbar { width: 5px; }
+  .layout nav[aria-label="Case study contents"]::-webkit-scrollbar-track { background: transparent; }
+  .layout nav[aria-label="Case study contents"]::-webkit-scrollbar-thumb { border-radius: 1rem; background: #8c7ba98c; }
+  .layout nav[aria-label="Case study contents"]::-webkit-scrollbar-button { display: none; }
+}
+.chapter > h2 + h2 { font-size: clamp(1.12rem, 2.2vw, 1.55rem); color: var(--muted); font-weight: 500; }
+.case-module { margin-top: 2.25rem; padding-top: clamp(1.5rem, 4vw, 2.5rem); }
+.case-module > h2 { max-width: 28ch; }
+.case-module > hr { display: none; }
+article hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
+.module-decisions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin: 1rem 0 1.6rem; }
+.module-decisions > .decision-card { margin: 0; padding: clamp(.85rem, 2vw, 1.3rem); }
+.module-decisions .decision-card > p:first-child { line-height: 1.35; }
+.module-decisions .decision-card > p:last-child, .narrative-journey > li > p:last-child { margin-bottom: 0; }
+.narrative-journey > li > h3 { margin: 0 0 .55rem; font-size: clamp(1.08rem, 2vw, 1.45rem); text-wrap: initial; }
+@media (max-width: 760px) { .layout nav { max-height: none; overflow: visible; } }
+@media (max-width: 650px) { .module-decisions { grid-template-columns: 1fr; } }
+.case-icon {
+  inline-size: 1.3rem;
+  block-size: 1.3rem;
+  display: inline-block;
+  vertical-align: -.2em;
+  margin-inline-end: .5rem;
+  color: var(--accent);
+}
+.chapter-number { display: flex; align-items: center; gap: .6rem; }
+.chapter-number .case-icon { margin: 0; }
+.editorial-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .85rem;
+  margin-block: 1.35rem 2rem;
+}
+.point-card {
+  padding: clamp(1rem, 2.7vw, 1.5rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+.point-card h3 { margin: 0 0 .7rem; font-size: clamp(1.1rem, 2vw, 1.38rem); text-wrap: initial; }
+.point-card h3 .case-icon { display: block; margin: 0 0 .6rem; }
+.point-card > p:last-child { margin-bottom: 0; }
+.module-decisions .case-icon { inline-size: 1rem; block-size: 1rem; }
+@media (max-width: 650px) { .editorial-cards { grid-template-columns: 1fr; } }
+.legacy-modules .image-slot-frame { display: block; aspect-ratio: auto; padding: clamp(.75rem, 3vw, 1.5rem); }
+.legacy-modules .image-slot-frame { container-type: inline-size; }
+.legacy-module-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .8rem .5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.legacy-module-grid > li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: .55rem;
+  min-width: 0;
+  margin: 0;
+  padding: .65rem .35rem;
+  background: transparent;
+  color: var(--ink);
+  text-align: center;
+  font-size: .9rem;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.legacy-module-grid .case-icon { inline-size: 1.35rem; block-size: 1.35rem; margin: 0; background: transparent; }
+@media (max-width: 800px) { .legacy-module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (width < 36rem) { .legacy-module-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container (width < 25rem) { .legacy-module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.evos-media { display: grid; gap: .9rem; padding: clamp(.65rem, 2vw, 1.25rem); background: linear-gradient(120deg, #e9dafc61, #fbd6e74d 55%, #fbeecb55); }
+.case-module > .evos-media { border: 1px solid var(--line); border-radius: 1rem; margin: 1.5rem 0; }
+.evos-screen { min-width: 0; margin: 0; border: 1px solid var(--line); border-radius: .7rem; overflow: hidden; background: #fff; }
+.evos-screen a { display: block; background: #f7f5fa; }
+.evos-screen a:focus-visible { outline-offset: -3px; }
+.evos-screen img { display: block; width: 100%; height: auto; max-height: 32rem; object-fit: contain; }
+.evos-screen figcaption { padding: .6rem .75rem; font-size: .85rem; color: var(--muted); }
+.evos-gallery, .case-module > .evos-carousel {
+  background: linear-gradient(145deg, #ffffff66, #f6efff36);
+  border-color: #ffffffa6;
+  box-shadow: 0 .45rem 1.4rem #55428712;
+  backdrop-filter: blur(14px) saturate(125%);
+  -webkit-backdrop-filter: blur(14px) saturate(125%);
+}
+.evos-carousel, .evos-carousel .evos-screen, .evos-carousel .evos-screen a { background: transparent; }
+.evos-carousel { display: block; min-width: 0; }
+.evos-carousel-track {
+  display: flex;
+  align-items: flex-start;
+  overflow-y: hidden;
+  min-width: 0;
+  gap: .75rem;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.evos-carousel-track > .evos-screen {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  border: 0;
+  border-radius: 0;
+}
+.evos-carousel-track::-webkit-scrollbar { display: none; }
+.evos-carousel.evos-media { padding: 0; overflow: hidden; }
+.evos-carousel .evos-screen a {
+  display: block;
+  block-size: clamp(12rem, 58vh, 36rem);
+  block-size: clamp(12rem, 58svh, 36rem);
+  overflow-y: auto;
+  overflow-x: hidden;
+  cursor: zoom-in;
+}
+.evos-carousel .evos-screen img { display: block; width: 100%; height: auto; max-height: none; }
+.evos-carousel-controls:not([hidden]) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: clamp(.5rem, 2vw, 1rem);
+  padding: .35rem clamp(.5rem, 2vw, 1rem);
+}
+.evos-carousel-title {
+  min-width: 0;
+  margin: 0;
+  color: var(--ink);
+  font-size: .9rem;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.evos-carousel-navigation {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: .2rem;
+}
+.evos-carousel-count { min-width: 3.25rem; text-align: center; font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.evos-carousel-button {
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  background: transparent;
+  border: 0;
+  border-radius: .35rem;
+  color: var(--accent);
+  cursor: pointer;
+}
+.evos-carousel-button:hover { background: #5542870d; }
+.evos-carousel-button[aria-disabled="true"] { opacity: .42; cursor: default; background: transparent; }
+.evos-carousel-button:focus-visible, .evos-carousel-track:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.evos-hero {
+  display: grid;
+  grid-template-columns: minmax(0, clamp(18rem, 38vw, 33rem)) minmax(0, 1fr);
+  align-items: start;
+  padding-block: clamp(2rem, 5vw, 5rem) clamp(1.2rem, 2.5vw, 1.85rem);
+  column-gap: clamp(2.5rem, 5vw, 5rem);
+}
+.evos-hero-copy { min-width: 0; }
+.evos-hero-copy > p:last-child { margin-bottom: 0; }
+.evos-hero h2 { max-width: 35ch; font-size: clamp(1.35rem, 2.65vw, 2.25rem); line-height: 1.2; }
+.evos-laptop { position: relative; min-width: 0; margin: 0; width: min(92%, 65rem); justify-self: end; }
+@media (min-width: 851px) {
+  .evos-laptop { margin-block-start: 1.85rem; }
+  .evos-hero { margin-inline-end: clamp(-18rem, calc((100% - 100vw) / 2 + clamp(1.25rem, 2vw, 2rem)), 0px); }
+}
+.evos-laptop-lid {
+  position: relative;
+  width: 95%;
+  margin-inline: auto;
+  padding: 2.15% 1.35% 1.35%;
+  background: #191d27;
+  border: 1px solid #666975;
+  border-radius: clamp(.45rem, 1.5vw, 1.05rem) clamp(.45rem, 1.5vw, 1.05rem) .25rem .25rem;
+  box-shadow: 0 1.1rem 2.5rem #26203528;
+}
+.evos-laptop-lid::before {
+  content: "";
+  position: absolute;
+  top: 2.4%;
+  left: 50%;
+  width: clamp(2px, .35vw, 5px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #777d8d;
+  translate: -50% 0;
+}
+.evos-laptop-screen { display: block; aspect-ratio: 1911 / 904; border-radius: .25rem; overflow: clip; }
+.evos-laptop-screen img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.evos-laptop-base {
+  position: relative;
+  height: clamp(.42rem, 1.35vw, .92rem);
+  background: linear-gradient(#e6e7ed 0%, #aaaeba 50%, #646977 100%);
+  border-radius: .15rem .15rem 50% 50% / .15rem .15rem 85% 85%;
+  box-shadow: 0 .55rem 1rem #26203525;
+}
+.evos-laptop-base::before {
+  content: "";
+  display: block;
+  width: 13%;
+  height: 42%;
+  margin-inline: auto;
+  border-radius: 0 0 .3rem .3rem;
+  background: #8b8f9d;
+}
+@media (max-width: 850px) {
+  .evos-hero { grid-template-columns: 1fr; row-gap: 2rem; }
+  .evos-laptop { width: min(100%, 42rem); justify-self: center; }
+}
+.evos-project-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .65rem;
+  margin: 0 0 clamp(1.25rem, 3vw, 2.25rem);
+}
+.evos-project-details > div {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: .7rem;
+  padding: .65rem .75rem;
+  background: transparent;
+}
+.evos-project-details > .span-all { grid-column: 1 / -1; }
+.evos-project-details dt {
+  color: var(--accent);
+  font-size: .74rem;
+  font-weight: 700;
+  margin: 0 0 .25rem;
+}
+.evos-project-details dd {
+  margin: 0;
+  color: var(--ink);
+  font-size: .88rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 1150px) {
+  .evos-project-details { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .evos-project-details > .span-all { grid-column: 1 / -1; }
+}
+@media (max-width: 590px) {
+  .evos-project-details { grid-template-columns: 1fr; }
+  .evos-project-details > .span-all { grid-column: 1 / -1; }
+}
+
+.journey > li,
+.point-cards > li,
+.decision-card,
+.point-card,
+.callout {
+  background: linear-gradient(145deg, #ffffff3d, #f6efff24);
+  box-shadow: inset 0 1px 0 #ffffff8c, 0 .35rem 1.2rem #5542870c;
+  -webkit-backdrop-filter: blur(14px) saturate(125%);
+  backdrop-filter: blur(14px) saturate(125%);
+}
+
+.site-bar {
+  position: sticky;
+  inset-block-start: .5rem;
+  z-index: 10;
+  width: calc(100% - 2 * clamp(.6rem, 5vw, 5rem));
+  max-width: 88rem;
+  padding: .38rem clamp(.65rem, 1.65vw, 1.5rem);
+  border: 1px solid transparent;
+  border-radius: 1rem;
+  transition: transform .28s ease, opacity .24s ease, background-color .24s ease;
+}
+.site-bar.is-scrolled {
+  background: #fdf8ffdc;
+  border-color: #ffffffb8;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 8px 26px #3924470e;
+}
+.site-bar.is-scroll-hidden:not(:has(:focus-visible)) {
+  transform: translateY(calc(-100% - 1rem));
+  opacity: 0;
+  pointer-events: none;
+}
+.site-bar a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--ink); }
+@media (max-width: 480px) {
+  .site-bar { width: calc(100% - .9rem); padding-inline: .55rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-bar { transition: none; }
+}
+.site-bar a:hover, .case-footer a:hover { text-decoration: underline; }
+section h2 { scroll-margin-top: 4.25rem; }
+@media (min-width: 761px) {
+  .layout nav { top: 4.25rem; max-height: calc(100vh - 5.5rem); }
+}
+
+.next-projects { margin-block: 1.5rem clamp(2rem, 5vw, 4rem); }
+.next-project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.next-project-grid[data-project-source="all"],
+html[data-project-source="all"] .next-project-grid[data-project-source="featured"] { display: none; }
+html[data-project-source="all"] .next-project-grid[data-project-source="all"] { display: grid; }
+.next-project {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: #fff9;
+  color: var(--ink);
+  text-decoration: none;
+}
+.next-project:hover { border-color: var(--accent); }
+.next-project img { display: block; width: 100%; height: auto; }
+.next-project > span {
+  display: flex;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .9rem 1.1rem;
+  font-weight: 650;
+}
+.next-project > span > span { color: var(--accent); }
+
+.case-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem clamp(1rem, 3vw, 2.75rem);
+}
+.case-footer-brand { display: inline-flex; }
+.case-footer nav { display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
+.case-footer nav a { color: var(--ink); font-size: .85rem; text-decoration: none; }
+.case-footer-credit { margin-inline-start: auto; font-size: .78rem; text-align: end; }
+.case-footer-credit p { margin: 0; }
+.case-footer-signature { color: #6e3d60; }
+@supports (background-clip: text) {
+  .case-footer-signature {
+    background-image: linear-gradient(110deg, #a94b12, #b02e58 35%, #623671 65%, #076966);
+    background-clip: text;
+    color: transparent;
+  }
+}
+@media (max-width: 600px) {
+  .next-project-grid { grid-template-columns: 1fr; }
+  .case-footer-credit { flex-basis: 100%; margin: 0; text-align: start; }
+}
+</style>
+<style>
+.gift-hero h1 { font-size: clamp(3rem, 7vw, 6.6rem); text-wrap: balance; }
+.next-project img { aspect-ratio: 640 / 300; object-fit: cover; object-position: top; }
+.evos-carousel .gift-portrait img { width: min(100%, 26rem); margin-inline: auto; }
+</style>
+<script>
+  if (new URLSearchParams(location.search).get('from') === 'all') {
+    document.documentElement.dataset.projectSource = 'all';
+  }
+</script>
+<style>
+.format-image-slot {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: .84rem;
+  background: linear-gradient(145deg, #f5effd, #fff8f1);
+}
+.format-cover-slot { width: 100%; height: 100%; }
+.format-gallery-slot {
+  min-height: clamp(12rem, 58vh, 36rem);
+  min-height: clamp(12rem, 58svh, 36rem);
+}
+.format-related-slot { width: 100%; aspect-ratio: 640 / 300; }
+.case-footer-brand > span {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  font-weight: 700;
+}
+</style>
+<link rel="icon" type="image/png" sizes="64x64" href="/jimsonporfz.github.io/favicon.png?v=full-logo">
+<style>main article :is(p,li,.case-module > h2){max-width:none}</style>
+<link rel="stylesheet" href="/jimsonporfz.github.io/work/case-study-polish.css?v=reading-layout">
+<link rel="stylesheet" href="/jimsonporfz.github.io/work/case-study-reading.css">
+<style id="gift-overview-design">
+.gift-overview { display: grid; gap: 1rem; margin-block: 1rem; }
+.gift-overview :is(.gift-overview-lead,.gift-overview-context > div,.gift-overview-challenge,.gift-overview-opportunity) {
+  padding: clamp(1rem,2.5vw,1.5rem);
+  border: 1px solid #ebddd7;
+  border-radius: .8rem;
+  background: #fff;
+}
+.gift-overview .gift-overview-lead { background: #fcf2e9; border-inline-start: 3px solid #c1987f; }
+.gift-overview-lead strong { color: #604639; font-weight: 650; }
+.gift-overview-context {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,17rem),1fr));
+  gap: .85rem;
+}
+.gift-overview .gift-overview-challenge { background: #f5eef7; border-color: #e6d9eb; border-inline-start: 3px solid #ac92b9; }
+.gift-overview h3 { margin: 0 0 .45rem; }
+.gift-overview p { margin: 0; }
+.gift-overview p + p { margin-block-start: .6rem; }
+.gift-overview-journey {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(6rem,1fr);
+  gap: .7rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #b59ab2 transparent;
+  list-style: none;
+  margin: .85rem 0 0;
+  padding: .65rem .55rem;
+  border-radius: .55rem;
+  background: #fbf4f8;
+}
+.gift-overview-journey > li { position: relative; display: grid; gap: .35rem; margin: 0; }
+.gift-overview-journey > li > span {
+  display: grid;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border: 1px solid #b59ab2;
+  border-radius: 50%;
+  background: #fff;
+  color: #704c6c;
+  font-size: .75rem;
+  font-weight: 700;
+}
+.gift-overview-journey > li:last-child > span { background: #704c6c; color: #fff; border-color: #704c6c; }
+.gift-overview-journey > li > strong { font-size: .88rem; color: #594055; }
+.gift-overview-journey > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 1rem;
+  inset-inline: 2.1rem -.7rem;
+  border-block-start: 1px solid #b59ab2;
+}
+.gift-discovery-context { display: grid; gap: .85rem; margin-block: 1.15rem 1.4rem; }
+.gift-discovery-context p { margin: 0; }
+.gift-discovery-question {
+  padding: clamp(.9rem,2.5vw,1.45rem);
+  border: 1px solid #ebddd7;
+  border-inline-start: 3px solid #c1987f;
+  border-radius: .65rem;
+  background: #fcf2e9;
+  color: #604639;
+}
+.gift-discovery-question > p + p {
+  margin-block-start: .25rem;
+  font-size: clamp(1.15rem,1rem + .65vw,1.55rem);
+  font-weight: 600;
+  line-height: 1.4;
+}
+</style>
+<style id="gift-scenario-design">
+.gift-scenario-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr));
+  gap: .85rem;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+.gift-scenario-grid > li {
+  --scenario-tint: #fcf2e9;
+  --scenario-accent: #c1987f;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: .95rem;
+  border: 1px solid #ebddd7;
+  border-block-start: 2px solid var(--scenario-accent);
+  border-radius: .75rem;
+  background: #fff;
+}
+.gift-scenario-grid > li:nth-child(2) { --scenario-tint: #f5eef7; --scenario-accent: #ac92b9; }
+.gift-scenario-grid > li:nth-child(3) { --scenario-tint: #edf5ee; --scenario-accent: #91ad9a; }
+.gift-scenario-number { font-size: .8rem; font-weight: 650; color: #5c4858; }
+.gift-scenario-grid h3 { margin: .35rem 0 .55rem; }
+.gift-scenario-grid p, .gift-scenario-insight p { margin: 0; }
+.gift-scenario-opportunity {
+  margin-block-start: auto;
+  padding: .7rem;
+  border-radius: .5rem;
+  background: var(--scenario-tint);
+}
+.gift-scenario-grid > li > p { margin-block-end: .8rem; }
+.gift-scenario-opportunity h4, .gift-scenario-insight h3 { margin: 0 0 .35rem; }
+.gift-scenario-insight {
+  padding: .85rem 1rem;
+  border-inline-start: 3px solid #ac92b9;
+  border-radius: .55rem;
+  background: #f5eef7;
+}
+</style>
+<style id="gift-homepage-design">
+.gift-module-design h4 { margin: 0 0 .45rem; }
+.gift-module-design .gift-overview-context > div:first-child { background: #fcf2e9; border-inline-start: 3px solid #c1987f; }
+.gift-module-design .gift-overview-context > div:last-child { background: #f5eef7; border-inline-start: 3px solid #ac92b9; }
+.gift-considerations {
+  display: grid;
+  gap: .5rem;
+  list-style: none;
+  padding: .7rem;
+  margin: 0;
+  border: 1px solid #e9dfe8;
+  border-radius: .7rem;
+  background: linear-gradient(130deg,#f5eef7,#fcf2e9);
+}
+.gift-considerations > li {
+  display: grid;
+  grid-template-columns: 1.7rem minmax(0,1fr);
+  gap: .55rem;
+  margin: 0;
+  padding: .65rem .8rem;
+  border: 1px solid #e9dfe8;
+  border-radius: .5rem;
+  background: #fff;
+}
+.gift-considerations > li > span { color: #704c6c; font-size: .8rem; font-weight: 700; }
+.gift-considerations h5 { margin: 0 0 .25rem; font-size: 1rem; }
+.gift-module-journey { grid-auto-columns: minmax(8rem,1fr); }
+.gift-module-journey > li { grid-template-rows: 2rem 1fr; }
+.gift-module-journey > li > strong { padding: .5rem; border: 1px solid #e9dfe8; border-radius: .45rem; background: #fff; }
+</style>
+<style id="gift-consideration-pairs">
+.gift-considerations { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.gift-considerations > li:nth-child(odd) { border-block-start: 2px solid #c1987f; }
+.gift-considerations > li:nth-child(even) { border-block-start: 2px solid #ac92b9; }
+.gift-considerations > li p { margin: 0; }
+@media (max-width: 580px) {
+  .gift-considerations { grid-template-columns: minmax(0,1fr); }
+}
+</style>
+<style id="gift-visual-design">
+.gift-visual-principles h3 { margin: 0 0 .35rem; font-size: 1rem; }
+.gift-visual-principles > li.gift-visual-guiding {
+  border-block-start-color: #91ad9a;
+  background: #edf5ee;
+}
+</style>
+<style id="gift-capabilities-design">
+.gift-overview.gift-outcome h2 { margin: 0 0 .65rem; color: #604639; }
+.gift-capabilities h4 { margin: 0 0 .35rem; font-size: 1rem; }
+</style>
+<style id="gift-reflection-design">
+.gift-reflection .gift-overview-lead > p { color: #604639; font-size: 1.08rem; font-weight: 550; }
+.gift-reflection .gift-overview-context > div:first-child { border-block-start: 2px solid #c1987f; }
+.gift-reflection .gift-overview-context > div:last-child { border-block-start: 2px solid #ac92b9; }
+.gift-reflection-takeaway p { max-inline-size: 65ch; }
+.gift-reflection-takeaway strong { font-weight: 600; color: #594055; }
+.gift-reflection-note { padding: .35rem .85rem; border-inline-start: 2px solid #cbb6a9; }
+</style>
+<style id="gift-independent-process-design">
+.gift-independent-process .gift-process-journey {
+  grid-auto-columns: minmax(12rem,1fr);
+  background: #fbf4f8;
+  margin: 0;
+  padding: .85rem;
+}
+.gift-process-journey > li { grid-template-rows: 2rem 1fr; gap: .55rem; }
+.gift-process-card {
+  padding: .7rem;
+  border: 1px solid #e9dfe8;
+  border-radius: .55rem;
+  background: #fff;
+}
+.gift-process-card > h3 { font-size: 1rem; color: #594055; }
+</style>
+<link rel="stylesheet" href="/jimsonporfz.github.io/work/case-study-nav.css">
+<link rel="stylesheet" href="../case-study-hero.css?v=4">
+</head>
+<body>
+<div class="site-bar case-study-bar"><a href="/jimsonporfz.github.io/#work" class="case-study-back" aria-label="Back to Work" title="Back to Work"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14"/></svg></a><nav class="site-nav" aria-label="Primary"><a href="/jimsonporfz.github.io/#work" aria-current="page">Work</a><a href="/jimsonporfz.github.io/#about">About</a><a href="https://chatgpt.com/library?file_id=libfile_63afff16f79881919a841af07658d682&amp;account_id=personal">Resume</a><a href="https://jimson-baro-portfolio.freeartichoke16.chatgpt.site/work/#contact">Let’s connect</a><div class="nav-tools"><button class="theme-switch" type="button" aria-label="Change background color" title="Change background color"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.1a1.6 1.6 0 0 0 1.1-2.8 1.4 1.4 0 0 1 1-2.4H17a4 4 0 0 0 4-4c0-4.9-4-8.8-9-8.8Z"/><circle cx="7.5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="9" cy="7.7" r="1" fill="currentColor" stroke="none"/><circle cx="13.4" cy="7" r="1" fill="currentColor" stroke="none"/><circle cx="17" cy="10" r="1" fill="currentColor" stroke="none"/></svg></button><div class="accessibility">
+<button class="theme-switch accessibility-toggle" type="button" aria-label="Accessibility settings" title="Accessibility settings" aria-expanded="false" aria-controls="accessibility-panel">
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.2" r="2"/><path d="M4 9l8 2 8-2M12 11v4m0 0-4 6m4-6 4 6"/></svg>
+</button>
+<div id="accessibility-panel" class="accessibility-panel" role="group" aria-label="Accessibility settings" inert>
+ <div><span class="accessibility-label">Text size</span><div class="accessibility-sizes">
+  <button type="button" data-size="-1" aria-label="Decrease text size">A−</button>
+  <button type="button" data-size="1" aria-label="Increase text size">A+</button>
+ </div><output aria-live="polite">100%</output></div>
+ <div><label class="accessibility-label" for="accessibility-color">Color contrast</label>
+  <select id="accessibility-color">
+   <option value="default">Default</option><option value="contrast">High contrast</option><option value="red">Red sensitivity</option><option value="green">Green sensitivity</option><option value="blue">Blue–yellow sensitivity</option><option value="grayscale">Grayscale</option>
+  </select></div>
+ <button class="accessibility-talk" type="button" aria-pressed="false">Assistive talk <span aria-hidden="true">Off</span></button>
+</div>
+</div></div></nav></div>
+<main class="portfolio-wide-main">
+  <header class="hero evos-hero gift-hero">
+    <div class="evos-hero-copy">
+      <p class="eyebrow">E-commerce &amp; retail · Independent project</p>
+      <h1>Gift Shop</h1>
+      <h2>Designing an intuitive and engaging online gift-shopping experience</h2>
+    </div>
+    <figure class="evos-laptop">
+      <div class="evos-laptop-lid">
+        <div class="evos-laptop-screen"><div class="format-image-slot format-cover-slot">Cover image placeholder</div></div>
+      </div>
+      <div class="evos-laptop-base" aria-hidden="true"></div>
+    </figure>
+  </header>
+  <dl class="evos-project-details case-study-details" aria-label="Gift Shop project details">
+    <div><dt>Project</dt><dd>Gift Shop</dd></div>
+    <div><dt>Project type</dt><dd>Independent UX/UI Design Project</dd></div>
+    <div><dt>Industry</dt><dd>E-commerce and Retail</dd></div>
+    <div><dt>Platform</dt><dd>Website</dd></div>
+    <div><dt>Stage</dt><dd>Self-directed concept exploration</dd></div>
+    <div><dt>Role</dt><dd>UX/UI Design (independent)</dd></div>
+    <div class="span-all"><dt>Focus</dt><dd>Product discovery, shopping experience, information hierarchy, visual design, and interaction design — framed around the journey from inspiration to a confident purchase decision.</dd></div>
+  </dl>
+  <div class="layout portfolio-reading-layout">
+    <nav aria-label="Case study contents">
+      <p class="eyebrow">On this page</p>
+      <a href="#project-overview"><span>01</span>Project Overview</a>
+      <a href="#understanding-the-problem"><span>02</span>Understanding the Problem</a>
+      <a href="#defining-the-experience"><span>03</span>Defining the Experience</a>
+      <a href="#experience-strategy"><span>04</span>Experience Strategy</a>
+      <a href="#designing-the-experience"><span>05</span>Designing the Experience</a>
+      <a href="#visual-design-direction"><span>06</span>Visual Design Direction</a>
+      <a href="#key-design-decisions"><span>07</span>Key Design Decisions</a>
+      <a href="#independent-design-process"><span>08</span>Independent Design Process</a>
+      <a href="#project-outcome"><span>09</span>Project Outcome</a>
+      <a href="#what-i-learned"><span>10</span>What I Learned</a>
+      <a href="#final-reflection"><span>11</span>Final Reflection</a>
+    </nav>
+    <article class="portfolio-editorial">
+<section class="chapter portfolio-chapter-overview" aria-labelledby="project-overview"><h2 id="project-overview"><span class="chapter-number">01.</span>Project Overview</h2>
+<h2>Making gift shopping feel less like searching and more like discovering</h2>
+<div class="gift-overview">
+  <div class="gift-overview-lead"><p><strong>Buying a gift is different from buying something for yourself.</strong></p><p>A shopper may know the person they are buying for but may not know which product to choose. Sometimes they have a specific occasion in mind. Other times, they are exploring ideas without knowing exactly what they want.</p></div>
+  <div class="gift-overview-context">
+    <div><h3>What shoppers need</h3><p>This makes gift shopping an interesting UX challenge. A good gifting experience needs to balance inspiration with practical product information.</p></div>
+    <div><h3>The project</h3><p>Gift Shop was an independent e-commerce design project through which I explored how an online retail experience could help users discover products, understand their options, and move toward a purchase.</p><p>The project provided an opportunity to approach the shopping experience from both a functional and visual design perspective.</p></div>
+  </div>
+  <div class="gift-overview-challenge"><h3>The central design challenge</h3><p>How might I create an online gift-shopping experience that helps users discover suitable products, evaluate their options, and move through the shopping journey with clarity and confidence?</p></div>
+  <div class="gift-overview-opportunity">
+    <h3 id="gift-design-opportunity">The design opportunity</h3>
+    <p>Rather than treating the website as a collection of products, I considered how the experience could support the different stages of choosing a gift. The customer journey became a useful way to frame the design.</p>
+    <ol class="gift-overview-journey" aria-label="Gift-shopping journey" role="list" tabindex="0"><li><span aria-hidden="true">01</span><strong>Discover</strong></li>
+<li><span aria-hidden="true">02</span><strong>Explore</strong></li>
+<li><span aria-hidden="true">03</span><strong>Evaluate</strong></li>
+<li><span aria-hidden="true">04</span><strong>Decide</strong></li>
+<li><span aria-hidden="true">05</span><strong>Purchase</strong></li></ol>
+  </div>
+</div>
+</section>
+<section class="chapter portfolio-chapter-context" aria-labelledby="understanding-the-problem"><h2 id="understanding-the-problem"><span class="chapter-number">02.</span>Understanding the Problem</h2>
+<h2>Gift shopping begins with uncertainty</h2>
+<figure class="image-slot evos-gallery">
+  <iframe title="Gift Shop discovery starting point in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/BB7AkFMvB2ky3B031qlWkz/Gift-Shop-Portfolio-UI?node-id=1-2&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">The starting point</p><strong>A broad question rather than a specific product</strong></figcaption>
+</figure>
+<div class="gift-discovery-context" id="gift-discovery-context">
+  <p>Traditional shopping often starts with a product. A person might search for shoes, headphones, or a specific item.</p>
+  <div class="gift-discovery-question"><p>Gift shopping can begin with a much broader question: </p><p><em>"What should I buy for this person?"</em></p></div>
+  <p>The shopper may need inspiration before they can make a decision. This creates a different information-discovery challenge.</p>
+</div>
+<h3>Five challenges</h3>
+<div class="module-decisions">
+  <div class="decision-card"><p><strong>Challenge 01 — Helping users get started</strong></p><p>A shopper may arrive without knowing which product category to explore. The experience needs understandable starting points.</p></div>
+  <div class="decision-card"><p><strong>Challenge 02 — Supporting exploration</strong></p><p>Users may want to browse multiple products before narrowing their choices. The interface should make exploration comfortable.</p></div>
+  <div class="decision-card"><p><strong>Challenge 03 — Communicating product value</strong></p><p>A gift needs to feel appropriate for its intended recipient. Product information and imagery play an important role in evaluating suitability.</p></div>
+  <div class="decision-card"><p><strong>Challenge 04 — Reducing unnecessary decisions</strong></p><p>Too many competing options can make shopping feel difficult. Choices need organising into meaningful groups.</p></div>
+  <div class="decision-card"><p><strong>Challenge 05 — Connecting inspiration with purchase</strong></p><p>An attractive product presentation is not enough. Users also need to understand how to select an item and proceed.</p></div>
+  <div class="decision-card"><p><strong>The framing that helped</strong></p><p>I considered the experience as a progression from uncertainty toward confidence — helping users make smaller decisions along the way rather than expecting them to know what they want at the start.</p></div>
+</div>
+</section>
+<section class="chapter portfolio-chapter-design" aria-labelledby="defining-the-experience"><h2 id="defining-the-experience"><span class="chapter-number">03.</span>Defining the User Experience</h2>
+<h2>Understanding different shopping intentions</h2>
+<p class="portfolio-editorial-lead">For this design exploration, I considered three common gift-shopping situations.</p><ol class="gift-scenario-grid" role="list" aria-label="Gift-shopping scenarios"><li><span class="gift-scenario-number">Scenario 01</span><h3>The purposeful shopper</h3><p>Find a gift for a specific occasion. This shopper has a reason to purchase but may still need help selecting the right product.</p><div class="gift-scenario-opportunity"><h4>UX opportunity</h4><p>make relevant categories and product information easy to explore.</p></div></li>
+<li><span class="gift-scenario-number">Scenario 02</span><h3>The inspiration seeker</h3><p>Browse gift ideas without a specific product in mind. This shopper benefits from visual discovery and recognisable product groupings.</p><div class="gift-scenario-opportunity"><h4>UX opportunity</h4><p>make browsing engaging without overwhelming.</p></div></li>
+<li><span class="gift-scenario-number">Scenario 03</span><h3>The decisive shopper</h3><p>Find or purchase a product they already have in mind. This shopper needs an efficient route to the relevant item.</p><div class="gift-scenario-opportunity"><h4>UX opportunity</h4><p>keep navigation, details, and purchasing actions clear.</p></div></li></ol><div class="gift-scenario-insight"><h3>My key insight</h3><p>A single e-commerce experience needs to support both exploration and focused purchasing. The challenge is creating an interface that lets users move naturally between the two.</p></div>
+</section>
+<section class="chapter portfolio-chapter-flow" aria-labelledby="experience-strategy"><h2 id="experience-strategy"><span class="chapter-number">04.</span>Experience Strategy</h2>
+<h2>Organizing the journey around discovery and decision-making</h2>
+<p class="portfolio-editorial-lead">I framed the proposed shopping experience around five stages. Each stage answers a different user question.</p>
+<ol class="workflow-steps portfolio-chapter-steps" role="list">
+<li><strong>Discover</strong><p>Help users understand what the store offers. <em>What can I find here?</em></p></li>
+<li><strong>Explore</strong><p>Allow users to browse relevant products and categories. <em>Which products might be suitable?</em></p></li>
+<li><strong>Evaluate</strong><p>Present the details needed to understand a product. <em>Is this the right gift?</em></p></li>
+<li><strong>Decide</strong><p>Make product selection and purchasing actions understandable. <em>Do I want to choose this item?</em></p></li>
+<li><strong>Purchase</strong><p>Provide a clear progression toward completing the order. <em>How do I complete the order?</em></p></li>
+</ol>
+<p>This approach helped me think about the website as a connected shopping experience rather than a set of unrelated pages.</p>
+</section>
+<section class="chapter portfolio-chapter-design" aria-labelledby="designing-the-experience"><h2 id="designing-the-experience"><span class="chapter-number">05.</span>Designing the E-commerce Experience</h2>
+<h2>Six areas, one continuous shopping journey</h2>
+<section class="case-module" aria-labelledby="area-01-homepage"><h3 id="area-01-homepage">Experience Area 01 — Homepage and First Impression</h3>
+<figure class="image-slot evos-gallery">
+  <iframe title="Gift Shop homepage and first impression in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/BB7AkFMvB2ky3B031qlWkz/Gift-Shop-Portfolio-UI?node-id=1-396&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">First impression</p><strong>Homepage and first impression</strong></figcaption>
+</figure>
+<div class="gift-overview gift-module-design">
+  <div class="gift-overview-context">
+    <div><h4>The design challenge</h4>
+<p>The homepage needs to communicate the store's purpose while encouraging visitors to explore. A gifting website also has an opportunity to create an emotional connection through visual presentation.</p></div>
+    <div><h4>My design thinking</h4>
+<p>I considered the homepage as the beginning of the shopping journey. It should help users recognise the store's offering and identify useful ways to begin browsing.</p></div>
+  </div>
+  <div><h4 id="gift-homepage-considerations">Design considerations</h4>
+    <ol class="gift-considerations" role="list" aria-labelledby="gift-homepage-considerations"><li><span aria-hidden="true">01</span><div><h5>Clear value proposition</h5><p>Visitors should quickly understand what the website offers.</p></div></li>
+<li><span aria-hidden="true">02</span><div><h5>Strong visual direction</h5><p>Imagery and typography can establish the character of the store.</p></div></li>
+<li><span aria-hidden="true">03</span><div><h5>Recognisable product entry points</h5><p>Categories and featured products provide starting points.</p></div></li>
+<li><span aria-hidden="true">04</span><div><h5>Balanced content hierarchy</h5><p>Promotional content should not obscure the shopping experience.</p></div></li>
+<li><span aria-hidden="true">05</span><div><h5>Clear navigation</h5><p>Users should move beyond the homepage without unnecessary searching.</p></div></li></ol>
+  </div>
+  <div class="gift-overview-opportunity"><h4 id="gift-homepage-journey">The proposed journey</h4>
+    <ol class="gift-overview-journey gift-module-journey" role="list" tabindex="0" aria-labelledby="gift-homepage-journey"><li><span aria-hidden="true">01</span><strong>Open the website</strong></li>
+<li><span aria-hidden="true">02</span><strong>Understand what the store offers</strong></li>
+<li><span aria-hidden="true">03</span><strong>Find an interesting category or product</strong></li>
+<li><span aria-hidden="true">04</span><strong>Begin exploring</strong></li></ol>
+  </div>
+</div>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>The homepage should do more than look attractive. It should help users recognise what they can do next.</p>
+</div>
+</section>
+<section class="case-module" aria-labelledby="area-02-categories"><h3 id="area-02-categories">Experience Area 02 — Product Categories and Navigation</h3>
+<figure class="image-slot evos-gallery">
+  <iframe title="Gift Shop product categories and navigation in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/BB7AkFMvB2ky3B031qlWkz/Gift-Shop-Portfolio-UI?node-id=6-977&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">Discovery tool</p><strong>Product categories and navigation</strong></figcaption>
+</figure>
+<div class="gift-overview gift-module-design">
+  <div class="gift-overview-context">
+    <div><h4>The design challenge</h4>
+<p>Gift shoppers may not know which product they want. An understandable category structure can help them narrow their options.</p></div>
+    <div><h4>My design thinking</h4>
+<p>I considered navigation as a discovery tool. The categories should provide recognisable ways to explore rather than simply reflect an internal inventory structure.</p></div>
+  </div>
+  <div><h4 id="gift-categories-considerations">Design considerations</h4>
+    <ol class="gift-considerations" role="list" aria-labelledby="gift-categories-considerations"><li><span aria-hidden="true">01</span><div><h5>Understandable category labels</h5><p>Users should recognise what each destination contains.</p></div></li>
+<li><span aria-hidden="true">02</span><div><h5>Logical grouping</h5><p>Related products should be organised meaningfully.</p></div></li>
+<li><span aria-hidden="true">03</span><div><h5>Consistent navigation patterns</h5><p>Users should understand how to move between categories.</p></div></li>
+<li><span aria-hidden="true">04</span><div><h5>Clear location awareness</h5><p>The interface should communicate which section is being explored.</p></div></li></ol>
+  </div>
+  <div class="gift-overview-opportunity"><h4 id="gift-categories-journey">The proposed journey</h4>
+    <ol class="gift-overview-journey gift-module-journey" role="list" tabindex="0" aria-labelledby="gift-categories-journey"><li><span aria-hidden="true">01</span><strong>Open a category</strong></li>
+<li><span aria-hidden="true">02</span><strong>Browse available products</strong></li>
+<li><span aria-hidden="true">03</span><strong>Identify promising options</strong></li>
+<li><span aria-hidden="true">04</span><strong>Continue to product details</strong></li></ol>
+  </div>
+</div>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>Information architecture has a direct influence on product discoverability. The easier it is to understand the categories, the easier it becomes to explore the store.</p>
+</div>
+</section>
+<section class="case-module" aria-labelledby="area-03-product-listing"><h3 id="area-03-product-listing">Experience Area 03 — Product Listing</h3>
+
+<div class="gift-overview gift-module-design">
+  <div class="gift-overview-context">
+    <div><h4>The design challenge</h4>
+<p>Product listings need to communicate enough information for users to compare options without overwhelming them.</p></div>
+    <div><h4>My design thinking</h4>
+<p>I considered product cards as decision-support components. A shopper should be able to recognise the product and understand its basic information before opening the detailed view.</p></div>
+  </div>
+  <div><h4 id="gift-listings-considerations">Design considerations</h4>
+    <ol class="gift-considerations" role="list" aria-labelledby="gift-listings-considerations"><li><span aria-hidden="true">01</span><div><h5>Product imagery</h5><p>Images should help users understand the item.</p></div></li>
+<li><span aria-hidden="true">02</span><div><h5>Product names</h5><p>Labels should be clear and readable.</p></div></li>
+<li><span aria-hidden="true">03</span><div><h5>Pricing</h5><p>Prices should be recognisable and consistently formatted.</p></div></li>
+<li><span aria-hidden="true">04</span><div><h5>Visual consistency</h5><p>Cards should follow a predictable structure.</p></div></li>
+<li><span aria-hidden="true">05</span><div><h5>Comfortable spacing</h5><p>Products should be easy to scan without feeling crowded.</p></div></li></ol>
+  </div>
+  <div class="gift-overview-opportunity"><h4 id="gift-listings-journey">The proposed journey</h4>
+    <ol class="gift-overview-journey gift-module-journey" role="list" tabindex="0" aria-labelledby="gift-listings-journey"><li><span aria-hidden="true">01</span><strong>Explore a category</strong></li>
+<li><span aria-hidden="true">02</span><strong>Scan product cards</strong></li>
+<li><span aria-hidden="true">03</span><strong>Compare interesting items</strong></li>
+<li><span aria-hidden="true">04</span><strong>Open a product</strong></li></ol>
+  </div>
+</div>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>A product listing is not simply a gallery. It helps users compare options and decide which products deserve closer attention.</p>
+</div>
+</section>
+<section class="case-module" aria-labelledby="area-04-product-details"><h3 id="area-04-product-details">Experience Area 04 — Product Details</h3>
+<figure class="image-slot evos-gallery">
+  <iframe title="Gift Shop product details in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/BB7AkFMvB2ky3B031qlWkz/Gift-Shop-Portfolio-UI?node-id=1-549&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">Focused decision</p><strong>Product details</strong></figcaption>
+</figure>
+<h4>The design challenge</h4>
+<p>Before purchasing a gift, shoppers need enough information to understand the item. The product detail page is where browsing becomes a more focused decision.</p>
+<h4>My design thinking</h4>
+<p>I considered the product detail page as a balance between presentation and practical information. The design should communicate what the product is while making the purchasing action understandable.</p>
+<h4 id="gift-product-details-considerations">Design considerations</h4><ol class="gift-considerations" role="list" aria-labelledby="gift-product-details-considerations"><li><span aria-hidden="true">01</span><div><h5>Clear product identity</h5><p>The name and imagery should be easy to recognise.</p></div></li>
+<li><span aria-hidden="true">02</span><div><h5>Readable pricing</h5><p>The shopper should understand the product's price.</p></div></li>
+<li><span aria-hidden="true">03</span><div><h5>Relevant descriptions</h5><p>Supporting information should help explain the item.</p></div></li>
+<li><span aria-hidden="true">04</span><div><h5>Clear selection controls</h5><p>Any applicable product options should be understandable.</p></div></li>
+<li><span aria-hidden="true">05</span><div><h5>Prominent purchasing action</h5><p>The next step should be recognisable.</p></div></li></ol>
+<h4>The proposed journey</h4>
+<p>User opens a product → Reviews imagery and details → Evaluates suitability → Selects the product.</p>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>Product detail design needs to support both emotional appeal and practical decision-making.</p>
+</div>
+</section>
+<section class="case-module" aria-labelledby="area-05-shopping-cart"><h3 id="area-05-shopping-cart">Experience Area 05 — Shopping Cart</h3>
+<figure class="image-slot evos-gallery">
+  <iframe title="Gift Shop shopping cart in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/BB7AkFMvB2ky3B031qlWkz/Gift-Shop-Portfolio-UI?node-id=1-622&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">Review point</p><strong>Shopping cart</strong></figcaption>
+</figure>
+<div class="gift-overview gift-module-design"><div class="gift-overview-context"><div><h4>The design challenge</h4>
+<p>Once users select products, they need to understand what they have chosen. The cart becomes an important review point.</p></div><div><h4>My design thinking</h4>
+<p>I considered the cart as a place where users should be able to recognise their selections and understand the order information.</p></div></div></div>
+<h4 id="gift-cart-considerations">Design considerations</h4><ol class="gift-considerations" role="list" aria-labelledby="gift-cart-considerations"><li><span aria-hidden="true">01</span><div><h5>Clear product summaries</h5><p>Selected items should be recognisable.</p></div></li>
+<li><span aria-hidden="true">02</span><div><h5>Readable quantities and prices</h5><p>Users should understand the relationship between items and totals.</p></div></li>
+<li><span aria-hidden="true">03</span><div><h5>Consistent information hierarchy</h5><p>Important order details should be easy to locate.</p></div></li>
+<li><span aria-hidden="true">04</span><div><h5>Recognisable next step</h5><p>The checkout action should be clear.</p></div></li></ol>
+<div class="gift-overview gift-module-design"><div class="gift-overview-opportunity"><h4 id="gift-cart-journey">The proposed journey</h4><ol class="gift-overview-journey gift-module-journey" role="list" tabindex="0" aria-labelledby="gift-cart-journey"><li><span aria-hidden="true">01</span><strong>Add an item</strong></li>
+<li><span aria-hidden="true">02</span><strong>Review the cart</strong></li>
+<li><span aria-hidden="true">03</span><strong>Check selected products</strong></li>
+<li><span aria-hidden="true">04</span><strong>Continue toward checkout</strong></li></ol></div></div>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>The cart is part of the customer's decision process, not simply a technical step before payment.</p>
+</div>
+</section>
+<section class="case-module" aria-labelledby="area-06-checkout"><h3 id="area-06-checkout">Experience Area 06 — Checkout Journey</h3>
+<figure class="image-slot evos-gallery">
+  <iframe title="Gift Shop checkout journey in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/BB7AkFMvB2ky3B031qlWkz/Gift-Shop-Portfolio-UI?node-id=1-727&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption><p class="eyebrow">Completion</p><strong>Checkout journey</strong></figcaption>
+</figure>
+<div class="gift-overview gift-module-design"><div class="gift-overview-context"><div><h4>The design challenge</h4>
+<p>A customer who has selected a gift needs an understandable path toward completing the purchase. The experience should minimise unnecessary uncertainty.</p></div><div><h4>My design thinking</h4>
+<p>I considered checkout as a structured sequence of information and decisions. Users should understand what is required and how to proceed.</p></div></div></div>
+<h4 id="gift-checkout-considerations">Design considerations</h4><ol class="gift-considerations" role="list" aria-labelledby="gift-checkout-considerations"><li><span aria-hidden="true">01</span><div><h5>Logical form structure</h5><p>Related information should be grouped.</p></div></li>
+<li><span aria-hidden="true">02</span><div><h5>Clear field labels</h5><p>Users should understand what to enter.</p></div></li>
+<li><span aria-hidden="true">03</span><div><h5>Readable order summary</h5><p>Important order information should remain understandable.</p></div></li>
+<li><span aria-hidden="true">04</span><div><h5>Helpful feedback</h5><p>The interface should communicate relevant validation or status information.</p></div></li>
+<li><span aria-hidden="true">05</span><div><h5>Clear progression</h5><p>Users should recognise the next action.</p></div></li></ol>
+<div class="gift-overview gift-module-design"><div class="gift-overview-opportunity"><h4 id="gift-checkout-journey">The proposed journey</h4><ol class="gift-overview-journey gift-module-journey" role="list" tabindex="0" aria-labelledby="gift-checkout-journey"><li><span aria-hidden="true">01</span><strong>Begin checkout</strong></li>
+<li><span aria-hidden="true">02</span><strong>Provide required details</strong></li>
+<li><span aria-hidden="true">03</span><strong>Review order information</strong></li>
+<li><span aria-hidden="true">04</span><strong>Complete the intended purchase action</strong></li></ol></div></div>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>A clear checkout experience supports confidence by helping users understand each step of the process.</p>
+</div>
+</section>
+</section>
+<section class="chapter portfolio-chapter-design" aria-labelledby="visual-design-direction"><h2 id="visual-design-direction"><span class="chapter-number">06.</span>Visual Design Direction</h2>
+<h2>Creating an inviting retail experience</h2><div class="gift-overview gift-visual-intro"><div class="gift-overview-lead"><p>Gift shopping is influenced by emotion, presentation, and personal preference. This creates an opportunity to use visual design to make browsing enjoyable.</p></div></div><ol class="gift-considerations gift-visual-principles" role="list" aria-label="Visual design principles"><li><span aria-hidden="true">01</span><div><h3>Product imagery</h3><p>Imagery can help shoppers imagine the product as a gift.</p></div></li>
+<li><span aria-hidden="true">02</span><div><h3>Typography</h3><p>A clear type hierarchy can distinguish product names, prices, descriptions, and actions.</p></div></li>
+<li><span aria-hidden="true">03</span><div><h3>Colour</h3><p>A cohesive palette can establish personality while preserving readability.</p></div></li>
+<li><span aria-hidden="true">04</span><div><h3>Spacing</h3><p>Consistent spacing helps separate product information and makes browsing more comfortable.</p></div></li>
+<li><span aria-hidden="true">05</span><div><h3>Components</h3><p>Reusable product cards, buttons, navigation patterns, and form elements support consistency.</p></div></li>
+<li class="gift-visual-guiding"><span aria-hidden="true">06</span><div><h3>The guiding principle</h3><p>The visual experience should make products appealing while keeping the shopping process easy to understand.</p></div></li></ol>
+</section>
+<section class="chapter portfolio-chapter-design" aria-labelledby="key-design-decisions"><h2 id="key-design-decisions"><span class="chapter-number">07.</span>Key Design Decisions and Trade-offs</h2>
+<h2>The choices that shaped the shopping experience</h2>
+<div class="decision-card"><h3>Decision 01 — Balance inspiration with usability</h3>
+<div class="portfolio-editorial-panel portfolio-panel-problem">
+<h4>The challenge</h4>
+<p>A gift-shopping website needs to feel engaging without becoming difficult to navigate.</p>
+</div>
+<div class="portfolio-editorial-panel portfolio-panel-thinking">
+<h4>My approach</h4>
+<p>I considered how visual presentation and clear navigation could work together.</p>
+</div>
+<h4>Why it matters</h4>
+<p>Users need both inspiration and a practical route toward selecting a product.</p>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>An attractive interface becomes more valuable when it supports the user's task.</p>
+</div>
+</div>
+<div class="decision-card"><h3>Decision 02 — Support exploration and focused purchasing</h3>
+<div class="portfolio-editorial-panel portfolio-panel-problem">
+<h4>The challenge</h4>
+<p>Some shoppers browse without a specific product in mind, while others know what they want.</p>
+</div>
+<div class="portfolio-editorial-panel portfolio-panel-thinking">
+<h4>My approach</h4>
+<p>I considered category browsing and direct product evaluation as complementary experiences.</p>
+</div>
+<h4>Why it matters</h4>
+<p>The website should accommodate different shopping intentions.</p>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>Good information architecture supports more than one path toward the same outcome.</p>
+</div>
+</div>
+<div class="decision-card"><h3>Decision 03 — Use product cards to simplify comparison</h3>
+<div class="portfolio-editorial-panel portfolio-panel-problem">
+<h4>The challenge</h4>
+<p>Users need to evaluate multiple options efficiently.</p>
+</div>
+<div class="portfolio-editorial-panel portfolio-panel-thinking">
+<h4>My approach</h4>
+<p>I considered a consistent card hierarchy that emphasises product imagery, name, and price.</p>
+</div>
+<h4>Why it matters</h4>
+<p>Predictable layouts help shoppers compare items.</p>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>Reusable components can improve both visual consistency and functional usability.</p>
+</div>
+</div>
+<div class="decision-card"><h3>Decision 04 — Give product details appropriate emphasis</h3>
+<div class="portfolio-editorial-panel portfolio-panel-problem">
+<h4>The challenge</h4>
+<p>A product may look appealing, but the shopper still needs practical information.</p>
+</div>
+<div class="portfolio-editorial-panel portfolio-panel-thinking">
+<h4>My approach</h4>
+<p>I considered how product imagery, descriptions, prices, and actions should relate visually.</p>
+</div>
+<h4>Why it matters</h4>
+<p>A good detail page supports informed purchasing decisions.</p>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>Visual design should help users understand a product, not only admire it.</p>
+</div>
+</div>
+<div class="decision-card"><h3>Decision 05 — Keep the shopping journey connected</h3>
+<div class="portfolio-editorial-panel portfolio-panel-problem">
+<h4>The challenge</h4>
+<p>A shopper moves through several stages before purchasing.</p>
+</div>
+<div class="portfolio-editorial-panel portfolio-panel-thinking">
+<h4>My approach</h4>
+<p>I considered the relationship between discovery, evaluation, cart review, and checkout.</p>
+</div>
+<h4>Why it matters</h4>
+<p>The experience should feel coherent from the first interaction to the final step.</p>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>The quality of an e-commerce experience depends on the connections between its screens.</p>
+</div>
+</div>
+</section>
+<section class="chapter portfolio-chapter-flow" aria-labelledby="independent-design-process"><h2 id="independent-design-process"><span class="chapter-number">08.</span>Independent Design Process</h2>
+<h2>Exploring product design beyond client requirements</h2>
+<div class="gift-overview gift-independent-process">
+  <div class="gift-overview-lead"><p>Gift Shop was an independent project. This made it an opportunity to explore an e-commerce experience from a design perspective.</p></div>
+  <ol class="gift-overview-journey gift-process-journey" role="list" tabindex="0" aria-label="Independent design process stages"><li><span aria-hidden="true">01</span><div class="gift-process-card"><h3>Define the experience</h3><p>Frame the central shopping problem and the intended customer journey.</p></div></li>
+<li><span aria-hidden="true">02</span><div class="gift-process-card"><h3>Understand user intentions</h3><p>Consider how different shoppers approach gift discovery and purchasing.</p></div></li>
+<li><span aria-hidden="true">03</span><div class="gift-process-card"><h3>Organize the experience</h3><p>Establish the relationship between product categories, listings, details, and shopping actions.</p></div></li>
+<li><span aria-hidden="true">04</span><div class="gift-process-card"><h3>Explore interface structures</h3><p>Consider how information hierarchy and layout can support browsing and decision-making.</p></div></li>
+<li><span aria-hidden="true">05</span><div class="gift-process-card"><h3>Develop the visual direction</h3><p>Use typography, imagery, spacing, and reusable patterns to establish a coherent retail experience.</p></div></li>
+<li><span aria-hidden="true">06</span><div class="gift-process-card"><h3>Evaluate the journey</h3><p>Examine whether users can understand the progression from discovery toward purchasing.</p></div></li></ol>
+  <div class="gift-overview-challenge"><h3>The value of independent work</h3><p>Self-directed projects allow designers to explore ideas and develop visual and interaction design capabilities. They also provide room to think about the complete experience rather than only an assigned screen.</p></div>
+</div>
+</section>
+<section class="chapter portfolio-chapter-outcome" aria-labelledby="project-outcome"><h2 id="project-outcome"><span class="chapter-number">09.</span>Project Outcome</h2>
+<div class="gift-overview gift-outcome">
+  <div class="gift-overview-lead"><h2>An independent exploration of e-commerce UX/UI</h2><p>Gift Shop represents an independent web design project focused on the e-commerce and retail domain.</p><p>The project provides a foundation for demonstrating how product discovery, visual hierarchy, and shopping interactions can come together in a digital storefront.</p></div>
+</div>
+<h3 id="gift-portfolio-capabilities">Portfolio capabilities demonstrated</h3>
+<ol class="gift-considerations gift-capabilities" role="list" aria-labelledby="gift-portfolio-capabilities"><li><span aria-hidden="true">01</span><div><h4>Consumer experience thinking</h4><p>Considering how people explore and evaluate products.</p></div></li>
+<li><span aria-hidden="true">02</span><div><h4>Information architecture</h4><p>Organising the shopping experience around recognisable categories and journeys.</p></div></li>
+<li><span aria-hidden="true">03</span><div><h4>Visual design</h4><p>Using presentation and hierarchy to support product discovery.</p></div></li>
+<li><span aria-hidden="true">04</span><div><h4>Interaction design</h4><p>Considering how users move between browsing, selection, and purchase-related actions.</p></div></li>
+<li><span aria-hidden="true">05</span><div><h4>End-to-end experience thinking</h4><p>Understanding the relationship between individual screens and the overall shopping journey.</p></div></li>
+<li><span aria-hidden="true">06</span><div><h4>Design ownership</h4><p>Defining the problem, structure, and visual direction without an external brief.</p></div></li></ol>
+</section>
+<section class="chapter portfolio-chapter-reflection" aria-labelledby="what-i-learned"><h2 id="what-i-learned"><span class="chapter-number">10.</span>What I Learned</h2>
+<h2>Learning to design around customer decisions</h2>
+<div class="module-decisions">
+  <div class="decision-card"><p><strong>1. Shopping begins before a product is selected</strong></p><p>Gift shoppers may need help identifying what they want. This makes discovery an important part of the experience.</p></div>
+  <div class="decision-card"><p><strong>2. Inspiration and usability should complement one another</strong></p><p>Visual presentation can attract attention, but clear interaction design helps users act on their interest.</p></div>
+  <div class="decision-card"><p><strong>3. Information architecture influences product discovery</strong></p><p>Recognisable categories help users navigate unfamiliar product collections.</p></div>
+  <div class="decision-card"><p><strong>4. Product cards are decision-making tools</strong></p><p>Consistent presentation helps users scan and compare options.</p></div>
+  <div class="decision-card"><p><strong>5. Product details need both emotion and information</strong></p><p>A shopper may be drawn to an item visually but still needs practical details before purchasing.</p></div>
+  <div class="decision-card"><p><strong>6. Visual hierarchy supports faster understanding</strong></p><p>Typography, spacing, and grouping help distinguish important information from supporting content.</p></div>
+  <div class="decision-card"><p><strong>7. Consistency makes shopping easier</strong></p><p>Repeated interface patterns reduce the effort needed to understand different screens.</p></div>
+  <div class="decision-card"><p><strong>8. The cart is a review experience</strong></p><p>Users need to recognise their selections and understand the order before continuing.</p></div>
+  <div class="decision-card"><p><strong>9. Checkout requires clarity</strong></p><p>The final steps of a purchase should communicate what information is required and what action comes next.</p></div>
+  <div class="decision-card"><p><strong>10. Independent projects strengthen design ownership</strong></p><p>Self-directed concepts provide room to explore the relationship between product thinking, UX, and visual design.</p></div>
+  <div class="decision-card"><p><strong>11. A coherent experience matters more than isolated screens</strong></p><p>The transition between discovery, evaluation, and purchase is an important part of e-commerce UX.</p></div>
+  <div class="decision-card"><p><strong>12. Design should support the shopper's confidence</strong></p><p>The overall experience should help users understand their choices and proceed without unnecessary confusion.</p></div>
+</div>
+</section>
+<section class="chapter portfolio-chapter-reflection" aria-labelledby="final-reflection"><h2 id="final-reflection"><span class="chapter-number">11.</span>Final Reflection</h2>
+<h2>Designing shopping experiences that balance emotion and clarity</h2>
+<div class="gift-overview gift-reflection">
+  <div class="gift-overview-lead"><p>Gift Shop is an independent e-commerce design project that represents my interest in consumer-facing digital experiences.</p></div>
+  <div class="gift-overview-context">
+    <div><h3>Starting with an occasion or recipient</h3><p>The gifting context provides an interesting design challenge because users may begin with an occasion or recipient rather than a specific product. This makes discovery, visual presentation, and information hierarchy important parts of the shopping journey.</p></div>
+    <div><h3>Connecting the shopping stages</h3><p>The project offers an opportunity to demonstrate my thinking around retail interfaces, product exploration, and the relationship between different shopping stages.</p></div>
+  </div>
+  <div class="gift-overview-challenge gift-reflection-takeaway"><h3>My central design takeaway</h3><p><strong>My central design takeaway is that a good gifting experience should help people move from inspiration to a confident decision, without making the process feel complicated.</strong></p></div>
+  <div class="gift-reflection-note"><p>Gift Shop adds a consumer e-commerce perspective to my broader portfolio of enterprise, healthcare, education, and platform design work.</p></div>
+</div>
+</section>
+    </article>
+  </div>
+  <section class="next-projects" aria-labelledby="next-projects-title">
+    <h2 id="next-projects-title">Explore next</h2>
+    <div class="next-project-grid" data-project-source="featured">
+      <a class="next-project" href="/jimsonporfz.github.io/work/maithil-connect/?from=featured">
+  <div class="format-image-slot format-related-slot" aria-hidden="true"></div>
+  <span>Maithil Connect <span aria-hidden="true">↗</span></span>
+</a>
+      <a class="next-project" href="/jimsonporfz.github.io/work/kichcharge-creative/?from=featured">
+  <div class="format-image-slot format-related-slot" aria-hidden="true"></div>
+  <span>Kichcharge Creative <span aria-hidden="true">↗</span></span>
+</a>
+    </div>
+    <div class="next-project-grid" data-project-source="all">
+      <a class="next-project" href="/jimsonporfz.github.io/work/internin/?from=all"><div class="format-image-slot format-related-slot" aria-hidden="true"></div><span>InternIn <span aria-hidden="true">↗</span></span></a>
+      <a class="next-project" href="/jimsonporfz.github.io/work/e-data/?from=all"><div class="format-image-slot format-related-slot" aria-hidden="true"></div><span>E-Data <span aria-hidden="true">↗</span></span></a>
+    </div>
+  </section>
+</main>
+<footer class="case-footer">
+  <a class="case-footer-brand" href="/jimsonporfz.github.io/#home" aria-label="Jimson Baro home"><img src="/jimsonporfz.github.io/favicon.png" width="40" height="40" alt=""></a>
+  <nav aria-label="Portfolio quick links">
+    <a href="/jimsonporfz.github.io/#home">Home</a>
+    <a href="/jimsonporfz.github.io/#work">Work</a>
+    <a href="/jimsonporfz.github.io/#about">About</a>
+    <a href="https://chatgpt.com/library?file_id=libfile_63afff16f79881919a841af07658d682&amp;account_id=personal">Resume</a>
+    <a href="https://in.linkedin.com/in/jimson-baro-07339016a">Let’s connect</a>
+  </nav>
+  <div class="case-footer-credit">
+    <p><span class="case-footer-signature">Custom design made with Love</span>💖</p>
+    <p>© Jimson Baro 2026</p>
+  </div>
+</footer>
+<script>
+/* ---- Context menu (On this page) : hardened scroll-spy + smooth click ---- */
+(function () {
+  const nav = document.querySelector('nav[aria-label="Case study contents"]');
+  if (!nav) return;
+
+  const links = Array.from(nav.querySelectorAll('a[href^="#"]'));
+  const chapters = links
+    .map(link => {
+      const id = decodeURIComponent(link.getAttribute('href').slice(1));
+      const heading = document.getElementById(id);
+      return heading ? { link, heading } : null;
+    })
+    .filter(Boolean);
+
+  if (!chapters.length) return;
+
+  let current = null;
+  let ticking = false;
+
+  function setActive(entry) {
+    if (!entry || entry === current) return;
+    if (current) current.link.removeAttribute('aria-current');
+    current = entry;
+    current.link.setAttribute('aria-current', 'location');
+
+    if (nav.scrollHeight > nav.clientHeight) {
+      const navBox = nav.getBoundingClientRect();
+      const linkBox = current.link.getBoundingClientRect();
+      if (linkBox.top < navBox.top) {
+        nav.scrollTop += linkBox.top - navBox.top;
+      } else if (linkBox.bottom > navBox.bottom) {
+        nav.scrollTop += linkBox.bottom - navBox.bottom;
+      }
+    }
+  }
+
+  function computeActive() {
+    ticking = false;
+    const readingLine = Math.min(140, window.innerHeight * 0.25);
+    let active = chapters[0];
+    for (const entry of chapters) {
+      if (entry.heading.getBoundingClientRect().top <= readingLine) active = entry;
+      else break;
+    }
+    const page = document.scrollingElement;
+    if (page.scrollTop + page.clientHeight >= page.scrollHeight - 2) {
+      active = chapters[chapters.length - 1];
+    }
+    setActive(active);
+  }
+
+  function schedule() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(computeActive);
+  }
+
+  links.forEach(link => {
+    link.addEventListener('click', event => {
+      const id = decodeURIComponent(link.getAttribute('href').slice(1));
+      const target = document.getElementById(id);
+      if (!target) return;
+      event.preventDefault();
+
+      const offset = 84;
+      const top = target.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+
+      const entry = chapters.find(c => c.link === link);
+      if (entry) setActive(entry);
+
+      history.replaceState(null, '', '#' + id);
+    });
+  });
+
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  window.addEventListener('hashchange', schedule);
+  window.addEventListener('pageshow', schedule);
+  document.fonts && document.fonts.ready && document.fonts.ready.then(schedule);
+  computeActive();
+})();
+
+/* ---- Auto-hiding top site bar ---- */
+(function () {
+  const siteBar = document.querySelector('.site-bar');
+  if (!siteBar) return;
+  let previousScroll = Math.max(0, window.scrollY);
+  let scrollDirection = 0;
+  let scrollDistance = 0;
+  let frame = 0;
+
+  function update() {
+    frame = 0;
+    const y = Math.max(0, window.scrollY);
+    const delta = y - previousScroll;
+    previousScroll = y;
+    siteBar.classList.toggle('is-scrolled', y > 12);
+    if (y <= 12) {
+      scrollDirection = scrollDistance = 0;
+      siteBar.classList.remove('is-scroll-hidden');
+      return;
+    }
+    if (!delta) return;
+    const direction = Math.sign(delta);
+    if (direction !== scrollDirection) scrollDistance = 0;
+    scrollDirection = direction;
+    scrollDistance += Math.abs(delta);
+    if (scrollDistance >= 10) {
+      siteBar.classList.toggle('is-scroll-hidden', direction > 0);
+    }
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!frame) frame = requestAnimationFrame(update);
+  }, { passive: true });
+  window.addEventListener('pageshow', update);
+  siteBar.addEventListener('focusin', event => {
+    if (event.target.matches(':focus-visible')) siteBar.classList.remove('is-scroll-hidden');
+  });
+  update();
+})();
+</script>
+<script>
+/* ---- Carousels ---- */
+for (const carousel of document.querySelectorAll('.evos-carousel')) {
+  const track = carousel.querySelector('.evos-carousel-track');
+  const slides = Array.from(track.children);
+  const captions = slides.map(slide => slide.querySelector('figcaption'));
+  const controls = carousel.querySelector('.evos-carousel-controls');
+  const previous = controls.querySelector('[data-direction="previous"]');
+  const next = controls.querySelector('[data-direction="next"]');
+  const count = controls.querySelector('.evos-carousel-count');
+  const title = document.createElement('p');
+  title.className = 'evos-carousel-title';
+  const navigation = document.createElement('div');
+  navigation.className = 'evos-carousel-navigation';
+  navigation.append(previous, count, next);
+  controls.append(title, navigation);
+  let active = 0;
+  let requested = null;
+  let frame = 0;
+
+  const position = index => slides[index].offsetLeft - slides[0].offsetLeft;
+
+  function updateControls(index) {
+    const caption = captions[index].textContent.trim();
+    if (title.textContent !== caption) title.textContent = caption;
+    previous.setAttribute('aria-disabled', String(index === 0));
+    next.setAttribute('aria-disabled', String(index === slides.length - 1));
+    const label = (index + 1) + ' / ' + slides.length;
+    if (count.textContent !== label) count.textContent = label;
+  }
+
+  function sync() {
+    frame = 0;
+    const left = track.scrollLeft;
+    active = slides.reduce((closest, slide, index) =>
+      Math.abs(position(index) - left) < Math.abs(position(closest) - left) ? index : closest, 0);
+    if (requested !== null && Math.abs(position(requested) - left) < 2) requested = null;
+    updateControls(requested ?? active);
+  }
+
+  function move(direction) {
+    const index = requested ?? active;
+    const target = Math.max(0, Math.min(slides.length - 1, index + direction));
+    if (target === index) return;
+    requested = target;
+    updateControls(target);
+    track.scrollTo({
+      left: position(target),
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+    });
+  }
+
+  track.addEventListener('scroll', () => {
+    if (!frame) frame = requestAnimationFrame(sync);
+  }, { passive: true });
+  const releaseTarget = () => { requested = null; sync(); };
+  track.addEventListener('scrollend', releaseTarget);
+  track.addEventListener('pointerdown', releaseTarget, { passive: true });
+  track.addEventListener('wheel', releaseTarget, { passive: true });
+  track.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    move(event.key === 'ArrowLeft' ? -1 : 1);
+  });
+  previous.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  window.addEventListener('resize', releaseTarget);
+  sync();
+  for (const caption of captions) caption.hidden = true;
+  controls.hidden = false;
+}
+</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="portfolio-color-red" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.85 0.15 0 0 0  0.08 0.80 0.12 0 0  0.22 0 0.78 0 0  0 0 0 1 0"/></filter><filter id="portfolio-color-green" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.79 0.05 0.16 0 0  0.12 0.82 0.06 0 0  0 0.25 0.75 0 0  0 0 0 1 0"/></filter><filter id="portfolio-color-blue" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.76 0 0.24 0 0  0.05 0.90 0.05 0 0  0.12 0.1 0.78 0 0  0 0 0 1 0"/></filter></defs></svg>
+<script src="/jimsonporfz.github.io/work/case-study-nav.js" defer></script>
+</body>
+</html>

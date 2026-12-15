@@ -1,0 +1,1319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fettle Health | Jimson Baro</title>
+<meta name="description" content="Fettle Health case study by Jimson Baro, connecting health communities, specialist consultations and personal health management.">
+<link rel="icon" type="image/png" sizes="64x64" href="/jimsonporfz.github.io/favicon.png?v=full-logo">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../evos/case-study.css?v=chapter-scrollbar">
+<style>
+.fettle-hero h1 { font-size: clamp(3rem, 7vw, 6.6rem); text-wrap: balance; }
+.fettle-screen {
+  display: grid;
+  align-content: center;
+  aspect-ratio: 1306 / 816;
+  container-type: inline-size;
+  background: linear-gradient(135deg, #f5f0ff, #e7f3ef);
+}
+.fettle-screen-inner { padding: 6cqi; }
+.fettle-screen-inner .eyebrow { margin: 0 0 .3em; font-size: clamp(.55rem, 2.4cqi, .9rem); }
+.fettle-screen-heading { margin: 0 0 .7em; font-size: clamp(.9rem, 5.1cqi, 2.3rem); line-height: 1.15; }
+.fettle-roles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5cqi;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.fettle-roles li {
+  display: grid;
+  align-content: start;
+  gap: .3em;
+  padding: 2.5cqi 2cqi;
+  margin: 0;
+  border: 1px solid #d8d7e7;
+  border-radius: .5rem;
+  background: #ffffffa6;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+  font-size: clamp(.57rem, 2.7cqi, 1rem);
+  line-height: 1.35;
+}
+.fettle-label { margin: 1.5rem 0 .25rem; }
+.fettle-decision-label { margin-bottom: .5rem; }
+.decision-card > :last-child, .fettle-journey p { margin-bottom: 0; }
+.fettle-journey > li:nth-child(3n)::after { content: none; }
+.next-project img { aspect-ratio: 640 / 300; object-fit: cover; object-position: top; }
+@media (min-width: 1150px) {
+  .fettle-details { grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.2fr) minmax(0, 1.9fr); }
+}
+@media (max-width: 1149px) { .fettle-details > div:last-child { grid-column: span 2; } }
+</style>
+<script>
+  if (new URLSearchParams(location.search).get('from') === 'all') {
+    document.documentElement.dataset.projectSource = 'all';
+  }
+</script>
+<style>main article :is(p,li,.case-module > h2){max-width:none}</style>
+<link rel="stylesheet" href="/jimsonporfz.github.io/work/case-study-polish.css">
+<style>
+@media(min-width:761px){
+  .fettle-main{max-width:none;padding-inline:clamp(1rem,2vw,2rem)}
+  .fettle-main > :not(.fettle-layout){max-width:76rem;margin-inline:auto}
+  .fettle-layout{grid-template-columns:minmax(10rem,14rem) minmax(0,1fr);gap:clamp(1.25rem,2vw,2.5rem)}
+  .fettle-layout > article{min-width:0}
+}
+@media(min-width:1280px){
+  .fettle-layout{grid-template-columns:minmax(13rem,1fr) minmax(0,min(68rem,calc(100% - 30rem))) minmax(13rem,1fr)}
+  .fettle-layout > nav{width:min(100%,16rem)}
+  .fettle-layout > article{grid-column:2}
+}
+.fettle-layout > nav a {
+  min-height: 2.25rem;
+  padding: .45rem .55rem;
+  border-radius: .5rem;
+  line-height: 1.35;
+}
+.fettle-layout > nav a[aria-current="location"] {
+  background: color-mix(in srgb, var(--accent) 11%, transparent);
+}
+@media (max-width: 760px) {
+  .fettle-layout > nav { border-block-end: 1px solid var(--line); }
+  .fettle-layout > nav a { min-height: 2.75rem; }
+}
+</style>
+<style>
+.fettle-overview { --overview-ink: #233531; --overview-muted: #435650; color: var(--overview-ink); }
+.fettle-overview-intro h3 { max-inline-size: 36ch; margin: 0 0 .95rem; font-size: clamp(1.4rem, 1.14rem + 1.05vw, 2.15rem); line-height: 1.23; letter-spacing: -.018em; text-wrap: balance; }
+.fettle-overview p { color: var(--overview-muted); line-height: 1.6; }
+.fettle-overview-intro p, .fettle-overview-delivery p { max-inline-size: 65ch; }
+.fettle-overview-challenge { margin-block: 1.5rem 2rem; padding: 1rem clamp(1rem, 3vw, 1.75rem); border: 1px solid #ded3ea; border-radius: .85rem; background: #f5eff9; }
+.fettle-overview h4, .fettle-overview h5 { margin: 0 0 .5rem; }
+.fettle-overview-challenge p { margin: 0; max-inline-size: 55ch; font-size: clamp(1.05rem, 1rem + .55vw, 1.35rem); color: var(--overview-ink); }
+.fettle-overview-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .8rem; list-style: none; margin: 0; padding: 0; }
+.fettle-overview-cards > li { margin: 0; padding: 1.2rem; border: 1px solid var(--line); border-radius: .75rem; background: #fff; }
+.fettle-overview-icon { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 10px; color: var(--accent); }
+.fettle-overview-cards h5 { margin: .8rem 0 .4rem; font-size: 1.05rem; line-height: 1.3; }
+.fettle-overview-cards p { margin: 0; }
+.fettle-overview-delivery { margin-block-start: 1.75rem; padding-block-start: 1rem; border-block-start: 1px solid #cbdad4; }
+.fettle-intro-band { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.8rem; margin:1rem 0 0; }
+.fettle-intro-band > div { padding:clamp(.9rem,2vw,1.4rem); border:1px solid var(--pillar-line,#ded4ea); border-radius:.85rem; background:var(--pillar-fill,#f7f3fa); }
+.fettle-intro-band > div:nth-child(2) { --pillar-line:#d0e1d8; --pillar-fill:#f1f7f3; }
+.fettle-intro-band > div:nth-child(3) { --pillar-line:#eadbd0; --pillar-fill:#fbf5ef; }
+.fettle-intro-band dt { font-weight:700; line-height:1.35; }
+.fettle-intro-band dd { margin:.45rem 0 0; color:var(--overview-muted); line-height:1.55; }
+.fettle-intro-roles { grid-template-columns:1fr; gap:.5rem; }
+.fettle-intro-roles > div { display:grid; grid-template-columns:minmax(9rem,1fr) minmax(0,2.4fr); align-items:baseline; gap:.35rem 1rem; border-inline-start-width:3px; background:#fcfbfd; }
+.fettle-intro-roles dd { margin:0; }
+.fettle-overview-challenge { background:linear-gradient(115deg,#f3ebf9,#faf7fc); }
+.fettle-overview-challenge h4, .fettle-overview-challenge p { color:#3f3451; }
+@media(max-width:680px) { .fettle-intro-band, .fettle-intro-roles > div { grid-template-columns:1fr; } }
+.fettle-research-questions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; margin: 1.15rem 0 0; }
+.fettle-research-questions > div { padding: clamp(1rem, 2.5vw, 1.5rem); border: 1px solid #e1d9eb; border-radius: .8rem; background: #f7f3fa; }
+.fettle-research-questions > div:nth-child(2), .fettle-research-questions > div:nth-child(3) { background: #f1f6f3; border-color: #d9e5dd; }
+.fettle-research-questions dt { font-size: 1.03rem; font-weight: 700; line-height: 1.3; }
+.fettle-research-questions dd { margin: .55rem 0 0; color: var(--overview-muted); line-height: 1.6; }
+@media (max-width: 680px) { .fettle-research-questions { grid-template-columns: 1fr; } }
+.fettle-approach-intro { padding:clamp(1rem,3vw,1.8rem); margin-block:1rem; border:1px solid #e1d8eb; border-radius:.85rem; background:#f7f3fa; }
+.fettle-approach-intro h2 { max-inline-size:36ch; font-size:clamp(1.4rem,1.14rem + 1.05vw,2.15rem); line-height:1.23; text-wrap:balance; }
+.fettle-approach-intro p { max-inline-size:68ch; }
+.fettle-approach-intro > :first-child { margin-top:0; }
+.fettle-approach-intro > :last-child { margin-bottom:0; font-weight:650; }
+.fettle-principles { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem; }
+.fettle-principle { padding:clamp(1rem,2.4vw,1.45rem); border:1px solid #dedfe5; border-radius:.8rem; background:#fcfbfd; }
+.fettle-principle:nth-child(2n) { background:#f3f7f4; border-color:#d9e5dd; }
+.fettle-principle:last-child { grid-column:1 / -1; }
+.fettle-principle h3 { margin:0 0 .65rem; line-height:1.35; }
+.fettle-principle p { margin:0 0 .5rem; }
+.fettle-principle p:last-child { margin-bottom:0; }
+@media(max-width:700px) { .fettle-principles { grid-template-columns:1fr; } }
+.fettle-module-decisions,.fettle-module-journeys { display:grid; gap:.8rem; margin-block:.85rem 1.5rem; }
+.fettle-module-decisions { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.fettle-module-journeys { grid-template-columns:repeat(3,minmax(0,1fr)); padding:0; list-style:none; }
+.fettle-module-journeys > li { margin:0; padding:clamp(.85rem,2vw,1.2rem); border:1px solid #e1d8eb; border-block-start:2px solid var(--accent); border-radius:.6rem; background:#f7f3fa; line-height:1.55; }
+.fettle-module-decisions > .decision-card { margin:0; padding:clamp(.9rem,2vw,1.35rem); border:1px solid #e1d8eb; border-radius:.8rem; background:#faf7fc; }
+.fettle-module-decisions > .decision-card { background:#fff; }
+.fettle-module-opening > div:nth-child(2) { background:#f2f7f4; border-color:#d9e5dd; }
+.fettle-module-decisions p:last-child { margin-bottom:0; }
+@media(max-width:760px) { .fettle-module-decisions,.fettle-module-journeys { grid-template-columns:1fr; } }
+.fettle-module-summary { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem; margin-top:1.25rem; }
+.fettle-module-summary > div,.fettle-module-summary > .callout { margin:0; padding:clamp(1rem,2.5vw,1.45rem); border:1px solid #dae6de; border-radius:.8rem; background:#f2f7f4; }
+.fettle-module-summary > .callout { border-color:#e1d8eb; background:#f7f2fb; }
+.fettle-module-summary h4,.fettle-module-summary .callout strong { margin:0 0 .55rem; }
+.fettle-module-summary .callout strong { display:block; }
+.fettle-module-summary > div > p { margin:0; }
+@media(max-width:700px) { .fettle-module-summary { grid-template-columns:1fr; } }
+.fettle-module-journeys { position:relative; padding-block-start:1rem; }
+.fettle-module-journeys::before { content:""; position:absolute; inset-block-start:.25rem; inset-inline:calc((100% - 1.6rem) / 6); border-block-start:2px solid var(--accent); }
+.fettle-module-journeys > li { position:relative; }
+.fettle-module-journeys > li::before { content:""; position:absolute; inset-block-start:-.75rem; inset-inline-start:50%; height:.75rem; border-inline-start:2px solid var(--accent); }
+@media(max-width:760px) {
+  .fettle-module-journeys { padding-block-start:0; padding-inline-start:1rem; }
+  .fettle-module-journeys::before { inset-block:.9rem; inset-inline:.25rem auto; border-block-start:0; border-inline-start:2px solid var(--accent); }
+  .fettle-module-journeys > li::before { inset-block-start:.9rem; inset-inline-start:-.75rem; width:.75rem; height:0; border-inline-start:0; border-block-start:2px solid var(--accent); }
+}
+.fettle-module-journeys.fettle-access-journey { grid-template-columns:repeat(var(--journey-columns,4),minmax(0,1fr)); counter-reset:access-step; padding:0; }
+.fettle-module-journeys.fettle-access-journey::before { content:none; }
+.fettle-access-journey > li { counter-increment:access-step; }
+.fettle-access-journey > li::before { content:counter(access-step); position:static; display:grid; place-items:center; width:1.75rem; height:1.75rem; margin-block-end:.65rem; border:0; border-radius:50%; background:#ede4f4; color:#403453; font-weight:700; }
+.fettle-access-journey > li:not(:last-child)::after { content:""; position:absolute; inset-inline-start:100%; inset-block-start:1.75rem; width:.8rem; border-block-start:2px solid var(--accent); }
+@media(max-width:760px) {
+  .fettle-module-journeys.fettle-access-journey { grid-template-columns:1fr; }
+  .fettle-access-journey > li:not(:last-child)::after { inset-inline-start:1.75rem; inset-block-start:100%; width:0; height:.8rem; border-block-start:0; border-inline-start:2px solid var(--accent); }
+}
+.fettle-module-opening { display:grid; gap:.9rem; margin-block:1rem 1.65rem; }
+.fettle-module-opening > div { padding:clamp(1rem,3vw,1.65rem); border:1px solid var(--line); border-radius:.85rem; background:#fff; }
+.fettle-module-opening > div:nth-child(2) { background:#faf7fc; }
+.fettle-module-opening h4 { margin:.8rem 0 .65rem; max-inline-size:50ch; line-height:1.35; }
+.fettle-module-opening p { max-inline-size:68ch; }
+.fettle-module-opening > div > p:last-child { margin-block-end:0; }
+.fettle-feed-audience { margin-block-start:1rem; padding:clamp(.9rem,2.5vw,1.35rem); background:#f5eff9; border-inline-start:3px solid #8a70a5; border-radius:0 .65rem .65rem 0; }
+.fettle-feed-audience p { margin:0; }
+.fettle-feed-audience p + p { margin-block-start:.55rem; }
+.fettle-handoff-panel { margin-block:1.5rem; padding:clamp(1rem,3vw,1.8rem); border:1px solid #e1d8eb; border-radius:1rem; background:#f7f3fa; }
+.fettle-handoff-panel h3 { margin:0 0 .65rem; }
+.fettle-handoff-panel > p { max-inline-size:65ch; }
+.fettle-handoff-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; margin-block:1rem; }
+.fettle-handoff-cards > p { margin:0; padding:.9rem 1rem; background:#fff; border:1px solid #e1d8eb; border-inline-start:3px solid #8a70a5; border-radius:.65rem; font-weight:600; }
+.fettle-handoff-panel > p:last-child { margin-block-end:0; }
+@media(max-width:640px) { .fettle-handoff-cards { grid-template-columns:1fr; } }
+.fettle-timeline,.fettle-deliverables { display:grid; gap:.85rem; margin-block:1.25rem; }
+.fettle-timeline { margin-inline-start:.4rem; padding-inline-start:1.25rem; border-inline-start:2px solid #ddcee8; }
+.fettle-timeline > div,.fettle-deliverables > div { padding:clamp(1rem,2.5vw,1.5rem); border:1px solid #e1d8eb; border-radius:.8rem; background:#fff; }
+.fettle-timeline > div { position:relative; background:#faf7fc; }
+.fettle-timeline > div::before { content:""; position:absolute; inset-inline-start:-1.65rem; inset-block-start:1.35rem; width:.65rem; height:.65rem; border:2px solid #7d6099; border-radius:50%; background:#fff; }
+.fettle-timeline h3,.fettle-deliverables .fettle-label { margin:0 0 .6rem; }
+.fettle-timeline p { max-inline-size:68ch; }
+.fettle-timeline p:last-child,.fettle-deliverables p:last-child { margin-block-end:0; }
+.fettle-deliverables { grid-template-columns:repeat(2,minmax(0,1fr)); }
+@media(max-width:680px) { .fettle-deliverables { grid-template-columns:1fr; } }
+.fettle-reflection { margin-block:1rem; }
+.fettle-reflection h2 { max-inline-size:35ch; font-size:clamp(1.5rem,1.16rem + 1.3vw,2.4rem); line-height:1.2; text-wrap:balance; }
+.fettle-reflection p { max-inline-size:68ch; }
+.fettle-reflection-development { margin-block:1.25rem; padding:clamp(1rem,2.5vw,1.5rem); border:1px solid #d9e5dd; border-radius:.8rem; background:#f2f7f4; }
+.fettle-reflection-development p:last-child { margin-block-end:0; }
+.fettle-reflection p.fettle-reflection-lesson { max-inline-size:none; margin-block:1.25rem; padding:clamp(1.15rem,3vw,1.85rem); border-inline-start:3px solid #8a70a5; border-radius:0 .85rem .85rem 0; background:#f5eff9; color:#40334e; }
+.fettle-reflection-lesson strong { display:block; max-inline-size:52ch; margin-block-start:.5rem; font-size:clamp(1.1rem,1rem + .6vw,1.5rem); line-height:1.45; text-wrap:pretty; }
+</style>
+<link rel="stylesheet" href="/jimsonporfz.github.io/work/case-study-reading.css">
+<link rel="stylesheet" href="/jimsonporfz.github.io/work/case-study-nav.css">
+<link rel="stylesheet" href="../case-study-hero.css?v=4">
+</head>
+<body>
+<div class="site-bar case-study-bar"><a href="/jimsonporfz.github.io/#work" class="case-study-back" aria-label="Back to Work" title="Back to Work"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14"/></svg></a><nav class="site-nav" aria-label="Primary"><a href="/jimsonporfz.github.io/#work" aria-current="page">Work</a><a href="/jimsonporfz.github.io/#about">About</a><a href="https://chatgpt.com/library?file_id=libfile_63afff16f79881919a841af07658d682&amp;account_id=personal">Resume</a><a href="https://jimson-baro-portfolio.freeartichoke16.chatgpt.site/work/#contact">Let’s connect</a><div class="nav-tools"><button class="theme-switch" type="button" aria-label="Change background color" title="Change background color"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.1a1.6 1.6 0 0 0 1.1-2.8 1.4 1.4 0 0 1 1-2.4H17a4 4 0 0 0 4-4c0-4.9-4-8.8-9-8.8Z"/><circle cx="7.5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="9" cy="7.7" r="1" fill="currentColor" stroke="none"/><circle cx="13.4" cy="7" r="1" fill="currentColor" stroke="none"/><circle cx="17" cy="10" r="1" fill="currentColor" stroke="none"/></svg></button><div class="accessibility">
+<button class="theme-switch accessibility-toggle" type="button" aria-label="Accessibility settings" title="Accessibility settings" aria-expanded="false" aria-controls="accessibility-panel">
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.2" r="2"/><path d="M4 9l8 2 8-2M12 11v4m0 0-4 6m4-6 4 6"/></svg>
+</button>
+<div id="accessibility-panel" class="accessibility-panel" role="group" aria-label="Accessibility settings" inert>
+ <div><span class="accessibility-label">Text size</span><div class="accessibility-sizes">
+  <button type="button" data-size="-1" aria-label="Decrease text size">A−</button>
+  <button type="button" data-size="1" aria-label="Increase text size">A+</button>
+ </div><output aria-live="polite">100%</output></div>
+ <div><label class="accessibility-label" for="accessibility-color">Color contrast</label>
+  <select id="accessibility-color">
+   <option value="default">Default</option><option value="contrast">High contrast</option><option value="red">Red sensitivity</option><option value="green">Green sensitivity</option><option value="blue">Blue–yellow sensitivity</option><option value="grayscale">Grayscale</option>
+  </select></div>
+ <button class="accessibility-talk" type="button" aria-pressed="false">Assistive talk <span aria-hidden="true">Off</span></button>
+</div>
+</div></div></nav></div>
+<main class="fettle-main">
+  <header class="hero evos-hero fettle-hero">
+    <div class="evos-hero-copy">
+      <p class="eyebrow">Healthcare experience · Cloud First Computing</p>
+      <h1>Fettle Health</h1>
+      <h2>Designing a connected healthcare experience that brings communities, specialists, and personal health management together</h2>
+    </div>
+    <figure class="evos-laptop" aria-label="Fettle Health experience overview">
+      <div class="evos-laptop-lid">
+        <div class="evos-laptop-screen fettle-screen">
+          <div class="fettle-screen-inner">
+            <p class="eyebrow">Experience overview</p>
+            <p class="fettle-screen-heading"><strong>One experience, three roles</strong></p>
+            <ul class="fettle-roles" role="list">
+              <li><strong>Member</strong><span>Find community and support</span></li>
+              <li><strong>Health expert</strong><span>Manage consultations</span></li>
+              <li><strong>Admin</strong><span>Review access and credentials</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="evos-laptop-base" aria-hidden="true"></div>
+    </figure>
+  </header>
+  <dl class="evos-project-details case-study-details fettle-details" aria-label="Fettle Health project details">
+    <div><dt>Company</dt><dd>Cloud First Computing</dd></div>
+    <div><dt>Project</dt><dd>Fettle Health (portfolio alias for a confidential client project)</dd></div>
+    <div><dt>Role</dt><dd>Senior UX/UI Designer</dd></div>
+    <div><dt>Platforms</dt><dd>Member mobile application, Health Expert mobile experience, Administrative web panel</dd></div>
+    <div><dt>Responsibilities</dt><dd>Requirements analysis, stakeholder discussions, competitive research, user journeys, information architecture, wireframing, UI design, interaction design, design standards, prototyping, design iterations, and client delivery.</dd></div>
+  </dl>
+  <div class="layout fettle-layout">
+    <nav aria-label="Case study contents">
+      <p class="eyebrow">On this page</p>
+      <a href="#project-overview"><span>01</span>Project Overview</a>
+      <a href="#understanding-the-problem"><span>02</span>Understanding the Problem</a>
+      <a href="#my-design-approach"><span>03</span>My Design Approach</a>
+      <a href="#designing-the-core-modules"><span>04</span>Designing the Core Modules</a>
+      <a href="#bringing-the-user-journeys-together"><span>05</span>Bringing the User Journeys Together</a>
+      <a href="#collaboration-feedback-and-design-evolution"><span>06</span>Collaboration, Feedback, and Design Evolution</a>
+      <a href="#results-and-impact"><span>07</span>Results and Impact</a>
+      <a href="#what-i-learned"><span>08</span>What I Learned</a>
+      <a href="#final-reflection"><span>09</span>Final Reflection</a>
+    </nav>
+    <article>
+<section class="chapter" aria-labelledby="project-overview"><h2 id="project-overview"><span class="chapter-number">01.</span>Project Overview</h2>
+<div class="fettle-overview">
+  <header class="fettle-overview-intro">
+    <h3>Bringing health support, community, and personal wellbeing into one experience</h3>
+    <p>Fettle Health brings three parts of everyday care into one place.</p>
+    <dl class="fettle-intro-band">
+      <div><dt>Peer support</dt><dd>Connect with people who share similar experiences.</dd></div>
+      <div><dt>Specialist guidance</dt><dd>Find and contact a relevant health expert.</dd></div>
+      <div><dt>Daily wellbeing</dt><dd>Track progress and manage personal health information.</dd></div>
+    </dl>
+  </header>
+
+  <div class="fettle-overview-challenge">
+    <h4>The design challenge</h4>
+    <p>Make everyday health tasks approachable while keeping access rules, consent, and verification clear for everyone involved.</p>
+  </div>
+
+  <h4>My contribution at a glance</h4>
+  <ul class="fettle-overview-cards" role="list">
+    <li><span class="fettle-overview-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16v10H4z M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><h5>Sign-in and onboarding</h5><p>Designed authentication, member and expert onboarding, and condition-based personalization.</p></li>
+    <li><span class="fettle-overview-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v12H9l-6 4z M7 10h10 M7 13h7"/></svg></span><h5>Community and engagement</h5><p>Designed public and restricted communities, with posting, replies, reposting, and profiles.</p></li>
+    <li><span class="fettle-overview-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z M8 12h8 M12 8v8"/></svg></span><h5>Specialist discovery and consultations</h5><p>Designed specialist discovery, consultation requests, and messaging for members and health experts.</p></li>
+    <li><span class="fettle-overview-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-6 4 12 3-6h4"/></svg></span><h5>Wellbeing and document sharing</h5><p>Designed progress tracking and goals, and gave members an explicit choice before sharing clinical documents.</p></li>
+    <li><span class="fettle-overview-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v5c0 5-3 8-8 10-5-2-8-5-8-10V6z M8 12l3 3 5-6"/></svg></span><h5>Expert credentials and access review</h5><p>Designed expert credential submission and admin workflows for credential verification, document review, and restricted access.</p></li>
+    <li><span class="fettle-overview-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z"/></svg></span><h5>Interface standards and delivery</h5><p>Created reusable UI standards and refined the experience through three design stages before client approval and delivery.</p></li>
+  </ul>
+
+  <div class="fettle-overview-delivery">
+    <h4>How I approached the work</h4>
+    <p>As Senior UX/UI Designer, I reviewed requirements with stakeholders and researched familiar patterns in healthcare apps. That research informed the mobile and administrative workflows.</p>
+  </div>
+</div>
+</section>
+<section class="chapter" aria-labelledby="understanding-the-problem"><h2 id="understanding-the-problem"><span class="chapter-number">02.</span>Understanding the Problem</h2>
+<div class="fettle-overview">
+  <header class="fettle-overview-intro">
+    <h3>Healthcare experiences involve different people, different information, and different levels of trust</h3>
+    <dl class="fettle-intro-band fettle-intro-roles">
+      <div><dt>Members</dt><dd>Join communities, find specialists, and track their wellbeing.</dd></div>
+      <div><dt>Health experts</dt><dd>Manage profiles and consultation requests, and review information members share.</dd></div>
+      <div><dt>Administrators</dt><dd>Review documents and decide on restricted access and professional verification.</dd></div>
+    </dl>
+  </header>
+
+  <div class="fettle-overview-challenge">
+    <h4>The central design challenge</h4>
+    <p>How might I make community participation, specialist discovery, and personal health management easier while keeping verification, privacy, and access decisions understandable?</p>
+  </div>
+
+  <h4>The problems I needed to solve</h4>
+  <ul class="fettle-overview-cards" role="list">
+    <li><span class="fettle-overview-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z"/></svg></span><h5>Make the product approachable</h5><p>Help people discover communities, consultations, health tracking, and documents through onboarding and navigation they can follow.</p></li>
+    <li><span class="fettle-overview-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M16 15a4 4 0 0 1 4 4v2 M13 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0z"/></svg></span><h5>Support different roles</h5><p>Give members and health experts the onboarding and tools they need within a recognizable product experience.</p></li>
+    <li><span class="fettle-overview-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v5c0 5-3 8-8 10-5-2-8-5-8-10V6z M8 12l3 3 5-6"/></svg></span><h5>Explain restricted access</h5><p>Distinguish public communities from those that require medical-document verification, and show what happens after a request.</p></li>
+    <li><span class="fettle-overview-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10a6 6 0 1 1-12 0 6 6 0 0 1 12 0z M14.5 14.5L21 21"/></svg></span><h5>Help members choose a specialist</h5><p>Let people find specialists by health interest and check credentials and availability before reaching out.</p></li>
+    <li><span class="fettle-overview-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16v10H4z M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><h5>Make document sharing a choice</h5><p>Ask for consent before sharing clinical documents with a specialist for assessment.</p></li>
+    <li><span class="fettle-overview-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h15m-4-4 4 4-4 4 M20 17H5m4-4-4 4 4 4"/></svg></span><h5>Design both sides of a request</h5><p>Connect member access requests and expert credential submissions to the information administrators need to decide.</p></li>
+  </ul>
+
+  <div class="fettle-overview-delivery">
+    <h4>Questions that guided the design</h4>
+    <p>I mapped what each person came to do and where they depended on someone else. These questions helped me decide where to provide guidance, what to show, and when to ask for an explicit decision.</p>
+    <dl class="fettle-research-questions">
+      <div>
+        <dt>First visit</dt>
+        <dd>What should members see first, and how much information do they need to share before exploring?</dd>
+      </div>
+      <div>
+        <dt>Community access</dt>
+        <dd>How can members tell which communities are restricted, and what happens after they submit documents?</dd>
+      </div>
+      <div>
+        <dt>Choosing a specialist</dt>
+        <dd>How can members evaluate a specialist before contacting them, and when should the product ask for consent to share clinical information?</dd>
+      </div>
+      <div>
+        <dt>Administrative review</dt>
+        <dd>What does an administrator need to see before deciding on a request?</dd>
+      </div>
+    </dl>
+    <iframe title="Fettle Health portfolio designs in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);margin-top:1rem;border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/z4W0CQSAgtrNTeAdvoyYAF/Fettle-Portfolio-UI?node-id=0-1&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  </div>
+</div>
+</section>
+<section class="chapter" aria-labelledby="my-design-approach"><h2 id="my-design-approach"><span class="chapter-number">03.</span>My Design Approach</h2>
+<div class="fettle-approach-intro">
+<h2>Making a complex healthcare ecosystem feel simple, familiar, and trustworthy</h2>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">I began with the product requirements and stakeholder discussions.</p>
+<div class="case-reading-group">
+<p>Before designing the interfaces, I reviewed several existing healthcare applications to understand how they approached onboarding, health information, navigation, community engagement, and specialist discovery.</p>
+<p>I used those references to understand familiar patterns rather than reproduce a single existing experience.</p>
+</div>
+<div class="case-reading-group">
+<p>The product needed its own visual identity and interaction standards while remaining approachable to people with different levels of technical familiarity.</p>
+<p>My approach was guided by five principles.</p>
+</div>
+</div>
+</div>
+<div class="fettle-principles">
+  <div class="fettle-principle"><h3>1. Start with what users want to accomplish</h3>
+<p>I organized the experience around recognizable activities: joining a community, finding a specialist, checking health progress, managing documents, and communicating with others.</p>
+<p>This helped prevent the navigation from becoming a list of technical features.</p></div>
+  <div class="fettle-principle"><h3>2. Reveal information progressively</h3>
+<p>A new member does not need to understand every feature immediately.</p>
+<p>Similarly, someone browsing specialists does not need to see every professional detail on the first card.</p>
+<p>I used progressive disclosure to keep initial views focused while allowing users to explore more information when necessary.</p></div>
+  <div class="fettle-principle"><h3>3. Make verification and permissions understandable</h3>
+<p>Restricted communities and professional verification introduced additional steps.</p>
+<p>The interface needed to communicate why information was requested, what happened after submission, and when access would become available.</p></div>
+  <div class="fettle-principle"><h3>4. Preserve user control over personal information</h3>
+<p>Health information is sensitive.</p>
+<p>I treated document sharing as a separate decision from initiating a conversation with a specialist.</p>
+<p>This gave members a clearer understanding of what they were agreeing to share.</p></div>
+  <div class="fettle-principle"><h3>5. Design the complete workflow across roles</h3>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">A member-facing request is only one part of the experience.</p>
+<div class="case-reading-group">
+<p>An administrator needs to receive and review it.</p>
+<p>A specialist needs to understand their verification status.</p>
+</div>
+<div class="case-reading-group">
+<p>I considered these connected responsibilities while designing the member, expert, and administrative interfaces.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="chapter" aria-labelledby="designing-the-core-modules"><h2 id="designing-the-core-modules"><span class="chapter-number">04.</span>Designing the Core Modules</h2>
+<section class="case-module fettle-auth" aria-labelledby="module-01-authentication-and-account-creation"><h3 id="module-01-authentication-and-account-creation">Module 01 — Authentication and Account Creation</h3>
+<div class="fettle-module-opening">
+<div>
+<span class="fettle-overview-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v12H9l-5 4z M8 9h8 M8 13h5"/></svg></span><h4>The problem: Helping users enter the application without creating unnecessary friction</h4>
+<p>Authentication was the first interaction many users would have with Fettle Health.</p>
+<p>The application needed to support new users creating an account, returning users signing in, and people recovering access when they forgot their password.</p>
+<p>The challenge was to make these foundational tasks understandable while collecting the information required for an account.</p>
+</div>
+<div>
+<span class="fettle-overview-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16 M4 12h16 M4 18h16 M8 4v4 M15 10v4 M10 16v4"/></svg></span><h4>My thinking: Keep the entry experience familiar and predictable</h4>
+<p>I approached authentication as a supporting experience.</p>
+<p>Users arrive because they want access to healthcare-related functionality, not because they want to spend time learning a new registration process.</p>
+<p>I therefore used familiar authentication patterns and clear distinctions between signing in, creating an account, and recovering a password.</p>
+</div>
+</div>
+<h4>Key design decisions</h4>
+<div class="fettle-module-decisions">
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 1: Support conventional and Google sign-in.</strong></p>
+<p>I designed email-and-password authentication alongside Google sign-in to give users alternative ways to access the application.</p>
+</div>
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 2: Separate account creation from health personalization.</strong></p>
+<p>The registration flow collected foundational account information such as name, gender, email, phone number, and password.</p>
+<p>Health-related preferences could then be introduced as part of onboarding rather than competing with basic account creation.</p>
+</div>
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 3: Design the complete password recovery journey.</strong></p>
+<p>I included forgot-password screens, OTP verification through the registered email address, and password confirmation.</p>
+<p>The objective was to give users a recognizable sequence for recovering access.</p>
+</div>
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 4: Establish consistent input and feedback patterns.</strong></p>
+<p>Form fields, actions, verification screens, and confirmation states needed to feel consistent throughout the authentication journey.</p>
+</div>
+</div>
+<h4>The resulting user journey</h4>
+<ol class="fettle-module-journeys fettle-access-journey" style="--journey-columns:3">
+  <li>A new user creates an account using their personal details or Google sign-in.</li>
+  <li>A returning user signs in with their existing credentials.</li>
+  <li>Someone who has forgotten their password can request recovery, verify the OTP sent to their registered email, and establish a new password.</li>
+</ol>
+<iframe title="Fettle Health authentication and password recovery designs in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);margin-bottom:1.5rem;border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/z4W0CQSAgtrNTeAdvoyYAF/Fettle-Portfolio-UI?node-id=1-18151&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+<div class="fettle-module-summary">
+<div>
+<h4>What this module contributed</h4>
+<p>Authentication established a familiar, structured entry point into the product and created the foundation for personalized onboarding.</p>
+</div>
+<p class="callout"><strong>What I learned:</strong> Foundational interactions should feel predictable so users can focus on the product's actual value.</p>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-02-personalized-onboarding-and-health-interests"><h3 id="module-02-personalized-onboarding-and-health-interests">Module 02 — Personalized Onboarding and Health Interests</h3>
+<div class="fettle-module-opening">
+<div><span class="fettle-overview-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v12H9l-5 4z M8 9h8 M8 13h5"/></svg></span><h4>The problem: Different users enter the product with different health needs</h4>
+<p>Fettle Health supported people interested in diabetes, women's health, mental wellbeing, and general health consciousness.</p>
+<p>It also supported health experts with professional responsibilities.</p>
+<p>A generic onboarding experience would not reflect these different motivations.</p>
+</div>
+<div><span class="fettle-overview-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16 M4 12h16 M4 18h16 M8 4v4 M15 10v4 M10 16v4"/></svg></span><h4>My thinking: Personalize the experience without making assumptions about the user</h4>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">I wanted onboarding to help people find relevant areas of the application.</p>
+<div class="case-reading-group">
+<p>Selecting a health interest could provide a meaningful starting point for community exploration.</p>
+<p>However, choosing an interest should not automatically be treated as proof of a medical condition.</p>
+</div>
+<div class="case-reading-group">
+<p>This distinction was important because some communities required additional verification.</p>
+</div>
+</div>
+</div>
+</div>
+<h4>Key design decisions</h4><div class="fettle-module-decisions">
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 1: Introduce health-interest selection.</strong></p>
+<p>Users could identify the areas most relevant to them, such as diabetes, women's health, mental health, or general wellbeing.</p>
+</div>
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 2: Distinguish members from health experts.</strong></p>
+<p>Health experts needed a separate path for professional information and credential submission.</p>
+</div>
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 3: Connect onboarding with community discovery.</strong></p>
+<p>The selected interests could help users begin exploring relevant communities rather than arriving at an unrelated starting point.</p>
+</div>
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 4: Allow users to explore other communities later.</strong></p>
+<p>I designed community switching through the profile and settings experience, recognizing that users' interests may change.</p>
+</div>
+</div>
+<h4>The resulting user journey</h4><ol class="fettle-module-journeys fettle-access-journey" style="--journey-columns:3">
+  <li>A member creates an account, selects relevant health interests, and enters the application with a clearer starting point.</li>
+  <li>A health expert follows a separate professional registration path.</li>
+  <li>Members can later explore or switch between available communities.</li>
+</ol>
+<iframe title="Fettle Health personalized onboarding and health interests designs in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);margin-bottom:1.5rem;border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/z4W0CQSAgtrNTeAdvoyYAF/Fettle-Portfolio-UI?node-id=25-7519&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+<div class="fettle-module-summary">
+<div><h4>What this module contributed</h4>
+<p>Onboarding created a more relevant first experience while supporting the different roles within the ecosystem.</p>
+</div>
+<p class="callout"><strong>What I learned:</strong> Personalization is most useful when it helps users discover relevant experiences without unnecessarily restricting their future choices.</p>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-03-public-and-restricted-health-communities"><h3 id="module-03-public-and-restricted-health-communities">Module 03 — Public and Restricted Health Communities</h3>
+<div class="fettle-module-opening">
+<div><span class="fettle-overview-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v12H9l-5 4z M8 9h8 M8 13h5"/></svg></span><h4>The problem: Health communities need different levels of access</h4>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">Community engagement was a central part of Fettle Health.</p>
+<div class="case-reading-group">
+<p>The application included general community participation and more specialized spaces, including a restricted diabetes community.</p>
+<p>The diabetes community required medical-document verification before full participation.</p>
+</div>
+<div class="case-reading-group">
+<p>This introduced a challenge: users needed to understand why a community was restricted and how to request access.</p>
+</div>
+</div>
+</div>
+<div><span class="fettle-overview-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16 M4 12h16 M4 18h16 M8 4v4 M15 10v4 M10 16v4"/></svg></span><h4>My thinking: Treat restricted access as a guided journey</h4>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">I approached the community experience as two related models.</p>
+<div class="case-reading-group">
+<p>General communities supported broader participation.</p>
+<p>Restricted communities required an additional approval process.</p>
+</div>
+<div class="case-reading-group">
+<p>Rather than presenting restricted access as a dead end, I designed a route through which users could submit the necessary documentation and understand that their request would be reviewed.</p>
+<p>The experience needed to preserve the distinction between expressing interest in a community and being approved to participate.</p>
+</div>
+</div>
+</div>
+</div>
+<h4>Key design decisions</h4><div class="fettle-module-decisions">
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 1: Make community access conditions recognizable.</strong></p>
+<p>Users needed to distinguish accessible communities from those requiring approval.</p>
+</div>
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 2: Provide a document-submission path.</strong></p>
+<p>Members requesting restricted diabetes community access could upload relevant medical documentation.</p>
+</div>
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 3: Connect submission with administrator review.</strong></p>
+<p>The application needed to support a request that would be evaluated through the administrative panel.</p>
+</div>
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 4: Communicate the approval process.</strong></p>
+<p>The member-facing experience needed to explain that access depended on verification rather than being granted immediately after uploading documents.</p>
+</div>
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 5: Preserve community navigation.</strong></p>
+<p>Users could continue exploring available areas of the application while restricted access followed its approval process.</p>
+</div>
+</div>
+<h4>The resulting user journey</h4><ol class="fettle-module-journeys fettle-access-journey">
+  <li>A member discovers the diabetes community and learns that it requires verification.</li>
+  <li>They submit the requested documentation.</li>
+  <li>An administrator reviews the request.</li>
+  <li>Following approval, the member can access and participate in the restricted community.</li>
+</ol>
+<iframe title="Fettle Health community access designs in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);margin-bottom:1.5rem;border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/z4W0CQSAgtrNTeAdvoyYAF/Fettle-Portfolio-UI?node-id=1-22003&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+<div class="fettle-module-summary">
+<div><h4>What this module contributed</h4>
+<p>The community experience supported both broad participation and more controlled access for specialized health discussions.</p>
+</div>
+<p class="callout"><strong>What I learned:</strong> Access restrictions become easier to understand when the interface explains the reason for the restriction and provides a clear path forward.</p>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-04-community-feed-posts-and-engagement"><h3 id="module-04-community-feed-posts-and-engagement">Module 04 — Community Feed, Posts, and Engagement</h3>
+<div class="fettle-module-opening">
+<div><span class="fettle-overview-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v12H9l-5 4z M8 9h8 M8 13h5"/></svg></span><h4>The problem: Supporting meaningful interaction across different communities</h4>
+<p>Once users entered a community, they needed ways to participate.</p>
+<p>The product supported posting, images, comments, likes, sharing, reposting, and interactions with other members.</p>
+<p>Users participating in multiple communities also needed to understand where their content would appear.</p>
+</div>
+<div><span class="fettle-overview-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16 M4 12h16 M4 18h16 M8 4v4 M15 10v4 M10 16v4"/></svg></span><h4>My thinking: Make participation familiar while preserving community context</h4>
+<p>I approached the community feed using recognizable social interaction patterns.</p>
+<p>Familiarity was important because the product already contained several healthcare-specific workflows.</p>
+<p>Users should not need to learn an unfamiliar interaction model just to create a post or respond to someone.</p>
+<div class="fettle-feed-audience"><p>However, posting to a health community introduces an additional consideration: the intended audience.</p>
+<p>Someone with access to a restricted community might want to share information only there, in the general community, or in both.</p></div>
+</div>
+</div>
+<h4>Key design decisions</h4>
+<div class="fettle-module-decisions">
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 1: Use familiar feed interactions.</strong></p>
+<p>I designed posting, liking, commenting, sharing, and reposting using recognizable interaction patterns.</p>
+</div>
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 2: Provide posting destinations.</strong></p>
+<p>Eligible users could choose whether to post in the general community, the restricted diabetes community, or both.</p>
+</div>
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 3: Support post management.</strong></p>
+<p>Users could edit and delete their own posts.</p>
+</div>
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 4: Design reposting as a distinct interaction.</strong></p>
+<p>The repost flow allowed users to share existing content, including adding their own context.</p>
+</div>
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 5: Support different content types.</strong></p>
+<p>The feed accommodated text, images, and health-related achievements or progress content.</p>
+</div>
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 6: Connect content with member profiles.</strong></p>
+<p>Selecting a member provided a route to their profile and related community activity.</p>
+</div>
+</div>
+<h4>The resulting user journey</h4>
+<ol class="fettle-module-journeys fettle-access-journey" style="--journey-columns:3">
+  <li>A member enters a community, browses posts, interacts with content, and creates a post.</li>
+  <li>When publishing, they choose the intended community audience where applicable.</li>
+  <li>They can later edit or delete their content, repost relevant information, and explore other member profiles.</li>
+</ol>
+<iframe title="Fettle Health community feed and engagement designs in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);margin-bottom:1.5rem;border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/z4W0CQSAgtrNTeAdvoyYAF/Fettle-Portfolio-UI?node-id=41-7520&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+<div class="fettle-module-summary">
+<div><h4>What this module contributed</h4>
+<p>The feed created the everyday participation experience that connected members through shared interests and discussions.</p>
+</div>
+<p class="callout"><strong>What I learned:</strong> Familiar interaction patterns can reduce learning effort, but healthcare communities also require attention to where information is being shared and who can access it.</p>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-05-health-expert-registration-and-verification"><h3 id="module-05-health-expert-registration-and-verification">Module 05 — Health Expert Registration and Verification</h3>
+<div class="fettle-module-opening">
+<div><span class="fettle-overview-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v12H9l-5 4z M8 9h8 M8 13h5"/></svg></span><h4>The problem: Professional participation required a different level of trust</h4>
+<p>Fettle Health supported doctors, nutritionists, and other certified health experts.</p>
+<p>These users needed to provide professional information and credentials before participating in the application as verified specialists.</p>
+<p>The design needed to support professional onboarding without treating credential submission as immediate approval.</p>
+</div>
+<div><span class="fettle-overview-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16 M4 12h16 M4 18h16 M8 4v4 M15 10v4 M10 16v4"/></svg></span><h4>My thinking: Separate professional registration from professional verification</h4>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">I treated becoming a health expert as a multi-stage process.</p>
+<div class="case-reading-group">
+<p>A user could express their intention to join as a professional, select their role, provide their specialization, and upload supporting documentation.</p>
+<p>However, verification required an administrator to examine those credentials.</p>
+</div>
+<div class="case-reading-group">
+<p>This meant the interface needed to distinguish submitting an application from receiving approval.</p>
+</div>
+</div>
+</div>
+</div>
+<h4>Key design decisions</h4>
+<div class="fettle-module-decisions">
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 1: Provide role-specific registration.</strong></p>
+<p>Health experts could identify their professional category, such as doctor or nutritionist.</p>
+</div>
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 2: Collect relevant specialization information.</strong></p>
+<p>The onboarding flow supported the professional details needed to describe the expert's practice.</p>
+</div>
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 3: Include credential upload and consent.</strong></p>
+<p>The registration experience included medical certificate submission and the required consent information.</p>
+</div>
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 4: Communicate verification status.</strong></p>
+<p>The profile experience included messaging that documents were being reviewed, with an indicated review period of approximately 24 hours to three days.</p>
+</div>
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 5: Connect the mobile experience with administrative approval.</strong></p>
+<p>Professional access depended on the administrator's review of the submitted information.</p>
+</div>
+</div>
+<h4>The resulting user journey</h4>
+<ol class="fettle-module-journeys fettle-access-journey" style="--journey-columns:3">
+  <li>A user chooses to register as a health expert, selects their professional role, enters specialization details, uploads credentials, and submits the required information.</li>
+  <li>The application communicates that verification is underway.</li>
+  <li>An administrator reviews the submission and approves the professional role when the requirements are satisfied.</li>
+</ol>
+<iframe title="Fettle Health professional registration and verification designs in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);margin-bottom:1.5rem;border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/z4W0CQSAgtrNTeAdvoyYAF/Fettle-Portfolio-UI?node-id=1-24458&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+<div class="fettle-module-summary">
+<div><h4>What this module contributed</h4>
+<p>The workflow established a structured route for professionals to join the platform and made verification a recognizable part of the experience.</p>
+</div>
+<p class="callout"><strong>What I learned:</strong> A verification workflow needs to communicate both the user's progress and the responsibilities of the person reviewing the request.</p>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-06-specialist-discovery-and-consultation"><h3 id="module-06-specialist-discovery-and-consultation">Module 06 — Specialist Discovery and Consultation</h3>
+<div class="fettle-module-opening">
+<div><span class="fettle-overview-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v12H9l-5 4z M8 9h8 M8 13h5"/></svg></span><h4>The problem: Helping members find appropriate healthcare professionals</h4>
+<p>Fettle Health needed to connect members with specialists relevant to their interests and concerns.</p>
+<p>The experience included categories such as diabetes, mental health, women's health, and general wellbeing.</p>
+<p>Users needed to discover professionals, compare available information, and decide whom to contact.</p>
+</div>
+<div><span class="fettle-overview-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16 M4 12h16 M4 18h16 M8 4v4 M15 10v4 M10 16v4"/></svg></span><h4>My thinking: Separate quick discovery from detailed evaluation</h4>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">I approached specialist discovery through two levels of information.</p>
+<div class="case-reading-group">
+<p>The initial listing should help users identify potentially relevant professionals without overwhelming them.</p>
+<p>The detailed profile should provide the information needed to evaluate a particular specialist.</p>
+</div>
+<div class="case-reading-group">
+<p>This distinction influenced the card-based discovery experience and the structure of specialist details.</p>
+</div>
+</div>
+</div>
+</div>
+<h4>Key design decisions</h4>
+<div class="fettle-module-decisions">
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 1: Introduce category-based discovery.</strong></p>
+<p>Users could explore specialists relevant to particular health interests.</p>
+</div>
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 2: Provide filtering.</strong></p>
+<p>Filtering helped narrow the available professionals according to the user's requirements.</p>
+</div>
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 3: Use concise specialist cards.</strong></p>
+<p>I designed clean card-based listings with key professional information and direct contact actions.</p>
+</div>
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 4: Provide detailed professional profiles.</strong></p>
+<p>The detail experience included information such as name, designation, specialization, availability, contact information, and medical license details.</p>
+</div>
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 5: Connect discovery with consultation history and requests.</strong></p>
+<p>The experience supported reviewing relevant consultation information and initiating communication.</p>
+</div>
+</div>
+<h4>The resulting user journey</h4>
+<ol class="fettle-module-journeys fettle-access-journey" style="--journey-columns:3">
+  <li>A member opens specialist discovery, selects a health category, and narrows the available professionals.</li>
+  <li>They review the specialist cards and open a profile for additional information.</li>
+  <li>After examining the professional's details and availability, they can initiate contact or a consultation request.</li>
+</ol>
+<iframe title="Fettle Health specialist discovery and consultation designs in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);margin-bottom:1.5rem;border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/z4W0CQSAgtrNTeAdvoyYAF/Fettle-Portfolio-UI?node-id=60-8644&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+<div class="fettle-module-summary">
+<div><h4>What this module contributed</h4>
+<p>The experience created a structured route from identifying a health-related need to discovering and contacting an appropriate professional.</p>
+</div>
+<p class="callout"><strong>What I learned:</strong> Discovery experiences should help users narrow choices quickly while providing sufficient detail at the point where they need to make a decision.</p>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-07-consultation-requests-and-clinical-document-sharing"><h3 id="module-07-consultation-requests-and-clinical-document-sharing">Module 07 — Consultation Requests and Clinical-Document Sharing</h3>
+<div class="fettle-module-opening">
+<div><span class="fettle-overview-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v12H9l-5 4z M8 9h8 M8 13h5"/></svg></span><h4>The problem: Contacting a specialist may involve sharing sensitive information</h4>
+<p>Members could store clinical documents within Fettle Health.</p>
+<p>These documents might help a specialist understand a member's situation before responding to a consultation request.</p>
+<p>However, contacting a specialist and sharing medical information are not the same decision.</p>
+</div>
+<div><span class="fettle-overview-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16 M4 12h16 M4 18h16 M8 4v4 M15 10v4 M10 16v4"/></svg></span><h4>My thinking: Make document sharing an explicit choice</h4>
+<p>I wanted the consultation experience to preserve the member's control over their information.</p>
+<p>A user might want to contact a specialist without automatically sharing every document stored in the application.</p>
+<p>The interface therefore needed to distinguish initiating communication from authorizing document access.</p>
+</div>
+</div>
+<h4>Key design decisions</h4>
+<div class="fettle-module-decisions">
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 1: Keep the contact action understandable.</strong></p>
+<p>The specialist profile provided recognizable ways to initiate communication.</p>
+</div>
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 2: Introduce explicit document-sharing consent.</strong></p>
+<p>The consultation request included an agreement option for sharing clinical documents with the specialist for assessment.</p>
+</div>
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 3: Connect shared information with the specialist's workflow.</strong></p>
+<p>When a member agreed to share their documents, the specialist experience needed to support reviewing the information provided.</p>
+</div>
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 4: Preserve the relationship between the request and conversation.</strong></p>
+<p>Consultation requests and subsequent communication needed to remain understandable within the messaging experience.</p>
+</div>
+</div>
+<h4>The resulting user journey</h4>
+<ol class="fettle-module-journeys fettle-access-journey" style="--journey-columns:4">
+  <li>A member selects a specialist and initiates contact.</li>
+  <li>The interface presents the option to share clinical documents for assessment.</li>
+  <li>The member decides whether to authorize sharing.</li>
+  <li>The specialist can review the information made available through that consent and respond through the consultation workflow.</li>
+</ol>
+<iframe title="Fettle Health consultation requests and clinical-document sharing designs in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);margin-bottom:1.5rem;border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/z4W0CQSAgtrNTeAdvoyYAF/Fettle-Portfolio-UI?node-id=60-8645&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+<div class="fettle-module-summary">
+<div><h4>What this module contributed</h4>
+<p>The design connected specialist communication with personal health information while preserving an explicit user decision about sharing.</p>
+</div>
+<p class="callout"><strong>What I learned:</strong> In healthcare products, the most important interaction is sometimes not the primary action, but the permission that determines what information becomes available afterward.</p>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-08-health-expert-consultation-management"><h3 id="module-08-health-expert-consultation-management">Module 08 — Health Expert Consultation Management</h3>
+<div class="fettle-module-opening">
+<div><span class="fettle-overview-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v12H9l-5 4z M8 9h8 M8 13h5"/></svg></span><h4>The problem: Specialists needed to manage their side of the interaction</h4>
+<p>The member experience was only one part of a consultation.</p>
+<p>Health experts also needed to receive requests, communicate with members, review relevant information, and manage consultation status.</p>
+<p>They needed to maintain professional information as well.</p>
+</div>
+<div><span class="fettle-overview-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16 M4 12h16 M4 18h16 M8 4v4 M15 10v4 M10 16v4"/></svg></span><h4>My thinking: Design the expert experience around professional responsibilities</h4>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">I approached the expert experience as a connected workflow rather than a copy of the member interface.</p>
+<div class="case-reading-group">
+<p>A member is primarily trying to find support.</p>
+<p>A specialist is trying to understand the request, examine relevant information, respond, and manage the consultation.</p>
+</div>
+<div class="case-reading-group">
+<p>These differences influence what each role needs to see and do.</p>
+</div>
+</div>
+</div>
+</div>
+<h4>Key design decisions</h4>
+<div class="fettle-module-decisions">
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 1: Provide access to consultation requests.</strong></p>
+<p>Experts needed a recognizable place to review incoming requests.</p>
+</div>
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 2: Support member communication.</strong></p>
+<p>Messaging allowed specialists to continue conversations related to consultations.</p>
+</div>
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 3: Provide access to shared clinical information.</strong></p>
+<p>When members authorized sharing, the expert experience supported reviewing the relevant documents.</p>
+</div>
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 4: Support consultation completion.</strong></p>
+<p>Experts could mark consultations as completed.</p>
+</div>
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 5: Allow professional profile updates.</strong></p>
+<p>Specialists could maintain relevant medical and professional details.</p>
+</div>
+</div>
+<h4>The resulting user journey</h4>
+<ol class="fettle-module-journeys fettle-access-journey" style="--journey-columns:2">
+  <li>A verified specialist receives a consultation request, reviews the member's information and any shared documents, communicates with the member, and updates the consultation status.</li>
+  <li>They can also maintain their professional profile.</li>
+</ol>
+<iframe title="Fettle Health expert consultation management designs in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);margin-bottom:1.5rem;border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/z4W0CQSAgtrNTeAdvoyYAF/Fettle-Portfolio-UI?node-id=60-8641&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+<div class="fettle-module-summary">
+<div><h4>What this module contributed</h4>
+<p>The expert experience completed the other side of the consultation workflow and helped keep professional responsibilities distinct from member activities.</p>
+</div>
+<p class="callout"><strong>What I learned:</strong> Designing a multi-role product requires understanding how the same interaction appears to each participant and what each person needs to complete their part.</p>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-09-personal-health-utilities-and-daily-progress"><h3 id="module-09-personal-health-utilities-and-daily-progress">Module 09 — Personal Health Utilities and Daily Progress</h3>
+<div class="fettle-module-opening">
+<div><span class="fettle-overview-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v12H9l-5 4z M8 9h8 M8 13h5"/></svg></span><h4>The problem: Health management involves everyday information, not only consultations</h4>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">Fettle Health also supported personal wellbeing through a Utilities section.</p>
+<div class="case-reading-group">
+<p>The experience included information such as steps, calories burned, BMI, personal measurements, daily goals, and clinical documents.</p>
+<p>Some information could come from phone-based health data when the user granted access.</p>
+</div>
+<div class="case-reading-group">
+<p>The broader original requirements also explored period tracking and mental wellbeing utilities.</p>
+</div>
+</div>
+</div>
+<div><span class="fettle-overview-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16 M4 12h16 M4 18h16 M8 4v4 M15 10v4 M10 16v4"/></svg></span><h4>My thinking: Make personal health information easy to understand and manage</h4>
+<p>I approached Utilities as a personal workspace.</p>
+<p>The user should be able to understand their current information, inspect progress, and update goals without navigating through unnecessarily complex forms.</p>
+<p>The experience also needed to distinguish automatically retrieved activity information from values and goals managed by the user.</p>
+</div>
+</div>
+<h4>Key design decisions</h4>
+<div class="fettle-module-decisions">
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 1: Bring key health information into a dedicated area.</strong></p>
+<p>Users could access relevant personal metrics and documents through the Utilities experience.</p>
+</div>
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 2: Organize progress around understandable measures.</strong></p>
+<p>Steps, calories, BMI, and related information needed recognizable labels and clear presentation.</p>
+</div>
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 3: Support editable goals.</strong></p>
+<p>Users could set and update daily step and calorie goals, along with relevant personal measurements.</p>
+</div>
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 4: Connect health data access with permission.</strong></p>
+<p>Phone-based activity information depended on the user's authorization.</p>
+</div>
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 5: Support clinical-document management.</strong></p>
+<p>Users could add and remove clinical documents within the personal health area.</p>
+</div>
+</div>
+<h4>The resulting user journey</h4>
+<ol class="fettle-module-journeys fettle-access-journey" style="--journey-columns:2">
+  <li>A member opens Utilities, reviews their available health information, checks daily progress, and updates goals or personal measurements.</li>
+  <li>They can also manage stored clinical documents and provide access to supported phone-based activity data.</li>
+</ol>
+<iframe title="Fettle Health personal health utilities designs in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);margin-bottom:1.5rem;border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/z4W0CQSAgtrNTeAdvoyYAF/Fettle-Portfolio-UI?node-id=1-27257&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+<div class="fettle-module-summary">
+<div><h4>What this module contributed</h4>
+<p>Utilities gave members a personal health-management area that complemented the community and consultation experiences.</p>
+</div>
+<p class="callout"><strong>What I learned:</strong> Health information becomes more approachable when users can distinguish their current progress, personal goals, and editable information without having to interpret a dense dashboard.</p>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-10-member-profiles-achievements-and-value-points"><h3 id="module-10-member-profiles-achievements-and-value-points">Module 10 — Member Profiles, Achievements, and Value Points</h3>
+<div class="fettle-module-opening">
+<div><span class="fettle-overview-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v12H9l-5 4z M8 9h8 M8 13h5"/></svg></span><h4>The problem: Users needed to manage their identity and community participation</h4>
+<p>Fettle Health combined personal identity, community participation, and health-related activity.</p>
+<p>A member profile needed to support both social information and account management.</p>
+<p>The product also introduced Value Points associated with engagement, with broader potential uses considered beyond the initial MVP.</p>
+</div>
+<div><span class="fettle-overview-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16 M4 12h16 M4 18h16 M8 4v4 M15 10v4 M10 16v4"/></svg></span><h4>My thinking: Keep community identity recognizable while supporting personal control</h4>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">I approached the profile as a place where users could understand and manage their presence within the application.</p>
+<div class="case-reading-group">
+<p>Community-related information included posts, engagement, followers, and profile descriptions.</p>
+<p>Account-related information included personal details and credentials.</p>
+</div>
+<div class="case-reading-group">
+<p>These functions needed to be accessible without making the profile difficult to navigate.</p>
+</div>
+</div>
+</div>
+</div>
+<h4>Key design decisions</h4>
+<div class="fettle-module-decisions">
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 1: Present recognizable community identity.</strong></p>
+<p>The profile included member information, activity, and engagement-related details.</p>
+</div>
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 2: Support content ownership.</strong></p>
+<p>Users could review, edit, and delete their own posts.</p>
+</div>
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 3: Include Value Points without making future rewards the primary experience.</strong></p>
+<p>The product represented engagement through Value Points, while additional uses for those points belonged to future functionality.</p>
+</div>
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 4: Support profile editing.</strong></p>
+<p>Members could update information such as their name, gender, contact details, description, and password.</p>
+</div>
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 5: Make verification status visible where relevant.</strong></p>
+<p>Health expert applicants could understand that their submitted credentials were under review.</p>
+</div>
+</div>
+<h4>The resulting user journey</h4>
+<ol class="fettle-module-journeys fettle-access-journey" style="--journey-columns:2">
+  <li>A member opens their profile, reviews their community activity and information, manages posts, and updates personal details.</li>
+  <li>Health expert applicants can also view relevant verification information.</li>
+</ol>
+<iframe title="Fettle Health member profiles and verification information in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);margin-bottom:1.5rem;border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/z4W0CQSAgtrNTeAdvoyYAF/Fettle-Portfolio-UI?node-id=82-8683&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+<div class="fettle-module-summary">
+<div><h4>What this module contributed</h4>
+<p>Profiles provided a consistent place for managing identity, participation, and account information.</p>
+</div>
+<p class="callout"><strong>What I learned:</strong> A profile can support several purposes, but the information hierarchy should distinguish public participation from personal account management.</p>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-11-messaging-requests-and-notifications"><h3 id="module-11-messaging-requests-and-notifications">Module 11 — Messaging, Requests, and Notifications</h3>
+<div class="fettle-module-opening">
+<div><span class="fettle-overview-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v12H9l-5 4z M8 9h8 M8 13h5"/></svg></span><h4>The problem: Different conversations and actions needed clear organization</h4>
+<p>Fettle Health supported general communication between users and interactions associated with specialist consultations.</p>
+<p>These activities could appear similar because both involved messages, but they served different purposes.</p>
+<p>The application also needed to communicate relevant updates through notifications.</p>
+</div>
+<div><span class="fettle-overview-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16 M4 12h16 M4 18h16 M8 4v4 M15 10v4 M10 16v4"/></svg></span><h4>My thinking: Separate communication from requests that require action</h4>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">I organized the messaging experience around the difference between an ongoing conversation and a request.</p>
+<div class="case-reading-group">
+<p>General messages supported interpersonal communication.</p>
+<p>The Requests area provided a recognizable place for consultation-related activity.</p>
+</div>
+<div class="case-reading-group">
+<p>This distinction helped users understand where to find different types of interactions.</p>
+</div>
+</div>
+</div>
+</div>
+<h4>Key design decisions</h4>
+<div class="fettle-module-decisions">
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 1: Separate general messages and requests.</strong></p>
+<p>The interface distinguished ordinary conversations from consultation-related requests.</p>
+</div>
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 2: Preserve access to ongoing communication.</strong></p>
+<p>Users needed a familiar place to continue conversations.</p>
+</div>
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 3: Introduce a dedicated notification experience.</strong></p>
+<p>Notifications provided access to relevant updates across the application.</p>
+</div>
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 4: Support notification management.</strong></p>
+<p>The notification interface included the ability to clear notifications.</p>
+</div>
+</div>
+<h4>The resulting user journey</h4>
+<ol class="fettle-module-journeys fettle-access-journey" style="--journey-columns:2">
+  <li>A member opens Messages to continue conversations or navigates to Requests to review consultation-related activity.</li>
+  <li>Notifications provide another route to relevant updates.</li>
+</ol>
+<iframe title="Fettle Health messaging, requests, and notifications in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);margin-bottom:1.5rem;border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/z4W0CQSAgtrNTeAdvoyYAF/Fettle-Portfolio-UI?node-id=1-27755&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+<div class="fettle-module-summary">
+<div><h4>What this module contributed</h4>
+<p>The communication experience helped organize social interaction and consultation activity within the same application.</p>
+</div>
+<p class="callout"><strong>What I learned:</strong> Similar-looking interactions may represent different user intentions. Clear grouping helps people understand what requires attention and what is simply an ongoing conversation.</p>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-12-settings-community-switching-and-account-control"><h3 id="module-12-settings-community-switching-and-account-control">Module 12 — Settings, Community Switching, and Account Control</h3>
+<div class="fettle-module-opening">
+<div><span class="fettle-overview-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v12H9l-5 4z M8 9h8 M8 13h5"/></svg></span><h4>The problem: Users needed control over their changing preferences and account</h4>
+<p>Health interests and personal circumstances can change.</p>
+<p>A member may want to explore another community, update account details, apply for health expert verification, review privacy information, or delete their account.</p>
+<p>These activities are important but do not all belong in the primary navigation.</p>
+</div>
+<div><span class="fettle-overview-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16 M4 12h16 M4 18h16 M8 4v4 M15 10v4 M10 16v4"/></svg></span><h4>My thinking: Make account controls accessible without competing with everyday tasks</h4>
+<p>I treated Settings as the place for infrequent but important account-level actions.</p>
+<p>The experience needed to support user control while keeping the main application focused on communities, consultations, and personal health.</p>
+</div>
+</div>
+<h4>Key design decisions</h4>
+<div class="fettle-module-decisions">
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 1: Support community switching.</strong></p>
+<p>Users could explore different health communities through a dedicated switching experience.</p>
+</div>
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 2: Provide access to professional verification.</strong></p>
+<p>Eligible users could begin the process of becoming a health expert.</p>
+</div>
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 3: Include privacy information and feedback.</strong></p>
+<p>The settings experience provided routes to the privacy policy and feedback.</p>
+</div>
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 4: Support direct account deletion.</strong></p>
+<p>Users could access account deletion through Settings.</p>
+</div>
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 5: Add confirmation for destructive actions.</strong></p>
+<p>The deletion journey included a confirmation step before proceeding.</p>
+</div>
+</div>
+<h4>The resulting user journey</h4>
+<ol class="fettle-module-journeys fettle-access-journey" style="--journey-columns:2">
+  <li>A member opens Settings, chooses the account or community action they need, and completes the corresponding workflow.</li>
+  <li>For account deletion, the user is asked to confirm the decision.</li>
+</ol>
+<iframe title="Fettle Health settings and account controls in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);margin-bottom:1.5rem;border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/z4W0CQSAgtrNTeAdvoyYAF/Fettle-Portfolio-UI?node-id=82-8832&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+<div class="fettle-module-summary">
+<div><h4>What this module contributed</h4>
+<p>Settings provided a recognizable location for important account controls and changes in user preferences.</p>
+</div>
+<p class="callout"><strong>What I learned:</strong> Good account management design makes important controls discoverable without allowing them to dominate the everyday experience.</p>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-13-administrative-verification-panel"><h3 id="module-13-administrative-verification-panel">Module 13 — Administrative Verification Panel</h3>
+<div class="fettle-module-opening">
+<div><span class="fettle-overview-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v12H9l-5 4z M8 9h8 M8 13h5"/></svg></span><h4>The problem: Member and specialist requests required operational review</h4>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">The mobile application included actions that depended on administrator approval.</p>
+<div class="case-reading-group">
+<p>Members could request access to restricted communities.</p>
+<p>Health experts could submit professional credentials for verification.</p>
+</div>
+<div class="case-reading-group">
+<p>These requests required a corresponding administrative workflow.</p>
+</div>
+</div>
+</div>
+<div><span class="fettle-overview-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16 M4 12h16 M4 18h16 M8 4v4 M15 10v4 M10 16v4"/></svg></span><h4>My thinking: Design both sides of every approval-dependent interaction</h4>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">I approached the administrative panel by examining what happened after a user submitted a request.</p>
+<div class="case-reading-group">
+<p>The member or expert needed to know their application had been submitted.</p>
+<p>The administrator needed sufficient information to review the request.</p>
+</div>
+<div class="case-reading-group">
+<p>The resulting decision needed to determine whether the requested access or role could be granted.</p>
+<p>This helped me connect the mobile experience with the administrative interface.</p>
+</div>
+</div>
+</div>
+</div>
+<h4>Key design decisions</h4>
+<div class="fettle-module-decisions">
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 1: Provide a dedicated administrative login.</strong></p>
+<p>The admin panel required its own entry experience.</p>
+</div>
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 2: Organize requests into structured tables.</strong></p>
+<p>I designed table-based views containing information such as username, gender, phone number, email, request type, submitted documents, and available actions.</p>
+</div>
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 3: Make supporting documents accessible.</strong></p>
+<p>Administrators needed to inspect the documents submitted for community access or professional verification.</p>
+</div>
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 4: Provide explicit review actions.</strong></p>
+<p>The interface supported approving requests after examining the relevant information.</p>
+</div>
+<div class="decision-card"><p class="fettle-decision-label"><strong>Decision 5: Distinguish community verification from expert verification.</strong></p>
+<p>Both involved document review, but the resulting permissions were different.</p>
+</div>
+</div>
+<h4>The resulting user journey</h4>
+<ol class="fettle-module-journeys fettle-access-journey" style="--journey-columns:4">
+  <li>An administrator signs in and opens the relevant request area.</li>
+  <li>They review the applicant's information and uploaded documents.</li>
+  <li>After evaluating the submission, they approve the request where appropriate.</li>
+  <li>The approved member can access the restricted community, or the approved professional can participate as a verified health expert.</li>
+</ol>
+<iframe title="Fettle Health administrative verification panel in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);margin-bottom:1.5rem;border:1px solid var(--line);border-radius:.8rem" src="https://embed.figma.com/design/z4W0CQSAgtrNTeAdvoyYAF/Fettle-Portfolio-UI?node-id=3-28506&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+<div class="fettle-module-summary">
+<div><h4>What this module contributed</h4>
+<p>The administrative panel completed the verification workflows initiated through the mobile application.</p>
+<p>It connected member-facing and professional-facing experiences with the operational responsibilities required to manage access.</p>
+</div>
+<p class="callout"><strong>What I learned:</strong> The experience does not end when a user submits a request. Designing the reviewing side of the workflow is essential to making the complete interaction understandable.</p>
+</div>
+</section>
+</section>
+<section class="chapter" aria-labelledby="bringing-the-user-journeys-together"><h2 id="bringing-the-user-journeys-together"><span class="chapter-number">05.</span>Bringing the User Journeys Together</h2>
+<h2>Three roles, one connected healthcare experience</h2>
+<p>The individual modules were connected through several important journeys.</p>
+<h3>Journey 1 — From onboarding to community participation</h3>
+<ol class="fettle-module-journeys fettle-access-journey" style="--journey-columns:4">
+  <li>A new member creates an account, selects health interests, and explores relevant communities.</li>
+  <li>They can participate in available communities immediately.</li>
+  <li>For a restricted community, they submit documentation and wait for administrative approval before receiving the appropriate access.</li>
+  <li>Once approved, they can participate in discussions, create posts, and interact with other members.</li>
+</ol>
+<h3>Journey 2 — From specialist discovery to consultation</h3>
+<ol class="fettle-module-journeys fettle-access-journey" style="--journey-columns:4">
+  <li>A member searches for a relevant specialist, filters the available professionals, and reviews a detailed profile.</li>
+  <li>They initiate contact and decide whether to share stored clinical documents.</li>
+  <li>The specialist receives the request, reviews the information made available, and communicates with the member.</li>
+  <li>The expert can then manage the consultation through its relevant status.</li>
+</ol>
+<h3>Journey 3 — From professional registration to verified participation</h3>
+<ol class="fettle-module-journeys fettle-access-journey" style="--journey-columns:5">
+  <li>A healthcare professional selects the health expert registration path.</li>
+  <li>They provide their professional category, specialization, credentials, and required consent.</li>
+  <li>The application communicates that verification is in progress.</li>
+  <li>An administrator reviews the submitted documents and approves the professional role when appropriate.</li>
+  <li>The verified expert can then participate in the specialist experience.</li>
+</ol>
+<h3>Journey 4 — From daily health activity to personal progress</h3>
+<ol class="fettle-module-journeys fettle-access-journey" style="--journey-columns:3">
+  <li>A member opens Utilities, reviews activity information, and updates personal goals.</li>
+  <li>They can manage clinical documents and choose whether to share those documents when contacting a specialist.</li>
+  <li>This connects personal health management with professional consultation without treating stored information as automatically shared.</li>
+</ol>
+<div class="fettle-handoff-panel">
+<h3>Why these journeys mattered</h3>
+<p>Each journey involved a different combination of user actions, system states, and responsibilities.</p>
+<p>The design needed to preserve clarity as users moved between them.</p>
+<div class="fettle-handoff-cards">
+<p>Community access required approval.</p>
+<p>Specialist participation required credential verification.</p>
+<p>Clinical-document sharing required member consent.</p>
+<p>Consultation requests required communication between members and professionals.</p>
+</div>
+<p>These relationships shaped the complete product experience.</p>
+</div>
+</section>
+<section class="chapter" aria-labelledby="collaboration-feedback-and-design-evolution"><h2 id="collaboration-feedback-and-design-evolution"><span class="chapter-number">06.</span>Collaboration, Feedback, and Design Evolution</h2>
+<h2>Evolving the experience through three design stages</h2>
+<p>Fettle Health progressed through several rounds of design development.</p>
+<p>I began with the supplied requirements and stakeholder discussions, then researched healthcare applications and established the initial design standards.</p>
+<p>The work evolved through three major stages.</p>
+<div class="fettle-timeline">
+<div>
+<h3>Stage 1 — Establishing the product experience</h3>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">The initial stage focused on translating the broad requirements into user journeys and interface structures.</p>
+<div class="case-reading-group">
+<p>This included authentication, onboarding, communities, consultations, health utilities, professional verification, and administrative workflows.</p>
+<p>The original requirements also included a Safe Spaces concept involving expert-led audio rooms, along with broader health utilities and other product capabilities.</p>
+</div>
+<div class="case-reading-group">
+<p>At this stage, the design challenge was understanding the complete scope and how the features might fit together.</p>
+</div>
+</div>
+</div>
+<div>
+<h3>Stage 2 — Refining the information architecture and interactions</h3>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">The next stage involved revising the designs as the product direction evolved.</p>
+<div class="case-reading-group">
+<p>The core experience remained focused on healthcare communities, specialist access, and personal health management.</p>
+<p>I refined the interface patterns and the organization of important workflows.</p>
+</div>
+<div class="case-reading-group">
+<p>This included the relationship between community participation and verification, specialist discovery and consultation, and personal health information and document sharing.</p>
+<p>The Safe Spaces concept was removed as the design scope changed.</p>
+</div>
+<div class="case-reading-group">
+<p>Rather than retaining every initial idea, the evolving product concentrated on the capabilities selected for the final experience.</p>
+</div>
+</div>
+</div>
+<div>
+<h3>Stage 3 — Final design refinement and client delivery</h3>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">The final stage brought the selected workflows into a more consistent visual and interaction system.</p>
+<div class="case-reading-group">
+<p>I refined the screens using established design standards and reusable patterns, with an emphasis on making the application minimal, approachable, and interactive.</p>
+<p>The work included the mobile experiences, administrative workflows, and a simple introductory animation.</p>
+</div>
+<div class="case-reading-group">
+<p>The final design was reviewed, accepted by the client, and delivered.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="fettle-handoff-panel">
+<h3>What iteration taught me</h3>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">The most important part of iteration was not simply producing another version of the screens.</p>
+<div class="case-reading-group">
+<p>It was understanding which functionality belonged in the experience, how requirements affected connected workflows, and how to keep the application understandable as the design evolved.</p>
+<p>Removing a concept such as Safe Spaces was part of refining the product scope.</p>
+</div>
+<div class="case-reading-group">
+<p>Maintaining consistency across the remaining modules was equally important.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="chapter" aria-labelledby="results-and-impact"><h2 id="results-and-impact"><span class="chapter-number">07.</span>Results and Impact</h2>
+<h2>Delivering a connected multi-role healthcare design</h2>
+<p>The final Fettle Health design brought together community engagement, specialist discovery, consultation workflows, personal health utilities, clinical-document management, and administrative verification.</p>
+<p>The client accepted the completed design.</p>
+<h3>What I delivered</h3>
+<div class="fettle-deliverables">
+<div>
+<p class="fettle-label"><strong>A connected member experience</strong></p>
+<p>Members could create accounts, select health interests, explore communities, interact with posts, discover specialists, manage health information, and initiate consultations.</p>
+</div>
+<div>
+<p class="fettle-label"><strong>Restricted community workflows</strong></p>
+<p>The design connected medical-document submission with administrator review and access approval.</p>
+</div>
+<div>
+<p class="fettle-label"><strong>A professional experience for health experts</strong></p>
+<p>Specialists could submit credentials, maintain professional profiles, receive consultation requests, communicate with members, and manage consultation status.</p>
+</div>
+<div>
+<p class="fettle-label"><strong>Consent-aware document sharing</strong></p>
+<p>Members had an explicit choice about sharing their stored clinical documents with a specialist.</p>
+</div>
+<div>
+<p class="fettle-label"><strong>Personal health management</strong></p>
+<p>The Utilities experience brought activity information, goals, measurements, progress, and clinical documents into a dedicated personal workspace.</p>
+</div>
+<div>
+<p class="fettle-label"><strong>Administrative workflows</strong></p>
+<p>The web panel supported reviewing community membership requests and professional credential submissions.</p>
+</div>
+<div>
+<p class="fettle-label"><strong>A refined design system</strong></p>
+<p>The final interfaces used consistent visual standards and reusable patterns across the experience.</p>
+</div>
+</div>
+<div class="fettle-handoff-panel">
+<h3>The outcome</h3>
+<p>The project progressed from a broad healthcare product brief through research, UX design, multiple iterations, and final client acceptance.</p>
+<p>My contribution was to turn a complex set of healthcare requirements into a cohesive design across members, specialists, and administrators.</p>
+</div>
+</section>
+<section class="chapter" aria-labelledby="what-i-learned"><h2 id="what-i-learned"><span class="chapter-number">08.</span>What I Learned</h2>
+<h2>Designing for people, permissions, information, and the relationships between them</h2>
+<p>Fettle Health strengthened my understanding of how interconnected user experiences work in products that handle personal and sensitive information.</p>
+<ul class="portfolio-summary-grid">
+<li><h3>1. Designing multiple roles requires understanding the complete interaction</h3>
+<p>One of the biggest lessons was that a feature can look different depending on who is using it.</p>
+<p>A member submits a request.</p>
+<p>An administrator reviews it.</p>
+<p>A specialist receives a consultation.</p>
+<p>Each person needs different information and actions.</p>
+<p>I learned to think about these interactions as connected workflows rather than separate screens.</p></li>
+<li><h3>2. Trust is created through understandable interactions</h3>
+<p>Healthcare products involve information that users may consider personal or sensitive.</p>
+<p>The design needed to make verification, restricted access, and document sharing understandable.</p>
+<p>I learned that trust is supported by clear explanations, recognizable states, and explicit decisions.</p></li>
+<li><h3>3. Information should match the decision being made</h3>
+<p>A specialist listing needs enough information to support discovery.</p>
+<p>A detailed profile needs more information to support evaluation.</p>
+<p>A consultation request needs a clear explanation of what information may be shared.</p>
+<p>An administrator needs documents and applicant information to make an approval decision.</p>
+<p>This taught me to organize information according to the user's immediate task rather than displaying everything at once.</p></li>
+<li><h3>4. The most important UX problems often happen between screens</h3>
+<p>A registration form may be straightforward.</p>
+<p>The more interesting questions arise after submission.</p>
+<p>What does the user see while waiting?</p>
+<p>Who reviews the request?</p>
+<p>What changes after approval?</p>
+<p>Where does the user continue?</p>
+<p>Designing these transitions helped me understand the importance of complete journeys.</p></li>
+<li><h3>5. Personalization should guide users without limiting them unnecessarily</h3>
+<p>Health-interest selection helped make onboarding relevant.</p>
+<p>Community switching allowed users to explore other areas later.</p>
+<p>I learned to distinguish between using preferences to guide discovery and using permissions to control restricted access.</p>
+<p>These are different design responsibilities.</p></li>
+<li><h3>6. Familiar patterns can make complex products more approachable</h3>
+<p>Community feeds, profile pages, messaging, and account settings benefit from recognizable interactions.</p>
+<p>Using familiar patterns allowed the experience to introduce healthcare-specific functionality without making every part of the application feel unfamiliar.</p></li>
+<li><h3>7. Consent deserves its own place in the user journey</h3>
+<p>The clinical-document sharing interaction reinforced the importance of separating communication from permission.</p>
+<p>A member contacting a specialist should understand whether their documents will be shared.</p>
+<p>I learned that sensitive decisions should be visible at the moment they matter.</p></li>
+<li><h3>8. Administrative experiences are part of the product experience</h3>
+<p>The administrative panel was not simply an internal tool.</p>
+<p>Its workflows determined whether members could access restricted communities and whether professionals could receive verified status.</p>
+<p>Designing the administrative side helped me understand how operational workflows affect the member-facing experience.</p></li>
+<li><h3>9. Designing for different levels of information reduces complexity</h3>
+<p>The application contained community activity, professional details, health metrics, clinical documents, and administrative records.</p>
+<p>I learned to organize these information types into appropriate spaces and reveal details progressively.</p>
+<p>The objective was not to remove useful information but to make it easier to understand.</p></li>
+<li><h3>10. Iteration is also about deciding what not to include</h3>
+<p>The project evolved across three design stages.</p>
+<p>Some initial concepts, including Safe Spaces, were removed.</p>
+<p>This reinforced the importance of treating requirements as something that can evolve rather than assuming every early concept must remain in the final product.</p></li>
+<li><h3>11. Consistency becomes more important as the product grows</h3>
+<p>The same application supported onboarding, communities, consultations, personal health, and administrative functions.</p>
+<p>Reusable interface standards helped make these experiences feel related.</p>
+<p>I learned that a consistent design language is especially valuable when a product contains many different types of interaction.</p></li>
+<li><h3>12. A successful design connects user value with operational needs</h3>
+<p>Members needed approachable healthcare experiences.</p>
+<p>Specialists needed professional tools.</p>
+<p>Administrators needed clear review workflows.</p>
+<p>The client needed these capabilities to function as a coherent product.</p>
+<p>Balancing these needs helped me strengthen my ability to design for both user experience and the practical responsibilities behind the service.</p></li>
+</ul>
+</section>
+<section class="chapter" aria-labelledby="final-reflection"><h2 id="final-reflection"><span class="chapter-number">09.</span>Final Reflection</h2>
+<div class="fettle-reflection">
+<h2>Designing the complete healthcare journey, not just individual screens</h2>
+<p>Fettle Health gave me the opportunity to design a healthcare ecosystem involving community participation, specialist access, personal wellbeing, and administrative verification.</p>
+<p>The work required me to think about how different people interacted with the same product, what information each person needed, and how permissions affected the experience.</p>
+<div class="fettle-reflection-development">
+<p>I started by translating the requirements into user journeys and interface structures.</p>
+<p>As the design evolved, I refined the relationships between modules, simplified the presentation of complex information, and established a more consistent experience across the product.</p>
+<p>The final design brought together the selected healthcare capabilities into a connected member, specialist, and administrator experience.</p>
+</div>
+<p class="fettle-reflection-lesson">The most important lesson I carried forward was that <strong>a good product experience is not defined only by how easily someone completes an individual task, but by how clearly the product supports the decisions, permissions, and interactions that connect people throughout the journey.</strong></p>
+<p>Fettle Health strengthened my ability to design multi-role experiences, handle sensitive information thoughtfully, and transform broad product requirements into a cohesive, client-approved design.</p>
+</div>
+</section>
+    </article>
+  </div>
+  <section class="next-projects" aria-labelledby="next-projects-title">
+    <h2 id="next-projects-title">Explore next</h2>
+    <div class="next-project-grid" data-project-source="featured">
+      <a class="next-project" href="/jimsonporfz.github.io/work/icici-bank/?from=featured">
+  <img src="../icici-bank/cover.png" width="640" height="300" alt="" loading="lazy">
+  <span>ICICI Bank CIB <span aria-hidden="true">↗</span></span>
+</a>
+      <a class="next-project" href="/jimsonporfz.github.io/work/adeia/?from=featured">
+  <img src="../adeia/screens/returning-dashboard.png" width="640" height="300" alt="" loading="lazy">
+  <span>Adeia Relevance AI <span aria-hidden="true">↗</span></span>
+</a>
+    </div>
+    <div class="next-project-grid" data-project-source="all">
+      <a class="next-project" href="/jimsonporfz.github.io/work/hoa-springfield/?from=all"><div class="format-image-slot format-related-slot" aria-hidden="true"></div><span>HOA Springfield <span aria-hidden="true">↗</span></span></a>
+      <a class="next-project" href="/jimsonporfz.github.io/work/maithil-connect/?from=all"><div class="format-image-slot format-related-slot" aria-hidden="true"></div><span>Maithil Connect <span aria-hidden="true">↗</span></span></a>
+    </div>
+  </section>
+</main>
+<footer class="case-footer">
+  <a class="case-footer-brand" href="/jimsonporfz.github.io/#home" aria-label="Jimson Baro home"><img src="/jimsonporfz.github.io/favicon.png" width="40" height="40" alt=""></a>
+  <nav aria-label="Portfolio quick links">
+    <a href="/jimsonporfz.github.io/#home">Home</a>
+    <a href="/jimsonporfz.github.io/#work">Work</a>
+    <a href="/jimsonporfz.github.io/#about">About</a>
+    <a href="https://chatgpt.com/library?file_id=libfile_63afff16f79881919a841af07658d682&amp;account_id=personal">Resume</a>
+    <a href="https://in.linkedin.com/in/jimson-baro-07339016a">Let’s connect</a>
+  </nav>
+  <div class="case-footer-credit">
+    <p><span class="case-footer-signature">Custom design made with Love</span>💖</p>
+    <p>© Jimson Baro 2026</p>
+  </div>
+</footer>
+<script src="../evos/chapter-nav.js?v=scroll-navigation" defer></script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="portfolio-color-red" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.85 0.15 0 0 0  0.08 0.80 0.12 0 0  0.22 0 0.78 0 0  0 0 0 1 0"/></filter><filter id="portfolio-color-green" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.79 0.05 0.16 0 0  0.12 0.82 0.06 0 0  0 0.25 0.75 0 0  0 0 0 1 0"/></filter><filter id="portfolio-color-blue" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.76 0 0.24 0 0  0.05 0.90 0.05 0 0  0.12 0.1 0.78 0 0  0 0 0 1 0"/></filter></defs></svg>
+<script src="/jimsonporfz.github.io/work/case-study-nav.js" defer></script>
+</body>
+</html>
