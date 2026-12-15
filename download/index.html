@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download Jimson Baro's portfolio</title>
+<style>
+:root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+main { max-width: 34rem; margin: 12vh auto; padding: 1.25rem; }
+h1 { line-height: 1.15; }
+button { font: inherit; padding: .7rem 1.1rem; cursor: pointer; }
+</style>
+<main>
+  <h1>Download the portfolio</h1>
+  <p>Website files, EVOS case study, and local setup instructions. ZIP, about 50 MB.</p>
+  <button id="download" type="button">Download ZIP</button>
+  <p id="status" role="status"></p>
+  <a href="/jimsonporfz.github.io/">Back to the portfolio</a>
+</main>
+<script>
+
+const files = ["favicon.png","index.html","work/adarsha-vidyalaya-sangathan/index.html","work/adeia/index.html","work/adeia/screens/dashboard-empty-results.png","work/adeia/screens/dashboard-relevance-filter.png","work/adeia/screens/first-project.png","work/adeia/screens/my-projects-overview.png","work/adeia/screens/my-projects-processing.png","work/adeia/screens/my-projects-ready.png","work/adeia/screens/portfolio-embedding.png","work/adeia/screens/portfolio-first-time.png","work/adeia/screens/portfolio-library-layout.png","work/adeia/screens/portfolio-library.png","work/adeia/screens/portfolio-report.png","work/adeia/screens/portfolio-upload-form.png","work/adeia/screens/processing-confirmation.png","work/adeia/screens/product-add-source.png","work/adeia/screens/product-match-detail.png","work/adeia/screens/product-patent-records.png","work/adeia/screens/project-results-table.png","work/adeia/screens/project-results.png","work/adeia/screens/project-setup.png","work/adeia/screens/relevance-confirmation.png","work/adeia/screens/relevance-evidence.png","work/adeia/screens/report-domain-search.png","work/adeia/screens/report-multiple-urls.png","work/adeia/screens/report-setup-layout.png","work/adeia/screens/report-url-inputs.png","work/adeia/screens/returning-dashboard.png","work/assam-skill-university/index.html","work/e-data/index.html","work/e-health/index.html","work/esah-tea-usa/index.html","work/evos/case-study.css","work/evos/chapter-nav.js","work/evos/index.html","work/evos/previews/adeia.png","work/evos/previews/deluxe.png","work/evos/previews/kichcharge.png","work/evos/previews/synthetic-data.png","work/evos/screen-carousel.js","work/evos/screens/evos-082335.png","work/evos/screens/evos-082357.png","work/evos/screens/evos-082621.svg","work/evos/screens/evos-082739.svg","work/evos/screens/evos-082825.svg","work/evos/screens/evos-082912.svg","work/evos/screens/evos-082951.svg","work/evos/screens/evos-083058.svg","work/evos/screens/evos-083131.svg","work/evos/screens/evos-083157.svg","work/evos/screens/evos-083230.svg","work/evos/screens/evos-083320.svg","work/evos/screens/evos-083442.svg","work/evos/screens/evos-083531.svg","work/evos/screens/evos-083604.svg","work/evos/screens/evos-083656.svg","work/evos/screens/evos-083752.svg","work/evos/screens/evos-083844.svg","work/evos/screens/evos-084007.svg","work/evos/screens/evos-084043.svg","work/evos/screens/evos-084128.svg","work/evos/screens/evos-084338.svg","work/evos/screens/evos-084420.svg","work/evos/screens/evos-084542.svg","work/evos/screens/evos-084722.svg","work/evos/screens/evos-084809.svg","work/evos/screens/evos-084932.svg","work/evos/screens/evos-085059.svg","work/evos/screens/evos-085134.svg","work/evos/screens/evos-085209.svg","work/evos/screens/evos-085240.svg","work/evos/screens/evos-085345.svg","work/evos/screens/evos-085425.svg","work/evos/screens/evos-085519.svg","work/evos/screens/evos-085643.png","work/evos/screens/evos-085834.png","work/evos/screens/evos-085918.png","work/evos/screens/evos-085941.png","work/evos/screens/evos-090037.png","work/evos/screens/evos-090102.png","work/evos/screens/evos-090110.png","work/evos/screens/evos-090129.png","work/evos/screens/evos-090219.png","work/evos/screens/evos-090345.png","work/evos/screens/evos-090421.png","work/evos/screens/evos-090445.png","work/evos/screens/evos-090507.png","work/evos/screens/evos-090554.png","work/evos/screens/evos-090646.png","work/evos/screens/evos-090701.png","work/evos/screens/evos-090737.png","work/evos/screens/evos-090803.png","work/evos/screens/evos-090839.png","work/evos/screens/evos-090912.png","work/evos/screens/evos-091008.png","work/evos/screens/evos-091100.png","work/evos/screens/evos-091138.png","work/evos/screens/evos-091401.png","work/evos/screens/evos-091452.png","work/evos/screens/evos-091555.png","work/evos/screens/evos-091624.png","work/evos/screens/evos-091712.png","work/evos/screens/evos-091727.png","work/evos/screens/evos-091815.png","work/evos/screens/evos-091921.png","work/evos/screens/evos-092033.png","work/evos/screens/evos-092114.png","work/evos/screens/evos-092141.png","work/evos/screens/evos-092219.png","work/evos/screens/evos-092247.png","work/evos/screens/evos-092345.png","work/evos/screens/evos-092435.png","work/evos/screens/evos-094002.png","work/evos/screens/evos-094030.png","work/evos/screens/evos-094055.png","work/evos/screens/evos-094110.png","work/evos/screens/evos-094143.png","work/evos/screens/evos-094202.png","work/evos/screens/evos-094228.png","work/evos/screens/evos-094324.png","work/evos/screens/evos-094357.png","work/evos/screens/evos-094424.png","work/evos/screens/evos-094442.png","work/evos/screens/evos-094555.png","work/evos/screens/evos-094705.png","work/evos/screens/evos-094719.png","work/evos/screens/evos-094735.png","work/evos/screens/evos-094757.png","work/evos/screens/evos-094829.png","work/evos/screens/evos-094846.png","work/evos/screens/evos-094906.png","work/evos/screens/evos-094921.png","work/evos/screens/evos-095007.png","work/evos/screens/evos-095022.png","work/evos/screens/evos-095039.png","work/evos/screens/evos-095120.png","work/evos/screens/evos-095143.png","work/evos/screens/evos-component-1.svg","work/evos/screens/evos-component-2.svg","work/evos/screens/evos-component-3.svg","work/evos/screens/evos-component-4.svg","work/evos/screens/evos-component-5.svg","work/evos/screens/evos-component-6.svg","work/evos/screens/evos-live-vision-dashboard.png","work/evos/screens/evos-vision-dashboard-hero.png","work/fettle-health/index.html","work/gift-shop/index.html","work/gratia-hrms/index.html","work/hoa-springfield/index.html","work/icici-bank/cover.png","work/icici-bank/index.html","work/icici-bank/screens/account-field-validation-073613.png","work/icici-bank/screens/account-selector-options-073640.png","work/icici-bank/screens/alternate-review-state-075305.png","work/icici-bank/screens/approval-rule-table-202649.png","work/icici-bank/screens/approval-sequence-202755.png","work/icici-bank/screens/beneficiary-design-board-for-icici-other-bank-and-virtual-accounts-203301.png","work/icici-bank/screens/card-based-transaction-summary-202503.png","work/icici-bank/screens/corporate-banking-dashboard-071244.png","work/icici-bank/screens/desktop-and-mobile-workflow-design-board-080256.png","work/icici-bank/screens/earlier-confirmation-layout-200622.png","work/icici-bank/screens/earlier-transaction-confirmation-200636.png","work/icici-bank/screens/earlier-transaction-review-layout-200443.png","work/icici-bank/screens/earlier-transfer-layout-200052.png","work/icici-bank/screens/earlier-verification-input-state-200455.png","work/icici-bank/screens/earlier-verification-layout-200454.png","work/icici-bank/screens/expanded-payment-fields-073312.png","work/icici-bank/screens/expanded-payment-settings-075604.png","work/icici-bank/screens/expanded-transaction-form-201529.png","work/icici-bank/screens/form-and-transaction-details-080052.png","work/icici-bank/screens/inline-validation-201427.png","work/icici-bank/screens/inline-verification-feedback-074035.png","work/icici-bank/screens/mobile-beneficiary-payments-080622.png","work/icici-bank/screens/mobile-bizpay-360-file-formats-080602.png","work/icici-bank/screens/mobile-otp-verification-and-review-080520.png","work/icici-bank/screens/mobile-pay-self-transaction-form-080454.png","work/icici-bank/screens/mobile-relationship-manager-contact-080701.png","work/icici-bank/screens/multiple-approval-routes-202603.png","work/icici-bank/screens/original-payee-search-200031.png","work/icici-bank/screens/original-transfer-form-200025.png","work/icici-bank/screens/pay-self-account-fields-072356.png","work/icici-bank/screens/pay-self-payment-options-075512.png","work/icici-bank/screens/payment-details-and-recent-transactions-075730.png","work/icici-bank/screens/payment-details-form-075409.png","work/icici-bank/screens/payment-details-variation-075756.png","work/icici-bank/screens/payment-entry-feedback-080148.png","work/icici-bank/screens/payment-form-variation-072514.png","work/icici-bank/screens/payment-form-variation-075704.png","work/icici-bank/screens/payment-review-and-verification-073913.png","work/icici-bank/screens/recurring-payment-settings-200647.png","work/icici-bank/screens/relationship-manager-contact-details-073829.png","work/icici-bank/screens/relationship-manager-contact-navigation-073746.png","work/icici-bank/screens/relationship-manager-contact-tab-073813.png","work/icici-bank/screens/required-field-feedback-201838.png","work/icici-bank/screens/reschedule-payment-dialog-200459.png","work/icici-bank/screens/review-and-authorization-variation-075347.png","work/icici-bank/screens/review-and-verification-inputs-202159.png","work/icici-bank/screens/review-and-verification-variation-074900.png","work/icici-bank/screens/review-state-075104.png","work/icici-bank/screens/review-state-variation-074953.png","work/icici-bank/screens/selecting-a-scheduled-payment-date-073707.png","work/icici-bank/screens/single-payment-on-mobile-080340.png","work/icici-bank/screens/successful-payment-summary-203056.png","work/icici-bank/screens/successful-payment-with-transaction-cards-203237.png","work/icici-bank/screens/transaction-and-payment-list-200418.png","work/icici-bank/screens/transaction-entry-and-recent-payments-201341.png","work/icici-bank/screens/transaction-review-variation-075143.png","work/icici-bank/screens/transaction-summary-and-authorization-080213.png","work/icici-bank/screens/transaction-tables-and-verification-202349.png","work/icici-bank/screens/transaction-verification-variation-075218.png","work/icici-bank/screens/transfer-detail-state-080027.png","work/icici-bank/screens/transfer-entry-and-payment-tabs-200046.png","work/icici-bank/screens/transfer-entry-variation-200508.png","work/icici-bank/screens/transfer-field-interaction-075534.png","work/icici-bank/screens/transfer-form-and-verification-action-200041.png","work/icici-bank/screens/transfer-form-state-201453.png","work/icici-bank/screens/transfer-form-validation-feedback-080120.png","work/icici-bank/screens/transfer-input-variation-201734.png","work/icici-bank/screens/transfer-to-an-external-account-200755.png","work/icici-bank/screens/transfer-validation-state-075945.png","work/icici-bank/screens/unsuccessful-payment-with-retry-action-203131.png","work/icici-bank/screens/verification-detail-075013.png","work/icici-bank/screens/verification-detail-variation-075030.png","work/icici-bank/screens/verification-feedback-variation-074928.png","work/icici-bank/screens/verification-guidance-073951.png","work/icici-bank/screens/verification-guidance-and-errors-202407.png","work/icici-bank/screens/verification-interaction-074749.png","work/icici-bank/screens/verification-response-074826.png","work/icici-bank/screens/verification-state-074458.png","work/index.html","work/ingage/cover.png","work/ingage/curve-cover.png","work/ingage/index.html","work/ingage/tava-canvas-board.png","work/ingage/tava-canvas-preview.png","work/ingage/tava-first-draft.mp4","work/internin/index.html","work/kichcharge-creative/index.html","work/maithil-connect/index.html","work/online-admission/index.html","work/parking-space/index.html","work/salty-dawg/index.html","work/sanyog/index.html","work/synthetic-data-classifier/index.html","work/takshashila/index.html","work/ujani-majuli-kherkatia-college/index.html"];
+const readme = "Jimson Baro Portfolio\n\nExtract this ZIP into a folder. Open a terminal in that folder and run:\n\n    python -m http.server 8000\n\nThen visit http://localhost:8000/ in your browser. On Windows, you can use\npy instead of python if that is how Python is installed.\n\nServe the extracted files together so links and images load correctly.\nFeatures that use external services may still require an internet connection.\n";
+const button = document.getElementById('download');
+const status = document.getElementById('status');
+const encoder = new TextEncoder();
+
+const crcTable = Uint32Array.from({ length: 256 }, (_, index) => {
+  let crc = index;
+  for (let bit = 0; bit < 8; bit++) {
+    crc = (crc >>> 1) ^ ((crc & 1) ? 0xedb88320 : 0);
+  }
+  return crc;
+});
+
+function checksum(bytes) {
+  let crc = 0xffffffff;
+  for (const byte of bytes) crc = (crc >>> 8) ^ crcTable[(crc ^ byte) & 0xff];
+  return (crc ^ 0xffffffff) >>> 0;
+}
+
+function zip(entries) {
+  const body = [];
+  const directory = [];
+  let offset = 0;
+  let directorySize = 0;
+
+  for (const [path, bytes] of entries) {
+    const name = encoder.encode(path);
+    const crc = checksum(bytes);
+    const file = new DataView(new ArrayBuffer(30 + name.length));
+    const central = new DataView(new ArrayBuffer(46 + name.length));
+
+    file.setUint32(0, 0x04034b50, true);
+    file.setUint16(4, 20, true);
+    file.setUint16(6, 0x800, true);
+    file.setUint16(12, 0x21, true);
+    file.setUint32(14, crc, true);
+    file.setUint32(18, bytes.length, true);
+    file.setUint32(22, bytes.length, true);
+    file.setUint16(26, name.length, true);
+    new Uint8Array(file.buffer, 30).set(name);
+
+    central.setUint32(0, 0x02014b50, true);
+    central.setUint16(4, 20, true);
+    central.setUint16(6, 20, true);
+    central.setUint16(8, 0x800, true);
+    central.setUint16(14, 0x21, true);
+    central.setUint32(16, crc, true);
+    central.setUint32(20, bytes.length, true);
+    central.setUint32(24, bytes.length, true);
+    central.setUint16(28, name.length, true);
+    central.setUint32(42, offset, true);
+    new Uint8Array(central.buffer, 46).set(name);
+
+    body.push(file.buffer, bytes);
+    directory.push(central.buffer);
+    offset += file.byteLength + bytes.length;
+    directorySize += central.byteLength;
+  }
+
+  const end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true);
+  end.setUint16(8, entries.length, true);
+  end.setUint16(10, entries.length, true);
+  end.setUint32(12, directorySize, true);
+  end.setUint32(16, offset, true);
+  return new Blob([...body, ...directory, end.buffer], { type: 'application/zip' });
+}
+
+button.addEventListener('click', async () => {
+  button.disabled = true;
+  status.textContent = 'Preparing your download...';
+  try {
+    const entries = [];
+    for (let index = 0; index < files.length; index += 8) {
+      const batch = await Promise.all(files.slice(index, index + 8).map(async path => {
+        const response = await fetch('/jimsonporfz.github.io/' + path.split('/jimsonporfz.github.io/').map(encodeURIComponent).join('/jimsonporfz.github.io/'));
+        const type = response.headers.get('content-type') || '';
+        if (!response.ok || (type.includes('text/html') && !path.endsWith('.html'))) {
+          throw new Error('Could not get ' + path);
+        }
+        return [path, new Uint8Array(await response.arrayBuffer())];
+      }));
+      entries.push(...batch);
+      status.textContent = 'Preparing your download... ' + Math.round(100 * entries.length / files.length) + '%';
+    }
+    entries.push(['README.txt', encoder.encode(readme)]);
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(zip(entries));
+    link.download = 'Jimson_Baro_Portfolio.zip';
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(link.href), 60_000);
+    status.textContent = 'Check your browser downloads for Jimson_Baro_Portfolio.zip.';
+  } catch {
+    status.textContent = 'The download could not be prepared. Please try again.';
+  } finally {
+    button.disabled = false;
+  }
+});
+</script>
+</html>

@@ -1,0 +1,1401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adarsha Vidyalaya Sangathan | Case Study</title>
+<meta name="description" content="Designing a connected digital experience for institutional communication and school administration">
+<style>
+:root {
+  color-scheme: light;
+  --ink: #1c2430;
+  --muted: #555e6b;
+  --accent: #554287;
+  --line: #ded8eb;
+  font-family: "Instrument Sans", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: #fff; }
+a { color: var(--accent); text-underline-offset: .2em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.site-bar, footer { max-width: 84rem; margin: auto; padding: 1.4rem clamp(1.2rem, 5vw, 4rem); }
+.site-bar { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--line); }
+.site-bar a { font-size: .9rem; font-weight: 650; text-decoration: none; }
+main { max-width: 84rem; margin: auto; padding: 0 clamp(1.2rem, 5vw, 4rem); }
+.hero { padding: clamp(3rem, 9vw, 7rem) 0 clamp(2rem, 6vw, 4rem); }
+.hero h1 { font-size: clamp(3.3rem, 9vw, 8rem); line-height: .97; letter-spacing: -.075em; margin: 0 0 .28em; }
+.hero h2 { font-size: clamp(1.45rem, 3.7vw, 3rem); max-width: 24ch; color: var(--muted); font-weight: 450; }
+.layout { display: grid; grid-template-columns: minmax(10rem, 15rem) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4.5rem); align-items: start; }
+.layout nav { position: sticky; top: 1.25rem; display: grid; gap: .25rem; padding: 1rem 0; font-size: .9rem; }
+.layout nav a { display: grid; grid-template-columns: 1.6rem 1fr; gap: .4rem; text-decoration: none; padding: .4rem 0; }
+.layout nav span, .chapter-number { color: var(--accent); font-variant-numeric: tabular-nums; }
+section { padding: clamp(1.5rem, 4vw, 3rem) 0; border-top: 1px solid var(--line); }
+section h2 { scroll-margin-top: 1.5rem; font-size: clamp(1.65rem, 3.4vw, 2.65rem); }
+.chapter-number { font-size: .58em; display: block; margin-bottom: .55rem; }
+h2, h3, h4 { line-height: 1.15; letter-spacing: -.032em; margin: 0 0 .7em; text-wrap: balance; }
+h3 { font-size: clamp(1.25rem, 2.5vw, 1.8rem); margin-top: 2rem; }
+h4 { font-size: 1.2rem; margin-top: 1.7rem; }
+p, li, td, th { line-height: 1.65; }
+p, li { max-width: 68ch; }
+p { margin: 0 0 1.05rem; color: var(--muted); }
+strong { color: var(--ink); }
+li + li { margin-top: .32rem; }
+ul, ol { padding-inline-start: 1.4rem; }
+table { width: 100%; border-collapse: collapse; margin: 1.6rem 0; text-align: left; font-size: .92rem; }
+td, th { padding: .75rem; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+th { background: #eee9f6; }
+td:first-child { width: 25%; }
+.eyebrow { color: var(--accent); text-transform: uppercase; font-size: .77rem; letter-spacing: .09em; font-weight: 700; margin-bottom: .6rem; }
+.journey { display: grid; gap: .8rem; }
+.journey { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 1.5rem 0 2.5rem; }
+.journey > div { border: 1px solid var(--line); border-radius: 1rem; background: #ffffffb8; padding: 1rem; overflow-wrap: anywhere; }
+.journey h3 { margin-top: 0; font-size: 1.18rem; }
+.journey li { font-size: .92rem; }
+.journey em { font-size: .8rem; }
+footer { border-top: 1px solid var(--line); }
+@media (max-width: 760px) {
+  .layout { grid-template-columns: 1fr; gap: .75rem; }
+  .layout nav { position: static; }
+}
+@media (max-width: 570px) {
+  .journey { grid-template-columns: 1fr; }
+}
+.callout { border-inline-start: 3px solid #8a73b8; padding: .8rem 1rem; border-radius: 0 .65rem .65rem 0; }
+
+
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 0 0, #e9dafc 0, transparent 56%),
+    radial-gradient(ellipse at 100% 5%, #fbd6e7aa 0, transparent 46%),
+    radial-gradient(ellipse at 8% 100%, #fde0d0a6 0, transparent 49%),
+    radial-gradient(ellipse at 100% 100%, #fbeecbbf 0, transparent 47%);
+}
+body { isolation: isolate; }
+.site-bar, footer { border-color: #1c243018; }
+.hero h1 { font-weight: 650; }
+.hero h2 { margin: 0; }
+.layout nav > .eyebrow { margin-bottom: .45rem; }
+.layout nav a, .layout nav a span { color: #666477; }
+.layout nav a:hover, .layout nav a:focus-visible,
+.layout nav a:hover span, .layout nav a:focus-visible span { color: var(--accent); }
+.layout nav a[aria-current="location"], .layout nav a[aria-current="location"] span { color: var(--accent); font-weight: 700; }
+.layout nav a:focus-visible { outline-offset: -2px; }
+.chapter { margin-bottom: clamp(.4rem, 2vw, 1.35rem); }
+.chapter-number { letter-spacing: .09em; font-size: .48em; }
+.image-slot { margin: 1.25rem 0 2rem; border: 1px solid #55428726; border-radius: 1rem; background: #ffffffa8; overflow: hidden; }
+.image-slot-frame { display: grid; place-items: center; min-height: 6rem; aspect-ratio: 4 / 1; background: linear-gradient(120deg, #e9dafc61, #fbd6e74d 55%, #fbeecb55); }
+.image-slot-frame > span { color: #554287; font-size: .75rem; letter-spacing: .07em; }
+figcaption { padding: .9rem 1rem; }
+figcaption .eyebrow { margin-bottom: .25rem; }
+figcaption > p:last-child { margin: .25rem 0 0; font-size: .9rem; }
+/* Cards and visual walkthroughs */
+.journey, .point-cards, .workflow-steps, .decision-points { list-style: none; padding: 0; }
+.journey { counter-reset: journey; gap: 1.35rem; }
+.journey > li, .point-cards > li {
+  position: relative;
+  margin: 0;
+  max-width: none;
+  padding: clamp(.9rem, 2vw, 1.25rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+.journey > li { counter-increment: journey; }
+.journey > li::before {
+  content: "0" counter(journey);
+  display: grid;
+  place-items: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  margin-bottom: .7rem;
+  border-radius: 50%;
+  background: #eee6f9;
+  color: var(--accent);
+  font-size: .75rem;
+  font-weight: 700;
+}
+.journey > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 2rem;
+  left: 100%;
+  width: 1.35rem;
+  border-top: 1px solid #9c89bc;
+}
+.journey > li > p:last-child { margin-bottom: 0; }
+.point-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+  margin: 1rem 0 1.75rem;
+}
+.point-cards-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.point-cards > li, .workflow-steps > li, .decision-points > li { color: var(--muted); }
+.point-cards > li > strong, .workflow-steps > li > strong { display: block; margin-bottom: .25rem; }
+.decision-card {
+  margin: 1rem 0;
+  padding: clamp(1rem, 3vw, 1.6rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+.decision-card h3 { margin: 0 0 1rem; }
+.decision-points {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .7rem 1.2rem;
+  margin: 0;
+}
+.decision-points > li { margin: 0; }
+.decision-points > li > strong { display: block; }
+.decision-points > .decision-choice { padding: .55rem .7rem; background: #eee6f9a6; border-radius: .55rem; }
+.workflow-steps { counter-reset: workflow; margin: 1.4rem 0; }
+.workflow-steps > li {
+  counter-increment: workflow;
+  position: relative;
+  margin: 0 0 0 .95rem;
+  padding: 0 0 1.35rem 1.8rem;
+  border-inline-start: 1px solid #9c89bc;
+}
+.workflow-steps > li:last-child { border-color: transparent; padding-bottom: 0; }
+.workflow-steps > li::before {
+  content: "0" counter(workflow);
+  position: absolute;
+  inset: 0 auto auto -.95rem;
+  display: grid;
+  place-items: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #f4eefb;
+  color: var(--accent);
+  font-size: .75rem;
+  font-weight: 700;
+}
+@media (max-width: 880px) {
+  .point-cards-three { grid-template-columns: 1fr; }
+}
+@media (max-width: 650px) {
+  .journey, .point-cards, .decision-points { grid-template-columns: 1fr; }
+  .journey > li:not(:last-child)::after {
+    left: 2rem;
+    top: 100%;
+    height: 1.35rem;
+    border-top: 0;
+    border-inline-start: 1px solid #9c89bc;
+  }
+}
+.hero h2 { margin-bottom: 1.5rem; }
+.hero > p:last-child { max-width: 66ch; }
+.layout nav { max-height: calc(100vh - 2.5rem); overflow-y: auto; }
+.layout nav[aria-label="Case study contents"] {
+  scrollbar-width: thin;
+  scrollbar-color: #8c7ba98c transparent;
+}
+@supports not (scrollbar-width: thin) {
+  .layout nav[aria-label="Case study contents"]::-webkit-scrollbar { width: 5px; }
+  .layout nav[aria-label="Case study contents"]::-webkit-scrollbar-track { background: transparent; }
+  .layout nav[aria-label="Case study contents"]::-webkit-scrollbar-thumb { border-radius: 1rem; background: #8c7ba98c; }
+  .layout nav[aria-label="Case study contents"]::-webkit-scrollbar-button { display: none; }
+}
+.chapter > h2 + h2 { font-size: clamp(1.12rem, 2.2vw, 1.55rem); color: var(--muted); font-weight: 500; }
+.case-module { margin-top: 2.25rem; padding-top: clamp(1.5rem, 4vw, 2.5rem); }
+.case-module > h2 { max-width: 28ch; }
+.case-module > hr { display: none; }
+article hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
+.module-decisions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin: 1rem 0 1.6rem; }
+.module-decisions > .decision-card { margin: 0; padding: clamp(.85rem, 2vw, 1.3rem); }
+.module-decisions .decision-card > p:first-child { line-height: 1.35; }
+.module-decisions .decision-card > p:last-child, .narrative-journey > li > p:last-child { margin-bottom: 0; }
+.narrative-journey > li > h3 { margin: 0 0 .55rem; font-size: clamp(1.08rem, 2vw, 1.45rem); text-wrap: initial; }
+@media (max-width: 760px) { .layout nav { max-height: none; overflow: visible; } }
+@media (max-width: 650px) { .module-decisions { grid-template-columns: 1fr; } }
+.case-icon {
+  inline-size: 1.3rem;
+  block-size: 1.3rem;
+  display: inline-block;
+  vertical-align: -.2em;
+  margin-inline-end: .5rem;
+  color: var(--accent);
+}
+.chapter-number { display: flex; align-items: center; gap: .6rem; }
+.chapter-number .case-icon { margin: 0; }
+.editorial-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .85rem;
+  margin-block: 1.35rem 2rem;
+}
+.point-card {
+  padding: clamp(1rem, 2.7vw, 1.5rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+.point-card h3 { margin: 0 0 .7rem; font-size: clamp(1.1rem, 2vw, 1.38rem); text-wrap: initial; }
+.point-card h3 .case-icon { display: block; margin: 0 0 .6rem; }
+.point-card > p:last-child { margin-bottom: 0; }
+.module-decisions .case-icon { inline-size: 1rem; block-size: 1rem; }
+@media (max-width: 650px) { .editorial-cards { grid-template-columns: 1fr; } }
+.legacy-modules .image-slot-frame { display: block; aspect-ratio: auto; padding: clamp(.75rem, 3vw, 1.5rem); }
+.legacy-modules .image-slot-frame { container-type: inline-size; }
+.legacy-module-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .8rem .5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.legacy-module-grid > li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: .55rem;
+  min-width: 0;
+  margin: 0;
+  padding: .65rem .35rem;
+  background: transparent;
+  color: var(--ink);
+  text-align: center;
+  font-size: .9rem;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.legacy-module-grid .case-icon { inline-size: 1.35rem; block-size: 1.35rem; margin: 0; background: transparent; }
+@media (max-width: 800px) { .legacy-module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (width < 36rem) { .legacy-module-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container (width < 25rem) { .legacy-module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.evos-media { display: grid; gap: .9rem; padding: clamp(.65rem, 2vw, 1.25rem); background: linear-gradient(120deg, #e9dafc61, #fbd6e74d 55%, #fbeecb55); }
+.case-module > .evos-media { border: 1px solid var(--line); border-radius: 1rem; margin: 1.5rem 0; }
+.evos-screen { min-width: 0; margin: 0; border: 1px solid var(--line); border-radius: .7rem; overflow: hidden; background: #fff; }
+.evos-screen a { display: block; background: #f7f5fa; }
+.evos-screen a:focus-visible { outline-offset: -3px; }
+.evos-screen img { display: block; width: 100%; height: auto; max-height: 32rem; object-fit: contain; }
+.evos-screen figcaption { padding: .6rem .75rem; font-size: .85rem; color: var(--muted); }
+.evos-gallery, .case-module > .evos-carousel {
+  background: linear-gradient(145deg, #ffffff66, #f6efff36);
+  border-color: #ffffffa6;
+  box-shadow: 0 .45rem 1.4rem #55428712;
+  backdrop-filter: blur(14px) saturate(125%);
+  -webkit-backdrop-filter: blur(14px) saturate(125%);
+}
+.evos-carousel, .evos-carousel .evos-screen, .evos-carousel .evos-screen a { background: transparent; }
+.evos-carousel { display: block; min-width: 0; }
+.evos-carousel-track {
+  display: flex;
+  align-items: flex-start;
+  overflow-y: hidden;
+  min-width: 0;
+  gap: .75rem;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.evos-carousel-track > .evos-screen {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  border: 0;
+  border-radius: 0;
+}
+.evos-carousel-track::-webkit-scrollbar { display: none; }
+.evos-carousel.evos-media { padding: 0; overflow: hidden; }
+.evos-carousel .evos-screen a {
+  display: block;
+  block-size: clamp(12rem, 58vh, 36rem);
+  block-size: clamp(12rem, 58svh, 36rem);
+  overflow-y: auto;
+  overflow-x: hidden;
+  cursor: zoom-in;
+}
+.evos-carousel .evos-screen img { display: block; width: 100%; height: auto; max-height: none; }
+.evos-carousel-controls:not([hidden]) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: clamp(.5rem, 2vw, 1rem);
+  padding: .35rem clamp(.5rem, 2vw, 1rem);
+}
+.evos-carousel-title {
+  min-width: 0;
+  margin: 0;
+  color: var(--ink);
+  font-size: .9rem;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.evos-carousel-navigation {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: .2rem;
+}
+.evos-carousel-count { min-width: 3.25rem; text-align: center; font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.evos-carousel-button {
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  background: transparent;
+  border: 0;
+  border-radius: .35rem;
+  color: var(--accent);
+  cursor: pointer;
+}
+.evos-carousel-button:hover { background: #5542870d; }
+.evos-carousel-button[aria-disabled="true"] { opacity: .42; cursor: default; background: transparent; }
+.evos-carousel-button:focus-visible, .evos-carousel-track:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.evos-hero {
+  display: grid;
+  grid-template-columns: minmax(0, clamp(18rem, 38vw, 33rem)) minmax(0, 1fr);
+  align-items: start;
+  padding-block: clamp(2rem, 5vw, 5rem) clamp(1.2rem, 2.5vw, 1.85rem);
+  column-gap: clamp(2.5rem, 5vw, 5rem);
+}
+.evos-hero-copy { min-width: 0; }
+.evos-hero-copy > p:last-child { margin-bottom: 0; }
+.evos-hero h2 { max-width: 35ch; font-size: clamp(1.35rem, 2.65vw, 2.25rem); line-height: 1.2; }
+.evos-laptop { position: relative; min-width: 0; margin: 0; width: min(92%, 65rem); justify-self: end; }
+@media (min-width: 851px) {
+  .evos-laptop { margin-block-start: 1.85rem; }
+  .evos-hero { margin-inline-end: clamp(-18rem, calc((100% - 100vw) / 2 + clamp(1.25rem, 2vw, 2rem)), 0px); }
+}
+.evos-laptop-lid {
+  position: relative;
+  width: 95%;
+  margin-inline: auto;
+  padding: 2.15% 1.35% 1.35%;
+  background: #191d27;
+  border: 1px solid #666975;
+  border-radius: clamp(.45rem, 1.5vw, 1.05rem) clamp(.45rem, 1.5vw, 1.05rem) .25rem .25rem;
+  box-shadow: 0 1.1rem 2.5rem #26203528;
+}
+.evos-laptop-lid::before {
+  content: "";
+  position: absolute;
+  top: 2.4%;
+  left: 50%;
+  width: clamp(2px, .35vw, 5px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #777d8d;
+  translate: -50% 0;
+}
+.evos-laptop-screen { display: block; aspect-ratio: 1911 / 904; border-radius: .25rem; overflow: clip; }
+.evos-laptop-screen img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.evos-laptop-base {
+  position: relative;
+  height: clamp(.42rem, 1.35vw, .92rem);
+  background: linear-gradient(#e6e7ed 0%, #aaaeba 50%, #646977 100%);
+  border-radius: .15rem .15rem 50% 50% / .15rem .15rem 85% 85%;
+  box-shadow: 0 .55rem 1rem #26203525;
+}
+.evos-laptop-base::before {
+  content: "";
+  display: block;
+  width: 13%;
+  height: 42%;
+  margin-inline: auto;
+  border-radius: 0 0 .3rem .3rem;
+  background: #8b8f9d;
+}
+@media (max-width: 850px) {
+  .evos-hero { grid-template-columns: 1fr; row-gap: 2rem; }
+  .evos-laptop { width: min(100%, 42rem); justify-self: center; }
+}
+.evos-project-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .65rem;
+  margin: 0 0 clamp(1.25rem, 3vw, 2.25rem);
+}
+.evos-project-details > div {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: .7rem;
+  padding: .65rem .75rem;
+  background: transparent;
+}
+.evos-project-details > .span-all { grid-column: 1 / -1; }
+.evos-project-details dt {
+  color: var(--accent);
+  font-size: .74rem;
+  font-weight: 700;
+  margin: 0 0 .25rem;
+}
+.evos-project-details dd {
+  margin: 0;
+  color: var(--ink);
+  font-size: .88rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 1150px) {
+  .evos-project-details { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .evos-project-details > .span-all { grid-column: 1 / -1; }
+}
+@media (max-width: 590px) {
+  .evos-project-details { grid-template-columns: 1fr; }
+  .evos-project-details > .span-all { grid-column: 1 / -1; }
+}
+
+.journey > li,
+.point-cards > li,
+.decision-card,
+.point-card,
+.callout {
+  background: linear-gradient(145deg, #ffffff3d, #f6efff24);
+  box-shadow: inset 0 1px 0 #ffffff8c, 0 .35rem 1.2rem #5542870c;
+  -webkit-backdrop-filter: blur(14px) saturate(125%);
+  backdrop-filter: blur(14px) saturate(125%);
+}
+
+.site-bar {
+  position: sticky;
+  inset-block-start: .5rem;
+  z-index: 10;
+  width: calc(100% - 2 * clamp(.6rem, 5vw, 5rem));
+  max-width: 88rem;
+  padding: .38rem clamp(.65rem, 1.65vw, 1.5rem);
+  border: 1px solid transparent;
+  border-radius: 1rem;
+  transition: transform .28s ease, opacity .24s ease, background-color .24s ease;
+}
+.site-bar.is-scrolled {
+  background: #fdf8ffdc;
+  border-color: #ffffffb8;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 8px 26px #3924470e;
+}
+.site-bar.is-scroll-hidden:not(:has(:focus-visible)) {
+  transform: translateY(calc(-100% - 1rem));
+  opacity: 0;
+  pointer-events: none;
+}
+.site-bar a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--ink); }
+@media (max-width: 480px) {
+  .site-bar { width: calc(100% - .9rem); padding-inline: .55rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-bar { transition: none; }
+}
+.site-bar a:hover, .case-footer a:hover { text-decoration: underline; }
+section h2 { scroll-margin-top: 4.25rem; }
+@media (min-width: 761px) {
+  .layout nav { top: 4.25rem; max-height: calc(100vh - 5.5rem); }
+}
+
+.next-projects { margin-block: 1.5rem clamp(2rem, 5vw, 4rem); }
+.next-project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.next-project-grid[data-project-source="all"],
+html[data-project-source="all"] .next-project-grid[data-project-source="featured"] { display: none; }
+html[data-project-source="all"] .next-project-grid[data-project-source="all"] { display: grid; }
+.next-project {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: #fff9;
+  color: var(--ink);
+  text-decoration: none;
+}
+.next-project:hover { border-color: var(--accent); }
+.next-project img { display: block; width: 100%; height: auto; }
+.next-project > span {
+  display: flex;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .9rem 1.1rem;
+  font-weight: 650;
+}
+.next-project > span > span { color: var(--accent); }
+
+.case-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem clamp(1rem, 3vw, 2.75rem);
+}
+.case-footer-brand { display: inline-flex; }
+.case-footer nav { display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
+.case-footer nav a { color: var(--ink); font-size: .85rem; text-decoration: none; }
+.case-footer-credit { margin-inline-start: auto; font-size: .78rem; text-align: end; }
+.case-footer-credit p { margin: 0; }
+.case-footer-signature { color: #6e3d60; }
+@supports (background-clip: text) {
+  .case-footer-signature {
+    background-image: linear-gradient(110deg, #a94b12, #b02e58 35%, #623671 65%, #076966);
+    background-clip: text;
+    color: transparent;
+  }
+}
+@media (max-width: 600px) {
+  .next-project-grid { grid-template-columns: 1fr; }
+  .case-footer-credit { flex-basis: 100%; margin: 0; text-align: start; }
+}
+</style>
+<style>
+.avg-hero h1 { font-size: clamp(2.5rem, 6vw, 5.4rem); text-wrap: balance; }
+.next-project img { aspect-ratio: 640 / 300; object-fit: cover; object-position: top; }
+.evos-carousel .avg-portrait img { width: min(100%, 26rem); margin-inline: auto; }
+</style>
+<script>
+  if (new URLSearchParams(location.search).get('from') === 'all') {
+    document.documentElement.dataset.projectSource = 'all';
+  }
+</script>
+<style>
+.format-image-slot {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: .84rem;
+  background: linear-gradient(145deg, #f5effd, #fff8f1);
+}
+.format-cover-slot { width: 100%; height: 100%; }
+.format-gallery-slot {
+  min-height: clamp(12rem, 58vh, 36rem);
+  min-height: clamp(12rem, 58svh, 36rem);
+}
+.format-related-slot { width: 100%; aspect-ratio: 640 / 300; }
+.case-footer-brand > span {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  font-weight: 700;
+}
+</style>
+<link rel="icon" type="image/png" sizes="64x64" href="/jimsonporfz.github.io/favicon.png?v=full-logo">
+<style>main article :is(p,li,.case-module > h2){max-width:none}</style>
+<link rel="stylesheet" href="/jimsonporfz.github.io/work/case-study-polish.css?v=reading-layout">
+<link rel="stylesheet" href="/jimsonporfz.github.io/work/case-study-reading.css">
+<style>
+.avs-overview-role > h3 { margin: 0 0 .55rem; }
+.avs-experience-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+  margin-block: 1rem;
+}
+.avs-experience-pair > div {
+  padding: clamp(1rem, 2vw, 1.4rem);
+  border: 1px solid var(--line);
+  border-radius: .8rem;
+  background: #faf5fc;
+}
+.avs-experience-pair > div + div { background: #f1f8f4; }
+.avs-experience-pair h4 { margin: 0 0 .5rem; }
+.avs-experience-pair p { margin: 0; }
+.portfolio-editorial .avs-overview-challenge {
+  background: #fff6ed;
+  border-inline-start-color: #bf9978;
+}
+</style>
+<style>
+.avs-discovery-functions, .avs-discovery-questions {
+  display: grid;
+  gap: .65rem;
+  padding: 0;
+  list-style: none;
+}
+.avs-discovery-functions {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+}
+.avs-discovery-functions > li, .avs-discovery-questions > li {
+  margin: 0;
+  padding: .7rem .9rem;
+  border: 1px solid var(--line);
+  border-radius: .6rem;
+  background: #fff;
+}
+.avs-discovery-functions > li {
+  display: flex;
+  align-items: center;
+  min-block-size: 3.75rem;
+  padding: .75rem 1rem;
+  border-inline-start: 3px solid #ad99c7;
+  background: #faf5fc;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.avs-discovery-functions > li:nth-child(3n+2) {
+  border-inline-start-color: #91b9a7;
+  background: #f1f8f4;
+}
+.avs-discovery-functions > li:nth-child(3n) {
+  border-inline-start-color: #bf9978;
+  background: #fff6ed;
+}
+@media (min-width: 1000px) {
+  .avs-discovery-functions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.avs-discovery-questions > li { border-inline-start: 3px solid #ad99c7; }
+.avs-discovery-questions > li:nth-child(even) { border-inline-start-color: #91b9a7; }
+</style>
+<style>
+.avs-architecture-pair :is(h3, .eyebrow) { margin: 0 0 .45rem; }
+.avs-architecture-pair .avs-experience-purpose {
+  margin-block: .7rem;
+  padding-block-end: .65rem;
+  border-block-end: 1px solid var(--line);
+}
+.avs-experience-purpose strong { display: block; }
+.avs-architecture-note { margin-block: 1rem; }
+.avs-architecture-note > :first-child { margin-block-start: 0; }
+.avs-architecture-note > :last-child { margin-block-end: 0; }
+</style>
+<style>
+.avs-site-journey{
+  margin-block:1.25rem;
+  padding:clamp(1rem,2.75vw,1.6rem);
+  border:1px solid var(--line);
+  border-radius:1rem;
+  background:radial-gradient(ellipse at 100% 0%,#e2d4fb,transparent 68%),linear-gradient(130deg,#f4f0fd,#fff5ef);
+}
+.avs-site-journey .avs-journey-steps{margin-block-end:0}
+.avs-site-journey .avs-journey-steps li{background:#ffffffd9;color:var(--ink)}
+.avs-site-journey{container-type:inline-size}
+.avs-site-journey .avs-journey-steps{display:grid;grid-template-columns:1fr;gap:0;margin-block-start:1rem}
+.avs-site-journey .avs-journey-steps li{position:relative;display:grid;grid-template-columns:2.4rem minmax(0,1fr);align-items:start;gap:.75rem;padding:0 0 1rem;border:0;background:transparent}
+.avs-site-journey .avs-journey-steps li:last-child{padding-bottom:0}
+.avs-site-journey .avs-journey-steps li:not(:last-child)::before{content:"";position:absolute;inset-block:2.4rem 0;inset-inline-start:1.15rem;border-inline-start:2px solid var(--accent)}
+.avs-site-journey .avs-journey-steps li:not(:last-child)::after{content:"";position:absolute;bottom:.3rem;left:.95rem;width:.4rem;height:.4rem;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg)}
+.avs-site-journey .transfer-journey-stop{display:grid;place-items:center;width:2.4rem;height:2.4rem;border:1px solid var(--accent);border-radius:50%;background:white;color:var(--accent);font-size:.8rem;font-weight:700;z-index:1}
+.avs-site-journey li:last-child .transfer-journey-stop{background:var(--accent);color:#fff}
+.avs-site-journey .transfer-journey-step{display:block;min-height:2.4rem;padding:.45rem .65rem;border:1px solid var(--line);border-radius:.6rem;background:#ffffffd9;color:var(--ink);line-height:1.4}
+@container(min-width:40rem){
+  .avs-site-journey .avs-journey-steps{grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem}
+  .avs-site-journey .avs-journey-steps li{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-items:stretch;padding:0}
+  .avs-site-journey .avs-journey-steps li:not(:last-child)::before{inset:1.15rem -.75rem auto 2.4rem;border-inline-start:0;border-block-start:2px solid var(--accent)}
+  .avs-site-journey .avs-journey-steps li:not(:last-child)::after{top:.95rem;bottom:auto;left:auto;right:-.5rem;transform:rotate(-45deg)}
+}
+
+.avs-journey-steps, .avs-site-considerations { list-style: none; padding: 0; }
+.avs-site-journey > h4 { margin-block-start: 0; }
+.avs-site-considerations > li {
+  margin: 0; padding: 1rem; border: 1px solid var(--line);
+  border-inline-start: 3px solid #ad99c7; border-radius: .8rem; background: #fff;
+}
+.avs-site-considerations > li:nth-child(even) { border-inline-start-color: #91b9a7; }
+.avs-site-considerations h5 { margin: 0 0 .45rem; font-size: 1rem; }
+</style>
+<link rel="stylesheet" href="/jimsonporfz.github.io/work/case-study-nav.css">
+<link rel="stylesheet" href="../case-study-hero.css?v=4">
+</head>
+<body>
+<div class="site-bar case-study-bar"><a href="/jimsonporfz.github.io/#work" class="case-study-back" aria-label="Back to Work" title="Back to Work"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14"/></svg></a><nav class="site-nav" aria-label="Primary"><a href="/jimsonporfz.github.io/#work" aria-current="page">Work</a><a href="/jimsonporfz.github.io/#about">About</a><a href="https://chatgpt.com/library?file_id=libfile_63afff16f79881919a841af07658d682&amp;account_id=personal">Resume</a><a href="https://jimson-baro-portfolio.freeartichoke16.chatgpt.site/work/#contact">Let’s connect</a><div class="nav-tools"><button class="theme-switch" type="button" aria-label="Change background color" title="Change background color"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.1a1.6 1.6 0 0 0 1.1-2.8 1.4 1.4 0 0 1 1-2.4H17a4 4 0 0 0 4-4c0-4.9-4-8.8-9-8.8Z"/><circle cx="7.5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="9" cy="7.7" r="1" fill="currentColor" stroke="none"/><circle cx="13.4" cy="7" r="1" fill="currentColor" stroke="none"/><circle cx="17" cy="10" r="1" fill="currentColor" stroke="none"/></svg></button><div class="accessibility">
+<button class="theme-switch accessibility-toggle" type="button" aria-label="Accessibility settings" title="Accessibility settings" aria-expanded="false" aria-controls="accessibility-panel">
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.2" r="2"/><path d="M4 9l8 2 8-2M12 11v4m0 0-4 6m4-6 4 6"/></svg>
+</button>
+<div id="accessibility-panel" class="accessibility-panel" role="group" aria-label="Accessibility settings" inert>
+ <div><span class="accessibility-label">Text size</span><div class="accessibility-sizes">
+  <button type="button" data-size="-1" aria-label="Decrease text size">A−</button>
+  <button type="button" data-size="1" aria-label="Increase text size">A+</button>
+ </div><output aria-live="polite">100%</output></div>
+ <div><label class="accessibility-label" for="accessibility-color">Color contrast</label>
+  <select id="accessibility-color">
+   <option value="default">Default</option><option value="contrast">High contrast</option><option value="red">Red sensitivity</option><option value="green">Green sensitivity</option><option value="blue">Blue–yellow sensitivity</option><option value="grayscale">Grayscale</option>
+  </select></div>
+ <button class="accessibility-talk" type="button" aria-pressed="false">Assistive talk <span aria-hidden="true">Off</span></button>
+</div>
+</div></div></nav></div>
+<main class="portfolio-wide-main">
+  <header class="hero evos-hero avg-hero">
+    <div class="evos-hero-copy">
+      <p class="eyebrow">Education / Public sector · Institutional &amp; administrative</p>
+      <h1>Adarsha Vidyalaya Sangathan</h1>
+      <h2>Designing a connected digital experience for institutional communication and school administration</h2>
+    </div>
+    <figure class="evos-laptop">
+      <div class="evos-laptop-lid">
+        <div class="evos-laptop-screen"><div class="format-image-slot format-cover-slot">Cover image placeholder</div></div>
+      </div>
+      <div class="evos-laptop-base" aria-hidden="true"></div>
+    </figure>
+  </header>
+  <dl class="evos-project-details case-study-details" aria-label="Adarsha Vidyalaya Sangathan project details">
+    <div><dt>Client</dt><dd>Adarsha Vidyalaya Sangathan</dd></div>
+    <div><dt>Role</dt><dd>UX/UI Design Lead</dd></div>
+    <div><dt>Project period</dt><dd>May – July</dd></div>
+    <div><dt>Industry</dt><dd>Education / Public Sector</dd></div>
+    <div><dt>Platforms</dt><dd>Public-facing website and web-based school management system</dd></div>
+    <div><dt>Workstreams</dt><dd>Six administrative modules plus the institutional website</dd></div>
+    <div class="span-all"><dt>My contribution</dt><dd>Stakeholder interviews, requirements gathering, UX planning, information architecture, workflow design, and UX/UI leadership across institutional and administrative experiences.</dd></div>
+  </dl>
+  <div class="layout portfolio-reading-layout">
+    <nav aria-label="Case study contents">
+      <p class="eyebrow">On this page</p>
+      <a href="#project-overview"><span>01</span>Project Overview</a>
+      <a href="#understanding-the-problem"><span>02</span>Understanding the Problem</a>
+      <a href="#discovery-and-requirements"><span>03</span>Discovery and Requirements</a>
+      <a href="#experience-architecture"><span>04</span>Experience Architecture</a>
+      <a href="#designing-the-public-website"><span>05</span>Designing the Public Website</a>
+      <a href="#designing-the-management-system"><span>06</span>Designing the Management System</a>
+      <a href="#connecting-the-workflows"><span>07</span>Connecting the Workflows</a>
+      <a href="#key-design-decisions"><span>08</span>Key Design Decisions</a>
+      <a href="#my-design-process"><span>09</span>My Design Process</a>
+      <a href="#outcomes-and-contribution"><span>10</span>Outcomes and Contribution</a>
+      <a href="#what-i-learned"><span>11</span>What I Learned</a>
+      <a href="#final-reflection"><span>12</span>Final Reflection</a>
+    </nav>
+    <article class="portfolio-editorial">
+<section class="chapter portfolio-chapter-overview" aria-labelledby="project-overview"><h2 id="project-overview"><span class="chapter-number">01.</span>Project Overview</h2>
+<h2>Bringing clarity to complex school administration</h2>
+<p class="portfolio-editorial-lead">Managing an educational institution involves much more than maintaining student records.</p>
+<div class="case-reading-sequence">
+<p class="case-reading-opening"><strong>Administrators need to understand school information, manage staff, track students and attendance, work with payroll information, and review accounts.</strong></p>
+<div class="case-reading-group">
+<p>These activities are related, but each involves different information, responsibilities, and decisions.</p>
+<p>Adarsha Vidyalaya Sangathan was a digital design engagement involving two connected areas of work: a public-facing institutional website, and a director-level school management system.</p>
+</div>
+<div class="case-reading-group avs-overview-role">
+<h3>My role</h3>
+<p>I led the UX/UI work for both experiences. My involvement began with stakeholder interviews and requirements gathering, followed by translating the administrative requirements into workflows and interface designs.</p>
+<p>The challenge was to make a complex set of institutional operations easier to understand and navigate without losing the detail required for administrative work.</p>
+</div>
+</div>
+<div class="portfolio-editorial-panel avs-overview-challenge"><h3>The central design challenge</h3><p><strong>How might I organise multiple school administration functions into a coherent digital system that helps leadership understand institutional information and navigate operational responsibilities?</strong></p></div>
+<h3>What made the project interesting</h3>
+<p>The project required two different approaches to design.</p>
+<div class="avs-experience-pair">
+  <div><h4>Public-facing institutional website</h4><p>The public website needed to communicate institutional information clearly to visitors.</p></div>
+  <div><h4>Director-level school management system</h4><p>The internal management system needed to support information-heavy administrative workflows.</p></div>
+</div>
+<p>Designing both required me to consider how the same organisation could have different digital experiences for different purposes.</p>
+<figure class="image-slot evos-gallery" id="avs-website-preview">
+  <iframe title="Adarsha Vidyalaya Sangathan website design in Figma" width="800" height="450" style="display:block;width:100%;height:clamp(280px,55vw,650px);border:0" src="https://embed.figma.com/design/6bX4qvD3ZcI6zQltcsq9OK/ADARSHA-VIDYALAYA-SANGATHAN--ASSAM?node-id=4-2&amp;embed-host=share" loading="lazy" allowfullscreen></iframe>
+  <figcaption>
+    <strong>Adarsha Vidyalaya Sangathan website</strong>
+    <p><a href="http://avs.assam.gov.in/" target="_blank" rel="noopener noreferrer">Visit the official website</a></p>
+  </figcaption>
+</figure>
+</section>
+<section class="chapter portfolio-chapter-context" aria-labelledby="understanding-the-problem"><h2 id="understanding-the-problem"><span class="chapter-number">02.</span>Understanding the Problem</h2>
+<h2>Multiple responsibilities, interconnected information</h2>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">School administration involves different categories of information.</p>
+<div class="case-reading-group">
+<p>School records establish the institutional context. Staffing information relates to the people working within the institution. Student records and attendance describe different aspects of student administration. Payroll and accounts introduce financial responsibilities.</p>
+<p>These areas cannot be treated as identical workflows. Each has different information requirements, but they need to fit within an understandable overall system.</p>
+</div>
+</div>
+<h3>The primary design challenges</h3>
+<div class="module-decisions">
+  <div class="decision-card"><p><strong>Fragmented operational responsibilities</strong></p><p>Administrative tasks span multiple functional areas.</p></div>
+  <div class="decision-card"><p><strong>Information-heavy workflows</strong></p><p>Users may need to review detailed records and understand their relationships.</p></div>
+  <div class="decision-card"><p><strong>Leadership visibility</strong></p><p>A director-level experience needs to make important administrative information accessible.</p></div>
+  <div class="decision-card"><p><strong>Workflow consistency</strong></p><p>Related tasks should use predictable interaction patterns.</p></div>
+  <div class="decision-card"><p><strong>Public and internal communication</strong></p><p>The institutional website and internal management experience serve different user intentions.</p></div>
+  <div class="decision-card"><p><strong>The constraint that shaped everything</strong></p><p>The objective was not to make every module look the same. It was to make the overall experience coherent while respecting the needs of each workflow.</p></div>
+</div>
+</section>
+<section class="chapter portfolio-chapter-context" aria-labelledby="discovery-and-requirements"><h2 id="discovery-and-requirements"><span class="chapter-number">03.</span>Discovery and Requirements Gathering</h2>
+<h2>Understanding institutional operations through stakeholder conversations</h2>
+<p class="portfolio-editorial-lead">I conducted stakeholder interviews and requirements work to understand what the digital experiences needed to support. This was an important stage because the project involved multiple administrative domains.</p>
+<h3>Understanding the institution</h3>
+<p>The first consideration was the overall purpose of the two products. The public website and management system needed to support different responsibilities.</p>
+<div class="avs-experience-pair">
+  <div><h4>Public website</h4><p>The website was oriented toward institutional communication.</p></div>
+  <div><h4>Management system</h4><p>The management system was oriented toward administrative work and oversight.</p></div>
+</div>
+<p>Recognising that distinction helped establish two separate experience directions.</p>
+<h3>Understanding administrative functions</h3>
+<ul class="avs-discovery-functions" role="list">
+        <li>School records</li>
+        <li>Staffing information</li>
+        <li>Student administration</li>
+        <li>Attendance</li>
+        <li>Payroll</li>
+        <li>Accounts</li>
+      </ul>
+<p>These workstreams provided the foundation for organising the management system.</p>
+<h3>Translating requirements into UX questions</h3>
+<p>For each workstream, I needed to consider:</p>
+<ul class="avs-discovery-questions" role="list">
+<li>What information belongs in this area?</li>
+<li>How should users locate relevant records?</li>
+<li>Which details are important when reviewing information?</li>
+<li>How should related actions be organised?</li>
+<li>How can the system remain understandable as the number of modules increases?</li>
+</ul>
+<div class="portfolio-editorial-panel"><h3>What I learned</h3><p>Stakeholder conversations are particularly important when designing administrative software. They help reveal the operational context behind a requirement — and understanding that context makes it easier to design a workflow that supports the actual task rather than simply presenting the requested fields.</p></div>
+</section>
+<section class="chapter portfolio-chapter-flow" aria-labelledby="experience-architecture"><h2 id="experience-architecture"><span class="chapter-number">04.</span>Defining the Experience Architecture</h2>
+<h2>Two digital experiences, two different user intentions</h2>
+<p class="portfolio-editorial-lead">One of the key architectural considerations was separating institutional communication from administrative operations.</p>
+<div class="avs-experience-pair avs-architecture-pair">
+  <div><p class="eyebrow">Experience 01</p><h3>Public website</h3><p class="avs-experience-purpose"><strong>Primary purpose</strong> Communicate information about the institution.</p><p>The website needed an information structure suitable for visitors who want to learn about the organisation. This requires attention to content hierarchy, navigation, readability, and institutional identity.</p></div>
+  <div><p class="eyebrow">Experience 02</p><h3>School management system</h3><p class="avs-experience-purpose"><strong>Primary purpose</strong> Support administrative workflows and leadership oversight.</p><p>The management system needed a more operational structure. Users needed access to records, administrative functions, and relevant information across multiple modules.</p></div>
+</div>
+<div class="case-reading-group avs-architecture-note"><h3>Why the distinction matters</h3>
+<p>A public website is primarily an information-discovery experience. An administrative system is primarily a task-and-record-management experience.</p>
+<p>They may belong to the same organisation, but their interfaces should reflect different user needs.</p>
+</div>
+<div class="portfolio-editorial-panel avs-overview-challenge"><h3>My design principle</h3><p><strong>Design the navigation and interface around the user's responsibility, not merely around the organisation's internal structure.</strong></p></div>
+</section>
+<section class="chapter portfolio-chapter-design" aria-labelledby="designing-the-public-website"><h2 id="designing-the-public-website"><span class="chapter-number">05.</span>Designing the Public Website</h2>
+<h2>Establishing a clear institutional digital presence</h2>
+<div class="portfolio-editorial-panel portfolio-panel-problem">
+<h4>The challenge</h4>
+<p>A public-facing institutional website needs to help visitors understand the organisation and find relevant information. If the content lacks hierarchy, visitors may struggle to distinguish important destinations from supporting details.</p>
+</div>
+<div class="portfolio-editorial-panel"><h4>My design thinking</h4>
+<p>I considered the website as an introduction to the institution. The experience needed to communicate its identity while helping visitors explore information.</p></div>
+<h4>Design considerations</h4>
+<ul class="avs-experience-pair avs-site-considerations" role="list">
+<li><h5>Institutional introduction</h5><p>The opening experience should establish the organisation's identity and purpose.</p></li>
+<li><h5>Navigation clarity</h5><p>Visitors should understand how information is organised.</p></li>
+<li><h5>Content hierarchy</h5><p>Important information should be visually distinguishable.</p></li>
+<li><h5>Readable page structures</h5><p>Longer information should be organised into meaningful sections.</p></li>
+<li><h5>Responsive presentation</h5><p>The website should preserve readability and navigation across devices.</p></li>
+</ul>
+<div class="avs-site-journey"><h4>The intended experience</h4><ol class="avs-journey-steps" role="list"><li><span class="transfer-journey-stop" aria-hidden="true">01</span><span class="transfer-journey-step">Visitor enters the website</span></li><li><span class="transfer-journey-stop" aria-hidden="true">02</span><span class="transfer-journey-step">Understands the institution</span></li><li><span class="transfer-journey-stop" aria-hidden="true">03</span><span class="transfer-journey-step">Identifies a relevant section</span></li><li><span class="transfer-journey-stop" aria-hidden="true">04</span><span class="transfer-journey-step">Explores the required information.</span></li></ol></div>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>Institutional website design is about helping people discover and understand information. It requires a different hierarchy from an internal administrative workspace.</p>
+</div>
+</section>
+<section class="chapter portfolio-chapter-design" aria-labelledby="designing-the-management-system"><h2 id="designing-the-management-system"><span class="chapter-number">06.</span>Designing the School Management System</h2>
+<h2>Turning administrative requirements into structured workflows</h2>
+<p class="portfolio-editorial-lead">The management system represented the more complex part of the engagement. It involved multiple functional areas with different information requirements.</p>
+<p>I worked on designing workflows for school records, staffing, students, attendance, payroll, and accounts. The design challenge was to make these areas understandable as parts of a larger administrative system.</p>
+<section class="case-module" aria-labelledby="module-01-director-overview"><h3 id="module-01-director-overview">Module 01 — Director-Level Overview</h3>
+<div class="portfolio-editorial-panel portfolio-panel-problem">
+<h4>The problem</h4>
+<p>A director-level user may need to understand information from several administrative areas. Navigating each module independently can make it harder to maintain an overall view.</p>
+</div>
+<div class="portfolio-reasoning">
+<h4>My design reasoning</h4>
+<p>I considered the director-level experience as a place where users should be able to orient themselves within the system. The interface needs to help users recognise the available administrative areas and move toward the information relevant to their responsibilities.</p>
+</div>
+<h4>Key UX considerations</h4>
+<ul class="avs-experience-pair avs-site-considerations" role="list">
+<li><h5>Clear module access</h5><p>School records, staffing, students, attendance, payroll, and accounts should be recognisable.</p></li>
+<li><h5>Information hierarchy</h5><p>Important administrative information should receive appropriate prominence.</p></li>
+<li><h5>Consistent navigation</h5><p>Users should move between functional areas without relearning the interface.</p></li>
+<li><h5>Summary-to-detail progression</h5><p>Where the system presents overview information, users should understand its relationship to more detailed records.</p></li>
+</ul>
+<div class="portfolio-editorial-panel portfolio-panel-lesson"><h4>The design lesson</h4>
+<p>Leadership-oriented interfaces need to support orientation and focused investigation. A useful overview helps users identify where they need to go next.</p></div>
+</section>
+<section class="case-module" aria-labelledby="module-02-school-records"><h3 id="module-02-school-records">Module 02 — School Records Management</h3>
+<div class="portfolio-editorial-panel portfolio-panel-problem">
+<h4>The problem</h4>
+<p>Institutional information forms the foundation of school administration. A system containing multiple schools or school-related records needs an understandable way to organise and retrieve that information.</p>
+</div>
+<div class="portfolio-reasoning">
+<h4>My design reasoning</h4>
+<p>I approached school records as a foundational administrative workstream. The structure should help users identify a school record and understand the information associated with it.</p>
+</div>
+<h4>Key UX considerations</h4>
+<ul class="avs-experience-pair avs-site-considerations" role="list">
+<li><h5>Recognisable record identity</h5><p>Users should be able to distinguish individual records.</p></li>
+<li><h5>Structured information</h5><p>Related details should be grouped logically.</p></li>
+<li><h5>Consistent record layouts</h5><p>Similar records should follow similar presentation patterns.</p></li>
+<li><h5>Clear navigation between overview and detail</h5><p>Users should understand when they are viewing a collection and when they are examining a specific record.</p></li>
+</ul>
+<div class="avs-site-journey"><h4>Conceptual workflow</h4><ol class="avs-journey-steps" role="list"><li><span class="transfer-journey-stop" aria-hidden="true">01</span><span class="transfer-journey-step">Access school records</span></li><li><span class="transfer-journey-stop" aria-hidden="true">02</span><span class="transfer-journey-step">Locate relevant school</span></li><li><span class="transfer-journey-stop" aria-hidden="true">03</span><span class="transfer-journey-step">Review information</span></li><li><span class="transfer-journey-stop" aria-hidden="true">04</span><span class="transfer-journey-step">Continue with the appropriate administrative task.</span></li></ol></div>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>Record management design depends on making information identifiable, organised, and easy to retrieve. The quality of the record structure influences the usability of other connected workflows.</p>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-03-staffing"><h3 id="module-03-staffing">Module 03 — Staffing Management</h3>
+<div class="portfolio-editorial-panel portfolio-panel-problem">
+<h4>The problem</h4>
+<p>Staffing information introduces a different set of administrative needs. Users may need to work with employee-related records and understand their association with an institution.</p>
+</div>
+<div class="portfolio-reasoning">
+<h4>My design reasoning</h4>
+<p>I considered staffing as a distinct workstream that should still follow the system's shared interaction conventions. The interface needs to support detailed information without becoming difficult to scan.</p>
+</div>
+<h4>Key UX considerations</h4>
+<ul class="avs-experience-pair avs-site-considerations" role="list">
+<li><h5>Staff record organisation</h5><p>Information should be structured around recognisable staff records.</p></li>
+<li><h5>Clear information grouping</h5><p>Related details should appear together.</p></li>
+<li><h5>Consistent record presentation</h5><p>Users should not need to learn a different layout for every staff record.</p></li>
+<li><h5>Connection to related workflows</h5><p>Staffing information has relationships with other administrative functions, including payroll.</p></li>
+</ul>
+<div class="avs-site-journey"><h4>Conceptual workflow</h4><ol class="avs-journey-steps" role="list"><li><span class="transfer-journey-stop" aria-hidden="true">01</span><span class="transfer-journey-step">Open staffing module</span></li><li><span class="transfer-journey-stop" aria-hidden="true">02</span><span class="transfer-journey-step">Locate relevant staff information</span></li><li><span class="transfer-journey-stop" aria-hidden="true">03</span><span class="transfer-journey-step">Review details</span></li><li><span class="transfer-journey-stop" aria-hidden="true">04</span><span class="transfer-journey-step">Continue with the appropriate administrative action.</span></li></ol></div>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>Connected administrative systems need consistent record structures while preserving the specific requirements of each domain.</p>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-04-student-management"><h3 id="module-04-student-management">Module 04 — Student Management</h3>
+<div class="portfolio-editorial-panel portfolio-panel-problem">
+<h4>The problem</h4>
+<p>Student administration involves information that must be organised clearly and consistently. A student record may be relevant to several school operations.</p>
+</div>
+<div class="portfolio-reasoning">
+<h4>My design reasoning</h4>
+<p>I considered the student module as a central area of the management system. The interface should make it straightforward to identify student information and understand the context of a record.</p>
+</div>
+<h4>Key UX considerations</h4>
+<ul class="avs-experience-pair avs-site-considerations" role="list">
+<li><h5>Clear student identification</h5><p>Records should be easy to distinguish.</p></li>
+<li><h5>Logical information structure</h5><p>Related details should be grouped.</p></li>
+<li><h5>Readable record views</h5><p>Important information should be easy to locate.</p></li>
+<li><h5>Consistency across administrative tasks</h5><p>Student information should remain understandable when referenced in related workflows.</p></li>
+</ul>
+<div class="avs-site-journey"><h4>Conceptual workflow</h4><ol class="avs-journey-steps" role="list"><li><span class="transfer-journey-stop" aria-hidden="true">01</span><span class="transfer-journey-step">Open student management</span></li><li><span class="transfer-journey-stop" aria-hidden="true">02</span><span class="transfer-journey-step">Locate student record</span></li><li><span class="transfer-journey-stop" aria-hidden="true">03</span><span class="transfer-journey-step">Review relevant details</span></li><li><span class="transfer-journey-stop" aria-hidden="true">04</span><span class="transfer-journey-step">Continue with the administrative task.</span></li></ol></div>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>Student record interfaces benefit from predictable information hierarchy and clear relationships between records.</p>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-05-attendance"><h3 id="module-05-attendance">Module 05 — Attendance Management</h3>
+<div class="portfolio-editorial-panel portfolio-panel-problem">
+<h4>The problem</h4>
+<p>Attendance is different from a static information record. It involves information associated with dates, people, and administrative review.</p>
+</div>
+<div class="portfolio-reasoning">
+<h4>My design reasoning</h4>
+<p>I considered attendance as a workflow where context is essential. Users need to understand which attendance information they are viewing. A value without its associated date or person can be difficult to interpret.</p>
+</div>
+<h4>Key UX considerations</h4>
+<ul class="avs-experience-pair avs-site-considerations" role="list">
+<li><h5>Clear context</h5><p>Attendance information should remain associated with the relevant date and record.</p></li>
+<li><h5>Readable status presentation</h5><p>Different attendance values should be distinguishable.</p></li>
+<li><h5>Structured views</h5><p>Information should support scanning across multiple records.</p></li>
+<li><h5>Consistency</h5><p>Attendance terminology and presentation should remain predictable.</p></li>
+</ul>
+<div class="avs-site-journey"><h4>Conceptual workflow</h4><ol class="avs-journey-steps" role="list"><li><span class="transfer-journey-stop" aria-hidden="true">01</span><span class="transfer-journey-step">Open attendance</span></li><li><span class="transfer-journey-stop" aria-hidden="true">02</span><span class="transfer-journey-step">Identify relevant school, student, or staff context</span></li><li><span class="transfer-journey-stop" aria-hidden="true">03</span><span class="transfer-journey-step">Review attendance information</span></li><li><span class="transfer-journey-stop" aria-hidden="true">04</span><span class="transfer-journey-step">Continue with the appropriate task.</span></li></ol></div>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>Time-based administrative information needs careful contextual presentation. The relationship between a record, its date, and its status is essential to understanding it.</p>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-06-payroll"><h3 id="module-06-payroll">Module 06 — Payroll Management</h3>
+<div class="portfolio-editorial-panel portfolio-panel-problem">
+<h4>The problem</h4>
+<p>Payroll involves financial information associated with staff. The interface needs to present values and related details accurately and understandably.</p>
+</div>
+<div class="portfolio-reasoning">
+<h4>My design reasoning</h4>
+<p>I approached payroll as an information-sensitive administrative workstream. Financial information should be organised so users can understand what they are reviewing.</p>
+</div>
+<h4>Key UX considerations</h4>
+<ul class="avs-experience-pair avs-site-considerations" role="list">
+<li><h5>Readable financial values</h5><p>Amounts should be clearly formatted.</p></li>
+<li><h5>Relevant staff context</h5><p>Payroll information should remain associated with the correct staff record.</p></li>
+<li><h5>Logical grouping</h5><p>Related financial details should be presented together.</p></li>
+<li><h5>Clear review structure</h5><p>Users should distinguish important values from supporting information.</p></li>
+</ul>
+<div class="avs-site-journey"><h4>Conceptual workflow</h4><ol class="avs-journey-steps" role="list"><li><span class="transfer-journey-stop" aria-hidden="true">01</span><span class="transfer-journey-step">Open payroll</span></li><li><span class="transfer-journey-stop" aria-hidden="true">02</span><span class="transfer-journey-step">Identify relevant payroll record</span></li><li><span class="transfer-journey-stop" aria-hidden="true">03</span><span class="transfer-journey-step">Review financial details</span></li><li><span class="transfer-journey-stop" aria-hidden="true">04</span><span class="transfer-journey-step">Continue with the administrative process.</span></li></ol></div>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>Financial workflows require particular attention to information hierarchy and consistency. A clean layout is valuable only when it preserves the details users need to understand.</p>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-07-accounts"><h3 id="module-07-accounts">Module 07 — Accounts Management</h3>
+<div class="portfolio-editorial-panel portfolio-panel-problem">
+<h4>The problem</h4>
+<p>Accounts management introduces another information-heavy administrative domain. Users need to interpret financial records and understand their context.</p>
+</div>
+<div class="portfolio-reasoning">
+<h4>My design reasoning</h4>
+<p>I considered the accounts experience around clarity and structured presentation. The interface should help users locate relevant financial information without losing its meaning.</p>
+</div>
+<h4>Key UX considerations</h4>
+<ul class="avs-experience-pair avs-site-considerations" role="list">
+<li><h5>Consistent numerical presentation</h5><p>Financial values should use predictable formatting.</p></li>
+<li><h5>Recognisable record structure</h5><p>Users should understand the type of information being displayed.</p></li>
+<li><h5>Clear hierarchy</h5><p>Important details should be distinguishable.</p></li>
+<li><h5>Readable tables and summaries</h5><p>Where structured financial information is presented, the layout should support comparison and review.</p></li>
+</ul>
+<div class="avs-site-journey"><h4>Conceptual workflow</h4><ol class="avs-journey-steps" role="list"><li><span class="transfer-journey-stop" aria-hidden="true">01</span><span class="transfer-journey-step">Open accounts</span></li><li><span class="transfer-journey-stop" aria-hidden="true">02</span><span class="transfer-journey-step">Locate relevant financial information</span></li><li><span class="transfer-journey-stop" aria-hidden="true">03</span><span class="transfer-journey-step">Review details</span></li><li><span class="transfer-journey-stop" aria-hidden="true">04</span><span class="transfer-journey-step">Continue with the administrative task.</span></li></ol></div>
+<div class="portfolio-editorial-panel portfolio-panel-lesson">
+<h4>What I learned</h4>
+<p>Information-heavy administrative interfaces benefit from consistency, readable structures, and clearly communicated relationships.</p>
+</div>
+</section>
+</section>
+<section class="chapter portfolio-chapter-flow" aria-labelledby="connecting-the-workflows"><h2 id="connecting-the-workflows"><span class="chapter-number">07.</span>Connecting the Administrative Workflows</h2>
+<h2>Designing modules as parts of one system</h2>
+<p class="portfolio-editorial-lead">The management system included six documented administrative workstreams. Each area had its own purpose, but the overall interface needed to feel coherent.</p>
+<ul class="avs-experience-pair avs-site-considerations" role="list">
+  <li><h3>School records and student administration</h3><p>School records provide institutional context for student-related information. The design challenge is preserving that context when users move between different administrative views.</p></li>
+  <li><h3>Staffing and payroll</h3><p>Staffing and payroll are separate functional areas, but both involve employee-related information. The design should make their relationship understandable without merging their distinct responsibilities.</p></li>
+  <li><h3>Student information and attendance</h3><p>Attendance information depends on recognisable student context. The interface should preserve that relationship when presenting attendance records.</p></li>
+  <li><h3>Accounts and institutional oversight</h3><p>Financial information contributes to administrative understanding. Its presentation should support careful review within the broader management experience.</p></li>
+</ul>
+<div class="callout"><strong>The broader UX principle</strong><br>A connected administrative system should make relationships between information understandable while keeping individual workflows focused.</div>
+</section>
+<section class="chapter portfolio-chapter-design" aria-labelledby="key-design-decisions"><h2 id="key-design-decisions"><span class="chapter-number">08.</span>Key Design Decisions and Trade-offs</h2>
+<h2>The choices that shaped the system</h2>
+<div class="decision-card"><h3>Decision 01 — Separate public communication from internal administration</h3>
+<div class="portfolio-editorial-panel portfolio-panel-problem">
+<h4>The challenge</h4>
+<p>The project involved both a public website and an operational management system.</p>
+</div>
+<div class="portfolio-editorial-panel portfolio-panel-thinking">
+<h4>My approach</h4>
+<p>I treated them as different experiences with different information priorities.</p>
+</div>
+<h4>Why it mattered</h4>
+<p>Public visitors primarily need to discover information, while administrative users need to complete specific tasks.</p>
+<h4>The lesson</h4>
+<p>A shared organisational identity does not require identical UX structures.</p>
+</div>
+<div class="decision-card"><h3>Decision 02 — Organise the system around functional responsibilities</h3>
+<div class="portfolio-editorial-panel portfolio-panel-problem">
+<h4>The challenge</h4>
+<p>The system covered school records, staffing, students, attendance, payroll, and accounts.</p>
+</div>
+<div class="portfolio-editorial-panel portfolio-panel-thinking">
+<h4>My approach</h4>
+<p>I used the administrative workstreams as the foundation for understanding the product architecture.</p>
+</div>
+<h4>Why it mattered</h4>
+<p>Users need recognisable destinations for different responsibilities.</p>
+<h4>The lesson</h4>
+<p>Clear functional organisation makes a complex system easier to navigate.</p>
+</div>
+<div class="decision-card"><h3>Decision 03 — Preserve context between related modules</h3>
+<div class="portfolio-editorial-panel portfolio-panel-problem">
+<h4>The challenge</h4>
+<p>Information in one administrative area may relate to information in another.</p>
+</div>
+<div class="portfolio-editorial-panel portfolio-panel-thinking">
+<h4>My approach</h4>
+<p>I considered the relationships between school, staff, student, attendance, payroll, and accounts information when examining the workflows.</p>
+</div>
+<h4>Why it mattered</h4>
+<p>Users should be able to understand which records and responsibilities are connected.</p>
+<h4>The lesson</h4>
+<p>Systems thinking helps prevent individual modules from becoming disconnected experiences.</p>
+</div>
+<div class="decision-card"><h3>Decision 04 — Prioritise readability in information-heavy interfaces</h3>
+<div class="portfolio-editorial-panel portfolio-panel-problem">
+<h4>The challenge</h4>
+<p>Administrative software often requires users to review many details.</p>
+</div>
+<div class="portfolio-editorial-panel portfolio-panel-thinking">
+<h4>My approach</h4>
+<p>I considered hierarchy, grouping, and consistent presentation as central UX concerns.</p>
+</div>
+<h4>Why it mattered</h4>
+<p>Users need to distinguish important information without losing access to necessary detail.</p>
+<h4>The lesson</h4>
+<p>Simplification should improve understanding rather than remove useful context.</p>
+</div>
+<div class="decision-card"><h3>Decision 05 — Start with stakeholder requirements</h3>
+<div class="portfolio-editorial-panel portfolio-panel-problem">
+<h4>The challenge</h4>
+<p>The product covered specialised institutional operations.</p>
+</div>
+<div class="portfolio-editorial-panel portfolio-panel-thinking">
+<h4>My approach</h4>
+<p>I conducted stakeholder interviews and requirements work before translating the functions into UX workflows.</p>
+</div>
+<h4>Why it mattered</h4>
+<p>Understanding the operational purpose of each module helped establish the design scope.</p>
+<h4>The lesson</h4>
+<p>Requirements become more useful when they are understood as user responsibilities and workflows.</p>
+</div>
+</section>
+<section class="chapter portfolio-chapter-flow" aria-labelledby="my-design-process"><h2 id="my-design-process"><span class="chapter-number">09.</span>My Design Process</h2>
+<h2>From stakeholder requirements to structured UX/UI</h2>
+<ol class="workflow-steps portfolio-chapter-steps" role="list">
+<li><strong>Stage 01 — Discover</strong><p>I worked with stakeholders to understand the institutional and administrative needs. The project scope included the public website and director-level management system.</p></li>
+<li><strong>Stage 02 — Define</strong><p>I organised the requirements into the primary administrative workstreams. This helped establish the functional areas the system needed to support.</p></li>
+<li><strong>Stage 03 — Architect</strong><p>I considered how users would navigate between school records, staffing, students, attendance, payroll, and accounts. The focus was on creating an understandable overall structure.</p></li>
+<li><strong>Stage 04 — Design</strong><p>I led UX/UI design for the institutional website and management system, translating requirements into screen-level experiences and administrative workflows.</p></li>
+<li><strong>Stage 05 — Align</strong><p>The design work needed to remain connected to stakeholder expectations and the operational requirements identified during discovery.</p></li>
+</ol>
+<div class="callout"><strong>What this process taught me</strong><br>A complex management system becomes easier to design when the problem is broken into recognisable responsibilities. The challenge is then to connect those responsibilities through a consistent experience.</div>
+</section>
+<section class="chapter portfolio-chapter-outcome" aria-labelledby="outcomes-and-contribution"><h2 id="outcomes-and-contribution"><span class="chapter-number">10.</span>Outcomes and Contribution</h2>
+<h2>Translating institutional requirements into a connected design direction</h2>
+<p class="portfolio-editorial-lead">The project brought together two distinct digital experiences and six administrative workstreams.</p>
+<h3>What I contributed</h3>
+<ul class="avs-experience-pair avs-site-considerations" role="list">
+  <li><h4>Stakeholder discovery</h4><p>Conducted interviews and requirements work to understand the institutional needs.</p></li>
+  <li><h4>Public website UX/UI</h4><p>Led design work for the institutional website.</p></li>
+  <li><h4>School management system UX/UI</h4><p>Led design work for a director-level administrative experience.</p></li>
+  <li><h4>Workflow design</h4><p>Designed workflows covering school records, staffing, students, attendance, payroll, and accounts.</p></li>
+  <li><h4>Experience architecture</h4><p>Organised the different administrative functions into a coherent product direction.</p></li>
+  <li><h4>Systems thinking</h4><p>Considered the relationships between institutional information and operational responsibilities.</p></li>
+</ul>
+<h3>The value of the work</h3>
+<p>The design engagement translated a broad set of school administration requirements into structured digital workflows.</p>
+<p>It demonstrated my ability to work across public-facing web design and complex internal enterprise-style interfaces within the same project.</p>
+</section>
+<section class="chapter portfolio-chapter-reflection" aria-labelledby="what-i-learned"><h2 id="what-i-learned"><span class="chapter-number">11.</span>What I Learned</h2>
+<h2>Learning to design for institutions, not just individual screens</h2>
+<div class="module-decisions">
+  <div class="decision-card"><p><strong>1. Stakeholder interviews help uncover the real structure of a system</strong></p><p>The project reinforced the importance of understanding how an organisation works before designing its software.</p></div>
+  <div class="decision-card"><p><strong>2. Different users require different experiences</strong></p><p>A public website visitor and an administrative director have different goals. Establish the purpose of each experience before defining its interface.</p></div>
+  <div class="decision-card"><p><strong>3. Complex products become manageable through clear functional architecture</strong></p><p>Organising the system into school records, staffing, students, attendance, payroll, and accounts made the scope easier to understand.</p></div>
+  <div class="decision-card"><p><strong>4. Systems thinking is essential when information is interconnected</strong></p><p>School administration involves relationships between institutional, student, employee, and financial information.</p></div>
+  <div class="decision-card"><p><strong>5. Information hierarchy supports administrative decision-making</strong></p><p>Users need to recognise important information within detailed records. This strengthened my attention to typography, grouping, and structured presentation.</p></div>
+  <div class="decision-card"><p><strong>6. Similar-looking modules can have different UX requirements</strong></p><p>Student records, attendance, and payroll involve different types of information. Consistency should not erase meaningful functional differences.</p></div>
+  <div class="decision-card"><p><strong>7. Record management is a fundamental enterprise UX pattern</strong></p><p>Many administrative workflows involve locating, reviewing, and working with records.</p></div>
+  <div class="decision-card"><p><strong>8. Context is especially important in attendance and financial information</strong></p><p>Dates, people, amounts, and statuses need to be presented with their relevant context.</p></div>
+  <div class="decision-card"><p><strong>9. Public websites and enterprise systems require different design priorities</strong></p><p>Institutional websites emphasise communication and discovery. Administrative systems emphasise task completion and operational understanding.</p></div>
+  <div class="decision-card"><p><strong>10. Requirements gathering is part of design leadership</strong></p><p>Leading UX/UI involved more than producing screens — understanding scope, organising requirements, and translating them into workable experiences.</p></div>
+  <div class="decision-card"><p><strong>11. Consistency reduces the learning effort across modules</strong></p><p>Shared patterns help users understand unfamiliar parts of a system.</p></div>
+  <div class="decision-card"><p><strong>12. Designing for organisational operations requires a broader perspective</strong></p><p>A change to one workflow can affect how related information is understood elsewhere.</p></div>
+  <div class="decision-card"><p><strong>13. Clarity matters more than visual simplicity alone</strong></p><p>The goal is not to hide complexity but to organise it so users can work with it.</p></div>
+  <div class="decision-card"><p><strong>14. Good UX helps people understand responsibilities</strong></p><p>A well-structured interface should communicate which tasks and information belong in each functional area.</p></div>
+  <div class="decision-card"><p><strong>15. Design can connect institutional communication with operational efficiency</strong></p><p>Working across the public website and internal management system showed how different digital experiences can support the same organisation in complementary ways.</p></div>
+</div>
+</section>
+<section class="chapter portfolio-chapter-reflection" aria-labelledby="final-reflection"><h2 id="final-reflection"><span class="chapter-number">12.</span>Final Reflection</h2>
+<h2>Designing connected experiences for institutional operations</h2>
+<div class="portfolio-reflection-panel">
+<div class="case-reading-sequence">
+<p class="case-reading-opening">Adarsha Vidyalaya Sangathan was an important project in developing my experience with complex administrative software.</p>
+<div class="case-reading-group">
+<p>I led UX/UI design across a public-facing institutional website and a director-level school management system. The engagement began with stakeholder interviews and requirements gathering, followed by designing workflows for school records, staffing, students, attendance, payroll, and accounts.</p>
+<p>What made the project meaningful was the need to understand multiple operational areas and bring them into a coherent digital experience. It strengthened my ability to think beyond individual screens and consider how different modules contribute to a larger system.</p>
+</div>
+</div>
+<div class="portfolio-editorial-panel avs-overview-challenge"><h3>My biggest takeaway</h3><p>Designing complex administrative software is not about placing every function inside one interface. It is about understanding how an organisation works, organising responsibilities clearly, and helping people navigate the information they need to do their jobs.</p></div>
+<p>The project became an important foundation for my later work on enterprise applications, HRMS platforms, dashboards, and multi-module product ecosystems.</p>
+</div>
+</section>
+    </article>
+  </div>
+  <section class="next-projects" aria-labelledby="next-projects-title">
+    <h2 id="next-projects-title">Explore next</h2>
+    <div class="next-project-grid" data-project-source="featured">
+      <a class="next-project" href="/jimsonporfz.github.io/work/gratia-hrms/?from=featured">
+  <div class="format-image-slot format-related-slot" aria-hidden="true"></div>
+  <span>Gratia HRMS <span aria-hidden="true">↗</span></span>
+</a>
+      <a class="next-project" href="/jimsonporfz.github.io/work/assam-skill-university/?from=featured">
+  <div class="format-image-slot format-related-slot" aria-hidden="true"></div>
+  <span>Assam Skill University <span aria-hidden="true">↗</span></span>
+</a>
+    </div>
+    <div class="next-project-grid" data-project-source="all">
+      <a class="next-project" href="/jimsonporfz.github.io/work/ingage/?from=all"><img src="/jimsonporfz.github.io/work/ingage/cover.png" alt="" loading="lazy"><span>Ingage <span aria-hidden="true">↗</span></span></a>
+      <a class="next-project" href="/jimsonporfz.github.io/work/icici-bank/?from=all"><img src="/jimsonporfz.github.io/work/icici-bank/cover.png" alt="" loading="lazy"><span>ICICI Bank CIB <span aria-hidden="true">↗</span></span></a>
+    </div>
+  </section>
+</main>
+<footer class="case-footer">
+  <a class="case-footer-brand" href="/jimsonporfz.github.io/#home" aria-label="Jimson Baro home"><img src="/jimsonporfz.github.io/favicon.png" width="40" height="40" alt=""></a>
+  <nav aria-label="Portfolio quick links">
+    <a href="/jimsonporfz.github.io/#home">Home</a>
+    <a href="/jimsonporfz.github.io/#work">Work</a>
+    <a href="/jimsonporfz.github.io/#about">About</a>
+    <a href="https://chatgpt.com/library?file_id=libfile_63afff16f79881919a841af07658d682&amp;account_id=personal">Resume</a>
+    <a href="https://in.linkedin.com/in/jimson-baro-07339016a">Let’s connect</a>
+  </nav>
+  <div class="case-footer-credit">
+    <p><span class="case-footer-signature">Custom design made with Love</span>💖</p>
+    <p>© Jimson Baro 2026</p>
+  </div>
+</footer>
+<script>
+/* ---- Context menu (On this page) : hardened scroll-spy + smooth click ---- */
+(function () {
+  const nav = document.querySelector('nav[aria-label="Case study contents"]');
+  if (!nav) return;
+
+  const links = Array.from(nav.querySelectorAll('a[href^="#"]'));
+  const chapters = links
+    .map(link => {
+      const id = decodeURIComponent(link.getAttribute('href').slice(1));
+      const heading = document.getElementById(id);
+      return heading ? { link, heading } : null;
+    })
+    .filter(Boolean);
+
+  if (!chapters.length) return;
+
+  let current = null;
+  let ticking = false;
+
+  function setActive(entry) {
+    if (!entry || entry === current) return;
+    if (current) current.link.removeAttribute('aria-current');
+    current = entry;
+    current.link.setAttribute('aria-current', 'location');
+
+    if (nav.scrollHeight > nav.clientHeight) {
+      const navBox = nav.getBoundingClientRect();
+      const linkBox = current.link.getBoundingClientRect();
+      if (linkBox.top < navBox.top) {
+        nav.scrollTop += linkBox.top - navBox.top;
+      } else if (linkBox.bottom > navBox.bottom) {
+        nav.scrollTop += linkBox.bottom - navBox.bottom;
+      }
+    }
+  }
+
+  function computeActive() {
+    ticking = false;
+    const readingLine = Math.min(140, window.innerHeight * 0.25);
+    let active = chapters[0];
+    for (const entry of chapters) {
+      if (entry.heading.getBoundingClientRect().top <= readingLine) active = entry;
+      else break;
+    }
+    const page = document.scrollingElement;
+    if (page.scrollTop + page.clientHeight >= page.scrollHeight - 2) {
+      active = chapters[chapters.length - 1];
+    }
+    setActive(active);
+  }
+
+  function schedule() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(computeActive);
+  }
+
+  links.forEach(link => {
+    link.addEventListener('click', event => {
+      const id = decodeURIComponent(link.getAttribute('href').slice(1));
+      const target = document.getElementById(id);
+      if (!target) return;
+      event.preventDefault();
+
+      const offset = 84;
+      const top = target.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+
+      const entry = chapters.find(c => c.link === link);
+      if (entry) setActive(entry);
+
+      history.replaceState(null, '', '#' + id);
+    });
+  });
+
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  window.addEventListener('hashchange', schedule);
+  window.addEventListener('pageshow', schedule);
+  document.fonts && document.fonts.ready && document.fonts.ready.then(schedule);
+  computeActive();
+})();
+
+/* ---- Auto-hiding top site bar ---- */
+(function () {
+  const siteBar = document.querySelector('.site-bar');
+  if (!siteBar) return;
+  let previousScroll = Math.max(0, window.scrollY);
+  let scrollDirection = 0;
+  let scrollDistance = 0;
+  let frame = 0;
+
+  function update() {
+    frame = 0;
+    const y = Math.max(0, window.scrollY);
+    const delta = y - previousScroll;
+    previousScroll = y;
+    siteBar.classList.toggle('is-scrolled', y > 12);
+    if (y <= 12) {
+      scrollDirection = scrollDistance = 0;
+      siteBar.classList.remove('is-scroll-hidden');
+      return;
+    }
+    if (!delta) return;
+    const direction = Math.sign(delta);
+    if (direction !== scrollDirection) scrollDistance = 0;
+    scrollDirection = direction;
+    scrollDistance += Math.abs(delta);
+    if (scrollDistance >= 10) {
+      siteBar.classList.toggle('is-scroll-hidden', direction > 0);
+    }
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!frame) frame = requestAnimationFrame(update);
+  }, { passive: true });
+  window.addEventListener('pageshow', update);
+  siteBar.addEventListener('focusin', event => {
+    if (event.target.matches(':focus-visible')) siteBar.classList.remove('is-scroll-hidden');
+  });
+  update();
+})();
+</script>
+<script>
+/* ---- Carousels ---- */
+for (const carousel of document.querySelectorAll('.evos-carousel')) {
+  const track = carousel.querySelector('.evos-carousel-track');
+  const slides = Array.from(track.children);
+  const captions = slides.map(slide => slide.querySelector('figcaption'));
+  const controls = carousel.querySelector('.evos-carousel-controls');
+  const previous = controls.querySelector('[data-direction="previous"]');
+  const next = controls.querySelector('[data-direction="next"]');
+  const count = controls.querySelector('.evos-carousel-count');
+  const title = document.createElement('p');
+  title.className = 'evos-carousel-title';
+  const navigation = document.createElement('div');
+  navigation.className = 'evos-carousel-navigation';
+  navigation.append(previous, count, next);
+  controls.append(title, navigation);
+  let active = 0;
+  let requested = null;
+  let frame = 0;
+
+  const position = index => slides[index].offsetLeft - slides[0].offsetLeft;
+
+  function updateControls(index) {
+    const caption = captions[index].textContent.trim();
+    if (title.textContent !== caption) title.textContent = caption;
+    previous.setAttribute('aria-disabled', String(index === 0));
+    next.setAttribute('aria-disabled', String(index === slides.length - 1));
+    const label = (index + 1) + ' / ' + slides.length;
+    if (count.textContent !== label) count.textContent = label;
+  }
+
+  function sync() {
+    frame = 0;
+    const left = track.scrollLeft;
+    active = slides.reduce((closest, slide, index) =>
+      Math.abs(position(index) - left) < Math.abs(position(closest) - left) ? index : closest, 0);
+    if (requested !== null && Math.abs(position(requested) - left) < 2) requested = null;
+    updateControls(requested ?? active);
+  }
+
+  function move(direction) {
+    const index = requested ?? active;
+    const target = Math.max(0, Math.min(slides.length - 1, index + direction));
+    if (target === index) return;
+    requested = target;
+    updateControls(target);
+    track.scrollTo({
+      left: position(target),
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+    });
+  }
+
+  track.addEventListener('scroll', () => {
+    if (!frame) frame = requestAnimationFrame(sync);
+  }, { passive: true });
+  const releaseTarget = () => { requested = null; sync(); };
+  track.addEventListener('scrollend', releaseTarget);
+  track.addEventListener('pointerdown', releaseTarget, { passive: true });
+  track.addEventListener('wheel', releaseTarget, { passive: true });
+  track.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    move(event.key === 'ArrowLeft' ? -1 : 1);
+  });
+  previous.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  window.addEventListener('resize', releaseTarget);
+  sync();
+  for (const caption of captions) caption.hidden = true;
+  controls.hidden = false;
+}
+</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="portfolio-color-red" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.85 0.15 0 0 0  0.08 0.80 0.12 0 0  0.22 0 0.78 0 0  0 0 0 1 0"/></filter><filter id="portfolio-color-green" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.79 0.05 0.16 0 0  0.12 0.82 0.06 0 0  0 0.25 0.75 0 0  0 0 0 1 0"/></filter><filter id="portfolio-color-blue" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.76 0 0.24 0 0  0.05 0.90 0.05 0 0  0.12 0.1 0.78 0 0  0 0 0 1 0"/></filter></defs></svg>
+<script src="/jimsonporfz.github.io/work/case-study-nav.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,1153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adeia Relevance AI | Jimson Baro</title>
+<meta name="description" content="Designing an AI-assisted patent review platform that transforms complex research into informed decisions">
+<link rel="icon" type="image/png" sizes="64x64" href="/jimsonporfz.github.io/favicon.png?v=full-logo">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../evos/case-study.css?v=chapter-scrollbar">
+<style>
+.adeia-hero h1 { font-size: clamp(3.1rem, 7.4vw, 6.8rem); text-wrap: balance; }
+.adeia-hero .evos-laptop-screen { aspect-ratio: 2048 / 1378; }
+@media (min-width: 1150px) {
+  .evos-project-details.adeia-details { grid-template-columns: 1fr 1fr 1.35fr 3fr; }
+}
+</style>
+<script>
+  if (new URLSearchParams(location.search).get('from') === 'all') {
+    document.documentElement.dataset.projectSource = 'all';
+  }
+</script>
+<style>main article :is(p,li,.case-module > h2){max-width:none}</style>
+<link rel="stylesheet" href="/jimsonporfz.github.io/work/case-study-polish.css">
+
+<style>
+.adeia-layout>article{min-width:0}
+.adeia-layout>article>.chapter{padding-block:clamp(1.8rem,4vw,3.4rem);border-block-start:1px solid var(--line)}
+.adeia-layout>article>.chapter:first-child{border-block-start:0}
+.adeia-layout .chapter>h2:first-child{font-size:clamp(1.65rem,1.25rem + 1.3vw,2.45rem);line-height:1.18;text-wrap:balance}
+.adeia-layout .chapter>h2+h2{max-inline-size:56ch;margin-block-end:1.4rem;text-wrap:balance}
+.adeia-layout .chapter :is(p,li){line-height:1.62}
+.adeia-layout :is(.chapter,.case-module)>p{max-inline-size:70ch}
+.adeia-layout .case-module>h3:first-child{font-size:clamp(1.3rem,1.13rem + .7vw,1.8rem);line-height:1.26;text-wrap:balance}
+.adeia-layout [id]{scroll-margin-top:5rem}
+.adeia-module-pair,.adeia-principles,.adeia-questions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-block:1.3rem 1.8rem}
+.adeia-questions{grid-template-columns:repeat(3,minmax(0,1fr))}
+:is(.adeia-module-pair,.adeia-principles,.adeia-questions)>div{min-width:0;padding:clamp(1rem,2.25vw,1.5rem);border:1px solid var(--line);border-radius:.85rem}
+.adeia-module-pair>div:last-child,.adeia-questions>div{background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.adeia-questions>div{border-block-start:2px solid color-mix(in srgb,var(--accent) 55%,var(--line))}
+.adeia-layout :is(.adeia-module-pair,.adeia-principles,.adeia-questions,.adeia-outcome) :is(h3,h4,p):first-child{margin-block-start:0}
+.adeia-layout :is(.adeia-module-pair,.adeia-principles,.adeia-questions,.adeia-outcome) p:last-child{margin-block-end:0}
+.adeia-layout .adeia-core-flow{grid-template-columns:repeat(5,minmax(0,1fr));gap:.6rem}
+.adeia-layout .adeia-core-flow li{padding:.7rem;min-width:0;overflow-wrap:anywhere}
+.adeia-layout .adeia-core-flow li::after{content:none}
+.adeia-outcome{margin-block:1.4rem 1.8rem;padding:clamp(1rem,2vw,1.5rem);border-inline-start:3px solid var(--accent);border-radius:0 .75rem .75rem 0;background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.adeia-outcome>.callout{margin-block-end:0}
+@media(max-width:1050px){.adeia-layout .adeia-core-flow{grid-template-columns:1fr}}
+@media(max-width:850px){.adeia-questions{grid-template-columns:1fr}}
+@media(max-width:680px){.adeia-module-pair,.adeia-principles{grid-template-columns:1fr}}
+</style>
+<style>
+@media(min-width:761px){
+  .adeia-main{max-width:none;padding-inline:clamp(1rem,2vw,2rem)}
+  .adeia-main > :not(.adeia-layout){max-width:76rem;margin-inline:auto}
+  .adeia-layout{grid-template-columns:minmax(10rem,14rem) minmax(0,1fr);gap:clamp(1.25rem,2vw,2.5rem)}
+  .adeia-layout > article{min-width:0}
+}
+@media(min-width:1280px){
+  .adeia-layout{grid-template-columns:minmax(13rem,1fr) minmax(0,min(68rem,calc(100% - 30rem))) minmax(13rem,1fr)}
+  .adeia-layout > nav{width:min(100%,16rem)}
+  .adeia-layout > article{grid-column:2}
+}
+.adeia-layout > nav a {
+  min-height: 2.25rem;
+  padding: .45rem .55rem;
+  border-radius: .5rem;
+  line-height: 1.35;
+}
+.adeia-layout > nav a[aria-current="location"] {
+  background: color-mix(in srgb, var(--accent) 11%, transparent);
+}
+@media (max-width: 760px) {
+  .adeia-layout > nav { border-block-end: 1px solid var(--line); }
+  .adeia-layout > nav a { min-height: 2.75rem; }
+}
+</style>
+
+<style>
+.adeia-overview-pair h3,.adeia-overview-journey h3,.adeia-principle-feature h3{margin:.25rem 0 .6rem}
+.adeia-abstract{display:flex;align-items:center;justify-content:center;gap:.4rem;min-height:4.2rem;margin-bottom:.85rem;border-radius:.55rem;color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.adeia-abstract span{display:block;width:1.15rem;height:1.45rem;border:1px solid currentColor;border-radius:.2rem}
+.adeia-abstract--research span:nth-child(2){transform:translateY(-.3rem);background:color-mix(in srgb,currentColor 20%,transparent)}
+.adeia-abstract--analysis span:nth-child(2){width:1.75rem;border-radius:50%;background:color-mix(in srgb,currentColor 20%,transparent)}
+.adeia-abstract--analysis span:first-child,.adeia-abstract--analysis span:last-child{width:.7rem;height:.45rem}
+.adeia-abstract--judgment span:first-child{width:1.65rem;border-style:dashed}
+.adeia-abstract--judgment span:nth-child(2){height:1px;background:currentColor;border:0}
+.adeia-abstract--judgment span:last-child{background:color-mix(in srgb,currentColor 28%,transparent)}
+.adeia-overview-journey{margin-block:1.3rem 1.8rem;padding:clamp(1rem,2.25vw,1.5rem);border:1px solid var(--line);border-radius:.85rem}
+.adeia-overview-journey p{max-inline-size:70ch}
+.adeia-overview-journey p:last-child{margin-bottom:0}
+.adeia-principle-feature{padding:clamp(1rem,2.8vw,1.8rem);border-inline-start:3px solid var(--accent);border-radius:0 .85rem .85rem 0;background:color-mix(in srgb,var(--accent) 9%,transparent)}
+.adeia-layout .adeia-principle-feature .callout{padding:0;margin:0;border:0;background:none;font-size:clamp(1.1rem,1rem + .55vw,1.42rem);max-inline-size:54ch}
+.adeia-question-intro p{font-weight:650;margin-bottom:.4rem}
+.adeia-question-intro+.adeia-questions{margin-top:.6rem}
+</style>
+
+<style>
+.adeia-decision-spotlight,.adeia-journey-panel{padding:clamp(1rem,2.4vw,1.6rem);margin-block:1.25rem 1.75rem;border:1px solid var(--line);border-radius:.85rem;background:color-mix(in srgb,var(--accent) 5%,transparent)}
+.adeia-decision-spotlight{border-inline-start:3px solid var(--accent)}
+.adeia-layout :is(.adeia-decision-spotlight,.adeia-journey-panel,.adeia-scenarios) :is(h3,h4):first-child{margin-top:0}
+.adeia-layout :is(.adeia-decision-spotlight,.adeia-journey-copy) p{max-inline-size:68ch}
+.adeia-layout :is(.adeia-decision-spotlight,.adeia-journey-copy) p:last-child{margin-bottom:0}
+.adeia-scenarios h3{font-size:1rem}
+.adeia-module-flow{display:flex;flex-wrap:wrap;gap:.55rem 1rem;list-style:none;counter-reset:adeia-setup;padding:0;margin:1rem 0 1.2rem}
+.adeia-module-flow li{counter-increment:adeia-setup;display:flex;align-items:center;gap:.45rem;position:relative;border:1px solid var(--line);border-radius:.55rem;padding:.4rem .55rem;font-size:.88rem}
+.adeia-module-flow li::before{content:counter(adeia-setup);color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+.adeia-module-flow li:not(:last-child)::after{content:"";position:absolute;inset-inline-end:-.78rem;inline-size:.5rem;border-block-start:1px solid var(--accent);opacity:.65}
+@media(max-width:680px){.adeia-module-flow{flex-direction:column;align-items:stretch}.adeia-module-flow li:not(:last-child)::after{display:none}}
+</style>
+
+<style>
+
+.adeia-async-journey .adeia-module-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-block:1.2rem 0}
+.adeia-async-journey .adeia-module-flow li{display:grid;align-content:start;gap:.65rem;padding:0 .8rem 0 0;min-width:0;border:0;border-radius:0;font-size:.94rem}
+.adeia-async-journey .adeia-module-flow li::before{display:grid;place-items:center;width:1.85rem;height:1.85rem;border:1px solid var(--accent);border-radius:50%;line-height:1}
+.adeia-async-journey .adeia-module-flow li:not(:last-child)::after{display:block;inset: .92rem .35rem auto 2.15rem;width:auto;border-block-start:1px solid var(--accent)}
+.adeia-async-journey .adeia-module-flow li:nth-child(2)::after{border-block-start-style:dashed}
+.adeia-async-journey .adeia-module-flow li:last-child::before{background:var(--accent);color:white}
+.adeia-async-journey .adeia-module-flow li>div{min-width:0;padding:.8rem;border-radius:.6rem;border:1px solid var(--line)}
+.adeia-async-journey .adeia-module-flow li:last-child>div{background:color-mix(in srgb,var(--accent) 9%,transparent)}
+.adeia-async-journey .adeia-module-flow strong{display:block;line-height:1.3}
+.adeia-async-journey .adeia-module-flow p{margin:.4rem 0 0;line-height:1.5}
+@media(max-width:850px){
+  .adeia-async-journey .adeia-module-flow{grid-template-columns:1fr;gap:.65rem}
+  .adeia-async-journey .adeia-module-flow li{grid-template-columns:1.85rem minmax(0,1fr);padding:0}
+  .adeia-async-journey .adeia-module-flow li:not(:last-child)::after{inset:2.13rem auto -.38rem .92rem;border-block-start:0;border-inline-start:1px solid var(--accent)}
+  .adeia-async-journey .adeia-module-flow li:nth-child(2)::after{border-inline-start-style:dashed}
+}
+</style>
+
+<style>
+.adeia-async-journey .adeia-journey-copy{margin-block-start:1rem}
+.adeia-async-journey .adeia-module-flow--4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.adeia-async-journey .adeia-module-flow--5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.adeia-async-journey .adeia-module-flow--6{grid-template-columns:repeat(6,minmax(0,1fr))}
+.adeia-async-journey [class*="adeia-module-flow--"] li:nth-child(2)::after{border-block-start-style:solid}
+@media(max-width:1050px){.adeia-async-journey :is(.adeia-module-flow--5,.adeia-module-flow--6){grid-template-columns:1fr}.adeia-async-journey :is(.adeia-module-flow--5,.adeia-module-flow--6)>li{grid-template-columns:1.85rem minmax(0,1fr);padding:0}.adeia-async-journey :is(.adeia-module-flow--5,.adeia-module-flow--6)>li:not(:last-child)::after{inset:2.13rem auto -.38rem .92rem;border-block-start:0;border-inline-start:1px solid var(--accent)}}
+@media(max-width:850px){.adeia-async-journey .adeia-module-flow--4{grid-template-columns:1fr}}
+</style>
+
+<style>
+.adeia-dashboard-questions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem;list-style:none;padding:0;margin:1rem 0 1.3rem}
+.adeia-dashboard-questions>li{min-width:0;padding:.8rem;border:1px solid var(--line);border-radius:.75rem}
+.adeia-dashboard-questions>li:last-child{background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.adeia-dashboard-questions p{margin:.35rem 0 0;font-size:.92rem}
+.adeia-dashboard-art{display:flex;justify-content:center;align-items:center;gap:.3rem;height:3.1rem;margin-bottom:.6rem;border-radius:.45rem;color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.adeia-dashboard-art span{display:block;inline-size:.95rem;block-size:.95rem;border:1px solid currentColor;border-radius:.2rem}
+.adeia-dashboard-art--activity{align-items:end;padding-bottom:.55rem}
+.adeia-dashboard-art--activity span:nth-child(2){block-size:1.25rem}
+.adeia-dashboard-art--activity span:nth-child(3){block-size:1.65rem;background:currentColor}
+.adeia-dashboard-art--completed span:first-child{border-radius:50%;background:currentColor}
+.adeia-dashboard-art--completed span:nth-child(2){inline-size:1.7rem;block-size:.45rem}
+.adeia-dashboard-art--completed span:last-child{display:none}
+.adeia-dashboard-art--portfolios span:nth-child(2){transform:translateY(-.22rem);background:color-mix(in srgb,currentColor 20%,transparent)}
+.adeia-dashboard-art--next span:first-child{inline-size:1.55rem;block-size:.1rem;background:currentColor}
+.adeia-dashboard-art--next span:nth-child(2){inline-size:.55rem;block-size:.55rem;border-width:1px 1px 0 0;border-radius:0;transform:rotate(45deg)}
+.adeia-dashboard-art--next span:last-child{display:none}
+.adeia-dashboard-context{margin-block:1rem 1.6rem}
+.adeia-dashboard-context>p{max-inline-size:70ch}
+.adeia-dashboard-states{margin-top:1rem;padding:1rem 1.15rem;border-inline-start:3px solid var(--accent);border-radius:0 .65rem .65rem 0;background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.adeia-dashboard-states h5{font:inherit;font-weight:700;margin:0 0 .4rem}
+.adeia-dashboard-states p{margin:0;max-inline-size:66ch}
+.adeia-dashboard-states p+p{margin-top:.5rem}
+.adeia-layout .adeia-dashboard-decisions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.adeia-layout .adeia-dashboard-decisions>li{min-width:0;margin:0}
+@media(max-width:950px){.adeia-dashboard-questions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.adeia-dashboard-questions,.adeia-layout .adeia-dashboard-decisions{grid-template-columns:1fr}}
+</style>
+
+<style>
+.adeia-module-art{display:grid;grid-template-columns:repeat(2,1.55rem);grid-template-rows:repeat(2,.95rem);place-content:center;gap:.3rem;min-height:4.25rem;margin-bottom:.8rem;border-radius:.55rem;color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.adeia-module-art span{border:1px solid currentColor;border-radius:.2rem}
+.adeia-module-art--results{grid-template-columns:repeat(2,1.9rem);grid-template-rows:repeat(2,.6rem)}
+.adeia-module-art--results span:nth-child(2n){background:color-mix(in srgb,currentColor 20%,transparent)}
+.adeia-module-art--summary{grid-template-columns:repeat(3,1rem)}
+.adeia-module-art--summary span:first-child{grid-column:1/-1;background:color-mix(in srgb,currentColor 25%,transparent)}
+.adeia-module-art--match span:first-child{grid-row:span 2;background:color-mix(in srgb,currentColor 25%,transparent)}
+.adeia-module-art--match span:last-child,.adeia-module-art--evidence span:last-child,.adeia-module-art--judgment span:last-child{display:none}
+.adeia-module-art--evidence{grid-template-columns:3.25rem;grid-template-rows:repeat(3,.45rem)}
+.adeia-module-art--evidence span:first-child{background:currentColor}
+.adeia-module-art--signals{grid-template-columns:repeat(4,.65rem);grid-template-rows:1.55rem;align-items:end}
+.adeia-module-art--signals span{height:.75rem;background:color-mix(in srgb,currentColor 20%,transparent)}
+.adeia-module-art--signals span:nth-child(2n){height:1.15rem}
+.adeia-module-art--signals span:last-child{height:1.55rem}
+.adeia-module-art--judgment{grid-template-columns:1.2rem .85rem 1.2rem;grid-template-rows:1.2rem;align-items:center}
+.adeia-module-art--judgment span:first-child{height:1.2rem;border-style:dashed}
+.adeia-module-art--judgment span:nth-child(2){height:1px;border-width:0;background:currentColor}
+.adeia-module-art--judgment span:nth-child(3){height:1.2rem;background:color-mix(in srgb,currentColor 30%,transparent)}
+.adeia-module-art--scope span:nth-child(2){border-radius:50%}
+.adeia-module-art--scope span:last-child{border-style:dashed}
+.adeia-module-art--components span{background:color-mix(in srgb,currentColor 16%,transparent)}
+.adeia-module-art--components span:last-child{background:currentColor}
+.adeia-layout .adeia-evidence-decisions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.adeia-layout .adeia-evidence-decisions>li{min-width:0;margin:0}
+.adeia-evidence-decisions h5{font:inherit;font-weight:700;line-height:1.35;margin:0 0 .5rem}
+.adeia-evidence-decisions>li:last-child:nth-child(odd){grid-column:1/-1}
+.adeia-reusable-result h4{margin-block-start:0}
+@media(max-width:680px){.adeia-layout .adeia-evidence-decisions{grid-template-columns:1fr}}
+</style>
+
+<style>
+.adeia-case-flow h3{margin:0 0 .8rem}
+.adeia-case-flow .adeia-module-flow li>div{padding:.65rem}
+.adeia-collaboration-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;margin:1.4rem 0 1.65rem;padding:0;gap:.85rem;counter-reset:collaboration}
+.adeia-collaboration-flow>li{counter-increment:collaboration;display:grid;align-content:start;gap:.65rem;min-width:0;padding:clamp(.9rem,1.8vw,1.3rem);border:1px solid var(--line);border-block-start:2px solid var(--accent);border-radius:.8rem}
+.adeia-collaboration-flow>li::before{content:counter(collaboration);color:var(--accent);font-weight:700}
+.adeia-collaboration-flow h3{margin:0 0 .65rem;font-size:1.1rem;line-height:1.3}
+.adeia-collaboration-flow p{margin:0}
+.adeia-collaboration-flow p+p{margin-top:.65rem}
+.adeia-impact-panel{margin-block:1.5rem 2rem;padding:clamp(1rem,3vw,2rem);border:1px solid var(--line);border-radius:1rem;background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.adeia-impact-panel h3{margin:0 0 .85rem}
+.adeia-impact-panel dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;margin:0}
+.adeia-impact-panel dl>div{padding:1rem;border:1px solid var(--line);border-radius:.65rem}
+.adeia-impact-panel dl>div:last-child{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.adeia-impact-panel dt{font-weight:650}
+.adeia-impact-panel dd{margin:.35rem 0 0;font-size:clamp(1.25rem,2.5vw,2.15rem);font-weight:700;line-height:1.2}
+.adeia-impact-context{margin-top:1rem;max-inline-size:70ch}
+.adeia-impact-context p{margin:0}
+.adeia-impact-context p+p{margin-top:.45rem}
+@media(max-width:1050px){.adeia-case-flow .adeia-module-flow--6{gap:.65rem}}
+@media(max-width:900px){.adeia-collaboration-flow{grid-template-columns:1fr}}
+@media(max-width:580px){.adeia-impact-panel dl{grid-template-columns:1fr}}
+</style>
+
+<style>
+.adeia-reflection{margin-block:1.35rem 2rem;overflow:hidden;border:1px solid var(--line);border-radius:1rem}
+.adeia-reflection-context{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(1rem,3vw,2.5rem);align-items:stretch;padding:clamp(1rem,3vw,2rem)}
+.adeia-reflection-copy p{margin:0}
+.adeia-reflection-copy p+p{margin-top:.7rem}
+.adeia-reflection-art{display:flex;align-items:center;justify-content:center;gap:clamp(.55rem,1.4vw,1rem);min-height:7rem;padding:.8rem;border-radius:.65rem;color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.adeia-reflection-art>div{position:relative;display:grid;gap:.3rem}
+.adeia-reflection-art>div:not(:last-child)::after{content:"";position:absolute;inset-inline-start:100%;inset-block-start:50%;inline-size:clamp(.55rem,1.4vw,1rem);border-block-start:1px solid currentColor;opacity:.5}
+.adeia-reflection-signals{grid-template-columns:repeat(3,.38rem)}
+.adeia-reflection-signals i{display:block;width:.38rem;height:.38rem;border:1px solid currentColor;border-radius:50%}
+.adeia-reflection-signals i:nth-child(2n){background:currentColor}
+.adeia-reflection-evidence i{display:block;width:1.55rem;height:.3rem;border:1px solid currentColor;border-radius:1rem}
+.adeia-reflection-evidence i:first-child{background:currentColor}
+.adeia-reflection-decision i{display:block;width:1.25rem;height:1.25rem;border:1px solid currentColor;border-radius:.28rem;background:color-mix(in srgb,currentColor 30%,transparent)}
+.adeia-reflection-principle{padding:clamp(1.15rem,3.5vw,2.5rem);border-block-start:1px solid var(--line);background:color-mix(in srgb,var(--accent) 9%,transparent)}
+.adeia-reflection-principle p{margin:0;max-inline-size:68ch}
+.adeia-reflection-principle p+p{margin-top:.9rem}
+.adeia-reflection-principle strong{display:block;max-inline-size:46ch;margin-top:.45rem;font-size:clamp(1.2rem,1rem + .9vw,1.85rem);line-height:1.35;text-wrap:balance}
+@media(max-width:720px){.adeia-reflection-context{grid-template-columns:1fr}}
+</style>
+<link rel="stylesheet" href="/jimsonporfz.github.io/work/case-study-reading.css">
+<style id="adeia-card-visibility">
+.adeia-layout {
+  --adeia-card-border: #cdd5df;
+  --adeia-card-accent: #9baec6;
+  --adeia-card-heading: #243750;
+  --adeia-card-tint: #f2f6fb;
+}
+.adeia-layout :is(.decision-points > li,.point-cards > li,.adeia-module-pair > div,.adeia-principles > div,.adeia-questions > div,.adeia-dashboard-questions > li) {
+  background: #fff;
+  border: 1px solid var(--adeia-card-border);
+  border-block-start: 2px solid var(--adeia-card-accent);
+  box-shadow: 0 2px 5px rgb(36 55 80 / 6%);
+}
+.adeia-layout :is(.adeia-module-pair > div:last-child,.adeia-questions > div,.adeia-dashboard-questions > li:last-child,.adeia-decision-spotlight) {
+  background: var(--adeia-card-tint);
+}
+.adeia-layout .adeia-decision-spotlight {
+  border-color: var(--adeia-card-accent);
+}
+.adeia-layout :is(.decision-points > li,.point-cards > li,.adeia-module-pair > div,.adeia-principles > div,.adeia-questions > div,.adeia-dashboard-questions > li,.adeia-decision-spotlight) > :is(h3,h4,h5,strong,p:first-child > strong) {
+  color: var(--adeia-card-heading);
+}
+.adeia-layout .decision-points > li > p:first-child {
+  margin-block: 0 .5rem;
+  line-height: 1.4;
+}
+.adeia-layout .decision-points > li > p:last-child {
+  margin-block-end: 0;
+}
+</style>
+<style id="adeia-pastel-journeys">
+.adeia-layout :is(.decision-points,.point-cards,.adeia-principles,.adeia-questions,.adeia-dashboard-questions) > :nth-child(3n + 1) {
+  background: #f1f6fc;
+  border-block-start-color: #94abc7;
+}
+.adeia-layout :is(.decision-points,.point-cards,.adeia-principles,.adeia-questions,.adeia-dashboard-questions) > :nth-child(3n + 2) {
+  background: #f0f7f3;
+  border-block-start-color: #91b4a4;
+}
+.adeia-layout :is(.decision-points,.point-cards,.adeia-principles,.adeia-questions,.adeia-dashboard-questions) > :nth-child(3n) {
+  background: #f6f2fa;
+  border-block-start-color: #b2a1ca;
+}
+.adeia-layout .adeia-async-journey {
+  --journey-ink: #365476;
+  --journey-line: #8ca5c0;
+  --journey-stop: 2.25rem;
+  background: #f1f6fb;
+  border-color: #c5d5e5;
+}
+.adeia-layout .adeia-async-journey .adeia-module-flow {
+  grid-template-columns: 1fr;
+  gap: .75rem;
+}
+.adeia-layout .adeia-async-journey .adeia-module-flow > li {
+  grid-template-columns: var(--journey-stop) minmax(0,1fr);
+  gap: .7rem;
+  padding: 0;
+}
+.adeia-layout .adeia-async-journey .adeia-module-flow > li::before {
+  content: counter(adeia-setup, decimal-leading-zero);
+  width: var(--journey-stop);
+  height: var(--journey-stop);
+  background: #fff;
+  border-color: var(--journey-line);
+  color: var(--journey-ink);
+  font-size: .78rem;
+}
+.adeia-layout .adeia-async-journey .adeia-module-flow > li:last-child::before {
+  background: var(--journey-ink);
+  border-color: var(--journey-ink);
+  color: #fff;
+}
+.adeia-layout .adeia-async-journey .adeia-module-flow > li:not(:last-child)::after {
+  inset: var(--journey-stop) auto -.75rem calc(var(--journey-stop) / 2);
+  border: 0;
+  border-inline-start: 2px solid var(--journey-line);
+}
+.adeia-layout .adeia-async-journey .adeia-module-flow > li > div {
+  padding: .75rem;
+  border-color: #c9d7e5;
+  background: #fff;
+  overflow-wrap: anywhere;
+}
+.adeia-layout .adeia-async-journey .adeia-module-flow > li:last-child > div {
+  background: #e7f2ed;
+  border-color: #a0bcae;
+}
+@media (min-width: 1150px) {
+  .adeia-layout .adeia-async-journey .adeia-module-flow {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0,1fr);
+    grid-template-columns: none;
+  }
+  .adeia-layout .adeia-async-journey .adeia-module-flow > li {
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: var(--journey-stop) 1fr;
+    align-content: stretch;
+  }
+  .adeia-layout .adeia-async-journey .adeia-module-flow > li:not(:last-child)::after {
+    inset: calc(var(--journey-stop) / 2) -.75rem auto var(--journey-stop);
+    border: 0;
+    border-block-start: 2px solid var(--journey-line);
+  }
+}
+</style>
+<style id="adeia-overview-steps">
+.adeia-layout .adeia-overview-steps {
+  display: grid;
+  gap: .65rem;
+  counter-reset: analyst-step;
+  list-style: none;
+  padding: 0;
+  margin: 1.2rem 0;
+}
+.adeia-layout .adeia-overview-steps > li {
+  counter-increment: analyst-step;
+  display: grid;
+  grid-template-columns: 2rem minmax(0,1fr);
+  align-items: center;
+  gap: .6rem;
+  position: relative;
+  margin: 0;
+  padding: .65rem;
+  border: 1px solid #c5d5e5;
+  border-radius: .7rem;
+  background: #f1f6fc;
+  color: #243750;
+  line-height: 1.35;
+}
+.adeia-layout .adeia-overview-steps > li:nth-child(n + 5) {
+  background: #eef7f2;
+  border-color: #b6d2c3;
+}
+.adeia-layout .adeia-overview-steps > li::before {
+  content: counter(analyst-step, decimal-leading-zero);
+  display: grid;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: #fff;
+  font-size: .75rem;
+  font-weight: 700;
+}
+.adeia-layout .adeia-overview-steps > li:last-child::before {
+  background: #365476;
+  color: #fff;
+  border-color: #365476;
+}
+.adeia-layout .adeia-overview-steps > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset: 100% auto auto 1.65rem;
+  block-size: .65rem;
+  border-inline-start: 2px solid #8ca5c0;
+}
+.adeia-layout .adeia-overview-context {
+  padding: .8rem 1rem;
+  background: #f6f2fa;
+  border-inline-start: 3px solid #b2a1ca;
+  border-radius: .35rem;
+}
+.adeia-layout .adeia-overview-context > p { margin: 0; }
+@media (min-width: 1150px) {
+  .adeia-layout .adeia-overview-steps { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .adeia-layout .adeia-overview-steps > li { grid-template-columns: 1fr; align-content: start; }
+  .adeia-layout .adeia-overview-steps > li:not(:last-child)::after {
+    inset: 1.65rem auto auto 100%;
+    inline-size: .65rem;
+    block-size: 0;
+    border-inline-start: 0;
+    border-block-start: 2px solid #8ca5c0;
+  }
+  .adeia-layout .adeia-overview-steps > li:nth-child(4)::after { content: none; }
+}
+</style>
+<style id="adeia-stage-flow">
+.adeia-layout .adeia-stage-flow > li:nth-child(3) {
+  background: #f6f2fa;
+  border-color: #cdbfdf;
+}
+.adeia-layout .adeia-stage-flow > li:nth-child(4) {
+  background: #eef7f2;
+  border-color: #b6d2c3;
+}
+.adeia-layout .adeia-stage-flow > li > div { min-width: 0; }
+.adeia-layout .adeia-stage-flow > li p {
+  margin: .25rem 0 0;
+  font-size: .88rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 1150px) {
+  .adeia-layout .adeia-stage-flow { grid-template-columns: repeat(5,minmax(0,1fr)); }
+  .adeia-layout .adeia-stage-flow > li:nth-child(4)::after { content: ""; }
+}
+</style>
+<style id="adeia-processing-story">
+.adeia-layout .adeia-processing-story { display: grid; gap: 1.25rem; margin-block: 1.3rem 1.8rem; }
+.adeia-layout .adeia-processing-problem {
+  border: 1px solid #dfcbb9;
+  border-inline-start: 3px solid #ba9476;
+  border-radius: .75rem;
+  padding: clamp(1rem,2.5vw,1.5rem);
+  background: #fbf4ed;
+}
+.adeia-layout .adeia-processing-story h4 { margin-block-start: 0; }
+.adeia-layout .adeia-processing-story p:last-child { margin-block-end: 0; }
+.adeia-layout .adeia-processing-steps > li { align-items: start; padding: .9rem; }
+.adeia-layout .adeia-processing-steps > li:nth-child(2) { background: #eef7f2; border-color: #b6d2c3; }
+.adeia-layout .adeia-processing-steps strong,
+.adeia-layout .adeia-processing-steps h5 { display: block; font: inherit; font-weight: 700; margin: 0 0 .4rem; }
+.adeia-layout .adeia-processing-steps p { margin: 0 0 .55rem; line-height: 1.55; }
+.adeia-layout .adeia-processing-takeaway > p + p { margin-block-start: .45rem; }
+@media (min-width: 1150px) {
+  .adeia-layout .adeia-processing-steps { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+</style>
+<style id="adeia-reasoning-pair">
+.adeia-layout .adeia-reasoning-pair { grid-template-columns: minmax(0,1fr); gap: 1rem; }
+.adeia-layout .adeia-reasoning-pair > .adeia-reasoning-problem {
+  background: #fbf4ed;
+  border-color: #dfcbb9;
+  border-inline-start: 3px solid #ba9476;
+}
+.adeia-layout .adeia-reasoning-pair > .adeia-reasoning-response {
+  background: #f1f6fc;
+  border-color: #c5d5e5;
+  border-inline-start: 3px solid #8ca5c0;
+}
+.adeia-layout .adeia-reasoning-pair h4 {
+  margin-block: 0 .65rem;
+  color: #243750;
+}
+.adeia-layout .adeia-reasoning-pair .case-reading-opening {
+  font-weight: 650;
+  color: #243750;
+}
+.adeia-layout .adeia-reasoning-pair .case-reading-group {
+  background: transparent;
+  border: 0;
+  border-block-start: 1px solid rgb(67 84 109 / 18%);
+  border-radius: 0;
+  padding: .7rem 0 0;
+}
+.adeia-layout .adeia-reasoning-pair .case-reading-group + .case-reading-group {
+  margin-block-start: .65rem;
+}
+.adeia-layout .adeia-reasoning-pair .case-reading-group > p + p {
+  margin-block-start: .45rem;
+}
+</style>
+<style id="adeia-thinking-steps">
+@media (min-width: 1150px) {
+  .adeia-layout .adeia-thinking-steps {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0,1fr);
+  }
+}
+</style>
+<link rel="stylesheet" href="/jimsonporfz.github.io/work/case-study-nav.css">
+<link rel="stylesheet" href="../case-study-hero.css?v=4">
+</head>
+<body>
+<div class="site-bar case-study-bar"><a href="/jimsonporfz.github.io/#work" class="case-study-back" aria-label="Back to Work" title="Back to Work"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14"/></svg></a><nav class="site-nav" aria-label="Primary"><a href="/jimsonporfz.github.io/#work" aria-current="page">Work</a><a href="/jimsonporfz.github.io/#about">About</a><a href="https://chatgpt.com/library?file_id=libfile_63afff16f79881919a841af07658d682&amp;account_id=personal">Resume</a><a href="https://jimson-baro-portfolio.freeartichoke16.chatgpt.site/work/#contact">Let’s connect</a><div class="nav-tools"><button class="theme-switch" type="button" aria-label="Change background color" title="Change background color"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.1a1.6 1.6 0 0 0 1.1-2.8 1.4 1.4 0 0 1 1-2.4H17a4 4 0 0 0 4-4c0-4.9-4-8.8-9-8.8Z"/><circle cx="7.5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="9" cy="7.7" r="1" fill="currentColor" stroke="none"/><circle cx="13.4" cy="7" r="1" fill="currentColor" stroke="none"/><circle cx="17" cy="10" r="1" fill="currentColor" stroke="none"/></svg></button><div class="accessibility">
+<button class="theme-switch accessibility-toggle" type="button" aria-label="Accessibility settings" title="Accessibility settings" aria-expanded="false" aria-controls="accessibility-panel">
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.2" r="2"/><path d="M4 9l8 2 8-2M12 11v4m0 0-4 6m4-6 4 6"/></svg>
+</button>
+<div id="accessibility-panel" class="accessibility-panel" role="group" aria-label="Accessibility settings" inert>
+ <div><span class="accessibility-label">Text size</span><div class="accessibility-sizes">
+  <button type="button" data-size="-1" aria-label="Decrease text size">A−</button>
+  <button type="button" data-size="1" aria-label="Increase text size">A+</button>
+ </div><output aria-live="polite">100%</output></div>
+ <div><label class="accessibility-label" for="accessibility-color">Color contrast</label>
+  <select id="accessibility-color">
+   <option value="default">Default</option><option value="contrast">High contrast</option><option value="red">Red sensitivity</option><option value="green">Green sensitivity</option><option value="blue">Blue–yellow sensitivity</option><option value="grayscale">Grayscale</option>
+  </select></div>
+ <button class="accessibility-talk" type="button" aria-pressed="false">Assistive talk <span aria-hidden="true">Off</span></button>
+</div>
+</div></div></nav></div>
+<main class="adeia-main">
+  <header class="hero evos-hero adeia-hero">
+    <div class="evos-hero-copy">
+      <p class="eyebrow">Patent intelligence · Adeia</p>
+      <h1>Adeia Relevance AI</h1>
+      <h2>Designing an AI-assisted patent review platform that transforms complex research into informed decisions</h2>
+    </div>
+    <figure class="evos-laptop">
+      <div class="evos-laptop-lid">
+        <div class="evos-laptop-screen"><img src="screens/returning-dashboard.png" width="2048" height="1378" fetchpriority="high" alt="Adeia Relevance AI dashboard showing project activity, patent portfolio summaries, and relevance scores"></div>
+      </div>
+      <div class="evos-laptop-base" aria-hidden="true"></div>
+    </figure>
+  </header>
+  <dl class="evos-project-details case-study-details adeia-details" aria-label="Adeia project details">
+    <div><dt>Company</dt><dd>Rapid Alpha, Inc.</dd></div>
+    <div><dt>Client</dt><dd>Adeia</dd></div>
+    <div><dt>Role</dt><dd>Lead Product Designer, Web Management</dd></div>
+    <div><dt>Responsibilities</dt><dd>Requirements discovery, workflow design, information architecture, wireframing, UI design, interaction design, reusable components, motion design, stakeholder reviews, and developer handoff.</dd></div>
+  </dl>
+  <div class="layout adeia-layout">
+    <nav aria-label="Case study contents"><p class="eyebrow">On this page</p>
+      <a href="#project-overview"><span>01</span>Project overview</a>
+<a href="#understanding-the-problem"><span>02</span>Understanding the problem</a>
+<a href="#my-design-approach"><span>03</span>My design approach</a>
+<a href="#designing-the-modules"><span>04</span>Designing the modules</a>
+<a href="#bringing-the-journeys-together"><span>05</span>Bringing the journeys together</a>
+<a href="#collaboration-feedback-and-iteration"><span>06</span>Collaboration, feedback, and iteration</a>
+<a href="#results-and-impact"><span>07</span>Results and impact</a>
+<a href="#what-i-learned"><span>08</span>What I learned</a>
+<a href="#final-reflection"><span>09</span>Final reflection</a>
+    </nav>
+    <article>
+<section class="chapter" aria-labelledby="project-overview"><h2 id="project-overview"><span class="chapter-number">01.</span>Project overview</h2>
+<h2>Making patent research more efficient without removing human judgment</h2>
+<div class="adeia-module-pair adeia-overview-pair"><div><div class="adeia-abstract adeia-abstract--research" aria-hidden="true"><span></span><span></span><span></span></div><h3>The research workflow</h3><p>Patent relevance analysis involves investigating relationships between a company's products and services and the technologies described in patent portfolios.</p><p>Traditionally, this requires analysts to gather information from multiple websites, inspect product descriptions, compare them with patent records, and determine which relationships deserve further investigation.</p></div><div><div class="adeia-abstract adeia-abstract--analysis" aria-hidden="true"><span></span><span></span><span></span></div><h3>My responsibility</h3><p>Adeia wanted to introduce AI into this process to reduce the manual effort involved in discovering and organizing potentially relevant matches.</p><p>My responsibility was to translate that technical capability into an understandable product experience.</p></div></div><div class="adeia-overview-journey"><h3>The analyst journey</h3><p>I designed the platform around a complete analyst journey: creating an investigation, defining its scope, preparing patent portfolios, running an analysis, monitoring processing, reviewing results, investigating individual matches, and confirming relevance.</p><ol class="adeia-overview-steps" role="list"><li><strong>Create an investigation</strong></li><li><strong>Define its scope</strong></li><li><strong>Prepare patent portfolios</strong></li><li><strong>Run the analysis</strong></li><li><strong>Monitor processing</strong></li><li><strong>Review the results</strong></li><li><strong>Investigate individual matches</strong></li><li><strong>Confirm relevance</strong></li></ol><div class="adeia-overview-context"><p>The challenge was not simply to present AI-generated results. It was to design an experience where analysts understood what the system had processed, why particular results appeared, and what they needed to do next.</p></div></div><div class="adeia-principle-feature"><h3>Guiding design principle</h3><p class="callout"><strong>My guiding design principle was to let AI accelerate discovery while keeping the analyst responsible for the final judgment.</strong></p></div>
+</section>
+<section class="chapter" aria-labelledby="understanding-the-problem"><h2 id="understanding-the-problem"><span class="chapter-number">02.</span>Understanding the problem</h2>
+<h2>From a collection of technical functions to a meaningful user workflow</h2>
+<div class="adeia-module-pair adeia-overview-pair"><div><div class="adeia-abstract adeia-abstract--analysis" aria-hidden="true"><span></span><span></span><span></span></div><h3>The initial requirements</h3><p>The initial requirements described several capabilities: web research, patent portfolio indexing, AI-assisted matching, results generation, relevance categorization, and reporting.</p><p>Each capability was important, but a list of functions did not automatically explain how an analyst would use them together.</p></div><div><div class="adeia-abstract adeia-abstract--judgment" aria-hidden="true"><span></span><span></span><span></span></div><h3>The design challenge</h3><p>I needed to understand the relationship between these functions and the decisions users would make throughout an investigation.</p></div></div><div class="adeia-question-intro"><p>I approached the problem through three questions:</p></div>
+<div class="adeia-questions"><div><p><strong>What information does the analyst need to provide?</strong></p>
+<p>The system needs a defined research scope, including the company or web sources being investigated and the patent portfolio used for comparison.</p>
+</div><div><p><strong>What can the system do independently?</strong></p>
+<p>It can collect available information, process the submitted sources, and generate potential matches and ranking signals.</p>
+</div><div><p><strong>Where does the analyst need to intervene?</strong></p>
+<p>The analyst needs to interpret the results, inspect supporting information, investigate uncertain relationships, and confirm which matches are relevant.</p>
+</div></div>
+<aside class="adeia-decision-spotlight"><h3>Design around analyst decisions</h3><p>This distinction helped me separate system responsibilities from user responsibilities.</p>
+<p>Rather than designing the application around technical processing stages alone, I structured it around the analyst's decisions.</p></aside>
+
+<h3>The core experience model</h3>
+<p>I organized the journey into five connected stages:</p>
+<ol class="adeia-overview-steps adeia-stage-flow" role="list" aria-label="Five stages of the analyst journey"><li><div><strong>Define</strong><p>Establish what the investigation is about.</p></div></li><li><div><strong>Prepare</strong><p>Select or create the patent portfolio.</p></div></li><li><div><strong>Process</strong><p>Submit the investigation for automated analysis.</p></div></li><li><div><strong>Investigate</strong><p>Explore the results and examine potential matches.</p></div></li><li><div><strong>Decide</strong><p>Record the analyst's relevance judgment.</p></div></li></ol>
+<p>This became the foundation for the information architecture, individual modules, and interaction patterns.</p>
+</section>
+<section class="chapter" aria-labelledby="my-design-approach"><h2 id="my-design-approach"><span class="chapter-number">03.</span>My design approach</h2>
+<h2>Designing around the information users need at each moment</h2><p>I began by translating the functional requirements into user scenarios and interface states.</p><div class="adeia-questions adeia-scenarios"><div><h3>First-time analyst</h3><p>A first-time analyst would need guidance to start an investigation.</p></div><div><h3>Experienced analyst</h3><p>An experienced analyst might already have several indexed portfolios and simply want to create another project.</p></div><div><h3>Returning analyst</h3><p>Someone returning after processing would need to identify completed work quickly.</p></div></div><p>These scenarios raised different questions about what information should appear first and what actions should be immediately available.</p><p>I used wireframes to explore the structure of those experiences before developing the detailed interfaces.</p><div class="adeia-question-intro"><p>My design approach followed four principles.</p></div>
+<div class="adeia-principles"><div><h3>1. Start with the user's immediate objective</h3>
+<p>Every screen needed to answer a practical question.</p>
+<p>The project setup should help users understand what they are submitting. The processing experience should explain what is happening. The results page should help users identify where to focus. The match detail should support an informed decision.</p>
+</div><div><h3>2. Reveal complexity progressively</h3>
+<p>Patent analysis involves considerable technical information. Presenting all of it at once would make the interface difficult to navigate.</p>
+<p>I organized the experience so users could move from a broad summary to a filtered result set and finally into a detailed comparison.</p>
+</div><div><h3>3. Preserve context between steps</h3>
+<p>Information entered during setup influences the meaning of the final results.</p>
+<p>The project scope, selected portfolio, source URLs, and relevance information needed to remain understandable throughout the investigation.</p>
+</div><div><h3>4. Design for continuing work</h3>
+<p>Processing takes time, portfolios can be reused, and analysts may have multiple investigations running.</p>
+<p>The product needed to support returning users as carefully as first-time users.</p>
+</div></div>
+</section>
+<section class="chapter" aria-labelledby="designing-the-modules"><h2 id="designing-the-modules"><span class="chapter-number">04.</span>Designing the modules</h2>
+<section class="case-module" aria-labelledby="module-01-first-time-dashboard-and-project-creation">
+<h3 id="module-01-first-time-dashboard-and-project-creation">Module 01 — First-time dashboard and project creation</h3>
+<figure class="image-slot evos-gallery">
+  <div class="evos-media evos-carousel" role="group" aria-label="Starting an investigation">
+    <div class="evos-carousel-track" id="adeia-screens-01" tabindex="0" role="group" aria-label="Horizontally scrollable design screens">
+<figure class="evos-screen"><a href="screens/first-project.png" target="_blank" rel="noopener" aria-label="Open full-size First-time dashboard and project naming"><img src="screens/first-project.png" width="2048" height="1033" loading="lazy" decoding="async" alt="First-time dashboard and project naming"></a><figcaption>First-time dashboard and project naming</figcaption></figure>
+<figure class="evos-screen"><a href="screens/project-setup.png" target="_blank" rel="noopener" aria-label="Open full-size Project setup with research scope and patent portfolio"><img src="screens/project-setup.png" width="2048" height="1110" loading="lazy" decoding="async" alt="Project setup with research scope and patent portfolio"></a><figcaption>Project setup with research scope and patent portfolio</figcaption></figure>
+    </div>
+    <div class="evos-carousel-controls" hidden><button type="button" class="evos-carousel-button" data-direction="previous" aria-label="Previous screen" aria-disabled="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><span class="evos-carousel-count" aria-live="polite">1 / 2</span><button type="button" class="evos-carousel-button" data-direction="next" aria-label="Next screen" aria-disabled="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button></div>
+  </div>
+  <figcaption><p class="eyebrow">Design screens</p><strong>Starting an investigation</strong></figcaption>
+</figure>
+<div class="adeia-module-pair adeia-reasoning-pair"><div class="adeia-reasoning-problem"><h4>The problem: Helping a new analyst begin a technically complex investigation</h4>
+<p>When someone first enters the platform, they may not know which information is required or how the overall analysis works.</p>
+<p>A dashboard filled with empty charts and tables would provide little value because the user has not created any work yet.</p>
+<p>The first experience needed to communicate the product's purpose and give the analyst an understandable starting point.</p>
+</div><div class="adeia-reasoning-response"><h4>My thinking: Give the user one meaningful action before introducing the complexity</h4><p><strong>I organized the first-time experience around creating a project.</strong></p><ol class="adeia-overview-steps adeia-processing-steps adeia-thinking-steps" role="list" aria-label="Design reasoning"><li><div><h5>Start with a project</h5><p>Naming the project gives the investigation an identity. It also creates a recognizable reference that the analyst can return to later.</p><p>Rather than making users understand every platform capability before beginning, the setup progressively introduces the information needed to run the analysis.</p></div></li><li><div><h5>Separate setup from results</h5><p>The important distinction was between information required to define an investigation and information generated after processing.</p><p>This helped determine what belonged in the setup flow and what could wait until the results experience.</p></div></li></ol>
+</div></div>
+<h4>Key design decisions</h4>
+<ol class="decision-points" role="list"><li class="decision-card">
+<p><strong>Decision 1: Use a dedicated first-time state.</strong></p>
+<p>I designed a welcome experience centered on starting the first project rather than showing an empty version of the returning-user dashboard.</p>
+<p>This gives the initial screen a clear purpose and avoids asking users to interpret information that does not yet exist.</p>
+</li><li class="decision-card">
+<p><strong>Decision 2: Give each investigation a recognizable identity.</strong></p>
+<p>Project naming became an early action because the platform supports multiple investigations, each with its own sources, portfolio, processing state, and results.</p>
+</li><li class="decision-card">
+<p><strong>Decision 3: Organize setup around meaningful input groups.</strong></p>
+<p>The setup needed to distinguish the analysis category, web research scope, and patent portfolio.</p>
+<p>These inputs serve different purposes. Grouping them logically makes it easier for analysts to understand what the system will compare.</p>
+</li><li class="decision-card">
+<p><strong>Decision 4: Accommodate different web research scopes.</strong></p>
+<p>As requirements expanded, the product needed to support domains, individual pages, and multiple URLs.</p>
+<p>I retained a consistent setup structure while making the selected research scope explicit.</p>
+</li></ol>
+<div class="adeia-journey-panel adeia-async-journey"><h4>The intended journey</h4>
+<ol class="adeia-module-flow adeia-module-flow--5" role="list" aria-label="Workflow steps"><li><div><strong>Start a project</strong></div></li><li><div><strong>Name the investigation</strong></div></li><li><div><strong>Choose a category</strong></div></li><li><div><strong>Add web sources</strong></div></li><li><div><strong>Select a portfolio</strong></div></li></ol><div class="adeia-journey-copy"><p>The analyst starts a project, names the investigation, chooses the analysis category, supplies the web sources, and selects the patent portfolio.</p>
+<p>If the required portfolio is already available, they can continue. If not, the experience provides a route to prepare one.</p></div></div>
+
+
+<div class="adeia-outcome"><h4>What this module contributed</h4>
+<p>Project creation established the context for everything that followed.</p>
+<p>It gave the platform a consistent starting point and helped ensure that the analyst could understand what information had been submitted when interpreting the eventual results.</p>
+<p class="callout"><strong>Design learning:</strong> A technically complex process becomes easier to approach when the interface begins with a clear objective and introduces requirements in the order users need them.</p>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-02-patent-portfolio-upload-and-indexing">
+<h3 id="module-02-patent-portfolio-upload-and-indexing">Module 02 — Patent portfolio upload and indexing</h3>
+<figure class="image-slot evos-gallery">
+  <div class="evos-media evos-carousel" role="group" aria-label="Preparing and reusing patent portfolios">
+    <div class="evos-carousel-track" id="adeia-screens-02" tabindex="0" role="group" aria-label="Horizontally scrollable design screens">
+<figure class="evos-screen"><a href="screens/portfolio-first-time.png" target="_blank" rel="noopener" aria-label="Open full-size First-time portfolio preparation"><img src="screens/portfolio-first-time.png" width="2048" height="1769" loading="lazy" decoding="async" alt="First-time portfolio preparation"></a><figcaption>First-time portfolio preparation</figcaption></figure>
+<figure class="evos-screen"><a href="screens/portfolio-upload-form.png" target="_blank" rel="noopener" aria-label="Open full-size Template download and portfolio upload"><img src="screens/portfolio-upload-form.png" width="2048" height="1123" loading="lazy" decoding="async" alt="Template download and portfolio upload"></a><figcaption>Template download and portfolio upload</figcaption></figure>
+<figure class="evos-screen"><a href="screens/portfolio-embedding.png" target="_blank" rel="noopener" aria-label="Open full-size Upload Portfolio and Start Embedding"><img src="screens/portfolio-embedding.png" width="2048" height="896" loading="lazy" decoding="async" alt="Upload Portfolio and Start Embedding"></a><figcaption>Upload Portfolio and Start Embedding</figcaption></figure>
+<figure class="evos-screen"><a href="screens/portfolio-library-layout.png" target="_blank" rel="noopener" aria-label="Open full-size My Portfolio library layout"><img src="screens/portfolio-library-layout.png" width="2048" height="1016" loading="lazy" decoding="async" alt="My Portfolio library layout"></a><figcaption>My Portfolio library layout</figcaption></figure>
+<figure class="evos-screen"><a href="screens/portfolio-library.png" target="_blank" rel="noopener" aria-label="Open full-size Indexed portfolios available for reuse"><img src="screens/portfolio-library.png" width="2048" height="1016" loading="lazy" decoding="async" alt="Indexed portfolios available for reuse"></a><figcaption>Indexed portfolios available for reuse</figcaption></figure>
+<figure class="evos-screen"><a href="screens/portfolio-report.png" target="_blank" rel="noopener" aria-label="Open full-size Portfolio report and patent status summary"><img src="screens/portfolio-report.png" width="2048" height="1469" loading="lazy" decoding="async" alt="Portfolio report and patent status summary"></a><figcaption>Portfolio report and patent status summary</figcaption></figure>
+    </div>
+    <div class="evos-carousel-controls" hidden><button type="button" class="evos-carousel-button" data-direction="previous" aria-label="Previous screen" aria-disabled="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><span class="evos-carousel-count" aria-live="polite">1 / 6</span><button type="button" class="evos-carousel-button" data-direction="next" aria-label="Next screen" aria-disabled="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button></div>
+  </div>
+  <figcaption><p class="eyebrow">Design screens</p><strong>Preparing and reusing patent portfolios</strong></figcaption>
+</figure>
+<div class="adeia-module-pair adeia-reasoning-pair"><div class="adeia-reasoning-problem"><h4>The problem: Making technical data preparation understandable</h4>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">The analysis depends on a patent portfolio being available in an indexed form.</p>
+<div class="case-reading-group">
+<p>However, not every analyst will arrive with an indexed portfolio ready to use.</p>
+<p>Some users need to prepare and upload portfolio data before they can start an investigation.</p>
+</div>
+<div class="case-reading-group">
+<p>This creates an important dependency: the user wants to analyze a company, but the system first needs the patent information required for comparison.</p>
+</div>
+</div>
+</div><div class="adeia-reasoning-response"><h4>My thinking: Treat portfolio preparation as a reusable capability</h4><p><strong>I considered the relationship between projects and patent portfolios.</strong></p><ol class="adeia-overview-steps adeia-processing-steps adeia-thinking-steps" role="list" aria-label="Design reasoning"><li><div><h5>Understand projects and portfolios</h5><p>A project represents a particular investigation. A portfolio represents a collection of patents that may be relevant to multiple investigations.</p><p>These are different objects with different lifecycles.</p></div></li><li><div><h5>Reuse indexed portfolios</h5><p>That distinction suggested that portfolio preparation should not be treated as a disposable step inside one project.</p><p>Instead, a successfully indexed portfolio should remain available for selection in future work.</p></div></li></ol>
+</div></div>
+<h4>Key design decisions</h4>
+<ol class="decision-points" role="list"><li class="decision-card">
+<p><strong>Decision 1: Separate portfolio preparation from project execution.</strong></p>
+<p>I designed a dedicated portfolio upload workflow while keeping it connected to project setup.</p>
+<p>This lets users prepare a portfolio when necessary without making returning analysts repeat the process.</p>
+</li><li class="decision-card">
+<p><strong>Decision 2: Provide a downloadable template.</strong></p>
+<p>Portfolio data needs a consistent structure before indexing.</p>
+<p>A template gives users a reference for preparing their information and helps communicate the expected input format.</p>
+</li><li class="decision-card">
+<p><strong>Decision 3: Make indexing status visible.</strong></p>
+<p>Uploading a file does not necessarily mean the portfolio is ready for analysis.</p>
+<p>The interface needed to distinguish preparation and processing from an indexed portfolio that could be selected.</p>
+</li><li class="decision-card">
+<p><strong>Decision 4: Provide a useful portfolio summary.</strong></p>
+<p>Once processing completes, users can review information such as total patents and their active, pending, and expired statuses.</p>
+<p>These summaries help users understand the portfolio they are about to use.</p>
+</li></ol>
+<div class="adeia-journey-panel adeia-async-journey"><h4>The intended journey</h4>
+<ol class="adeia-module-flow adeia-module-flow--6" role="list" aria-label="Workflow steps"><li><div><strong>Open portfolio preparation</strong></div></li><li><div><strong>Download the template</strong></div></li><li><div><strong>Prepare the data</strong></div></li><li><div><strong>Name the portfolio</strong></div></li><li><div><strong>Upload the file</strong></div></li><li><div><strong>Start indexing</strong></div></li></ol><div class="adeia-journey-copy"><p>An analyst without an indexed portfolio opens the portfolio preparation experience, downloads the template, prepares the data, names the portfolio, uploads the file, and initiates indexing.</p>
+<p>Once indexing finishes, the portfolio becomes available for selection in a project.</p></div></div>
+
+
+<div class="adeia-outcome"><h4>What this module contributed</h4>
+<p>The workflow supported both first-time portfolio preparation and reuse across future investigations.</p>
+<p>It also clarified the relationship between project-level work and the underlying data resources required to perform that work.</p>
+<p class="callout"><strong>Design learning:</strong> Understanding the lifecycle of information is essential when designing enterprise products. Not everything a user creates belongs to a single task.</p>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-03-background-processing-and-my-projects">
+<h3 id="module-03-background-processing-and-my-projects">Module 03 — Background processing and My Projects</h3>
+<figure class="image-slot evos-gallery">
+  <div class="evos-media evos-carousel" role="group" aria-label="Processing and returning to project work">
+    <div class="evos-carousel-track" id="adeia-screens-03" tabindex="0" role="group" aria-label="Horizontally scrollable design screens">
+<figure class="evos-screen"><a href="screens/processing-confirmation.png" target="_blank" rel="noopener" aria-label="Open full-size Analysis processing confirmation"><img src="screens/processing-confirmation.png" width="2048" height="1110" loading="lazy" decoding="async" alt="Analysis processing confirmation"></a><figcaption>Analysis processing confirmation</figcaption></figure>
+<figure class="evos-screen"><a href="screens/my-projects-processing.png" target="_blank" rel="noopener" aria-label="Open full-size My Projects with analysis still processing"><img src="screens/my-projects-processing.png" width="2048" height="1110" loading="lazy" decoding="async" alt="My Projects with analysis still processing"></a><figcaption>My Projects with analysis still processing</figcaption></figure>
+<figure class="evos-screen"><a href="screens/my-projects-ready.png" target="_blank" rel="noopener" aria-label="Open full-size Completed analysis ready to review"><img src="screens/my-projects-ready.png" width="2048" height="1110" loading="lazy" decoding="async" alt="Completed analysis ready to review"></a><figcaption>Completed analysis ready to review</figcaption></figure>
+<figure class="evos-screen"><a href="screens/my-projects-overview.png" target="_blank" rel="noopener" aria-label="Open full-size All projects and their processing states"><img src="screens/my-projects-overview.png" width="2048" height="1196" loading="lazy" decoding="async" alt="All projects and their processing states"></a><figcaption>All projects and their processing states</figcaption></figure>
+    </div>
+    <div class="evos-carousel-controls" hidden><button type="button" class="evos-carousel-button" data-direction="previous" aria-label="Previous screen" aria-disabled="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><span class="evos-carousel-count" aria-live="polite">1 / 4</span><button type="button" class="evos-carousel-button" data-direction="next" aria-label="Next screen" aria-disabled="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button></div>
+  </div>
+  <figcaption><p class="eyebrow">Design screens</p><strong>Processing and returning to project work</strong></figcaption>
+</figure>
+<div class="adeia-processing-story">
+  <div class="adeia-processing-problem"><h4>The problem: Analysis does not finish immediately</h4>
+<p>Web collection, portfolio indexing, and AI-assisted matching can require substantial processing time.</p>
+<p>A conventional submit-and-wait experience would make the user feel dependent on a single processing screen.</p>
+<p>It would also be poorly suited to analysts managing several investigations.</p>
+</div>
+  <div class="adeia-processing-response">
+    <h4>My thinking: The user journey should continue even when the system is busy</h4>
+    <p><strong>I approached processing as two related experiences.</strong></p>
+    <ol class="adeia-overview-steps adeia-processing-steps" role="list" aria-label="Processing and return journey">
+      <li><div><h5>After submission</h5><p>The first is the immediate response after submission. The analyst needs confirmation that the work has started.</p></div></li>
+      <li><div><h5>Returning to the investigation</h5><p>The second is the longer-term experience of returning to an investigation.</p><p>The user might leave the processing screen, start another task, or return after the analysis finishes.</p></div></li>
+    </ol>
+    <div class="adeia-overview-context adeia-processing-takeaway"><p>That meant the processing animation alone could not be the complete solution.</p><p>The product also needed a persistent place where analysts could find their work and understand its current status.</p></div>
+  </div>
+</div>
+<h4>Key design decisions</h4>
+<ol class="decision-points" role="list"><li class="decision-card">
+<p><strong>Decision 1: Design processing as a state, not a destination.</strong></p>
+<p>I designed a processing experience that communicates ongoing system activity without making the user remain on that screen.</p>
+</li><li class="decision-card">
+<p><strong>Decision 2: Introduce My Projects as a persistent workspace.</strong></p>
+<p>My Projects provides a central place to access investigations across different processing states.</p>
+</li><li class="decision-card">
+<p><strong>Decision 3: Distinguish ongoing, newly completed, and previously viewed work.</strong></p>
+<p>These states represent different user needs.</p>
+<p>An ongoing project needs status visibility. A newly completed project needs attention. Previously viewed work needs to remain accessible without competing unnecessarily with new results.</p>
+</li><li class="decision-card">
+<p><strong>Decision 4: Use motion to communicate system activity.</strong></p>
+<p>I designed processing-state motion to provide feedback that the submitted job was being handled.</p>
+<p>The motion supported the experience, while project status remained the more persistent source of information.</p>
+</li></ol>
+<div class="adeia-journey-panel adeia-async-journey"><h4>The intended journey</h4>
+<ol class="adeia-module-flow" role="list" aria-label="Background processing workflow"><li><div><strong>Processing starts</strong><p>After submitting an investigation, the analyst sees that processing has started.</p></div></li><li><div><strong>Return through My Projects</strong><p>They can leave the immediate processing experience and return through My Projects.</p></div></li><li><div><strong>Ready for review</strong><p>When processing completes, the project appears as ready for review, with a visual distinction for newly completed work.</p></div></li></ol></div>
+
+<div class="adeia-outcome"><h4>What this module contributed</h4>
+<p>The platform supported asynchronous work rather than requiring users to follow one uninterrupted session.</p>
+<p>This made the experience more appropriate for analysts managing multiple investigations and returning to results over time.</p>
+<p class="callout"><strong>Design learning:</strong> In enterprise applications, waiting, returning, and resuming are core user journeys, not secondary edge cases.</p>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-04-returning-user-dashboard">
+<h3 id="module-04-returning-user-dashboard">Module 04 — Returning-user dashboard</h3>
+<figure class="image-slot evos-gallery">
+  <div class="evos-media evos-carousel" role="group" aria-label="Dashboard states for returning analysts">
+    <div class="evos-carousel-track" id="adeia-screens-04" tabindex="0" role="group" aria-label="Horizontally scrollable design screens">
+<figure class="evos-screen"><a href="screens/returning-dashboard.png" target="_blank" rel="noopener" aria-label="Open full-size Dashboard with project, portfolio, and relevance summaries"><img src="screens/returning-dashboard.png" width="2048" height="1378" loading="lazy" decoding="async" alt="Dashboard with project, portfolio, and relevance summaries"></a><figcaption>Dashboard with project, portfolio, and relevance summaries</figcaption></figure>
+<figure class="evos-screen"><a href="screens/dashboard-empty-results.png" target="_blank" rel="noopener" aria-label="Open full-size Dashboard with no recently processed work"><img src="screens/dashboard-empty-results.png" width="2048" height="1334" loading="lazy" decoding="async" alt="Dashboard with no recently processed work"></a><figcaption>Dashboard with no recently processed work</figcaption></figure>
+<figure class="evos-screen"><a href="screens/dashboard-relevance-filter.png" target="_blank" rel="noopener" aria-label="Open full-size Portfolio filter for relevance scores"><img src="screens/dashboard-relevance-filter.png" width="2048" height="1066" loading="lazy" decoding="async" alt="Portfolio filter for relevance scores"></a><figcaption>Portfolio filter for relevance scores</figcaption></figure>
+    </div>
+    <div class="evos-carousel-controls" hidden><button type="button" class="evos-carousel-button" data-direction="previous" aria-label="Previous screen" aria-disabled="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><span class="evos-carousel-count" aria-live="polite">1 / 3</span><button type="button" class="evos-carousel-button" data-direction="next" aria-label="Next screen" aria-disabled="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button></div>
+  </div>
+  <figcaption><p class="eyebrow">Design screens</p><strong>Dashboard states for returning analysts</strong></figcaption>
+</figure>
+<div class="adeia-module-pair adeia-reasoning-pair"><div class="adeia-reasoning-problem"><h4>The problem: Giving analysts an overview without overwhelming them</h4>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">Once users have several projects and portfolios, their needs change.</p>
+<div class="case-reading-group">
+<p>They no longer need an introduction to the platform. They need to understand the state of their work.</p>
+<p>A returning analyst may want to find completed results, inspect an ongoing investigation, select an existing portfolio, or start something new.</p>
+</div>
+<div class="case-reading-group">
+<p>The challenge was to support these objectives without turning the dashboard into a collection of unrelated metrics.</p>
+</div>
+</div>
+</div><div class="adeia-reasoning-response"><h4>My thinking: Organize information around the user's next action</h4>
+<p>I treated the dashboard as a working overview rather than simply a reporting surface.</p>
+<p>The information hierarchy needed to answer four questions:</p><ol class="adeia-overview-steps adeia-processing-steps adeia-thinking-steps adeia-thinking-dashboard" role="list" aria-label="Questions the dashboard needed to answer"><li><div><div class="adeia-dashboard-art adeia-dashboard-art--activity" aria-hidden="true"><span></span><span></span><span></span></div><h5>Project activity</h5><p>What is happening across my projects?</p></div></li><li><div><div class="adeia-dashboard-art adeia-dashboard-art--completed" aria-hidden="true"><span></span><span></span><span></span></div><h5>Completed work</h5><p>What has recently finished?</p></div></li><li><div><div class="adeia-dashboard-art adeia-dashboard-art--portfolios" aria-hidden="true"><span></span><span></span><span></span></div><h5>Available portfolios</h5><p>Which portfolios are available?</p></div></li><li><div><div class="adeia-dashboard-art adeia-dashboard-art--next" aria-hidden="true"><span></span><span></span><span></span></div><h5>Next action</h5><p>Where should I go next?</p></div></li></ol></div></div>
+<div class="adeia-dashboard-context">
+<p>This helped determine the relationship between summary information, recent activity, and direct actions.</p>
+<aside class="adeia-dashboard-states"><h5>Different activity states</h5><p>I also considered that dashboard information changes with the user's activity.</p>
+<p>Someone with no recent results needs a different presentation from someone with multiple completed analyses.</p></aside>
+</div>
+<h4>Key design decisions</h4>
+<ol class="decision-points adeia-dashboard-decisions" role="list"><li class="decision-card">
+<p><strong>Decision 1: Prioritize actionable information.</strong></p>
+<p>Project counts and statuses provide context, but recently completed work and direct project access help users act.</p>
+</li><li class="decision-card">
+<p><strong>Decision 2: Combine project and portfolio awareness.</strong></p>
+<p>Projects represent active investigations, while portfolios represent reusable resources.</p>
+<p>Showing both helps analysts understand their working environment.</p>
+</li><li class="decision-card">
+<p><strong>Decision 3: Support portfolio-specific and aggregated relevance views.</strong></p>
+<p>The relevance summary needed to accommodate both focused investigation and a broader overview.</p>
+</li><li class="decision-card">
+<p><strong>Decision 4: Account for different data states.</strong></p>
+<p>I designed dashboard variations for users with and without recent results rather than assuming every account would contain the same amount of information.</p>
+</li></ol>
+<div class="adeia-journey-panel adeia-async-journey"><h4>The intended journey</h4>
+<ol class="adeia-module-flow adeia-module-flow--4" role="list" aria-label="Workflow steps"><li><div><strong>Open the dashboard</strong></div></li><li><div><strong>Review project activity</strong></div></li><li><div><strong>Identify work to review</strong></div></li><li><div><strong>Open the project or portfolio</strong></div></li></ol><div class="adeia-journey-copy"><p>A returning analyst opens the dashboard, reviews project activity and relevance information, identifies work requiring attention, and navigates directly to the appropriate project or portfolio.</p>
+</div></div>
+<div class="adeia-outcome"><h4>What this module contributed</h4>
+<p>The dashboard became an entry point for ongoing work, helping users understand their current workload and resume relevant tasks.</p>
+<p class="callout"><strong>Design learning:</strong> A useful dashboard is not defined by how many metrics it contains, but by how effectively it connects information to decisions and actions.</p>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-05-results-overview-and-relevance-triage">
+<h3 id="module-05-results-overview-and-relevance-triage">Module 05 — Results overview and relevance triage</h3>
+<figure class="image-slot evos-gallery">
+  <div class="evos-media evos-carousel" role="group" aria-label="From report summary to results triage">
+    <div class="evos-carousel-track" id="adeia-screens-05" tabindex="0" role="group" aria-label="Horizontally scrollable design screens">
+<figure class="evos-screen"><a href="screens/project-results.png" target="_blank" rel="noopener" aria-label="Open full-size Project report summary, relevance categories, and results table"><img src="screens/project-results.png" width="2048" height="1382" loading="lazy" decoding="async" alt="Project report summary, relevance categories, and results table"></a><figcaption>Project report summary, relevance categories, and results table</figcaption></figure>
+<figure class="evos-screen"><a href="screens/project-results-table.png" target="_blank" rel="noopener" aria-label="Open full-size Results table with search, filters, and export"><img src="screens/project-results-table.png" width="2048" height="1417" loading="lazy" decoding="async" alt="Results table with search, filters, and export"></a><figcaption>Results table with search, filters, and export</figcaption></figure>
+    </div>
+    <div class="evos-carousel-controls" hidden><button type="button" class="evos-carousel-button" data-direction="previous" aria-label="Previous screen" aria-disabled="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><span class="evos-carousel-count" aria-live="polite">1 / 2</span><button type="button" class="evos-carousel-button" data-direction="next" aria-label="Next screen" aria-disabled="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button></div>
+  </div>
+  <figcaption><p class="eyebrow">Design screens</p><strong>From report summary to results triage</strong></figcaption>
+</figure>
+<div class="adeia-module-pair adeia-reasoning-pair"><div class="adeia-reasoning-problem"><div class="adeia-module-art adeia-module-art--results" aria-hidden="true"><span></span><span></span><span></span><span></span></div><h4>The problem: Turning a large AI-generated result set into a manageable review process</h4>
+<p>A completed analysis may produce numerous products and patent relationships.</p>
+<p>Showing every result with the same level of detail would require the analyst to work through a large amount of information before identifying promising candidates.</p>
+<p>The system needed to help users understand the overall output and narrow their attention.</p>
+</div><div class="adeia-reasoning-response"><div class="adeia-module-art adeia-module-art--summary" aria-hidden="true"><span></span><span></span><span></span><span></span></div><h4>My thinking: Separate understanding the results from investigating a result</h4><p><strong>I identified two distinct tasks.</strong></p><ol class="adeia-overview-steps adeia-processing-steps adeia-thinking-steps" role="list" aria-label="Design reasoning"><li><div><h5>Understand the overall output</h5><p>The first is understanding what the analysis produced.</p></div></li><li><div><h5>Choose relationships to investigate</h5><p>The second is deciding which specific relationships deserve closer inspection.</p><p>These tasks require different levels of information.</p><p>A summary is useful for understanding the overall analysis, while a table is better suited to searching, filtering, comparing, and selecting individual records.</p></div></li></ol><div class="adeia-overview-context adeia-processing-takeaway"><p>This distinction shaped the hierarchy of the results experience.</p></div>
+</div></div>
+<h4>Key design decisions</h4>
+<ol class="decision-points adeia-evidence-decisions" role="list"><li class="decision-card">
+<h5>Decision 1: Begin with a project-level summary.</h5>
+<p>The overview communicates what was processed, how many products were found, and how the results are distributed across relevance categories.</p>
+</li><li class="decision-card">
+<h5>Decision 2: Preserve the project's relevance terminology.</h5>
+<p>The experience included categories such as claim chart developed, strong candidate for claim charting, indication-of-use candidate, and not a priority for charting.</p>
+<p>These categories communicate different review implications and should remain understandable within the analyst's workflow.</p>
+</li><li class="decision-card">
+<h5>Decision 3: Use a structured table for investigation.</h5>
+<p>I organized the results around searchable and filterable records, including product names, source URLs, descriptions, patent identifiers, patent titles, and available matching signals.</p>
+</li><li class="decision-card">
+<h5>Decision 4: Support similarity-score range filtering.</h5>
+<p>A similarity signal can help analysts decide where to direct attention.</p>
+<p>Range filtering lets users narrow the result set without requiring them to inspect every candidate individually.</p>
+</li><li class="decision-card">
+<h5>Decision 5: Include access to exports.</h5>
+<p>The review process may continue beyond the immediate application, so results needed a route into downstream work.</p>
+</li></ol>
+<div class="adeia-journey-panel adeia-async-journey"><h4>The intended journey</h4>
+<ol class="adeia-module-flow adeia-module-flow--4" role="list" aria-label="Workflow steps"><li><div><strong>Review the analysis summary</strong></div></li><li><div><strong>Search or filter results</strong></div></li><li><div><strong>Inspect relevance signals</strong></div></li><li><div><strong>Choose a match to investigate</strong></div></li></ol><div class="adeia-journey-copy"><p>The analyst opens a completed project and first reviews the analysis summary.</p>
+<p>They then move into the results table, search or filter the candidate set, inspect relevance information, and select a product or patent relationship for deeper investigation.</p>
+</div></div>
+<div class="adeia-outcome"><h4>What this module contributed</h4>
+<p>The experience provided a progression from a high-level understanding of the analysis to focused examination of individual results.</p>
+<p>It also established an important distinction: an automated ranking signal helps prioritize review but does not itself constitute a final relevance judgment.</p>
+<p class="callout"><strong>Design learning:</strong> Information density becomes manageable when the interface supports progressive investigation rather than demanding that users interpret every detail simultaneously.</p>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-06-product-and-patent-match-detail">
+<h3 id="module-06-product-and-patent-match-detail">Module 06 — Product and patent match detail</h3>
+<figure class="image-slot evos-gallery">
+  <div class="evos-media evos-carousel" role="group" aria-label="Investigating product-to-patent relationships">
+    <div class="evos-carousel-track" id="adeia-screens-06" tabindex="0" role="group" aria-label="Horizontally scrollable design screens">
+<figure class="evos-screen"><a href="screens/product-match-detail.png" target="_blank" rel="noopener" aria-label="Open full-size Product details and associated patent records"><img src="screens/product-match-detail.png" width="2026" height="2048" loading="lazy" decoding="async" alt="Product details and associated patent records"></a><figcaption>Product details and associated patent records</figcaption></figure>
+<figure class="evos-screen"><a href="screens/product-patent-records.png" target="_blank" rel="noopener" aria-label="Open full-size Product analysis with multiple patent candidates"><img src="screens/product-patent-records.png" width="1710" height="2048" loading="lazy" decoding="async" alt="Product analysis with multiple patent candidates"></a><figcaption>Product analysis with multiple patent candidates</figcaption></figure>
+<figure class="evos-screen"><a href="screens/product-add-source.png" target="_blank" rel="noopener" aria-label="Open full-size Adding another source URL to the investigation"><img src="screens/product-add-source.png" width="2048" height="1014" loading="lazy" decoding="async" alt="Adding another source URL to the investigation"></a><figcaption>Adding another source URL to the investigation</figcaption></figure>
+    </div>
+    <div class="evos-carousel-controls" hidden><button type="button" class="evos-carousel-button" data-direction="previous" aria-label="Previous screen" aria-disabled="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><span class="evos-carousel-count" aria-live="polite">1 / 3</span><button type="button" class="evos-carousel-button" data-direction="next" aria-label="Next screen" aria-disabled="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button></div>
+  </div>
+  <figcaption><p class="eyebrow">Design screens</p><strong>Investigating product-to-patent relationships</strong></figcaption>
+</figure>
+<div class="adeia-module-pair adeia-reasoning-pair"><div class="adeia-reasoning-problem"><div class="adeia-module-art adeia-module-art--match" aria-hidden="true"><span></span><span></span><span></span><span></span></div><h4>The problem: Helping analysts understand why a particular match deserves attention</h4>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">A result in a table may indicate that a product has a relationship with one or more patents.</p>
+<div class="case-reading-group">
+<p>However, a name, identifier, or similarity score is not enough to make a confident relevance decision.</p>
+<p>The analyst needs to examine the underlying product information, patent records, and source material.</p>
+</div>
+<div class="case-reading-group">
+<p>A product may also be associated with multiple patents, introducing another layer of complexity.</p>
+</div>
+</div>
+</div><div class="adeia-reasoning-response"><div class="adeia-module-art adeia-module-art--evidence" aria-hidden="true"><span></span><span></span><span></span><span></span></div><h4>My thinking: Preserve the investigation context while increasing detail</h4><p><strong>I treated the match detail as the point where the analyst moves from identifying a candidate to evaluating it.</strong></p><ol class="adeia-overview-steps adeia-processing-steps adeia-thinking-steps" role="list" aria-label="Design reasoning"><li><div><h5>Review the evidence together</h5><p>The user needs to understand which product is being examined, which patent is being compared, what the system's matching signal indicates, and where the supporting information comes from.</p><p>I wanted the detailed view to make these relationships understandable without forcing the analyst to reconstruct the investigation from separate screens.</p></div></li><li><div><h5>Keep the product in view</h5><p>The product context should remain recognizable while the analyst examines its associated patents.</p></div></li></ol>
+</div></div>
+<h4>Key design decisions</h4>
+<ol class="decision-points adeia-evidence-decisions" role="list"><li class="decision-card">
+<h5>Decision 1: Keep product context visible during patent review.</h5>
+<p>This helps users understand the subject of the comparison even when multiple patents are associated with the same product.</p>
+</li><li class="decision-card">
+<h5>Decision 2: Bring related information into one review experience.</h5>
+<p>Product descriptions, source URLs, patent details, similarity scores, and relevance statuses each contribute to the investigation.</p>
+<p>Organizing them together supports comparison and interpretation.</p>
+</li><li class="decision-card">
+<h5>Decision 3: Support multiple patent relationships.</h5>
+<p>The interface needed to account for one product being associated with several patent records.</p>
+<p>This influenced the structure of the detail view and the way individual relationships could be inspected.</p>
+</li><li class="decision-card">
+<h5>Decision 4: Allow analysts to extend the research.</h5>
+<p>I designed a way to add additional source URLs when the existing material was insufficient.</p>
+<p>This acknowledges that the first automated research pass may not contain everything needed for a decision.</p>
+</li></ol>
+<div class="adeia-journey-panel adeia-async-journey"><h4>The intended journey</h4>
+<ol class="adeia-module-flow adeia-module-flow--4" role="list" aria-label="Workflow steps"><li><div><strong>Select a product</strong></div></li><li><div><strong>Review patent relationships</strong></div></li><li><div><strong>Inspect supporting evidence</strong></div></li><li><div><strong>Add URLs if needed</strong></div></li></ol><div class="adeia-journey-copy"><p>An analyst selects a product from the results table.</p>
+<p>The detail experience displays the product information and its associated patent relationships.</p>
+<p>The analyst reviews the available descriptions, source URLs, matching signals, and relevance information.</p>
+<p>If additional evidence is needed, they can provide more URLs to extend the investigation.</p>
+</div></div>
+<div class="adeia-outcome"><h4>What this module contributed</h4>
+<p>The detail view connected automated discovery with human interpretation.</p>
+<p>It gave the analyst a focused environment for understanding individual product-to-patent relationships before recording a decision.</p>
+<p class="callout"><strong>Design learning:</strong> A useful result is not simply a conclusion presented by a system. It is information organized so the user can understand and evaluate the conclusion.</p>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-07-manual-relevance-assignment-and-confirmation">
+<h3 id="module-07-manual-relevance-assignment-and-confirmation">Module 07 — Manual relevance assignment and confirmation</h3>
+<figure class="image-slot evos-gallery">
+  <div class="evos-media evos-carousel" role="group" aria-label="Reviewing and confirming relevance">
+    <div class="evos-carousel-track" id="adeia-screens-07" tabindex="0" role="group" aria-label="Horizontally scrollable design screens">
+<figure class="evos-screen"><a href="screens/relevance-evidence.png" target="_blank" rel="noopener" aria-label="Open full-size Match evidence and relevance review"><img src="screens/relevance-evidence.png" width="1888" height="2048" loading="lazy" decoding="async" alt="Match evidence and relevance review"></a><figcaption>Match evidence and relevance review</figcaption></figure>
+<figure class="evos-screen"><a href="screens/relevance-confirmation.png" target="_blank" rel="noopener" aria-label="Open full-size Assigning relevance and confirming the match"><img src="screens/relevance-confirmation.png" width="2048" height="1029" loading="lazy" decoding="async" alt="Assigning relevance and confirming the match"></a><figcaption>Assigning relevance and confirming the match</figcaption></figure>
+    </div>
+    <div class="evos-carousel-controls" hidden><button type="button" class="evos-carousel-button" data-direction="previous" aria-label="Previous screen" aria-disabled="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><span class="evos-carousel-count" aria-live="polite">1 / 2</span><button type="button" class="evos-carousel-button" data-direction="next" aria-label="Next screen" aria-disabled="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button></div>
+  </div>
+  <figcaption><p class="eyebrow">Design screens</p><strong>Reviewing and confirming relevance</strong></figcaption>
+</figure>
+<div class="adeia-module-pair adeia-reasoning-pair"><div class="adeia-reasoning-problem"><div class="adeia-module-art adeia-module-art--signals" aria-hidden="true"><span></span><span></span><span></span><span></span></div><h4>The problem: Distinguishing automated suggestions from analyst decisions</h4>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">AI-assisted matching can identify possible relationships and help prioritize investigation.</p>
+<div class="case-reading-group">
+<p>However, a similarity signal does not necessarily establish that a product is relevant to a particular patent.</p>
+<p>The product needed to support a separate analyst judgment.</p>
+</div>
+<div class="case-reading-group">
+<p>This became more important when the requirements expanded to include manual relevance assignment and confirmation.</p>
+</div>
+</div>
+</div><div class="adeia-reasoning-response"><div class="adeia-module-art adeia-module-art--judgment" aria-hidden="true"><span></span><span></span><span></span><span></span></div><h4>My thinking: Make the responsibility for the final decision explicit</h4><p><strong>I separated the automated result from the analyst's confirmed assessment.</strong></p><ol class="adeia-overview-steps adeia-processing-steps adeia-thinking-steps" role="list" aria-label="Design reasoning"><li><div><h5>Surface candidates</h5><p>The system's role is to surface candidates and provide information for review.</p></div></li><li><div><h5>Evaluate relevance</h5><p>The analyst's role is to interpret that information and decide whether a relationship should be considered relevant.</p></div></li><li><div><h5>Record the decision</h5><p>This separation influenced where the confirmation action belonged.</p><p>Placing the final judgment within the detailed review experience connected the decision to the information the analyst had examined.</p></div></li></ol>
+</div></div>
+<h4>Key design decisions</h4>
+<ol class="decision-points adeia-evidence-decisions" role="list"><li class="decision-card">
+<h5>Decision 1: Keep automated ranking separate from confirmed relevance.</h5>
+<p>A high similarity score can direct attention, but it should not be confused with an analyst's completed assessment.</p>
+</li><li class="decision-card">
+<h5>Decision 2: Introduce a dedicated review and confirmation action.</h5>
+<p>The Confirm Relevant Match interaction gives analysts a clear way to record their judgment.</p>
+</li><li class="decision-card">
+<h5>Decision 3: Connect confirmation to the specific comparison.</h5>
+<p>The decision needs to relate to the product and patent relationship being reviewed, rather than an ambiguous project-wide result.</p>
+</li><li class="decision-card">
+<h5>Decision 4: Make the review process part of the core journey.</h5>
+<p>Confirmation should not feel like an unrelated administrative action. It is the natural continuation of inspecting the candidate and its supporting information.</p>
+</li></ol>
+<div class="adeia-journey-panel adeia-async-journey"><h4>The intended journey</h4>
+<ol class="adeia-module-flow adeia-module-flow--4" role="list" aria-label="Workflow steps"><li><div><strong>Open a potential match</strong></div></li><li><div><strong>Review the evidence</strong></div></li><li><div><strong>Assess the similarity signal</strong></div></li><li><div><strong>Assign or confirm relevance</strong></div></li></ol><div class="adeia-journey-copy"><p>The analyst opens a potential match, examines the available product and patent information, considers the similarity signal and supporting sources, and then assigns or confirms relevance.</p>
+<p>The confirmed assessment becomes distinct from the automated candidate ranking.</p>
+</div></div>
+<div class="adeia-outcome"><h4>What this module contributed</h4>
+<p>This workflow established the analyst as the decision-maker within an AI-assisted process.</p>
+<p>The system could accelerate discovery and organize information, while the human reviewer retained responsibility for interpreting and confirming the relationship.</p>
+<p class="callout"><strong>Design learning:</strong> In AI-assisted enterprise products, the handoff from automated output to human judgment deserves as much design attention as the generation of the output itself.</p>
+</div>
+</section>
+<section class="case-module" aria-labelledby="module-08-reusable-components-and-expanding-search-requirements">
+<h3 id="module-08-reusable-components-and-expanding-search-requirements">Module 08 — Reusable components and expanding search requirements</h3>
+<figure class="image-slot evos-gallery">
+  <div class="evos-media evos-carousel" role="group" aria-label="Reusable report setup across search scopes">
+    <div class="evos-carousel-track" id="adeia-screens-08" tabindex="0" role="group" aria-label="Horizontally scrollable design screens">
+<figure class="evos-screen"><a href="screens/report-setup-layout.png" target="_blank" rel="noopener" aria-label="Open full-size Reusable Create Report structure"><img src="screens/report-setup-layout.png" width="2048" height="1342" loading="lazy" decoding="async" alt="Reusable Create Report structure"></a><figcaption>Reusable Create Report structure</figcaption></figure>
+<figure class="evos-screen"><a href="screens/report-domain-search.png" target="_blank" rel="noopener" aria-label="Open full-size Domain search and portfolio selection"><img src="screens/report-domain-search.png" width="2048" height="1085" loading="lazy" decoding="async" alt="Domain search and portfolio selection"></a><figcaption>Domain search and portfolio selection</figcaption></figure>
+<figure class="evos-screen"><a href="screens/report-url-inputs.png" target="_blank" rel="noopener" aria-label="Open full-size Report setup with source inputs and guidance"><img src="screens/report-url-inputs.png" width="2048" height="1062" loading="lazy" decoding="async" alt="Report setup with source inputs and guidance"></a><figcaption>Report setup with source inputs and guidance</figcaption></figure>
+<figure class="evos-screen"><a href="screens/report-multiple-urls.png" target="_blank" rel="noopener" aria-label="Open full-size Multiple URL page search with three sources"><img src="screens/report-multiple-urls.png" width="2048" height="1115" loading="lazy" decoding="async" alt="Multiple URL page search with three sources"></a><figcaption>Multiple URL page search with three sources</figcaption></figure>
+    </div>
+    <div class="evos-carousel-controls" hidden><button type="button" class="evos-carousel-button" data-direction="previous" aria-label="Previous screen" aria-disabled="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><span class="evos-carousel-count" aria-live="polite">1 / 4</span><button type="button" class="evos-carousel-button" data-direction="next" aria-label="Next screen" aria-disabled="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button></div>
+  </div>
+  <figcaption><p class="eyebrow">Design screens</p><strong>Reusable report setup across search scopes</strong></figcaption>
+</figure>
+<div class="adeia-module-pair adeia-reasoning-pair"><div class="adeia-reasoning-problem"><div class="adeia-module-art adeia-module-art--scope" aria-hidden="true"><span></span><span></span><span></span><span></span></div><h4>The problem: Supporting new functionality without fragmenting the experience</h4>
+<p>As the project progressed, additional requirements introduced new search and reporting scenarios.</p>
+<p>These included different ways to define web sources and supply the information needed for analysis.</p>
+<p>Designing every new scenario as an independent experience could make the platform increasingly difficult to understand and maintain.</p>
+</div><div class="adeia-reasoning-response"><div class="adeia-module-art adeia-module-art--components" aria-hidden="true"><span></span><span></span><span></span><span></span></div><h4>My thinking: Identify what changes and what stays consistent</h4><p><strong>I examined the recurring decisions across the setup workflows.</strong></p><ol class="adeia-overview-steps adeia-processing-steps adeia-thinking-steps" role="list" aria-label="Design reasoning"><li><div><h5>Identify the shared setup</h5><p>Regardless of the search type, analysts generally needed to identify their investigation, define its scope, and select the patent portfolio.</p></div></li><li><div><h5>Adapt to the research scope</h5><p>The differences appeared in the specific web inputs and analysis requirements.</p><p>This suggested a reusable design structure with configurable input patterns.</p></div></li></ol>
+</div></div>
+<h4>Key design decisions</h4>
+<ol class="decision-points adeia-evidence-decisions" role="list"><li class="decision-card">
+<h5>Decision 1: Establish common setup patterns.</h5>
+<p>Project naming, category selection, portfolio selection, and portfolio upload could share consistent interaction structures.</p>
+</li><li class="decision-card">
+<h5>Decision 2: Adapt inputs to the selected research scope.</h5>
+<p>Domain-based analysis, individual page analysis, and multiple-URL analysis needed appropriate input treatments without changing the entire experience.</p>
+</li><li class="decision-card">
+<h5>Decision 3: Build reusable interface components.</h5>
+<p>I used common components for recurring controls and interaction patterns so updates could be applied consistently across related workflows.</p>
+</li><li class="decision-card">
+<h5>Decision 4: Preserve meaningful differences.</h5>
+<p>Component reuse should not hide distinctions that affect what the system will process.</p>
+<p>The selected analysis scope still needed to remain clear to the user.</p>
+</li></ol>
+<div class="adeia-decision-spotlight adeia-reusable-result"><h4>The resulting experience</h4>
+<p>New search and reporting scenarios could extend the existing product structure while preserving familiar patterns for analysts.</p>
+<p>The design became easier to evolve without requiring users to relearn the entire workflow for each new capability.</p>
+</div>
+<div class="adeia-outcome"><h4>What this module contributed</h4>
+<p>Reusable components supported consistency and helped accommodate expanding requirements during the project.</p>
+<p class="callout"><strong>Design learning:</strong> Scalability in interface design comes from understanding which user decisions remain consistent across different features, not simply reusing visual elements.</p>
+</div>
+</section>
+</section>
+<section class="chapter" aria-labelledby="bringing-the-journeys-together"><h2 id="bringing-the-journeys-together"><span class="chapter-number">05.</span>Bringing the journeys together</h2>
+<h2>Designing a connected experience rather than isolated modules</h2>
+<div class="case-reading-sequence">
+<p class="case-reading-opening">Each module solved a particular problem, but the overall experience depended on how those modules worked together.</p>
+<div class="case-reading-group">
+<p>A first-time analyst could create a project and prepare a portfolio. The system could process the investigation while the analyst continued other work. When the results became available, the analyst could return, narrow the candidates, inspect individual matches, and record a relevance judgment.</p>
+<p>The information introduced at each stage needed to support the next.</p>
+</div>
+</div>
+<div class="adeia-journey-panel adeia-async-journey adeia-case-flow"><h3>From setup to relevance judgment</h3><ol class="adeia-module-flow adeia-module-flow--6" role="list"><li><div><strong>Set up the investigation</strong><p>The setup defined the investigation.</p></div></li><li><div><strong>Index the portfolio</strong><p>Portfolio indexing prepared the comparison data.</p></div></li><li><div><strong>Process the analysis</strong><p>Processing generated candidate relationships.</p></div></li><li><div><strong>Triage the results</strong><p>Results triage helped prioritize attention.</p></div></li><li><div><strong>Inspect match details</strong><p>Match details provided supporting information.</p></div></li><li><div><strong>Confirm relevance</strong><p>Confirmation recorded the analyst's judgment.</p></div></li></ol></div><div class="adeia-decision-spotlight"><div><h3>Make every stage purposeful</h3><p>This relationship between stages was central to the design.</p><p>The objective was not to minimize the number of screens at any cost. It was to make each stage purposeful and ensure users could understand what had happened and what they needed to do next.</p></div></div>
+</section>
+<section class="chapter" aria-labelledby="collaboration-feedback-and-iteration"><h2 id="collaboration-feedback-and-iteration"><span class="chapter-number">06.</span>Collaboration, feedback, and iteration</h2>
+<h2>Translating evolving requirements into a coherent product</h2>
+<ol class="adeia-collaboration-flow" role="list"><li><div><h3>Align on the brief</h3><p>The project began with functional discussions involving the client, Rapid Alpha's CEO, and the team.</p><p>These conversations established the business objective and technical capabilities the product needed to support.</p><p>I translated those requirements into user scenarios, wireframes, interface structures, and interaction states.</p></div></li><li><div><h3>Integrate new requirements</h3><div class="case-reading-sequence">
+<p class="case-reading-opening">As the project developed, additional search and reporting requirements expanded the setup experience. The need for manual relevance confirmation also extended the review journey beyond automated results.</p>
+<div class="case-reading-group">
+<p>These changes influenced the design in different ways.</p>
+<p>The new search scenarios reinforced the value of reusable setup patterns. Manual confirmation required a clearer distinction between automated ranking and human judgment.</p>
+</div>
+<div class="case-reading-group">
+<p>I incorporated the evolving requirements into the existing workflows rather than treating every addition as a disconnected feature.</p>
+</div>
+</div>
+</div></li><li><div><h3>Hand off the full workflow</h3><p>Once the functionality was confirmed, I walked the developer through the screens, interactions, and different states.</p><p>The handoff accounted for first-time and returning users, available and unavailable portfolios, processing and completed projects, and candidate relationships requiring deeper review.</p></div></li></ol><div class="adeia-decision-spotlight"><div><h3>Design and engineering responsibilities</h3><p>My responsibility was to make the product experience understandable and implementable. The engineering team handled the software capabilities behind web collection, indexing, processing, and AI-assisted matching.</p></div></div>
+</section>
+<section class="chapter" aria-labelledby="results-and-impact"><h2 id="results-and-impact"><span class="chapter-number">07.</span>Results and impact</h2>
+<h2>From manual investigation to an AI-assisted review workflow</h2>
+<p>The project progressed from an initial functional brief into an implemented software experience covering project setup, portfolio preparation, processing, results investigation, and analyst relevance confirmation.</p><p>The client responded positively to the design and software performance.</p>
+<div class="adeia-impact-panel">
+  <h3>Reported analysis turnaround</h3>
+  <dl>
+    <div><dt>Manual investigation</dt><dd>More than a month</dd></div>
+    <div><dt>AI-assisted workflow</dt><dd>Approximately 1–2 days</dd></div>
+  </dl>
+  <div class="adeia-impact-context"><p>The project account reported that analysis work previously described as taking more than a month manually could be completed in approximately one to two days through the new process.</p><p>This was a reported project comparison rather than a controlled productivity benchmark, but it illustrates the scale of the operational improvement the product was intended to support.</p></div>
+</div>
+<h3>What my design contributed</h3>
+<ul class="point-cards" role="list">
+<li><p><strong>A structured starting point:</strong> Analysts could define investigations and prepare the required inputs.</p></li>
+<li><p><strong>Continuity across long-running work:</strong> Projects remained accessible while processing continued.</p></li>
+<li><p><strong>A manageable results experience:</strong> Summaries, filters, and relevance information helped analysts focus their review.</p></li>
+<li><p><strong>Evidence-based investigation:</strong> Detailed product and patent information supported examination of individual matches.</p></li>
+<li><p><strong>Human control over final relevance:</strong> Automated suggestions and analyst-confirmed judgments remained separate.</p></li>
+<li><p><strong>A reusable interface foundation:</strong> Common patterns supported additional search and reporting requirements.</p></li>
+</ul>
+<p>Together, these capabilities turned the underlying AI functionality into a connected analyst workflow.</p>
+</section>
+<section class="chapter" aria-labelledby="what-i-learned"><h2 id="what-i-learned"><span class="chapter-number">08.</span>What I learned</h2>
+<h2>Designing the complete experience around the decision, not the technology</h2>
+<p>Adeia Relevance AI strengthened my understanding of designing complex enterprise workflows where automation and human expertise need to work together.</p>
+<p>Several lessons shaped how I think about product design.</p>
+<ul class="portfolio-summary-grid">
+<li><h3>1. A technically powerful feature still needs a clear user journey</h3>
+<p>The underlying technology could collect information, process patents, and identify potential matches.</p>
+<p>My role was to organize those capabilities into steps that analysts could understand and use.</p>
+<p>I learned to begin with what the user was trying to accomplish rather than the sequence in which the technology performed its operations.</p></li>
+<li><h3>2. The states between major actions matter</h3>
+<p>The experience was not limited to submitting an investigation and receiving results.</p>
+<p>Users needed to prepare portfolios, understand processing, return to unfinished work, and identify newly completed analyses.</p>
+<p>Designing these intermediate states made me consider the complete lifecycle of an investigation.</p></li>
+<li><h3>3. Information hierarchy is part of decision-making</h3>
+<p>The results experience demonstrated the importance of showing different levels of information at different moments.</p>
+<p>A project summary helps users understand the overall output. A table helps them prioritize candidates. A detail view helps them interpret a specific relationship.</p>
+<p>I learned that reducing complexity does not always mean removing information. Often, it means organizing information around the decision being made.</p></li>
+<li><h3>4. AI should support judgment, not obscure it</h3>
+<p>One of the most important design distinctions was between an automated similarity signal and an analyst-confirmed relevance assessment.</p>
+<p>This reinforced the importance of showing users what the system has found while preserving their ability to investigate and make the final decision.</p></li>
+<li><h3>5. Reusable design patterns need to reflect reusable user decisions</h3>
+<p>As new requirements appeared, I saw how common setup patterns could accommodate different search scenarios.</p>
+<p>The most useful components were not simply repeated visual elements. They represented interactions and decisions that remained consistent across the product.</p></li>
+<li><h3>6. Good handoffs depend on understanding system behavior</h3>
+<p>Designing processing states, portfolio dependencies, multiple patent relationships, and confirmation flows required thinking beyond the appearance of individual screens.</p>
+<p>I learned to consider what information the system needed, how that information changed, and how the interface should respond.</p></li>
+<li><h3>7. Product design continues through collaboration</h3>
+<p>Working with the client, leadership, domain contributors, and engineering reinforced the importance of translating requirements into shared, understandable workflows.</p>
+<p>The value of the design was not only in the final screens but also in making complex functionality clear enough for others to review, refine, and implement.</p></li>
+</ul>
+</section>
+<section class="chapter" aria-labelledby="final-reflection"><h2 id="final-reflection"><span class="chapter-number">09.</span>Final reflection</h2>
+<h2>Making complexity understandable without losing what makes it valuable</h2>
+<div class="adeia-reflection">
+  <div class="adeia-reflection-context">
+    <div class="adeia-reflection-copy"><div class="case-reading-sequence">
+<p class="case-reading-opening">Adeia Relevance AI was an opportunity to design an enterprise product where a complex technical process needed to become a practical, understandable experience.</p>
+<div class="case-reading-group">
+<p>I worked across the full analyst journey, from first-time setup to reviewing and confirming individual patent relationships.</p>
+<p>The project required me to think about information architecture, progressive disclosure, asynchronous processing, reusable components, detailed evidence review, and the relationship between automated recommendations and human decisions.</p>
+</div>
+</div>
+</div>
+    <div class="adeia-reflection-art" aria-hidden="true">
+      <div class="adeia-reflection-signals"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="adeia-reflection-evidence"><i></i><i></i><i></i></div>
+      <div class="adeia-reflection-decision"><i></i></div>
+    </div>
+  </div>
+  <div class="adeia-reflection-principle">
+    <p>The most important principle I carried forward was that <strong>a product should not simply provide information or generate answers. It should help people understand what those answers mean and make informed decisions about what to do next.</strong></p>
+    <p>That principle connected the individual modules and shaped the complete experience.</p>
+  </div>
+</div>
+</section>
+    </article>
+  </div>
+  <section class="next-projects" aria-labelledby="next-projects-title">
+  <h2 id="next-projects-title">Explore next</h2>
+  <div class="next-project-grid" data-project-source="featured">
+    <a class="next-project" href="/jimsonporfz.github.io/work/evos/?from=featured">
+      <img src="../evos/screens/evos-live-vision-dashboard.png" width="640" height="300" alt="" loading="lazy">
+      <span>EVOS <span aria-hidden="true">↗</span></span>
+    </a>
+    <a class="next-project" href="/jimsonporfz.github.io/?featured-project=deluxe#work">
+      <img src="../evos/previews/deluxe.png" width="640" height="300" alt="" loading="lazy">
+      <span>Deluxe Media <span aria-hidden="true">↗</span></span>
+    </a>
+  </div>
+  <div class="next-project-grid" data-project-source="all">
+      <a class="next-project" href="/jimsonporfz.github.io/work/evos/?from=all"><img src="/jimsonporfz.github.io/work/evos/screens/evos-live-vision-dashboard.png" alt="" loading="lazy"><span>EVOS <span aria-hidden="true">↗</span></span></a>
+      <a class="next-project" href="/jimsonporfz.github.io/work/synthetic-data-classifier/?from=all"><img src="/jimsonporfz.github.io/work/evos/previews/synthetic-data.png" alt="" loading="lazy"><span>Synthetic Data Classifier <span aria-hidden="true">↗</span></span></a>
+  </div>
+</section>
+</main>
+<footer class="case-footer">
+  <a class="case-footer-brand" href="/jimsonporfz.github.io/#home" aria-label="Jimson Baro home"><img src="/jimsonporfz.github.io/favicon.png" width="40" height="40" alt=""></a>
+  <nav aria-label="Portfolio quick links">
+    <a href="/jimsonporfz.github.io/#home">Home</a>
+    <a href="/jimsonporfz.github.io/#work">Work</a>
+    <a href="/jimsonporfz.github.io/#about">About</a>
+    <a href="https://chatgpt.com/library?file_id=libfile_63afff16f79881919a841af07658d682&amp;account_id=personal">Resume</a>
+    <a href="https://in.linkedin.com/in/jimson-baro-07339016a">Let’s connect</a>
+  </nav>
+  <div class="case-footer-credit">
+    <p><span class="case-footer-signature">Custom design made with Love</span>💖</p>
+    <p>© Jimson Baro 2026</p>
+  </div>
+</footer>
+<script src="../evos/chapter-nav.js?v=scroll-navigation" defer></script>
+<script src="../evos/screen-carousel.js?v=gallery-footer" defer></script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="portfolio-color-red" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.85 0.15 0 0 0  0.08 0.80 0.12 0 0  0.22 0 0.78 0 0  0 0 0 1 0"/></filter><filter id="portfolio-color-green" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.79 0.05 0.16 0 0  0.12 0.82 0.06 0 0  0 0.25 0.75 0 0  0 0 0 1 0"/></filter><filter id="portfolio-color-blue" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.76 0 0.24 0 0  0.05 0.90 0.05 0 0  0.12 0.1 0.78 0 0  0 0 0 1 0"/></filter></defs></svg>
+<script src="/jimsonporfz.github.io/work/case-study-nav.js" defer></script>
+</body>
+</html>
