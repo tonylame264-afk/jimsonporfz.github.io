@@ -378,6 +378,7 @@ body:is([data-gallery-theme="principles"],[data-gallery-theme="black"],[data-gal
 }
 </style><style>.work-scene .avatar-viewport canvas:focus:not(:focus-visible){outline:none}</style><style>
 .working-principles .listwrap,.working-principles .item{width:100%}
+.working-principles .project-list-cover{display:block;flex:0 0 36px;width:36px;height:21px;object-fit:cover;border-radius:3px}
 .working-principles .project-list-name{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .working-principles .project-title-card{width:100%;height:100%;display:grid;align-content:center;gap:.35rem;text-align:center;padding:8%;background:#171620;color:#f2f2ef}
 .working-principles .scr .project-screen-image{display:block;width:100%;height:100%;object-fit:contain;background:#101521}
@@ -509,7 +510,7 @@ body[data-gallery-theme="studio"] .working-principles #ticks line[stroke-opacity
 <li><a class="item evos-list-link" data-i="9" title="Maithil Connect" href="/jimsonporfz.github.io/work/maithil-connect/index.html?from=all" target="_top"><span class="tick"></span><span class="project-list-name">Maithil Connect</span></a></li>
 <li><a class="item evos-list-link" data-i="10" title="Parking Space" href="/jimsonporfz.github.io/work/parking-space/index.html" target="_top"><span class="tick"></span><span class="project-list-name">Parking Space</span></a></li>
 <li><a class="item evos-list-link" data-i="11" title="SANYOG" href="/jimsonporfz.github.io/work/sanyog/index.html?from=all" target="_top"><span class="tick"></span><span class="project-list-name">SANYOG</span></a></li>
-<li><a class="item evos-list-link" data-i="12" title="Gratia HRMS" href="/jimsonporfz.github.io/work/gratia-hrms/index.html?from=all" target="_top"><span class="tick"></span><span class="project-list-name">Gratia HRMS</span></a></li>
+<li><a class="item evos-list-link" data-i="12" title="Gratia HRMS" href="/jimsonporfz.github.io/work/gratia-hrms/index.html?from=all" target="_top" data-preview-project><span class="tick"></span><img class="project-list-cover" src="/jimsonporfz.github.io/portfolio-pages/hrms-attendance-management-system-cover.png?v=gratia-hrms-cover" width="36" height="21" alt=""><span class="project-list-name">Gratia HRMS</span></a></li>
 <li><a class="item evos-list-link" data-i="13" title="Gift Shop" href="/jimsonporfz.github.io/work/gift-shop/index.html?from=all" target="_top"><span class="tick"></span><span class="project-list-name">Gift Shop</span></a></li>
 <li><a class="item evos-list-link" data-i="14" title="InternIn" href="/jimsonporfz.github.io/work/internin/index.html?from=all" target="_top"><span class="tick"></span><span class="project-list-name">InternIn</span></a></li>
 <li><a class="item evos-list-link" data-i="15" title="E-Data" href="/jimsonporfz.github.io/work/e-data/index.html?from=all" target="_top"><span class="tick"></span><span class="project-list-name">E-Data</span></a></li>
@@ -1024,7 +1025,16 @@ body[data-gallery-theme="studio"] .working-principles #ticks line[stroke-opacity
   }
 
   items.forEach(function (el) {
-    el.addEventListener('click', function () {
+    el.addEventListener('click', function (event) {
+      if (el.hasAttribute('data-preview-project')) {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const index = Number(el.dataset.i);
+        scrollToProject(index, 'instant');
+        cur = targetProgress();
+        setActive(index);
+        return;
+      }
       if (!el.matches('a[href]')) scrollToProject(+el.getAttribute('data-i'), reduce ? 'auto' : 'smooth');
     });
   });
