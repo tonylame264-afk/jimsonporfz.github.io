@@ -19,5 +19,7 @@ const portfolioProjectCovers = Object.freeze({
   "Esah Tea": "/jimsonporfz.github.io/work/esah-tea-usa/esah-tea-usa-cover.webp",
   "Takshashila": "/jimsonporfz.github.io/work/takshashila/takshashila-cover.webp",
   "Adarsha Vidyalaya Sangathan": "/jimsonporfz.github.io/work/adarsha-vidyalaya-sangathan/adarsha-vidyalaya-sangathan-cover.webp",
-  "Mariani College": "/jimsonporfz.github.io/work/online-admission/mariani-college-cover.webp"
+  "Mariani College": "/jimsonporfz.github.io/work/online-admission/mariani-college-cover.webp",
+  "ITC Classmate": "/jimsonporfz.github.io/work/evos/previews/itc-classmate-cover.webp",
+  "Simtuitive": "/jimsonporfz.github.io/work/evos/previews/simtuitive-cover.webp"
 });
