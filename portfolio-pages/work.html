@@ -280,7 +280,7 @@ body[data-gallery-theme="principles"]>.pastel{display:none}
 .work-nav-slot .site-header{position:fixed;width:auto;inset:.5rem clamp(.6rem,5vw,5rem) auto;z-index:21;max-width:88rem;margin-inline:auto;padding:.38rem clamp(.65rem,1.65vw,1.5rem);border:1px solid transparent;border-radius:1rem;transition:transform .28s ease,opacity .24s ease,background-color .24s ease}
 .work-nav-slot .site-header.is-scrolled{background:#fdf8ffdc;border-color:#ffffffb8;backdrop-filter:blur(15px);box-shadow:0 8px 26px #3924470e}
 .work-nav-slot .site-header.is-scroll-hidden:not(:has(:focus-visible)){transform:translateY(calc(-100% - 1rem));opacity:0;pointer-events:none}
-body:not([data-gallery-theme="pastel"]) .work-nav-slot .site-header.is-scrolled{background:var(--work-nav-surface,#0a0a0aeb)}
+body[data-gallery-theme]:not([data-gallery-theme="pastel"]) .work-nav-slot .site-header.is-scrolled{background:var(--work-nav-surface,#0a0a0aeb)}
 body:is([data-gallery-theme="black"],[data-gallery-theme="universe"],[data-gallery-theme="principles"]) .work-nav-slot .site-header.is-scrolled{border-color:#ffffff24}
 @media(max-width:480px){.work-nav-slot .site-header{inset-inline:.45rem;padding-inline:.55rem}}
 body[data-gallery-theme="pastel"]{--work-nav-surface:#fff7fbea}
@@ -351,7 +351,7 @@ body:is([data-gallery-theme="white"],[data-gallery-theme="pastel"]) .working-pri
 @media(max-width:480px){.work-scene .avatar-viewport{--work-avatar-dock-height:min(14.3rem,34svh)}}
 </style><style>
 .work-footer{position:relative;z-index:6;background:var(--work-footer-bg,#0a0a0a);color:var(--fg);border-top:1px solid color-mix(in srgb,currentColor 13%,transparent);padding:1.25rem clamp(1rem,5vw,5rem) max(1.25rem,env(safe-area-inset-bottom))}
-body[data-gallery-theme="pastel"]{--work-footer-bg:transparent}
+body:not([data-gallery-theme]),body[data-gallery-theme="pastel"]{--work-footer-bg:transparent}
 body[data-gallery-theme="pastel"] .work-footer{border-top-color:transparent}
 body[data-gallery-theme="white"]{--work-footer-bg:#fff}
 body[data-gallery-theme="black"]{--work-footer-bg:#050608}
