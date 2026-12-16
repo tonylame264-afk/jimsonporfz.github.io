@@ -502,7 +502,7 @@ html,body{overflow-x:clip}
 
 .portfolio-outro{position:relative;z-index:3;color:var(--fg)}
 .outro-scene{position:relative;isolation:isolate;min-height:100svh;min-height:max(29rem,100svh);overflow:hidden}
-.outro-scene>.avatar-viewport{position:absolute;inset:auto auto 2% 50%;width:min(68vw,72rem);height:min(86svh,63rem);z-index:1;margin:0;translate:none;transform-origin:50% 85%;transform:translate(-50%,var(--outro-rise,0px)) scale(calc(.66 + .34 * var(--outro-progress,1)));pointer-events:auto}
+.outro-scene>.avatar-viewport{position:absolute;inset:auto auto 2% var(--outro-avatar-x,50%);width:min(68vw,72rem);height:min(86svh,63rem);z-index:1;margin:0;translate:none;transform-origin:50% 85%;transform:translate(-50%,var(--outro-rise,0px)) scale(calc(.59 + .31 * var(--outro-progress,1)));pointer-events:auto}
 .outro-scene>.avatar-viewport canvas{touch-action:pan-y}
 .outro-links{position:absolute;inset:0;z-index:2;pointer-events:none}
 .outro-link{position:absolute;left:var(--outro-x);top:var(--outro-y);translate:-50% -50%;pointer-events:auto;display:grid;place-items:center;min-height:2.8rem;padding:.6rem clamp(.65rem,1.8vw,1.4rem);white-space:nowrap;border:1px solid #fff9;border-radius:99px;background:#fff9;box-shadow:0 12px 26px #6c478211;color:#392b47;text-decoration:none;font-size:clamp(.86rem,1.75vw,1.35rem);font-weight:600;animation:outro-float 4.4s ease-in-out infinite alternate;animation-delay:var(--outro-delay,0s)}
@@ -529,11 +529,16 @@ html,body{overflow-x:clip}
  .outro-contact,.outro-about{--outro-y:74%}
 }
 @media(prefers-reduced-motion:reduce){.outro-link{animation:none}}
-.outro-showcase{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;perspective:950px;opacity:.58;mask-image:linear-gradient(180deg,transparent,#000 10%,#000 90%,transparent)}
-.outro-showcase::after{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at 50% 55%,#312d3952 0%,transparent 54%);pointer-events:none}
-.outro-showcase-row{position:absolute;inset:0 0 auto;height:12.5%;display:grid;place-items:center;transform-style:preserve-3d}
-.outro-showcase-card{position:absolute;left:50%;top:50%;width:clamp(3.7rem,14vw,13rem);height:clamp(1.55rem,9svh,5.2rem);object-fit:cover;object-position:center 32%;border:1px solid #fff8;border-radius:.37rem;box-shadow:0 .35rem .85rem #22192b50;backface-visibility:hidden}
-@media(max-width:650px){.outro-showcase{opacity:.44}.outro-showcase-card{width:clamp(3.1rem,22vw,7rem);height:clamp(1.4rem,7svh,3.8rem)}}
+.outro-showcase{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;mask-image:linear-gradient(180deg,transparent,#000 7%,#000 93%,transparent)}
+.outro-showcase-row{position:absolute;inset:0 0 auto;height:25%;display:grid;place-items:center}
+.outro-showcase-card{position:absolute;left:50%;top:50%;width:clamp(9.5rem,18vw,17rem);height:auto;object-fit:contain;border-radius:.4rem;box-shadow:0 2px 7px #22192b45}
+.outro-showcase-card{pointer-events:auto}
+.outro-cover-preview{position:absolute;inset:0;z-index:5;display:grid;place-items:center;pointer-events:none}
+.outro-cover-preview[hidden]{display:none}
+.outro-cover-preview img{display:block;width:min(94vw,72rem);height:auto;max-height:88svh;object-fit:contain;border-radius:.65rem;filter:drop-shadow(0 12px 24px #22192b50);animation:outro-cover-reveal .18s ease-out both}
+@keyframes outro-cover-reveal{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.outro-cover-preview img{animation:none}}
+@media(max-width:650px){.outro-showcase-card{width:clamp(7rem,28vw,10rem)}}
 .avatar-viewport.is-outro-transition{position:fixed;inset:auto auto var(--handoff-bottom) 50%;width:var(--handoff-width);height:var(--handoff-height);translate:none;transform:translateX(-50%);margin:0;z-index:4;pointer-events:none}
 .site-header.is-scroll-nav{position:fixed;inset:.5rem clamp(.6rem,5vw,5rem) auto;z-index:21;max-width:88rem;margin-inline:auto;padding:.38rem clamp(.65rem,1.65vw,1.5rem);border:1px solid transparent;border-radius:1rem;transition:transform .28s ease,opacity .24s ease,background-color .24s ease}
 .site-header.is-scroll-nav.is-scrolled{background:#fdf8ffdc;border-color:#ffffffb8;backdrop-filter:blur(15px);box-shadow:0 8px 26px #3924470e}
@@ -1221,6 +1226,7 @@ body[data-home-theme="studio"] .site-header.is-scrolled { background: #faf9f6e8;
 <section id="portfolio-outro" class="portfolio-outro" aria-label="Explore or get in touch">
   <div class="outro-scene">
     <div class="outro-showcase" aria-hidden="true"></div>
+    <div class="outro-cover-preview" aria-hidden="true" hidden><img alt=""></div>
 
     <h2 class="outro-heading">My works</h2>
 
@@ -1241,12 +1247,14 @@ body[data-home-theme="studio"] .site-header.is-scrolled { background: #faf9f6e8;
   const gallery = document.querySelector('.outro-showcase');
   const images = [...new Set([...document.querySelectorAll('.project-stills img')].map(image => image.getAttribute('src')).filter(Boolean))];
   if (!gallery || !images.length) return;
+  const preview = gallery.nextElementSibling;
+  const previewImage = preview.querySelector('img');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const rows = Array.from({length:8}, (_, rowIndex) => {
+  const rows = Array.from({length:4}, (_, rowIndex) => {
     const row = document.createElement('div');
     row.className = 'outro-showcase-row';
     gallery.append(row);
-    return Array.from({length:10}, (_, cardIndex) => {
+    return Array.from({length:7}, (_, cardIndex) => {
       const card = document.createElement('img');
       card.className = 'outro-showcase-card';
       card.alt = '';
@@ -1274,26 +1282,25 @@ body[data-home-theme="studio"] .site-header.is-scrolled { background: #faf9f6e8;
     const entryDuration = 2150;
     const motion = reduced.matches ? 0 : Math.max(0, elapsed - entryDuration);
     rows.forEach((cards, rowIndex) => {
-      const rowPosition = wrap((rowIndex + .5 + motion / 14500) / rows.length, 1);
+      const rowPosition = wrap((rowIndex + .5 + motion / 28000) / rows.length, 1);
       const row = cards[0].parentElement;
-      row.style.transform = 'translate3d(0,' + ((rowPosition * rows.length - .5) * 100) + '%,0)';
+      row.style.transform = 'translate3d(0,' + (((rowPosition - .5) * 1.16 + .5) * rows.length - .5) * 100 + '%,0)';
       row.style.opacity = String(edgeFade(rowPosition, .095));
       cards.forEach((card, cardIndex) => {
-        const phase = wrap(cardIndex / cards.length + rowIndex * .047 + motion / (rowIndex % 2 ? -35000 : 39500), 1);
-        const angle = (phase - .5) * Math.PI * 1.08;
-        const depth = Math.cos(angle);
-        const x = Math.sin(angle) * width * .67;
+        const phase = wrap(cardIndex / cards.length + rowIndex * .047 + (width < 650 ? motion * .65 : motion) / (rowIndex % 2 ? -58000 : 65000), 1);
+        const x = (phase - .5) * (width < 650 ? width * 2.01 : Math.max(width * 1.53, 980));
         const delay = (rowIndex * 7 + cardIndex * 11) % 19 * 42;
         const entry = reduced.matches ? 1 : clampUnit((elapsed-delay)/1360);
         const settle = 1 - (1-entry)**3;
-        const z = (depth - 1) * 155 * settle + (1-settle) * 345;
         const slideX = x * (.48 + .52 * settle);
-        const slideY = (3.5-rowIndex) * 17 * (1-settle);
-        card.style.transform = 'translate(-50%,-50%) translate3d(' + slideX + 'px,' + slideY + 'px,' + z + 'px) rotateY(' + (-angle * .62 * settle) + 'rad)';
-        card.style.opacity = String(clampUnit(entry*6) * edgeFade(phase, .12) * (.43 + Math.max(0,depth) * .57));
+        const curve = Math.cos((phase - .5) * Math.PI) * Math.min(width * .07, 62);
+        const slideY = ((rows.length - 1) / 2 - rowIndex) * 17 * (1-settle) - curve * settle;
+        const tilt = (phase - .5) * .20 * settle;
+        card.style.transform = 'translate(-50%,-50%) translate3d(' + slideX + 'px,' + slideY + 'px,0) rotate(' + tilt + 'rad)';
+        card.style.opacity = String(clampUnit(entry*6) * edgeFade(phase, .085));
       });
     });
-    if (active && !reduced.matches) request = requestAnimationFrame(paint);
+    if (active && !reduced.matches && preview.hidden) request = requestAnimationFrame(paint);
   }
   function resume() {
     if (request) cancelAnimationFrame(request);
@@ -1306,6 +1313,23 @@ body[data-home-theme="studio"] .site-header.is-scrolled { background: #faf9f6e8;
     if (active) resume();
     else if (request) { cancelAnimationFrame(request); request = 0; }
   },{threshold:[0,.22]}).observe(gallery);
+  function dismissPreview() {
+    if (preview.hidden) return;
+    preview.hidden = true;
+    resume();
+  }
+  gallery.addEventListener('pointerover', event => {
+    const card = event.target;
+    if (event.pointerType !== 'mouse' || !card.matches('.outro-showcase-card') || !card.naturalWidth) return;
+    if (request) cancelAnimationFrame(request);
+    request = 0;
+    previewImage.src = card.currentSrc || card.src;
+    preview.hidden = false;
+  });
+  gallery.addEventListener('pointerout', event => {
+    if (event.target.matches('.outro-showcase-card')) dismissPreview();
+  });
+  window.addEventListener('blur', dismissPreview);
   reduced.addEventListener('change',resume);
 })();
 </script>
@@ -2343,6 +2367,7 @@ if(homeGatePassed){
   viewport.before(avatarOrigin);
   const outroScene=document.querySelector('.outro-scene');
   let avatarDestination='home';
+  let outroWalkStarted=0;
   let aboutAvatarBounds;
   const cv = viewport.querySelector('canvas');
   const hint = viewport.querySelector('.avatar-hint');
@@ -2767,7 +2792,7 @@ function go(p){
 }
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),sm=v=>{v=cl(v);return v*v*(3-2*v)},lr=(a,b,t)=>a+(b-a)*t;
 
-function tick(t,progress,skillPose,aboutPose,museumPose){
+function tick(t,progress,skillPose,aboutPose,museumPose,outroWalk){
  T=t*.001;if(!started){started=true;ps=T}
  const d=camD();
  const walking=progress<1;
@@ -2843,12 +2868,12 @@ function tick(t,progress,skillPose,aboutPose,museumPose){
 
  const range=Math.min(3.55,d*.315*cam.aspect*.78);
  const pathProgress=ease(progress);
- const moving=-range*(1-pathProgress);
+ const moving=outroWalk?0:-range*(1-pathProgress);
  const floor=phase==="idle"?ease((moving+.86)/.44)*.109:.109;
  if(walking){
   const amplitude=Math.sin(Math.PI*pathProgress);
   const stride=Math.sin(pathProgress*Math.PI*10)*amplitude;
-  P.x=moving;P.y=Math.abs(stride)*.053;P.yawAbs=.19+.99*ease((1-pathProgress)*4);
+  P.x=moving;P.y=Math.abs(stride)*.053;P.yawAbs=outroWalk?-1.05*ease(pathProgress*9)*ease((1-pathProgress)*7):.19+.99*ease((1-pathProgress)*4);
   P.lean=-.045*amplitude;
   legs.forEach((_,i)=>{P.leg[i].x=(i===0?1:-1)*stride*.52});
   arms.forEach((_,i)=>{P.arm[i].x=(i===0?-1:1)*stride*.44});
@@ -2986,7 +3011,7 @@ function tick(t,progress,skillPose,aboutPose,museumPose){
 
     let lastWidth=0,lastHeight=0,stableFrames=0,firstPoseReady=false;
     let museumWasActive=false;
-    return (progress,time,showExperience,skillPose,aboutPose,museumPose)=>{
+    return (progress,time,showExperience,skillPose,aboutPose,museumPose,outroWalk=false)=>{
       if(museumPose>=0&&!museumWasActive){manual=false;drag=null;}
       museumWasActive=museumPose>=0;
       experienceMode=showExperience&&aboutPose<.98;
@@ -3008,7 +3033,7 @@ function tick(t,progress,skillPose,aboutPose,museumPose){
         cv.setAttribute("aria-disabled",String(progress!==1));
       }
 
-      const playing=tick(time,progress,skillPose,aboutPose,museumPose);
+      const playing=tick(time,progress,skillPose,aboutPose,museumPose,outroWalk);
       if(!firstPoseReady){
         firstPoseReady=true;
         viewport.classList.add("is-rendered");
@@ -3097,7 +3122,10 @@ function tick(t,progress,skillPose,aboutPose,museumPose){
     if(destination!==avatarDestination){
       avatarDestination=destination;
       viewport.classList.toggle('is-outro-transition',destination==='handoff'||destination==='museum-handoff');
-      if(destination==='outro')outroScene.append(viewport);
+      if(destination==='outro'){
+        outroWalkStarted=time;
+        outroScene.append(viewport);
+      }
       else if(destination==='handoff'||destination==='museum-handoff')document.body.append(viewport);
       else if(destination==='museum')museumRoom.append(viewport);
       else avatarOrigin.after(viewport);
@@ -3123,7 +3151,12 @@ function tick(t,progress,skillPose,aboutPose,museumPose){
       const arrival=reduced.matches?1:ease(1-clamp(outroBounds.top/(screenHeight*.50)));
       viewport.style.setProperty('--outro-progress',arrival);
       viewport.style.setProperty('--outro-rise',-Math.max(0,outroBounds.top)+'px');
-      playing=renderAvatar(1,time,false,0,0,-1);
+      const walk = reduced.matches ? 1 : clamp((time-outroWalkStarted)/1550);
+      const sceneWidth = outroBounds.width;
+      const left = Math.max(62, Math.min(220, sceneWidth * (sceneWidth <= 650 ? .215 : .18)));
+      const avatarX = sceneWidth / 2 + (left - sceneWidth / 2) * ease(walk);
+      viewport.style.setProperty('--outro-avatar-x', avatarX + 'px');
+      playing=renderAvatar(walk,time,false,0,0,-1,true);
     }else if(destination==='museum-handoff'){
       const arrival=ease(1-clamp(museumBounds.top/museumRange));
       const from=aboutAvatarBounds;

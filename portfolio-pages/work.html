@@ -328,11 +328,16 @@ body:is([data-gallery-theme="white"],[data-gallery-theme="pastel"]) .working-pri
  .outro-contact,.outro-about{--outro-y:74%}
 }
 @media(prefers-reduced-motion:reduce){.outro-link{animation:none}}
-.outro-showcase{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;perspective:950px;opacity:.58;mask-image:linear-gradient(180deg,transparent,#000 10%,#000 90%,transparent)}
-.outro-showcase::after{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at 50% 55%,#312d3952 0%,transparent 54%);pointer-events:none}
-.outro-showcase-row{position:absolute;inset:0 0 auto;height:12.5%;display:grid;place-items:center;transform-style:preserve-3d}
-.outro-showcase-card{position:absolute;left:50%;top:50%;width:clamp(3.7rem,14vw,13rem);height:clamp(1.55rem,9svh,5.2rem);object-fit:cover;object-position:center 32%;border:1px solid #fff8;border-radius:.37rem;box-shadow:0 .35rem .85rem #22192b50;backface-visibility:hidden}
-@media(max-width:650px){.outro-showcase{opacity:.44}.outro-showcase-card{width:clamp(3.1rem,22vw,7rem);height:clamp(1.4rem,7svh,3.8rem)}}
+.outro-showcase{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;mask-image:linear-gradient(180deg,transparent,#000 7%,#000 93%,transparent)}
+.outro-showcase-row{position:absolute;inset:0 0 auto;height:25%;display:grid;place-items:center}
+.outro-showcase-card{position:absolute;left:50%;top:50%;width:clamp(9.5rem,18vw,17rem);height:auto;object-fit:contain;border-radius:.4rem;box-shadow:0 2px 7px #22192b45}
+.outro-showcase-card{pointer-events:auto}
+.outro-cover-preview{position:absolute;inset:0;z-index:5;display:grid;place-items:center;pointer-events:none}
+.outro-cover-preview[hidden]{display:none}
+.outro-cover-preview img{display:block;width:min(94vw,72rem);height:auto;max-height:88svh;object-fit:contain;border-radius:.65rem;filter:drop-shadow(0 12px 24px #22192b50);animation:outro-cover-reveal .18s ease-out both}
+@keyframes outro-cover-reveal{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.outro-cover-preview img{animation:none}}
+@media(max-width:650px){.outro-showcase-card{width:clamp(7rem,28vw,10rem)}}
 
 .work-scene .avatar-viewport{
   --work-avatar-outro-width:min(68vw,72rem);
@@ -597,6 +602,7 @@ body[data-gallery-theme="studio"] .working-principles #ticks line[stroke-opacity
 <section id="portfolio-outro" class="portfolio-outro" aria-label="Explore or get in touch">
   <div class="outro-scene">
     <div class="outro-showcase" aria-hidden="true"></div>
+    <div class="outro-cover-preview" aria-hidden="true" hidden><img alt=""></div>
 
     <h2 class="outro-heading">My works</h2>
 
@@ -620,12 +626,14 @@ body[data-gallery-theme="studio"] .working-principles #ticks line[stroke-opacity
   const gallery = document.querySelector('.outro-showcase');
   const images = [...new Set([...document.querySelectorAll('.project-stills img')].map(image => image.getAttribute('src')).filter(Boolean))];
   if (!gallery || !images.length) return;
+  const preview = gallery.nextElementSibling;
+  const previewImage = preview.querySelector('img');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const rows = Array.from({length:8}, (_, rowIndex) => {
+  const rows = Array.from({length:4}, (_, rowIndex) => {
     const row = document.createElement('div');
     row.className = 'outro-showcase-row';
     gallery.append(row);
-    return Array.from({length:10}, (_, cardIndex) => {
+    return Array.from({length:7}, (_, cardIndex) => {
       const card = document.createElement('img');
       card.className = 'outro-showcase-card';
       card.alt = '';
@@ -653,26 +661,25 @@ body[data-gallery-theme="studio"] .working-principles #ticks line[stroke-opacity
     const entryDuration = 2150;
     const motion = reduced.matches ? 0 : Math.max(0, elapsed - entryDuration);
     rows.forEach((cards, rowIndex) => {
-      const rowPosition = wrap((rowIndex + .5 + motion / 14500) / rows.length, 1);
+      const rowPosition = wrap((rowIndex + .5 + motion / 28000) / rows.length, 1);
       const row = cards[0].parentElement;
-      row.style.transform = 'translate3d(0,' + ((rowPosition * rows.length - .5) * 100) + '%,0)';
+      row.style.transform = 'translate3d(0,' + (((rowPosition - .5) * 1.16 + .5) * rows.length - .5) * 100 + '%,0)';
       row.style.opacity = String(edgeFade(rowPosition, .095));
       cards.forEach((card, cardIndex) => {
-        const phase = wrap(cardIndex / cards.length + rowIndex * .047 + motion / (rowIndex % 2 ? -35000 : 39500), 1);
-        const angle = (phase - .5) * Math.PI * 1.08;
-        const depth = Math.cos(angle);
-        const x = Math.sin(angle) * width * .67;
+        const phase = wrap(cardIndex / cards.length + rowIndex * .047 + (width < 650 ? motion * .65 : motion) / (rowIndex % 2 ? -58000 : 65000), 1);
+        const x = (phase - .5) * (width < 650 ? width * 2.01 : Math.max(width * 1.53, 980));
         const delay = (rowIndex * 7 + cardIndex * 11) % 19 * 42;
         const entry = reduced.matches ? 1 : clampUnit((elapsed-delay)/1360);
         const settle = 1 - (1-entry)**3;
-        const z = (depth - 1) * 155 * settle + (1-settle) * 345;
         const slideX = x * (.48 + .52 * settle);
-        const slideY = (3.5-rowIndex) * 17 * (1-settle);
-        card.style.transform = 'translate(-50%,-50%) translate3d(' + slideX + 'px,' + slideY + 'px,' + z + 'px) rotateY(' + (-angle * .62 * settle) + 'rad)';
-        card.style.opacity = String(clampUnit(entry*6) * edgeFade(phase, .12) * (.43 + Math.max(0,depth) * .57));
+        const curve = Math.cos((phase - .5) * Math.PI) * Math.min(width * .07, 62);
+        const slideY = ((rows.length - 1) / 2 - rowIndex) * 17 * (1-settle) - curve * settle;
+        const tilt = (phase - .5) * .20 * settle;
+        card.style.transform = 'translate(-50%,-50%) translate3d(' + slideX + 'px,' + slideY + 'px,0) rotate(' + tilt + 'rad)';
+        card.style.opacity = String(clampUnit(entry*6) * edgeFade(phase, .085));
       });
     });
-    if (active && !reduced.matches) request = requestAnimationFrame(paint);
+    if (active && !reduced.matches && preview.hidden) request = requestAnimationFrame(paint);
   }
   function resume() {
     if (request) cancelAnimationFrame(request);
@@ -685,6 +692,23 @@ body[data-gallery-theme="studio"] .working-principles #ticks line[stroke-opacity
     if (active) resume();
     else if (request) { cancelAnimationFrame(request); request = 0; }
   },{threshold:[0,.22]}).observe(gallery);
+  function dismissPreview() {
+    if (preview.hidden) return;
+    preview.hidden = true;
+    resume();
+  }
+  gallery.addEventListener('pointerover', event => {
+    const card = event.target;
+    if (event.pointerType !== 'mouse' || !card.matches('.outro-showcase-card') || !card.naturalWidth) return;
+    if (request) cancelAnimationFrame(request);
+    request = 0;
+    previewImage.src = card.currentSrc || card.src;
+    preview.hidden = false;
+  });
+  gallery.addEventListener('pointerout', event => {
+    if (event.target.matches('.outro-showcase-card')) dismissPreview();
+  });
+  window.addEventListener('blur', dismissPreview);
   reduced.addEventListener('change',resume);
 })();
 </script>
@@ -1454,7 +1478,7 @@ const arms=[],glows=[],glowM=new THREE.MeshBasicMaterial({color:0xCFF7FF});
     const camD=()=>{
       const aspect=viewport.clientWidth/Math.max(1,viewport.clientHeight);
       const dockDistance=Math.max(laptopCamera.matches?5.65:5.5,3.25/aspect);
-      const outroDistance=Math.max(laptopCamera.matches?5.25:4.8,2.8/aspect);
+      const outroDistance=Math.max(laptopCamera.matches?5.8:5.35,3.1/aspect);
       return dockDistance+(outroDistance-dockDistance)*outroCameraMix;
     };
     let rot=0,tr=0,walkProgress=0,drag=null,manual=false,greeted=false,greeting=false,experienceMode=false;
@@ -1815,7 +1839,9 @@ function tick(t,progress,skillPose,aboutPose,museumPose,scrollWalk){
       viewport.style.setProperty('--work-avatar-outro',outroEntry);
       const dockCenter=viewport.clientWidth/2+12;
       const horizontal=eased*(1-outroEntry);
-      viewport.style.setProperty('--work-avatar-x',center+(dockCenter-center)*horizontal+'px');
+      const outroCenter = Math.max(62, Math.min(220, center * (center < 325 ? .43 : .36)));
+      const avatarX = center + (dockCenter - center) * horizontal + (outroCenter - center) * outroEntry;
+      viewport.style.setProperty('--work-avatar-x', avatarX + 'px');
       const dockedBottom=54+38*outroEntry;
       const footerOffset=Math.max(0,height-outroBounds.bottom);
       viewport.style.setProperty('--work-avatar-bottom',83+(dockedBottom-83)*eased+footerOffset+'px');
