@@ -1,0 +1,9 @@
+/* Reserve the image surface while project art loads. */
+img[data-image-wire]:not([data-image-ready]) {
+  background: #f1eef5 url("image-wire.svg") center / min(72%, 18rem) auto no-repeat;
+  color: #30283a;
+}
+.project-stills img[data-image-wire] {
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}

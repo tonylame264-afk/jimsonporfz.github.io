@@ -783,6 +783,8 @@ body[data-home-theme="studio"] .site-header.is-scrolled { background: #faf9f6e8;
   .brand-tile img[data-backdrop][src^="client-logos/"] { background:#171717; }
   .brand-tile[aria-label="FirstService Corporation"] img { max-width:100%; height:auto; max-height:clamp(1.65rem,6.2svh,3.45rem); background:#fff; border-radius:.25rem; padding:.25rem; }
 </style>
+<link rel="stylesheet" href="/jimsonporfz.github.io/portfolio-pages/image-wire.css?v=1">
+<script defer src="/jimsonporfz.github.io/portfolio-pages/image-wire.js?v=1"></script>
 </head>
 <body>
 <div class="pastel" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="blob b4"></i></div>
@@ -1420,6 +1422,28 @@ body[data-home-theme="studio"] .site-header.is-scrolled { background: #faf9f6e8;
       const canvas = draw(category,name,index);
       const texture = new THREE.CanvasTexture(canvas);
       if ((category === 'Web' && ['Ingage', 'ICICI Bank', 'EVOS', 'Adeia'].includes(name)) || (category === 'Mobile' && ['Salty Dawg', 'Fettle Health', 'Maithil Connect', 'E-Data', 'E-Health', 'Attendance Management System'].includes(name))) {
+        {
+          const wire = canvas.getContext('2d');
+          const width = canvas.width;
+          const height = canvas.height;
+          wire.fillStyle = '#f1eef5';
+          wire.fillRect(0, 0, width, height);
+          wire.strokeStyle = '#a49aaf';
+          wire.lineWidth = 3;
+          wire.strokeRect(width * .15, height * .15, width * .7, height * .7);
+          wire.strokeRect(width * .44, height * .36, width * .34, height * .39);
+          wire.beginPath();
+          wire.moveTo(width * .15, height * .29);
+          wire.lineTo(width * .85, height * .29);
+          wire.moveTo(width * .22, height * .43);
+          wire.lineTo(width * .37, height * .43);
+          wire.moveTo(width * .22, height * .54);
+          wire.lineTo(width * .34, height * .54);
+          wire.moveTo(width * .45, height * .71);
+          wire.lineTo(width * .55, height * .53);
+          wire.lineTo(width * .76, height * .72);
+          wire.stroke();
+        }
         const screenshot = new Image();
         screenshot.onload = () => {
           canvas.width = 1312;
