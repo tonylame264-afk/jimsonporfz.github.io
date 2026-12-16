@@ -9,7 +9,7 @@
 </head>
 <body>
 <iframe title="Jimson Baro Home"></iframe>
-<script>const pages={home:'/jimsonporfz.github.io/portfolio-pages/home.html?v=audience-skills-copy',work:'/jimsonporfz.github.io/portfolio-pages/work.html?v=all-projects-cover-selection',about:'/jimsonporfz.github.io/portfolio-pages/about.html?v=2026-12-16-webp-project-images'};
+<script>const pages={home:'/jimsonporfz.github.io/portfolio-pages/home.html?v=mariani-college-cover',work:'/jimsonporfz.github.io/portfolio-pages/work.html?v=mariani-college-cover',about:'/jimsonporfz.github.io/portfolio-pages/about.html?v=deluxe-cover'};
 const frame=document.querySelector('iframe');
 const SiteSpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
 // Create and start the recognizer in the top-level document on the whisper click.
@@ -46,7 +46,7 @@ function show(){
   // Recover old project links, including redirects from cached case-study pages.
   const formerUnlockProject = params.get('unlock-project');
   if (formerUnlockProject === 'icici-bank' || formerUnlockProject === 'ingage') {
-    const destination = new URL('/jimsonporfz.github.io/work/' + formerUnlockProject + '/jimsonporfz.github.io/index.html', location.origin);
+    const destination = new URL('/jimsonporfz.github.io/work/' + formerUnlockProject + '/index.html', location.origin);
     destination.search = params.get('project-query') || '';
     destination.hash = params.get('project-anchor') || '';
     destination.searchParams.set('case-study-revision', 'direct');
@@ -61,7 +61,7 @@ function show(){
     const project = params.get(key);
     if (!Object.hasOwn(projects, project)) continue;
     const from = key === 'featured-project' ? 'featured' : 'all';
-    location.replace('/jimsonporfz.github.io/work/' + projects[project] + '/jimsonporfz.github.io/index.html?from=' + from);
+    location.replace('/jimsonporfz.github.io/work/' + projects[project] + '/index.html?from=' + from);
     return;
   }
   document.title=page==='work'?'Work | Jimson Baro':page==='about'?'About | Jimson Baro':'Jimson Baro | Product Designer';

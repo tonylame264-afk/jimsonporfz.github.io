@@ -1,0 +1,23 @@
+const portfolioProjectCovers = Object.freeze({
+  "Gift Shop": "/jimsonporfz.github.io/work/gift-shop/gift-shop-cover.webp",
+  "Maithil Connect": "/jimsonporfz.github.io/work/maithil-connect/maithil-connect-cover-dec-2026.webp",
+  "Fettle Health": "/jimsonporfz.github.io/work/fettle-health/fettle-health-cover-dec-2026.webp",
+  "Ingage": "/jimsonporfz.github.io/work/ingage/ingage-cover-dec-2026.webp",
+  "ICICI Bank CIB": "/jimsonporfz.github.io/work/icici-bank/icici-bank-cover-dec-2026.webp",
+  "EVOS": "/jimsonporfz.github.io/work/evos/evos-cover-dec-2026.webp",
+  "SANYOG": "/jimsonporfz.github.io/work/sanyog/sanyog-cover-dec-2026.webp",
+  "Gratia HRMS": "/jimsonporfz.github.io/portfolio-pages/hrms-attendance-management-system-cover.webp?v=gratia-hrms-cover",
+  "Parking Space": "/jimsonporfz.github.io/work/parking-space/parking-space-cover-dec-2026.webp",
+  "Synthetic Data Classifier": "/jimsonporfz.github.io/work/synthetic-data-classifier/synthetic-data-classifier-cover-dec-2026.webp",
+  "Salty Dawg": "/jimsonporfz.github.io/work/salty-dawg/salty-dawg-cover-dec-2026.webp",
+  "Adeia": "/jimsonporfz.github.io/work/adeia/adeia-relevance-ai-cover-dec-2026.webp",
+  "E-Data": "/jimsonporfz.github.io/work/e-data/e-data-cover-dec-2026.webp",
+  "E-Health": "/jimsonporfz.github.io/work/e-health/e-health-cover-dec-2026-v2.webp",
+  "Deluxe Media Entertainment": "/jimsonporfz.github.io/work/evos/previews/deluxe-cover.webp",
+  "Kichcharge Creative": "/jimsonporfz.github.io/work/kichcharge-creative/kickcharge-cover.webp",
+  "InternIn": "/jimsonporfz.github.io/work/internin/internin-cover.webp",
+  "Esah Tea": "/jimsonporfz.github.io/work/esah-tea-usa/esah-tea-usa-cover.webp",
+  "Takshashila": "/jimsonporfz.github.io/work/takshashila/takshashila-cover.webp",
+  "Adarsha Vidyalaya Sangathan": "/jimsonporfz.github.io/work/adarsha-vidyalaya-sangathan/adarsha-vidyalaya-sangathan-cover.webp",
+  "Mariani College": "/jimsonporfz.github.io/work/online-admission/mariani-college-cover.webp"
+});
