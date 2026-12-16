@@ -49,3 +49,5 @@
     grid-column: span 2;
   }
 }
+
+.case-client-logo { display:block; width:auto; max-width:9rem; height:2.65rem; object-fit:contain; padding:.4rem .65rem; margin:.85rem 0; border-radius:.35rem; background:#171717; }

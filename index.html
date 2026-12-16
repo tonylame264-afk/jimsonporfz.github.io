@@ -9,7 +9,7 @@
 </head>
 <body>
 <iframe title="Jimson Baro Home"></iframe>
-<script>const pages={home:'/jimsonporfz.github.io/portfolio-pages/home.html?v=gratia-hrms-cover',work:'/jimsonporfz.github.io/portfolio-pages/work.html?v=gratia-all-projects-preview'};
+<script>const pages={home:'/jimsonporfz.github.io/portfolio-pages/home.html?v=2026-12-16-about-final',work:'/jimsonporfz.github.io/portfolio-pages/work.html?v=2026-12-16-about-final',about:'/jimsonporfz.github.io/portfolio-pages/about.html?v=2026-12-16-about-final'};
 const frame=document.querySelector('iframe');
 const SiteSpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
 // Create and start the recognizer in the top-level document on the whisper click.
@@ -39,15 +39,14 @@ addEventListener('message',event=>{
 
 let active;
 let pageRequest;
-function openAbout(){frame.contentWindow.postMessage('portfolio-open-about','*')}
 function show(){
   const route=location.hash.slice(1);
-  const page=route==='work'?'work':'home';
+  const page=route==='work'||route==='about'?route:'home';
   const params = new URLSearchParams(location.search);
   // Recover old project links, including redirects from cached case-study pages.
   const formerUnlockProject = params.get('unlock-project');
   if (formerUnlockProject === 'icici-bank' || formerUnlockProject === 'ingage') {
-    const destination = new URL('/jimsonporfz.github.io/work/' + formerUnlockProject + '/index.html', location.origin);
+    const destination = new URL('/jimsonporfz.github.io/work/' + formerUnlockProject + '/jimsonporfz.github.io/index.html', location.origin);
     destination.search = params.get('project-query') || '';
     destination.hash = params.get('project-anchor') || '';
     destination.searchParams.set('case-study-revision', 'direct');
@@ -62,16 +61,20 @@ function show(){
     const project = params.get(key);
     if (!Object.hasOwn(projects, project)) continue;
     const from = key === 'featured-project' ? 'featured' : 'all';
-    location.replace('/jimsonporfz.github.io/work/' + projects[project] + '/index.html?from=' + from);
+    location.replace('/jimsonporfz.github.io/work/' + projects[project] + '/jimsonporfz.github.io/index.html?from=' + from);
     return;
   }
-  document.title=page==='work'?'Work | Jimson Baro':'Jimson Baro | Product Designer';
-  if(active===page){
-    if(route==='about')openAbout();
-    return;
-  }
+  document.title=page==='work'?'Work | Jimson Baro':page==='about'?'About | Jimson Baro':'Jimson Baro | Product Designer';
+  if(active===page)return;
   active=page;
   pageRequest?.abort();
+  if(page==='about'){
+    frame.title='About Jimson Baro';
+    frame.removeAttribute('allow');
+    frame.removeAttribute('srcdoc');
+    frame.src=pages.about;
+    return;
+  }
   const request=new AbortController();
   pageRequest=request;
   const showWorkLoader=new URLSearchParams(location.search).get('work-loader')==='1';
@@ -96,7 +99,6 @@ function show(){
       frame.srcdoc='<p>The portfolio page could not load. Refresh to try again.</p>';
     });
 }
-frame.addEventListener('load',()=>{if(location.hash==='#about')openAbout()});
 addEventListener('message',event=>{
   if(event.source!==frame.contentWindow||event.data?.type!=='portfolio-navigate')return;
   const route=event.data.route;
