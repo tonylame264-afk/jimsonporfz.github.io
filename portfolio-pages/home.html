@@ -1408,12 +1408,13 @@ body[data-home-theme="studio"] .site-header.is-scrolled { background: #faf9f6e8;
     canvas.width = 1024;
     canvas.height = 640;
     const c = canvas.getContext('2d');
-    const color = {
+    const palette = {
       Web: ['#3f639d','#a34b2c','#197e75','#5f4ab2','#9d315d'],
       Mobile: ['#3f639d','#27816f','#a15d39','#44647b','#72528b','#386d79','#58618b'],
       Graphics: ['#b6752c','#77633c','#217167','#805d94'],
       Model: ['#8058a0','#865c3e','#86733f','#3b687a']
-    }[category][index];
+    }[category];
+    const color = palette[index % palette.length];
     c.fillStyle = '#f8f4ee';
     c.fillRect(0,0,1024,640);
     c.fillStyle = color;
@@ -1517,6 +1518,8 @@ body[data-home-theme="studio"] .site-header.is-scrolled { background: #faf9f6e8;
     function select(category) {
       const entries = catalog[category];
       n=entries.length;
+      // Keep the original four-card Model arc while scrolling through the full catalog.
+      document.body.classList.toggle('model-gallery-active', category === 'Model');
       M.forEach((card,index)=>{
         card.visible=index<n;
         card.material.uniforms.uOp.value=0;
@@ -1549,6 +1552,7 @@ body[data-home-theme="studio"] .site-header.is-scrolled { background: #faf9f6e8;
     configurable:true,
     get(){return descriptor.get.call(this);},
     set(html){
+      html=html.replace('clamp((n/2-ad)/.6,0,1)', 'clamp(((document.body.classList.contains("model-gallery-active")?Math.min(n,4):n)/2-ad)/.6,0,1)');
       const code='('+installCategories.toString()+')('+JSON.stringify(projects)+','+makePreview.toString()+','+JSON.stringify(portfolioProjectCovers['Deluxe Media Entertainment'])+');';
       html=html.replace('</head>','<style>#loader{display:none!important}</style></head>');
       const introStart=html.indexOf('(()=>{const Ld=$("loader")');
