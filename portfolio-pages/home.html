@@ -1235,7 +1235,7 @@ body[data-home-theme="studio"] .site-header.is-scrolled { background: #faf9f6e8;
 </section>
 
 
-<section id="certificates" class="certificate-museum" aria-labelledby="certificate-title">
+<section id="certificates" hidden class="certificate-museum" aria-labelledby="certificate-title">
   <div class="museum-room">
     <header class="museum-heading"><h2 id="certificate-title">Certificates</h2></header>
     <div class="museum-wall" tabindex="0" role="region" aria-label="Certificate wall">
@@ -3408,7 +3408,8 @@ function tick(t,progress,skillPose,aboutPose,museumPose,outroWalk){
 <script>
 
 (() => {
-  const museum=document.querySelector('.certificate-museum');
+  const museum=document.querySelector('.certificate-museum:not([hidden])');
+  if(!museum)return;
   const wall=museum.querySelector('.museum-wall');
   const track=museum.querySelector('.museum-track');
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
