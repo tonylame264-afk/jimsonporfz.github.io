@@ -812,6 +812,7 @@ body[data-home-theme="studio"] .site-header.is-scrolled { background: #faf9f6e8;
 </style>
 <link rel="stylesheet" href="/jimsonporfz.github.io/portfolio-pages/image-wire.css?v=1">
 <script defer src="/jimsonporfz.github.io/portfolio-pages/image-wire.js?v=1"></script>
+<script src="/jimsonporfz.github.io/work/portfolio-motion.js?v=4" defer></script>
 </head>
 <body>
 <div class="pastel" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="blob b4"></i></div>
@@ -3376,9 +3377,9 @@ function tick(t,progress,skillPose,aboutPose,museumPose,outroWalk){
 
     clientsTitle.setAttribute('aria-hidden',String(fade>.95));
     logoGroups.forEach(group=>{group.inert=fade>.95});
-    experience.setAttribute('aria-hidden',String(!reduced.matches&&(third<.14||galleryEntry>.95)));
+    experience.setAttribute('aria-hidden',String(!reduced.matches&&(third<.23||galleryEntry>.95)));
     steps.forEach((step,index)=>{
-      const appear=reduced.matches?1:ease((third-(.15+.125*index))/.19);
+      const appear=reduced.matches?1:ease((third-(.23+.105*index))/.19);
       step.style.setProperty('--reveal',appear);
       step.classList.toggle('is-floating',appear>.98&&!reduced.matches);
     });lastReduced=reduced.matches;

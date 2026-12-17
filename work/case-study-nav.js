@@ -102,3 +102,54 @@ const accessFilters={default:'none',contrast:'contrast(1.35)',red:'url(#portfoli
  });
  apply();
 })();
+
+(() => {
+  const back = document.querySelector('.case-study-bar .case-study-back');
+  const nextCard = document.querySelector('.next-project-grid .next-project');
+  if (!back || !nextCard) return;
+
+  // Match the Web, Mobile, then All Projects sequence used by Explore next.
+  const order = [
+    'ingage', 'icici-bank', 'evos', 'adeia', 'deluxe', 'salty-dawg',
+    'fettle-health', 'maithil-connect', 'e-data', 'e-health', 'gratia-hrms',
+    'synthetic-data-classifier', 'kichcharge-creative', 'parking-space', 'sanyog',
+    'gift-shop', 'internin', 'esah-tea-usa', 'takshashila', 'online-admission',
+    'adarsha-vidyalaya-sangathan', 'itc-classmate', 'simtuitive'
+  ];
+  const slug = location.pathname.match(/\/work\/([^/]+)/)?.[1];
+  const index = order.indexOf(slug);
+  const source = new URLSearchParams(location.search).get('from') === 'all' ? 'all' : 'featured';
+  const prefix = '/jimsonporfz.github.io';
+  const previous = index > 0 ? order[index - 1] : index === 0 ? order.at(-1) : null;
+  const nextName = nextCard.querySelector('span')?.firstChild?.textContent.trim();
+  if (!nextName) return;
+
+  const nav = document.createElement('nav');
+  nav.className = 'case-project-nav';
+  nav.setAttribute('aria-label', 'Case study sequence');
+
+  function addLink(href, label, text, className) {
+    const link = document.createElement('a');
+    link.href = href;
+    link.className = className;
+    link.setAttribute('aria-label', label);
+    link.title = label;
+    if (className === 'case-project-next-name') {
+      const labelText = document.createElement('span');
+      labelText.textContent = text;
+      link.append(labelText);
+    }
+    nav.append(link);
+  }
+
+  if (previous) {
+    const href = ['itc-classmate', 'simtuitive'].includes(previous)
+      ? prefix + '/?all-project=' + previous + '#work'
+      : prefix + '/work/' + previous + '/index.html?from=' + source;
+    addLink(href, 'Previous project', '‹', 'case-project-chevron');
+  }
+  const next = new URL(nextCard.href);
+  if (next.pathname.includes('/work/')) next.searchParams.set('from', source);
+  addLink(next.href, 'Next project: ' + nextName, nextName, 'case-project-next-name');
+  back.after(nav);
+})();
