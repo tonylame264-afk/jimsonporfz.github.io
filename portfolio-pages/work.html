@@ -625,11 +625,12 @@ body[data-gallery-theme="studio"] .working-principles #ticks line[stroke-opacity
     </div>
   </div>
 </footer>
-<script src="/jimsonporfz.github.io/portfolio-pages/project-covers.js?v=5"></script>
+<script src="/jimsonporfz.github.io/portfolio-pages/project-covers.js?v=model-covers-16"></script>
 <script>
 (() => {
   const gallery = document.querySelector('.outro-showcase');
-  const images = Object.values(portfolioProjectCovers);
+  const images = [...Object.values(portfolioProjectCovers), ...portfolioModelProjects.map(([, , cover]) => cover)];
+  const cardsPerRow = Math.max(7, Math.ceil(images.length / 4));
   if (!gallery || !images.length) return;
   const preview = gallery.nextElementSibling;
   const previewImage = preview.querySelector('img');
@@ -638,13 +639,13 @@ body[data-gallery-theme="studio"] .working-principles #ticks line[stroke-opacity
     const row = document.createElement('div');
     row.className = 'outro-showcase-row';
     gallery.append(row);
-    return Array.from({length:7}, (_, cardIndex) => {
+    return Array.from({length:cardsPerRow}, (_, cardIndex) => {
       const card = document.createElement('img');
       card.className = 'outro-showcase-card';
       card.alt = '';
       card.decoding = 'async';
       card.draggable = false;
-      card.src = images[(rowIndex * 7 + cardIndex) % images.length];
+      card.src = images[(rowIndex * cardsPerRow + cardIndex) % images.length];
       row.append(card);
       return card;
     });
@@ -1140,7 +1141,7 @@ body[data-gallery-theme="studio"] .working-principles #ticks line[stroke-opacity
       ['Takshashila Brand & Creative Direction', 'Brand and creative direction alongside website design.']
     ],
     Model: [
-      ['Industrial Design 3D Modelling', 'An illustrative product form study.'],
+      ...portfolioModelProjects,
       ['SRD REPOSE Airport Shop', 'An architectural and interior design study for an airport shop.'],
       ['Ésah Tea Tin Packaging', 'An illustrative three-dimensional packaging study.'],
       ['Jimson 3D Avatar', 'The interactive Three.js character used throughout this portfolio.']
@@ -1209,9 +1210,17 @@ body[data-gallery-theme="studio"] .working-principles #ticks line[stroke-opacity
     }
     const standardGeometry = template.geometry;
     const inimbleGeometry = standardGeometry.clone().scale(1, (1024 / 640) / (1312 / 816), 1);
-    const previews = Object.fromEntries(categories.map(category=>[category,catalog[category].map(([name],index)=>{
+    const previews = Object.fromEntries(categories.map(category=>[category,catalog[category].map(([name,,cover],index)=>{
       const canvas = draw(category,name,index);
       const texture = new THREE.CanvasTexture(canvas);
+      if (cover) {
+        const image = new Image();
+        image.onload = () => {
+          canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+          texture.needsUpdate = true;
+        };
+        image.src = cover;
+      }
       if ((category === 'Web' && ['Ingage', 'ICICI Bank', 'EVOS', 'Adeia', 'Deluxe Media Entertainment'].includes(name)) || (category === 'Mobile' && ['Salty Dawg', 'Fettle Health', 'Maithil Connect', 'E-Data', 'E-Health', 'Attendance Management System'].includes(name))) {
         {
           const wire = canvas.getContext('2d');

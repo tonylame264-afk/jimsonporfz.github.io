@@ -23,3 +23,22 @@ const portfolioProjectCovers = Object.freeze({
   "ITC Classmate": "/jimsonporfz.github.io/work/evos/previews/itc-classmate-cover.webp",
   "Simtuitive": "/jimsonporfz.github.io/work/evos/previews/simtuitive-cover.webp"
 });
+
+const portfolioModelProjects = [
+  ["Geometric Clock", "An exploded assembly and mechanical study of a sculptural clock.", "/jimsonporfz.github.io/portfolio-pages/model-covers/Geometric%20Clock.webp"],
+  ["Universal Toilet Design", "An adjustable toilet concept with a contoured seat and footrests.", "/jimsonporfz.github.io/portfolio-pages/model-covers/Universal%20Toilet.webp"],
+  ["Integrated Protective Mask", "A reusable mask concept with exchangeable filters and a clip-on eye shield.", "/jimsonporfz.github.io/portfolio-pages/model-covers/Covid%20Mask.webp"],
+  ["Smart Guide Stick", "A tactile cane handle concept with a rotatable joint and interactive controls.", "/jimsonporfz.github.io/portfolio-pages/model-covers/Smart%20Guide%20Stick.webp"],
+  ["Portable Toaster", "A compact travel toaster concept with a fold-out tray and stand.", "/jimsonporfz.github.io/portfolio-pages/model-covers/Portable%20Toaster.webp"],
+  ["Torcha Lamp", "A rechargeable torch concept with a directional beam and an ambient side light.", "/jimsonporfz.github.io/portfolio-pages/model-covers/Torcha%20Lamp.webp"],
+  ["Minimalist Steam Iron", "A multi-angle CAD and material study featuring a pivot handle and digital display.", "/jimsonporfz.github.io/portfolio-pages/model-covers/Steam%20Iron.webp"],
+  ["Mobile Box Design", "Smartphone packaging with nested modular trays and fitted accessory compartments.", "/jimsonporfz.github.io/portfolio-pages/model-covers/Mobile%20Box.webp"],
+  ["Impact-Shield Spectacles", "Eyewear with raised rubber grips that help protect lenses from impacts and surface scratches.", "/jimsonporfz.github.io/portfolio-pages/model-covers/Specs%20Design.webp"],
+  ["Colgate Eco-Pack", "A refillable bamboo packaging concept with a glass fill-level window.", "/jimsonporfz.github.io/portfolio-pages/model-covers/Colgate%20Eco%20Pack.webp"],
+  ["Torch Lamp", "A compact study and portable lamp with a faceted diffuser and three arched legs.", "/jimsonporfz.github.io/portfolio-pages/model-covers/Torch%20Lamp.webp"],
+  ["PROTE Pod", "A private personal enclosure with a spotted shell and curved sliding glass canopy.", "/jimsonporfz.github.io/portfolio-pages/model-covers/Pod.webp"],
+  ["Thunder Bottle", "An energy drink bottle and packaging concept with a shaped grip and lightning-embossed cap.", "/jimsonporfz.github.io/portfolio-pages/model-covers/Thunder%20Bottle.webp"],
+  ["Bar Stool", "A walnut swivel stool with multi-level footrests and an integrated carry opening.", "/jimsonporfz.github.io/portfolio-pages/model-covers/Bar%20Stool%281%29.webp"],
+  ["Sustainable Thali", "A stackable plant-fiber takeaway container with divided compartments and an interlocking lid.", "/jimsonporfz.github.io/portfolio-pages/model-covers/Sustainable%20thali.webp"],
+  ["Veraheapph Reading Table", "A wall-mounted folding reading table with an adjustable tilt and a book ledge.", "/jimsonporfz.github.io/portfolio-pages/model-covers/Veraheapph%20read.webp"]
+];
