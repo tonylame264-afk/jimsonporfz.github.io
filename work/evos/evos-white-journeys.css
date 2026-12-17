@@ -1,0 +1,24 @@
+/* Load after the case-study styles. */
+.evos-main .evos-layout .evos-redesign-concept > li { background: transparent; }
+.evos-main .evos-layout :is(.decision-card, .point-card, .evos-overview-context > div) {
+  background: linear-gradient(#7965aa, #b2a0d2 54%, #bfd9cf) left / 3px 100% no-repeat;
+}
+.evos-main .evos-layout :is(.evos-problem-steps, .evos-roadmap-journey, .evos-redesign-sequence) > li {
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  padding: .85rem;
+  min-width: 0;
+}
+.evos-main .evos-layout :is(.evos-problem-steps, .evos-roadmap-journey, .evos-redesign-sequence) > li::before {
+  display: grid;
+  place-items: center;
+  width: 1.8rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  color: var(--accent);
+  background: #f5effb;
+}
+.evos-main .evos-layout :is(.evos-problem-steps, .evos-roadmap-journey, .evos-redesign-sequence, .evos-overview-stages) > li:not(:last-child)::after {
+  border-style: dashed;
+}

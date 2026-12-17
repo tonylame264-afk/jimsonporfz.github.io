@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deluxe Media Entertainment | Jimson Baro</title>
+<meta name="description" content="Jimson Baro's responsive front-end delivery case study for Deluxe Media Entertainment.">
+<link rel="icon" href="../../favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../evos/case-study.css">
+<link rel="stylesheet" href="../case-study-reading.css">
+<link rel="stylesheet" href="../case-study-nav.css">
+<link rel="stylesheet" href="../case-study-polish.css">
+<link rel="stylesheet" href="../case-study-hero.css?v=metadata-gradient-2">
+<style>
+@media (min-width: 851px) {
+  main > header.hero.evos-hero.deluxe-hero {
+    column-gap: clamp(3.25rem, 6vw, 6rem);
+  }
+}
+.deluxe-hero h1 { font-size: clamp(3rem, 7vw, 6.6rem); text-wrap: balance; }
+@media(min-width:761px){
+  .deluxe-main{max-width:none;padding-inline:clamp(1rem,2vw,2rem)}
+  .deluxe-main > :not(.deluxe-layout){max-width:76rem;margin-inline:auto}
+  .deluxe-layout{grid-template-columns:minmax(10rem,14rem) minmax(0,1fr);gap:clamp(1.25rem,2vw,2.5rem)}
+  .deluxe-layout > article{min-width:0}
+}
+@media(min-width:1280px){
+  .deluxe-layout{grid-template-columns:minmax(13rem,1fr) minmax(0,min(68rem,calc(100% - 30rem))) minmax(13rem,1fr)}
+  .deluxe-layout > nav{width:min(100%,16rem)}
+  .deluxe-layout > article{grid-column:2}
+}
+.deluxe-layout > article :is(p,li,.case-module > h2){max-width:none}
+/* Reading rhythm and chapter hierarchy */
+.deluxe-layout > article {
+  font-size: clamp(1rem, .96rem + .22vw, 1.125rem);
+  overflow-wrap: anywhere;
+}
+.deluxe-layout > article :is(p, li) { line-height: 1.7; }
+.deluxe-layout .chapter {
+  padding-block: clamp(2rem, 5vw, 4rem);
+  margin-block-end: 0;
+}
+.deluxe-layout .chapter > h2:first-child {
+  font-size: clamp(1.65rem, 1.25rem + 1.6vw, 2.65rem);
+  line-height: 1.15;
+  margin-block-end: .45em;
+}
+.deluxe-layout .chapter > h2 + h2 {
+  font-size: clamp(1.15rem, 1rem + .65vw, 1.5rem);
+  line-height: 1.4;
+  margin-block-end: 1.35rem;
+}
+.deluxe-layout .chapter-number {
+  font-size: .85rem;
+  font-weight: 700;
+  margin-block-end: .6rem;
+}
+.deluxe-layout :is(.chapter, .case-module) > :is(h3, h4) {
+  margin-block: clamp(1.5rem, 2.8vw, 2.35rem) .55rem;
+}
+.deluxe-layout :is(.chapter, .case-module) > p { margin-block-end: .85em; }
+.deluxe-layout :is(.chapter, .case-module) > :last-child { margin-block-end: 0; }
+.deluxe-layout .case-module { margin-block-start: clamp(1.5rem, 3vw, 2.5rem); }
+.deluxe-layout .point-cards > li + li { margin-block-start: 0; }
+.deluxe-layout .callout {
+  padding: 1rem clamp(1rem, 2.5vw, 1.5rem);
+  margin-block: 1.4rem;
+}
+.deluxe-layout > nav a {
+  min-height: 2.25rem;
+  padding: .45rem .55rem;
+  border-radius: .5rem;
+  line-height: 1.35;
+}
+.deluxe-layout > nav a[aria-current="location"] {
+  background: color-mix(in srgb, var(--accent) 11%, transparent);
+}
+@media (max-width: 760px) {
+  .deluxe-layout > nav { border-block-end: 1px solid var(--line); }
+  .deluxe-layout > nav a { min-height: 2.75rem; }
+}
+
+
+
+.deluxe-details,.deluxe-flows,.deluxe-decision dl {display:grid;gap:1rem}
+.deluxe-details {grid-template-columns:repeat(4,minmax(0,1fr))}
+.deluxe-flows,.deluxe-decision dl {grid-template-columns:repeat(2,minmax(0,1fr))}
+.deluxe-flows>.case-module {padding:clamp(1rem,3vw,2rem);border:1px solid #80808040;border-radius:1rem}
+.deluxe-decision + .deluxe-decision {margin-top:1rem}
+.deluxe-decision dt {font-weight:700}
+.deluxe-decision dd {margin:0}
+.deluxe-flows h3,.deluxe-decision h3 {margin-top:0}
+@media(max-width:700px) {.deluxe-flows,.deluxe-decision dl {grid-template-columns:1fr} .deluxe-details {grid-template-columns:repeat(2,minmax(0,1fr))}}
+.deluxe-flows > .case-module { margin: 0; }
+.deluxe-overview-lead {
+  max-width: 32ch;
+  margin: 0 0 .85rem;
+  font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem);
+  line-height: 1.24;
+  text-wrap: balance;
+}
+.deluxe-overview-panel {
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--accent) 5%, transparent);
+}
+.deluxe-overview-panel > p { max-width: 66ch; }
+.deluxe-audiences {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem;
+  margin: 1.35rem 0 0;
+}
+.deluxe-audiences > div {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: .7rem;
+  background: var(--bg, white);
+}
+.deluxe-audiences dt { font-weight: 700; }
+.deluxe-audiences dd { margin: .35rem 0 0; line-height: 1.5; }
+.deluxe-workflow { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+.deluxe-workflow h3 { margin: 0 0 1rem; }
+.deluxe-module-label {
+  margin: 0 0 .4rem;
+  color: var(--accent);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.deluxe-flows > .case-module {
+  border-color: var(--line);
+  background: color-mix(in srgb, var(--accent) 3%, var(--bg, white));
+}
+.deluxe-flows > .case-module h3 { margin: 0 0 .65rem; }
+.deluxe-flows > .case-module p:last-child { margin: 0; }
+.deluxe-layout .deluxe-decision { margin-block: 1rem; }
+.deluxe-layout .deluxe-decision dl > div { padding: .65rem .75rem; }
+.deluxe-layout .deluxe-decision dd { margin-top: .25rem; line-height: 1.55; }
+.deluxe-layout .deluxe-takeaway {
+  padding: 1rem 1.25rem;
+  border-inline-start: 3px solid var(--accent);
+  border-radius: 0 .75rem .75rem 0;
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+}
+@media (max-width: 700px) {
+  .deluxe-audiences { grid-template-columns: 1fr; }
+}
+.deluxe-decision dt { color: var(--accent); }
+.deluxe-decision dl > div:nth-child(2) {
+  padding: .75rem;
+  border-inline-start: 2px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+.deluxe-layout .chapter-number { display: block; }
+.deluxe-layout > nav { scrollbar-width: none; }
+.deluxe-layout > nav::-webkit-scrollbar { display: none; }
+
+.deluxe-path { position:relative; display:grid; gap:.7rem; list-style:none; padding:0; margin:1.2rem 0; }
+.deluxe-path::before { content:""; position:absolute; inset:1rem auto 1rem 1.2rem; border-inline-start:1px dashed var(--accent); }
+.deluxe-path > li { position:relative; display:grid; grid-template-columns:2.4rem minmax(0,1fr); align-items:center; gap:.65rem; margin:0; }
+.deluxe-path > li > span { display:grid; place-items:center; width:2.4rem; height:2.4rem; border:1px solid var(--line); border-radius:50%; background:var(--bg,white); color:var(--accent); font-size:.78rem; font-weight:700; }
+.deluxe-path > li > strong { padding:.65rem .8rem; border:1px solid var(--line); border-radius:.65rem; background:var(--bg,white); line-height:1.45; }
+@media(min-width:1050px) {
+  .deluxe-path { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .deluxe-path::before { inset:1.2rem 1rem auto; border-inline-start:0; border-block-start:1px dashed var(--accent); }
+  .deluxe-path > li { grid-template-columns:minmax(0,1fr); grid-template-rows:auto 1fr; align-items:stretch; }
+}
+
+.deluxe-layout .deluxe-chapter-lead { max-width: 48ch; color: var(--ink); font-size: clamp(1.15rem, 1rem + .7vw, 1.55rem); font-weight: 600; }
+.deluxe-content-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin: 1.25rem 0; }
+.deluxe-content-grid--pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.deluxe-content-grid > div { padding: clamp(.9rem, 2vw, 1.3rem); border: 1px solid var(--line); border-radius: .75rem; }
+.deluxe-content-grid dt { color: var(--ink); font-weight: 700; }
+.deluxe-content-grid dd { margin: .4rem 0 0; line-height: 1.55; }
+.deluxe-content-grid .deluxe-content-highlight, .deluxe-challenge-question { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.deluxe-challenge-question { margin: 1rem 0 1.25rem; padding: 1.15rem 1.4rem; border-inline-start: 3px solid var(--accent); border-radius: 0 .75rem .75rem 0; color: var(--ink); font-size: clamp(1.1rem, 1rem + .65vw, 1.45rem); font-weight: 600; }
+.deluxe-approach { display: grid; gap: .65rem; margin: 1.25rem 0 0; padding-inline-start: 2rem; }
+.deluxe-approach > li { margin: 0; padding: .75rem 1rem; border-block-end: 1px solid var(--line); }
+.deluxe-approach > li::marker { color: var(--accent); font-weight: 700; }
+.deluxe-approach h3 { margin: 0 0 .3rem; font-size: 1.1rem; }
+.deluxe-approach p { margin: 0; }
+/* White chapter cards with a gradient along the leading edge. */
+.deluxe-overview-panel .deluxe-audiences > div,
+.deluxe-content-grid > div,
+.deluxe-challenge-question,
+.deluxe-approach > li {
+  background: linear-gradient(180deg, #8662bd, #b9a8e3 52%, #e8b6b4) left / 3px 100% no-repeat, #fff;
+  border: 1px solid #e7e1ee;
+  border-inline-start: 0;
+  border-radius: .85rem;
+  padding-inline-start: clamp(1rem, 2vw, 1.5rem);
+  color: #373149;
+}
+.deluxe-content-grid .deluxe-content-highlight {
+  background: linear-gradient(180deg, #7250ab, #b9a8e3 52%, #e8b6b4) left / 3px 100% no-repeat, #fff;
+}
+.deluxe-content-grid .deluxe-content-highlight dt { color: #655091; }
+.deluxe-challenge-question { color: #29213e; }
+.deluxe-approach > li { padding-block: .9rem; }
+.deluxe-approach > li > h3 { color: #29213e; }
+@media(max-width:700px) {
+  .deluxe-content-grid, .deluxe-content-grid--pair { grid-template-columns: 1fr; }
+}
+
+.deluxe-layout .deluxe-decision {
+  margin: 1.25rem 0 0;
+  padding: clamp(1rem, 2.7vw, 1.75rem);
+  border: 1px solid #e7e1ee;
+  border-radius: .85rem;
+  background: #fff;
+  color: #373149;
+}
+.deluxe-layout .deluxe-decision h3 {
+  display: flex;
+  align-items: baseline;
+  gap: .6rem;
+  margin: 0 0 .85rem;
+  color: #29213e;
+}
+.deluxe-decision-number { flex: none; color: #765a99; font-size: .8rem; font-variant-numeric: tabular-nums; }
+.deluxe-layout .deluxe-decision dl { display: block; margin: 0; }
+.deluxe-layout .deluxe-decision dl > div {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: .4rem 1rem;
+  padding: .7rem .85rem;
+}
+.deluxe-layout .deluxe-decision dl > div + div { border-top: 1px solid #eeeaf1; }
+.deluxe-layout .deluxe-decision dl > div:nth-child(2) {
+  border: 0;
+  border-radius: .4rem;
+  background: #f6f0fb;
+}
+.deluxe-layout .deluxe-decision dl > div:nth-child(3) { border-top: 0; }
+.deluxe-layout .deluxe-decision dt { color: #56436f; font-size: .9rem; }
+.deluxe-layout .deluxe-decision dd { margin: 0; }
+@media(max-width:560px) {
+  .deluxe-layout .deluxe-decision dl > div { grid-template-columns: minmax(0, 1fr); }
+}
+/* Deluxe decision grid */
+.deluxe-layout .chapter[aria-labelledby="decisions"] {
+  display: grid;
+  gap: 1rem;
+}
+.deluxe-layout #decisions { grid-column: 1 / -1; }
+.deluxe-layout #decisions ~ .deluxe-decision {
+  min-width: 0;
+  margin: 0;
+  border-inline-start: 0;
+  background: linear-gradient(#8662bd, #b9a8e3 52%, #e8b6b4) left / 3px 100% no-repeat, #fff;
+}
+@media (min-width: 1160px) {
+  .deluxe-layout .chapter[aria-labelledby="decisions"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+  }
+  .deluxe-layout #decisions ~ .deluxe-decision dl > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.deluxe-layout .deluxe-flows {
+  gap: 1rem;
+  margin-top: 1.4rem;
+  align-items: stretch;
+}
+.deluxe-layout .deluxe-flows > .case-module {
+  min-width: 0;
+  padding: clamp(1rem, 2vw, 1.4rem);
+  border: 1px solid #e7e1ee;
+  border-inline-start: 0;
+  border-radius: .85rem;
+  background: linear-gradient(#8662bd, #b9a8e3 52%, #e8b6b4) left / 3px 100% no-repeat, #fff;
+  color: #373149;
+}
+.deluxe-layout .deluxe-flows .deluxe-module-label { color: #65498a; }
+.deluxe-layout .deluxe-flows h3 { color: #29213e; font-size: clamp(1.05rem, .95rem + .45vw, 1.32rem); }
+.deluxe-layout .deluxe-flows p:last-child { font-size: .95rem; line-height: 1.6; }
+@media (min-width: 1160px) {
+  .deluxe-layout .deluxe-flows { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.deluxe-closing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .8rem;
+  margin: 1.2rem 0;
+  padding: 0;
+  list-style: none;
+}
+.deluxe-closing-grid--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.deluxe-layout .deluxe-closing-grid > *,
+.deluxe-layout .deluxe-closing-note {
+  margin: 0;
+  padding: clamp(1rem, 2vw, 1.4rem);
+  border: 1px solid #e7e1ee;
+  border-inline-start: 0;
+  border-radius: .85rem;
+  background: linear-gradient(#8662bd, #b9a8e3 52%, #e8b6b4) left / 3px 100% no-repeat, #fff;
+  color: #373149;
+}
+.deluxe-closing-grid h3, .deluxe-closing-note h3, .deluxe-closing-grid dt {
+  margin: 0 0 .4rem;
+  color: #29213e;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.deluxe-closing-grid p, .deluxe-closing-grid dd, .deluxe-closing-note p { margin: 0; }
+@media (max-width: 800px) {
+  .deluxe-closing-grid, .deluxe-closing-grid--three { grid-template-columns: 1fr; }
+}
+
+.deluxe-screen-canvas { border: 1px solid var(--line); border-radius: .85rem; background: #fff; color: #373149; overflow: hidden; }
+.deluxe-screens {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  background: #fff;
+  color: #373149;
+}
+.deluxe-screens::-webkit-scrollbar { display: none; }
+.deluxe-screens:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.deluxe-screens figure { flex: 0 0 100%; min-width: 0; box-sizing: border-box; scroll-snap-align: start; margin: 0; padding: clamp(.65rem, 2vw, 1.25rem); }
+.deluxe-screen-footer { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .8rem clamp(.65rem, 2vw, 1.25rem); border-top: 1px solid #e7e1ee; }
+.deluxe-screen-caption { display: grid; gap: .2rem; min-width: 0; line-height: 1.4; }
+.deluxe-screen-caption > span { font-size: .9rem; }
+.deluxe-screen-controls { display: flex; flex: none; gap: .4rem; }
+.deluxe-screen-controls button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 1px solid #ded5eb; border-radius: 50%; background: #fff; color: #51406e; font: inherit; cursor: pointer; }
+.deluxe-screen-controls button:disabled { opacity: .5; cursor: default; }
+.deluxe-screens img { display: block; width: 100%; height: auto; border: 1px solid #e7e1ee; border-radius: .5rem; }
+</style>
+<script>
+  if (new URLSearchParams(location.search).get('from') === 'all') {
+    document.documentElement.dataset.projectSource = 'all';
+  }
+</script>
+</head>
+<body>
+<div class="site-bar case-study-bar"><a href="/jimsonporfz.github.io/#work" class="case-study-back" aria-label="Back to Work" title="Back to Work"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14"/></svg></a><nav class="site-nav" aria-label="Primary"><a href="/jimsonporfz.github.io/#work" aria-current="page">Work</a><a href="/jimsonporfz.github.io/#about">About</a><a href="https://drive.google.com/drive/folders/15TbAgBKS2jZ3Fmdu9SKzccxnXqNCxXb5?usp=sharing" target="_blank" rel="noopener">Resume</a><a href="https://www.linkedin.com/in/jimson-baro-07339016a/" target="_blank" rel="noopener">Let’s connect</a><div class="nav-tools"><button class="theme-switch" type="button" aria-label="Change background color" title="Change background color"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.1a1.6 1.6 0 0 0 1.1-2.8 1.4 1.4 0 0 1 1-2.4H17a4 4 0 0 0 4-4c0-4.9-4-8.8-9-8.8Z"/><circle cx="7.5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="9" cy="7.7" r="1" fill="currentColor" stroke="none"/><circle cx="13.4" cy="7" r="1" fill="currentColor" stroke="none"/><circle cx="17" cy="10" r="1" fill="currentColor" stroke="none"/></svg></button><div class="accessibility">
+<button class="theme-switch accessibility-toggle" type="button" aria-label="Accessibility settings" title="Accessibility settings" aria-expanded="false" aria-controls="accessibility-panel">
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.2" r="2"/><path d="M4 9l8 2 8-2M12 11v4m0 0-4 6m4-6 4 6"/></svg>
+</button>
+<div id="accessibility-panel" class="accessibility-panel" role="group" aria-label="Accessibility settings" inert>
+ <div><span class="accessibility-label">Text size</span><div class="accessibility-sizes">
+  <button type="button" data-size="-1" aria-label="Decrease text size">A−</button>
+  <button type="button" data-size="1" aria-label="Increase text size">A+</button>
+ </div><output aria-live="polite">100%</output></div>
+ <div><label class="accessibility-label" for="accessibility-color">Color contrast</label>
+  <select id="accessibility-color">
+   <option value="default">Default</option><option value="contrast">High contrast</option><option value="red">Red sensitivity</option><option value="green">Green sensitivity</option><option value="blue">Blue–yellow sensitivity</option><option value="grayscale">Grayscale</option>
+  </select></div>
+ <button class="accessibility-talk" type="button" aria-pressed="false">Assistive talk <span aria-hidden="true">Off</span></button>
+</div>
+</div></div></nav></div>
+<main class="deluxe-main">
+<header class="hero evos-hero deluxe-hero">
+<div class="evos-hero-copy">
+<p class="eyebrow">Media operations · Responsive web</p>
+<h1>Deluxe Media Entertainment</h1>
+<h2>From film release to screening readiness</h2>
+<p>I led front-end delivery across the unified Deluxe experience, DC Portal, and a China-market portal, adapting handed-off designs for desktop, tablet, and mobile.</p>
+</div>
+<figure class="evos-laptop" aria-label="Deluxe project cover">
+<div class="evos-laptop-lid"><div class="evos-laptop-screen"><img src="../evos/previews/deluxe-cover.webp" alt="Deluxe Media Entertainment project cover" fetchpriority="high"></div></div>
+<div class="evos-laptop-base" aria-hidden="true"></div>
+</figure>
+</header>
+<dl class="evos-project-details case-study-details deluxe-details" aria-label="Project details">
+<div><dt>Client</dt><dd>Deluxe Media Entertainment</dd></div>
+<div><dt>Role</dt><dd>Senior UI/UX Designer, leading front-end delivery</dd></div>
+<div><dt>Platforms</dt><dd>Mobile, tablet, and desktop web</dd></div>
+<div><dt>Scope</dt><dd>Bookings, delivery tracking, reporting, and screening-key requests</dd></div>
+</dl>
+<div class="layout deluxe-layout">
+<nav aria-label="Case study contents"><p class="eyebrow">On this page</p><a href="#overview"><span>01</span>Project Overview</a>
+<a href="#why"><span>02</span>Why it mattered</a>
+<a href="#role"><span>03</span>Role and constraints</a>
+<a href="#challenge"><span>04</span>Central design challenge</a>
+<a href="#approach"><span>05</span>My approach</a>
+<a href="#decisions"><span>06</span>Three pivotal decisions</a>
+<a href="#experience"><span>07</span>Experience in action</a>
+<a href="#portal-screens"><span>08</span>Portal screens</a>
+<a href="#collaboration"><span>09</span>Collaboration and delivery</a>
+<a href="#results"><span>10</span>Results and limitations</a>
+<a href="#reflection"><span>11</span>Reflection</a>
+</nav>
+<article>
+<section class="chapter" aria-labelledby="overview">
+<h2 id="overview"><span class="chapter-number">01.</span>Project Overview</h2>
+<div class="deluxe-overview-panel">
+  <h3 class="deluxe-overview-lead">One release can span many theatres and deliveries</h3>
+  <p>Deluxe brought film distribution workflows into one experience. Users could start with a release, find the relevant booking, and check the film delivery and playback key for a screening.</p>
+  <dl class="deluxe-audiences" aria-label="Who uses the platform">
+    <div><dt>Studios</dt><dd>Review release activity and active bookings.</dd></div>
+    <div><dt>Distribution teams</dt><dd>Track what was sent to each venue.</dd></div>
+    <div><dt>Theatres</dt><dd>Check the package and key before showtime.</dd></div>
+  </dl>
+</div>
+<div class="deluxe-workflow">
+  <h3>From title to delivery record</h3>
+  <ol class="deluxe-path" aria-label="From title to delivery record">
+    <li><span aria-hidden="true">01</span><strong>Open a release</strong></li>
+    <li><span aria-hidden="true">02</span><strong>Find the theatre booking</strong></li>
+    <li><span aria-hidden="true">03</span><strong>Check package and key status</strong></li>
+    <li><span aria-hidden="true">04</span><strong>Trace the delivery</strong></li>
+  </ol>
+</div>
+</section>
+<section class="chapter" aria-labelledby="why"><h2 id="why"><span class="chapter-number">02.</span>Why it mattered</h2>
+<p class="deluxe-chapter-lead">A theatre can receive a film and still be waiting for a usable playback key.</p>
+<dl class="deluxe-content-grid deluxe-content-grid--pair">
+  <div><dt>Digital Cinema Package (DCP)</dt><dd>Contains the film delivered to the theatre.</dd></div>
+  <div><dt>Key Delivery Message (KDM)</dt><dd>Enables playback of protected content on authorized equipment during a specified window.</dd></div>
+</dl>
+<p>Studios needed to see active bookings, distribution teams needed to confirm what had been sent to each venue, and theatres needed to check both the package and key before screening.</p>
+</section>
+<section class="chapter" aria-labelledby="role"><h2 id="role"><span class="chapter-number">03.</span>Role and constraints</h2>
+<p class="deluxe-chapter-lead">Deluxe wanted to bring three existing products into one experience.</p>
+<dl class="deluxe-content-grid deluxe-content-grid--pair">
+  <div><dt>Team and handoff</dt><dd>An external UX designer created the core screens. One front-end developer implemented most of the UI alongside a separate back-end team.</dd></div>
+  <div class="deluxe-content-highlight"><dt>What I led</dt><dd>I led front-end delivery, created responsive mockups where needed, clarified interaction behavior, tested the implemented flows, and walked the client through them.</dd></div>
+</dl>
+</section>
+<section class="chapter" aria-labelledby="challenge"><h2 id="challenge"><span class="chapter-number">04.</span>Central design challenge</h2>
+<blockquote class="deluxe-challenge-question">How could someone move from a film release to a specific theatre, delivery, or device and still know which record they were acting on?</blockquote>
+<dl class="deluxe-content-grid">
+  <div><dt>Release</dt><dd>Shows distribution activity across venues.</dd></div>
+  <div><dt>Booking</dt><dd>Ties a package to a theatre and screening.</dd></div>
+  <div><dt>Delivery</dt><dd>Shows how the content was sent and which files it contained.</dd></div>
+</dl>
+<p>Each view needed to carry the context required for the next action.</p>
+</section>
+<section class="chapter" aria-labelledby="approach"><h2 id="approach"><span class="chapter-number">05.</span>My approach</h2>
+<ol class="deluxe-approach">
+  <li><h3>Review the existing applications</h3><p>I checked how users found studios, release dates, content delivery status, and key delivery status.</p></li>
+  <li><h3>Walk through a complete task</h3><p>The front-end developer and I followed the handed-off screens from choosing a title to opening a booking and tracing its delivery.</p></li>
+  <li><h3>Clarify what happens between screens</h3><p>We decided what each row opened, where actions belonged, and which details users needed to see before opening a record on mobile.</p></li>
+</ol>
+</section>
+<section class="chapter" aria-labelledby="decisions"><h2 id="decisions"><span class="chapter-number">06.</span>Three pivotal decisions</h2>
+<div class="decision-card deluxe-decision"><h3><span class="deluxe-decision-number" aria-hidden="true">01</span>Investigate a release one level at a time</h3><dl><div><dt>Options</dt><dd>One dense table or focused release, booking, and delivery views.</dd></div><div><dt>Choice</dt><dd>I helped implement the path from release overview through theatre booking to the delivery record.</dd></div><div><dt>Because</dt><dd>Users could scan bookings before investigating the package or delivery for one screening.</dd></div><div><dt>Cost</dt><dd>File-level detail took another step to reach.</dd></div><div><dt>Reconsideration</dt><dd>If users repeatedly opened records for the same delivery status, I would surface it in the booking row.</dd></div></dl></div><div class="decision-card deluxe-decision"><h3><span class="deluxe-decision-number" aria-hidden="true">02</span>Keep bookings usable on smaller screens</h3><dl><div><dt>Options</dt><dd>Carry the desktop table onto smaller screens or prioritize record identification and status.</dd></div><div><dt>Choice</dt><dd>I adapted handed-off layouts, reviewed compact table states, and used detail views for supporting information.</dd></div><div><dt>Because</dt><dd>Desktop users could compare records while mobile users could identify the right booking before opening it.</dd></div><div><dt>Cost</dt><dd>Some secondary fields required opening a record.</dd></div><div><dt>Reconsideration</dt><dd>I would observe which fields users compare repeatedly on mobile and bring those fields forward.</dd></div></dl></div><div class="decision-card deluxe-decision"><h3><span class="deluxe-decision-number" aria-hidden="true">03</span>Make screening-key requests reviewable</h3><dl><div><dt>Options</dt><dd>Combine version selection and submission or give users a review step.</dd></div><div><dt>Choice</dt><dd>I helped implement a review of the device, selected feature versions, validity window, and server serials where required.</dd></div><div><dt>Because</dt><dd>Several details had to line up before a user submitted a request.</dd></div><div><dt>Cost</dt><dd>The review added a step for simple requests.</dd></div><div><dt>Reconsideration</dt><dd>I would explore prefilling known values for repeat requests while keeping the final details visible.</dd></div></dl></div>
+</section>
+<section class="chapter" aria-labelledby="experience"><h2 id="experience"><span class="chapter-number">07.</span>Experience in action</h2>
+<p class="deluxe-chapter-lead">Users could check distribution activity, investigate deliveries, and manage screening requests.</p><div class="deluxe-flows"><section class="case-module" aria-labelledby="module-1"><p class="deluxe-module-label">Module 01</p><h3 id="module-1">Release and bookings</h3><p>Open a film title to review the studio, active bookings, recent countries and cinema circuits, and delivery methods. Switch between Bookings, DCPs, and KDMs, then narrow the records using filters and keyword search.</p></section><section class="case-module" aria-labelledby="module-2"><p class="deluxe-module-label">Module 02</p><h3 id="module-2">Theatre booking and delivery</h3><p>Open a booking to see the package, screening date and time, and booking notes. Check the delivery type, due date, and tracking status, then open a delivery to inspect the associated files.</p></section><section class="case-module" aria-labelledby="module-3"><p class="deluxe-module-label">Module 03</p><h3 id="module-3">Reports</h3><p>Select a report type and complete its fields. Distribution billing included the report title, package or booking criteria, and a booking date range. Users could export PDF or Excel files or send an email copy.</p></section><section class="case-module" aria-labelledby="module-4"><p class="deluxe-module-label">Module 04</p><h3 id="module-4">Distribution schedules</h3><p>Review title versions by studio, release, content size, estimated arrival, and publication timing. Open a version to inspect details and transmission progress.</p></section><section class="case-module" aria-labelledby="module-5"><p class="deluxe-module-label">Module 05</p><h3 id="module-5">Devices and screening keys</h3><p>Find equipment in the China-market portal, select feature versions, and set the validity dates and times. Review the device and add or remove server serial numbers where applicable before submitting.</p></section><section class="case-module" aria-labelledby="module-6"><p class="deluxe-module-label">Module 06</p><h3 id="module-6">Content and support</h3><p>Track content deliveries, preview or download ingest letters, submit support tickets, and review auditoriums and devices in cinema profiles. Implementation reviews included topic-specific fields, empty states, and submission feedback.</p></section></div>
+</section>
+<section class="chapter" aria-labelledby="portal-screens">
+<h2 id="portal-screens"><span class="chapter-number">08.</span>Portal screens</h2>
+<p id="portal-scroll-help">Use the arrows to browse the screenshots.</p>
+<div class="deluxe-screen-canvas">
+<div id="deluxe-screens" class="deluxe-screens" role="region" tabindex="0" aria-labelledby="portal-screens" aria-describedby="portal-scroll-help">
+<figure><template class="deluxe-slide-caption"><strong>Deluxe title overview</strong><span>Title cards show studios, release dates, and separate DCP and KDM status counts.</span></template><img src="screens/title-overview.webp" width="2048" height="1152" loading="lazy" alt="Deluxe title overview"></figure>
+<figure><template class="deluxe-slide-caption"><strong>DC Portal bookings</strong><span>The release detail shows theatre bookings, delivery filters, due dates, and delivery and key status.</span></template><img src="screens/dc-bookings.webp" width="2048" height="1152" loading="lazy" alt="DC Portal bookings"></figure>
+<figure><template class="deluxe-slide-caption"><strong>China-market portal dashboard</strong><span>The dashboard lists title versions, release windows, runtime, and approval status.</span></template><img src="screens/china-dashboard.webp" width="2048" height="1152" loading="lazy" alt="China-market portal dashboard"></figure>
+</div>
+<div class="deluxe-screen-footer">
+<div class="deluxe-screen-caption" id="deluxe-screen-caption" aria-live="polite"><strong>Deluxe title overview</strong><span>Title cards show studios, release dates, and separate DCP and KDM status counts.</span></div>
+<div class="deluxe-screen-controls" aria-label="Screenshot navigation">
+<button type="button" id="deluxe-screen-prev" aria-controls="deluxe-screens" disabled aria-label="Previous screenshot"><span aria-hidden="true">&#8592;</span></button>
+<button type="button" id="deluxe-screen-next" aria-controls="deluxe-screens" aria-label="Next screenshot"><span aria-hidden="true">&#8594;</span></button>
+</div>
+</div>
+</div>
+</section>
+<section class="chapter" aria-labelledby="collaboration"><h2 id="collaboration"><span class="chapter-number">09.</span>Collaboration and delivery</h2>
+<p class="deluxe-chapter-lead">I led the handoff from incoming screens through implementation and client review.</p>
+<ol class="deluxe-closing-grid deluxe-closing-grid--three">
+  <li><h3>Review the journey</h3><p>I walked each flow with the front-end developer and clarified what happened between screens.</p></li>
+  <li><h3>Adapt and test</h3><p>I created responsive mockups where needed and tested the implemented workflows.</p></li>
+  <li><h3>Review with the client</h3><p>I shared the results and walked through how the interface handled different use cases.</p></li>
+</ol>
+<div class="deluxe-closing-note"><h3>Booking table walkthrough</h3><p>We checked what opened from a row, how users reached tracking, which actions appeared in the menu, and how the same sequence worked on a phone.</p></div>
+</section>
+<section class="chapter" aria-labelledby="results"><h2 id="results"><span class="chapter-number">10.</span>Results and limitations</h2>
+<p class="deluxe-chapter-lead">I helped deliver and validate responsive workflows for title discovery, bookings, delivery tracking, reporting, and screening-key requests.</p>
+<dl class="deluxe-closing-grid">
+  <div><dt>Delivery evidence</dt><dd>The available project material covers front-end implementation and client review.</dd></div>
+  <div><dt>Measurement limits</dt><dd>Adoption, time savings, and delivery error rates were outside the available evidence.</dd></div>
+</dl>
+</section>
+<section class="chapter" aria-labelledby="reflection"><h2 id="reflection"><span class="chapter-number">11.</span>Reflection</h2>
+<div class="deluxe-closing-note"><h3>Preserve context between screens</h3><p>A booking table could be clear on its own, but the workflow depended on carrying the theatre, package, and screening context into the detail view.</p></div>
+</section>
+</article>
+</div>
+<section class="next-projects" aria-labelledby="next-projects-title">
+  <h2 id="next-projects-title">Explore next</h2>
+  <div class="next-project-grid" data-project-source="featured">
+      <a class="next-project" href="/jimsonporfz.github.io/work/salty-dawg/index.html?from=featured"><img src="/jimsonporfz.github.io/work/salty-dawg/salty-dawg-cover-dec-2026.webp" alt="" loading="lazy"><span>Salty Dawg <span aria-hidden="true">&#8599;</span></span></a>
+      <a class="next-project" href="/jimsonporfz.github.io/work/fettle-health/index.html?from=featured"><img src="/jimsonporfz.github.io/work/fettle-health/fettle-health-cover-dec-2026.webp" alt="" loading="lazy"><span>Fettle Health <span aria-hidden="true">&#8599;</span></span></a>
+  </div>
+  <div class="next-project-grid" data-project-source="all">
+      <a class="next-project" href="/jimsonporfz.github.io/work/salty-dawg/index.html?from=all"><img src="/jimsonporfz.github.io/work/salty-dawg/salty-dawg-cover-dec-2026.webp" alt="" loading="lazy"><span>Salty Dawg <span aria-hidden="true">&#8599;</span></span></a>
+      <a class="next-project" href="/jimsonporfz.github.io/work/fettle-health/index.html?from=all"><img src="/jimsonporfz.github.io/work/fettle-health/fettle-health-cover-dec-2026.webp" alt="" loading="lazy"><span>Fettle Health <span aria-hidden="true">&#8599;</span></span></a>
+  </div>
+</section>
+</main>
+<footer class="case-footer">
+  <a class="case-footer-brand" href="/jimsonporfz.github.io/#home" aria-label="Jimson Baro home"><img src="/jimsonporfz.github.io/favicon.png" width="40" height="40" alt=""></a>
+  <nav aria-label="Portfolio quick links">
+    <a href="/jimsonporfz.github.io/#home">Home</a>
+    <a href="/jimsonporfz.github.io/#work">Work</a>
+    <a href="/jimsonporfz.github.io/#about">About</a>
+    <a href="https://drive.google.com/drive/folders/15TbAgBKS2jZ3Fmdu9SKzccxnXqNCxXb5?usp=sharing" target="_blank" rel="noopener">Resume</a>
+    <a href="https://www.linkedin.com/in/jimson-baro-07339016a/" target="_blank" rel="noopener">Let’s connect</a>
+  </nav>
+  <div class="case-footer-credit">
+    <p><span class="case-footer-signature">Custom design made with Love</span>💖</p>
+    <p>© Jimson Baro 2026</p>
+  </div>
+</footer>
+<script src="../evos/chapter-nav.js" defer></script>
+<script src="../case-study-nav.js" defer></script>
+<script>
+(() => {
+  const gallery = document.getElementById('deluxe-screens');
+  const previous = document.getElementById('deluxe-screen-prev');
+  const next = document.getElementById('deluxe-screen-next');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const caption = document.getElementById('deluxe-screen-caption');
+  const captions = [...gallery.querySelectorAll('.deluxe-slide-caption')];
+  let activeIndex = 0;
+  function updateButtons() {
+    if (!gallery.clientWidth) return;
+    const index = Math.min(captions.length - 1, Math.round(gallery.scrollLeft / gallery.clientWidth));
+    if (index !== activeIndex) {
+      caption.replaceChildren(captions[index].content.cloneNode(true));
+      activeIndex = index;
+    }
+    previous.disabled = gallery.scrollLeft <= 1;
+    next.disabled = gallery.scrollLeft >= gallery.scrollWidth - gallery.clientWidth - 1;
+  }
+  function move(direction) {
+    const index = Math.round(gallery.scrollLeft / gallery.clientWidth);
+    gallery.scrollTo({left: (index + direction) * gallery.clientWidth, behavior: motion.matches ? 'instant' : 'smooth'});
+  }
+  previous.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  gallery.addEventListener('scroll', updateButtons, {passive: true});
+  new ResizeObserver(updateButtons).observe(gallery);
+  updateButtons();
+})();
+</script>
+</body>
+</html>
