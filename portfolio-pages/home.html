@@ -1027,6 +1027,8 @@ body[data-home-theme="studio"] .site-header.is-scrolled { background: #faf9f6e8;
     color: var(--bad);
   }
   .mic-state .dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--bad); }
+  .code-contact strong { color: #473279; font-weight: 700; white-space: nowrap; }
+  .code-contact { margin: 8px auto 0; text-align: center; font-size: 13px; line-height: 1.4; color: #605b6b; }
   .help { margin: 6px 0 0; max-width: 48ch; font-size: 13px; color: var(--muted); }
   .status { margin: 10px 0 0; min-height: 1.5em; max-width: 60ch; font-size: 13px; color: var(--muted); }
 
@@ -1083,7 +1085,7 @@ body[data-home-theme="studio"] .site-header.is-scrolled { background: #faf9f6e8;
   .unlocked { position: fixed; inset: 0; z-index: 20; background: var(--bg); }
 
 :host{display:block;background:transparent;padding:0;color:#242236;font-size:14px}
-.page{display:block;max-width:38rem;min-height:0;padding:0 .75rem 1rem}
+.page{display:block;max-width:38rem;min-height:0;padding:0 .75rem}
 .stage{height:clamp(65px,16svh,150px)}
 .prompt{color:#514968;margin:0;font-size:.95rem}
 .heard{margin:.25rem 0 0;min-height:1.25em;font-size:.8rem}
@@ -1093,6 +1095,7 @@ body[data-home-theme="studio"] .site-header.is-scrolled { background: #faf9f6e8;
 .code-form{top:50%;bottom:auto;transform:translateY(-50%)}
 .code-form input{width:min(15rem,58vw)}
 .mic-state,.help,.status{margin-top:.4rem}
+.status:empty{display:none}
 @media(max-width:420px){.pop{right:0}.gain input{width:6rem}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style><main class="page" id="page">
@@ -1130,6 +1133,7 @@ body[data-home-theme="studio"] .site-header.is-scrolled { background: #faf9f6e8;
       </div>
     </div>
 
+    <p id="codeContact" class="code-contact">Contact me on <strong>+91 8638-438-106</strong> to get the secret code.</p>
     <p id="micState" class="mic-state" hidden><span class="dot" aria-hidden="true"></span><span id="micStateText">Microphone blocked</span></p>
     <p id="micHelp" class="help" hidden>Select the settings icon, then choose Turn on microphone access.</p>
     <p id="status" class="status" role="status"></p>
