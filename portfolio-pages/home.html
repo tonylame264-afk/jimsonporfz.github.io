@@ -629,6 +629,28 @@ html:has(#loader:not(.out)){overflow:hidden}
 #loader.voice-ready{align-content:center;justify-items:center;grid-auto-rows:max-content;gap:clamp(.35rem,2svh,1rem);padding:1rem}
 #loader.voice-ready .logo{position:relative;inset:auto;translate:none;animation:home-logo-rise .6s cubic-bezier(.2,.75,.25,1) both}
 #loader.voice-ready #home-voice-ribbon{position:relative;inset:auto;width:min(100%,38rem);max-height:58svh}
+
+#loader .logo.is-playable{cursor:grab;touch-action:none;user-select:none;z-index:2}
+#loader .logo.is-dragging{cursor:grabbing}
+#loader .logo img{pointer-events:none}
+.logo-drag-hint{
+  position:absolute;left:calc(100% + .65rem);top:20%;width:max-content;max-width:9rem;
+  padding:.55rem .8rem;border-radius:1rem 1rem 1rem .25rem;background:#fff;
+  color:#514968;font-size:.8rem;line-height:1.25;box-shadow:0 .25rem 1rem #35204e20;
+  pointer-events:none;
+}
+.logo-goal{
+  position:absolute;left:clamp(.65rem,3vw,2rem);bottom:0;pointer-events:none;
+  width:clamp(6rem,20vw,15rem);height:clamp(4.5rem,18svh,9rem);
+  border:3px solid #817394;border-bottom:0;border-radius:.5rem .5rem 0 0;
+  background-color:#ffffff65;
+  background-image:linear-gradient(90deg,#81739455 1px,transparent 1px),linear-gradient(#81739455 1px,transparent 1px);
+  background-size:14px 14px;
+}
+.logo-goal.is-scored{border-color:#477957;background-color:#d7f3dcaa}
+@media(max-width:480px){
+  .logo-drag-hint{left:70%;top:8%;max-width:6rem}
+}
 @keyframes home-logo-rise{from{translate:0 15svh}to{translate:0 0}}
 </style><style>
 @media(min-width:1700px), (min-width:1440px) and (min-height:901px){
@@ -1628,8 +1650,118 @@ tabs.forEach((tab, index) => {
   });
 });
 
+
+function enableLogoPlay() {
+  const logo = loader.querySelector('.logo');
+  const hint = document.createElement('span');
+  hint.className = 'logo-drag-hint';
+  hint.textContent = 'Drag me to goal';
+  logo.append(hint);
+  const goal = document.createElement('div');
+  goal.className = 'logo-goal';
+  goal.hidden = true;
+  goal.setAttribute('aria-hidden', 'true');
+  loader.append(goal);
+  logo.classList.add('is-playable');
+
+  const listeners = new AbortController();
+  const options = {signal:listeners.signal};
+  const hintTimer = setTimeout(() => { hint.hidden = true; }, 10000);
+  let x = 0, y = 0, vx = 0, vy = 0;
+  let drag = null, frame = 0, lastFrame = 0;
+  const bound = (value, min, max) => Math.min(max, Math.max(min, value));
+  const limits = () => ({
+    left: -logo.offsetLeft,
+    right: Math.max(0, loader.clientWidth - logo.offsetWidth) - logo.offsetLeft,
+    top: -logo.offsetTop,
+    floor: Math.max(0, loader.clientHeight - logo.offsetHeight) - logo.offsetTop
+  });
+  const paint = () => { logo.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)'; };
+
+  function bounce(time) {
+    const dt = lastFrame ? Math.min(.032,(time-lastFrame)/1000) : 1/60;
+    lastFrame = time;
+    const {left,right,top,floor} = limits();
+    vy += 2100 * dt;
+    vx *= Math.pow(.58,dt);
+    x += vx * dt;
+    y += vy * dt;
+    if (x < left || x > right) {
+      x = bound(x,left,right);
+      vx *= -.65;
+    }
+    if (y < top) {
+      y = top;
+      vy = Math.abs(vy) * .55;
+    }
+    if (y >= floor) {
+      y = floor;
+      vy = vy > 95 ? -vy * .62 : 0;
+      vx *= .82;
+    }
+    paint();
+    const logoBox = logo.getBoundingClientRect();
+    const net = goal.getBoundingClientRect();
+    const center = logoBox.left + logoBox.width / 2;
+    if (center >= net.left && center <= net.right && logoBox.bottom >= net.top && logoBox.top <= net.bottom) {
+      goal.classList.add('is-scored');
+    }
+    if (y === floor && vy === 0 && Math.abs(vx) < 14) {
+      frame = 0;
+      return;
+    }
+    frame = requestAnimationFrame(bounce);
+  }
+
+  logo.addEventListener('pointerdown', event => {
+    if (drag || event.button !== 0) return;
+    event.preventDefault();
+    cancelAnimationFrame(frame);
+    goal.hidden = false;
+    goal.classList.remove('is-scored');
+    vx = vy = 0;
+    drag = {id:event.pointerId, x:event.clientX, y:event.clientY, time:performance.now()};
+    logo.setPointerCapture(drag.id);
+    logo.classList.add('is-dragging');
+  },options);
+
+  logo.addEventListener('pointermove', event => {
+    if (drag?.id !== event.pointerId) return;
+    const time = performance.now();
+    const dt = Math.max(8,time-drag.time)/1000;
+    const dx = event.clientX-drag.x, dy = event.clientY-drag.y;
+    const {left,right,top,floor} = limits();
+    x = bound(x+dx,left,right);
+    y = bound(y+dy,top,floor);
+    vx = bound(.35*vx+.65*dx/dt,-1600,1600);
+    vy = bound(.35*vy+.65*dy/dt,-1600,1600);
+    drag = {id:drag.id,x:event.clientX,y:event.clientY,time};
+    paint();
+  },options);
+
+  function release(event) {
+    if (drag?.id !== event.pointerId) return;
+    if (event.type !== 'pointerup' || performance.now()-drag.time > 100) vx = vy = 0;
+    drag = null;
+    logo.classList.remove('is-dragging');
+    if (reduceMotion.matches) return;
+    lastFrame = 0;
+    frame = requestAnimationFrame(bounce);
+  }
+  for (const type of ['pointerup','pointercancel','lostpointercapture']) {
+    logo.addEventListener(type,release,options);
+  }
+  return () => {
+    clearTimeout(hintTimer);
+    cancelAnimationFrame(frame);
+    listeners.abort();
+  };
+}
+
+let stopLogoPlay;
 landing.inert = true;
 const reveal = () => {
+  stopLogoPlay?.();
   landing.classList.remove('is-loading');
   landing.classList.add('hero-enter');
   landing.inert = false;
@@ -1656,6 +1788,7 @@ if(homeGatePassed){
   ribbon.hidden=false;
   loader.classList.add('voice-ready');
   loader.setAttribute('aria-label','Unlock portfolio');
+  stopLogoPlay = enableLogoPlay();
   
 (function () {
   'use strict';
@@ -3056,7 +3189,6 @@ function tick(t,progress,skillPose,aboutPose,museumPose,outroWalk){
     renderAvatar = createAvatar();
   } catch {
     cv.hidden = true;
-    hint.hidden = true;
     viewport.setAttribute('aria-label','3D avatar unavailable in this browser');
   }
 
