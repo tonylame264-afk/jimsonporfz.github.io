@@ -255,6 +255,24 @@ body[data-about-theme="principles"]{--about-nav-surface:#151517ee;--work-footer-
 .portfolio-evolution-links { display: flex; flex-wrap: wrap; gap: .6rem 1.25rem; padding: 0; margin: .65rem 0 0; list-style: none; }
 .portfolio-evolution-links a { display: inline-flex; align-items: center; gap: .4rem; color: inherit; font-weight: 650; text-underline-offset: .22em; }
 </style>
+<style id="about-header-alignment">
+.site-header:not(.is-scrolled) {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100rem;
+  margin-inline: auto;
+  padding: clamp(.35rem, 1.8svh, 1rem) clamp(1rem, 6vw, 6rem);
+}
+.site-header > .header { align-items: center; }
+.site-header > .header > nav { column-gap: clamp(.6rem, 1.8vw, 1.5rem); }
+.site-header > .header > .site-brand { width: 3.125rem; height: 3.125rem; }
+.site-header > .header > nav a[aria-current] { font-weight: 650; }
+@media (max-width: 580px) {
+  .site-header > .header { gap: .65rem; }
+  .site-header > .header > .site-brand { width: 2.5rem; height: 2.5rem; }
+  .site-header > .header > nav { column-gap: .7rem; }
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#profile">Skip to content</a>
