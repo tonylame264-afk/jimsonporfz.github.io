@@ -1290,6 +1290,7 @@ body[data-gallery-theme="studio"] .working-principles #ticks line[stroke-opacity
     configurable:true,
     get(){return descriptor.get.call(this);},
     set(html){
+      html=html.replaceAll('window.top.location.assign("/work/', 'window.top.location.assign("/jimsonporfz.github.io/work/');
       html=html.replace('clamp((n/2-ad)/.6,0,1)', 'clamp(((document.body.classList.contains("model-gallery-active")?Math.min(n,4):n)/2-ad)/.6,0,1)');
       const code='('+installCategories.toString()+')('+JSON.stringify(projects)+','+makePreview.toString()+','+JSON.stringify(portfolioProjectCovers['Deluxe Media Entertainment'])+');';
       html=html.replace('</head>','<style>#loader{display:none!important}</style></head>');
