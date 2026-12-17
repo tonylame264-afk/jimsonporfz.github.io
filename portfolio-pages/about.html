@@ -219,6 +219,42 @@ body[data-about-theme="principles"]{--about-nav-surface:#151517ee;--work-footer-
 .hire-links a:hover strong,.hire-links a:focus-visible strong{text-decoration:underline;text-underline-offset:.2em}
 </style>
 <script src="/jimsonporfz.github.io/work/portfolio-motion.js?v=1" defer></script>
+<style id="portfolio-evolution-styles">
+.about-closing-cover {
+  display: grid;
+  grid-template-rows: minmax(min-content, 1fr) auto;
+  gap: clamp(1rem, 3svh, 2rem);
+  min-height: 100svh;
+  box-sizing: border-box;
+  padding: clamp(1.1rem, 4vw, 3rem);
+  margin-block: clamp(2rem, 6vw, 5rem) clamp(2rem, 7vw, 5rem);
+  border-radius: clamp(1rem, 2.5vw, 2rem);
+  background: linear-gradient(135deg, #f0e9fa, #faf6fb 58%, #fff2e8);
+  color: #222030;
+}
+.about-closing-cover #contact.hire-section {
+  min-height: 0;
+  padding-block: clamp(2rem, 8svh, 5rem);
+}
+.about-closing-cover .portfolio-evolution { margin-block: 0; }
+@media (max-width: 740px) {
+  .about-closing-cover { min-height: 100svh; }
+  .about-closing-cover #contact.hire-section { padding-block: 2rem; }
+}
+.portfolio-evolution {
+  width: 100%;
+  margin-block: 0 clamp(2rem, 7vw, 5rem);
+  padding: clamp(.85rem, 1.8vw, 1.35rem);
+  border: 1px solid transparent;
+  border-radius: .85rem;
+  background: linear-gradient(var(--bg, #fff), var(--bg, #fff)) padding-box,
+              linear-gradient(110deg, #ac89d6, #df9db6 52%, #e9bd78) border-box;
+}
+.portfolio-evolution h2 { margin: 0 0 .65rem; font-size: clamp(1.15rem, 1.8vw, 1.45rem); }
+.portfolio-evolution p { max-width: none; margin: 0; line-height: 1.5; }
+.portfolio-evolution-links { display: flex; flex-wrap: wrap; gap: .6rem 1.25rem; padding: 0; margin: .65rem 0 0; list-style: none; }
+.portfolio-evolution-links a { display: inline-flex; align-items: center; gap: .4rem; color: inherit; font-weight: 650; text-underline-offset: .22em; }
+</style>
 </head>
 <body>
 <a class="skip" href="#profile">Skip to content</a>
@@ -253,7 +289,7 @@ body[data-about-theme="principles"]{--about-nav-surface:#151517ee;--work-footer-
       <p class="role">Senior Product Designer</p>
       <h1 id="name">Jimson Baro</h1>
       <p class="lede">I design software that helps people make decisions and get work done.</p>
-      <p class="bio">In 6+ years of product design, I’ve worked on enterprise platforms, AI-assisted tools, fintech, and public services. I work with product, engineering, and client teams in India and the US to turn complex requirements into clear workflows, testable prototypes, and designs ready for implementation.</p>
+      <p class="bio">In 6.8 years of product design, I’ve worked on enterprise platforms, AI-assisted tools, fintech, and public services. I work with product, engineering, and client teams in India and the US to turn complex requirements into clear workflows, testable prototypes, and designs ready for implementation.</p>
       <div class="actions">
         <a class="button" href="#proof">See selected projects</a>
         <a href="https://drive.google.com/drive/folders/15TbAgBKS2jZ3Fmdu9SKzccxnXqNCxXb5?usp=sharing" target="_blank" rel="noopener">View résumé</a>
@@ -346,6 +382,7 @@ body[data-about-theme="principles"]{--about-nav-surface:#151517ee;--work-footer-
     </div>
     <div class="explore-projects"><a class="button" href="/jimsonporfz.github.io/#work" target="_top">Explore more projects <span aria-hidden="true">&rarr;</span></a></div>
   </section>
+<div class="about-closing-cover">
 <section id="contact" class="hire-section" aria-labelledby="hire-title">
   <div class="hire-layout">
     <div class="hire-copy">
@@ -367,6 +404,15 @@ body[data-about-theme="principles"]{--about-nav-surface:#151517ee;--work-footer-
     </div>
   </div>
 </section>
+<section class="portfolio-evolution" aria-labelledby="portfolio-evolution-title">
+  <h2 id="portfolio-evolution-title">Evolution of my portfolio</h2>
+  <p>This portfolio builds on earlier versions of Simplified Experience. I kept the original brand identity and visual style, then developed a more refined layout and more interactive ways to explore my work.</p>
+  <ul class="portfolio-evolution-links" aria-label="Previous portfolio versions">
+    <li><a href="https://simplified-experience.yolasite.com/" target="_blank" rel="noopener noreferrer">Previous portfolio on Yola <span aria-hidden="true">&#8599;</span></a></li>
+    <li><a href="https://jimsonbaro369.wixsite.com/simplifiedexpereince" target="_blank" rel="noopener noreferrer">Previous portfolio on Wix <span aria-hidden="true">&#8599;</span></a></li>
+  </ul>
+</section>
+</div>
 </main>
 <footer class="work-footer">
   <div class="work-footer-inner">
@@ -378,7 +424,7 @@ body[data-about-theme="principles"]{--about-nav-surface:#151517ee;--work-footer-
 
     <div class="work-footer-credit">
       <p class="outro-signature"><span>Custom design made with Love</span>💖</p>
-      <p class="outro-copyright">© Jimson Baro 2026</p>
+      <p class="outro-copyright">© Jimson Baro 2027</p>
     </div>
   </div>
 </footer>
