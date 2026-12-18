@@ -1102,7 +1102,13 @@ body[data-gallery-theme="studio"] .working-principles #ticks line[stroke-opacity
     lastProjectScroll = scrollY;
     if (!compactProjects.matches || t >= resumeProjectSpin) updateCard(t || 0);
     pct.textContent = String(Math.round(cur * 100)).padStart(2, '0') + '%';
-    setActive(Math.min(N - 1, Math.floor(tgt * N)));
+    const position = tgt * N;
+    const next = Math.min(N - 1, Math.floor(position));
+    // Give touch scrolling a small buffer around each project boundary.
+    if (!compactProjects.matches || tgt === 0 || tgt === 1 ||
+        position >= active + 1.08 || position < active - .08) {
+      setActive(next);
+    }
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
@@ -1971,6 +1977,8 @@ function tick(t,progress,skillPose,aboutPose,museumPose,scrollWalk){
   });</script><script>(() => {
    const header=document.querySelector('.work-nav-slot .site-header');
    const slot=header.parentElement;
+   const projects=document.querySelector('.working-principles .track');
+   const compact=matchMedia('(max-width: 820px)');
    new ResizeObserver(()=>{
      slot.style.setProperty('--work-nav-height',header.getBoundingClientRect().height+'px');
    }).observe(header);
@@ -1980,6 +1988,13 @@ function tick(t,progress,skillPose,aboutPose,museumPose,scrollWalk){
      const y=Math.max(0,scrollY), delta=y-previous;
      previous=y;
      header.classList.toggle('is-scrolled',y>12);
+     const bounds=compact.matches && projects?.getBoundingClientRect();
+     const projectsPinned=bounds && bounds.top<=0 && bounds.bottom>0;
+     if(projectsPinned){
+       direction=0;
+       travel=0;
+       return;
+     }
      if(y<=12){
        direction=0;
        travel=0;
