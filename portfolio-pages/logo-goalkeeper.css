@@ -1,0 +1,102 @@
+.play-scoreboard {
+  position: absolute;
+  z-index: 3;
+  top: 1.1rem;
+  left: 50%;
+  translate: -50%;
+  width: min(68vw, 27rem);
+  text-align: center;
+  pointer-events: none;
+}
+.play-scoreboard p { margin: 0 0 .35rem; font-size: .78rem; }
+.play-counts { display: flex; justify-content: center; gap: 1.2rem; font-size: .85rem; }
+.play-counts strong { margin-inline-start: .25em; font-variant-numeric: tabular-nums; }
+.play-scoreboard .play-instruction { margin-top: .5rem; }
+#play-hint { margin: .55rem auto 0; color: #514968; }
+.play-feedback {
+  position: absolute;
+  z-index: 4;
+  top: 27%;
+  justify-self: center;
+  font-size: clamp(1.2rem, 5vw, 3rem);
+  font-weight: 750;
+  color: #285943;
+  text-shadow: 0 2px 12px #fff;
+  pointer-events: none;
+}
+.play-feedback.is-save { top: 50%; translate: 0 -50%; text-align: center; }
+.play-confetti { position: absolute; z-index: 5; inset: 0; overflow: hidden; pointer-events: none; }
+.play-confetti img {
+  position: absolute;
+  top: -2rem;
+  width: 1.3rem;
+  animation: play-confetti-fall linear both;
+}
+@keyframes play-confetti-fall { to { transform: translate(6vw, 110svh) rotate(480deg); opacity: .25; } }
+
+.play-keeper {
+  position: absolute;
+  z-index: 1;
+  bottom: .18rem;
+  width: clamp(2.7rem, 8vw, 4.5rem);
+  aspect-ratio: .68;
+  transform: translateX(-50%);
+  transition: left 0ms linear;
+  pointer-events: none;
+}
+.play-keeper div { position: absolute; }
+.keeper-shadow { inset: auto 4% 0; height: 9%; border-radius: 50%; background: #211e432e; filter: blur(3px); }
+.keeper-head {
+  inset: 7% 23% auto;
+  height: 40%;
+  border-radius: 46% 45% 43% 44%;
+  background: radial-gradient(ellipse at 37% 28%, #ffd0a4, #bf764e 78%);
+  box-shadow: inset -4px -4px 8px #713e3333;
+  z-index: 2;
+}
+.keeper-head::after {
+  content: '';
+  position: absolute;
+  inset: 40% 19% auto;
+  height: 13%;
+  background: radial-gradient(circle, #241a1a 25%, transparent 35%) 0 0 / 50% 100%;
+}
+.keeper-hair, .keeper-beard { position: absolute; background: linear-gradient(145deg, #594035, #231917 72%); }
+.keeper-hair { inset: -10% -5% auto; height: 41%; border-radius: 65% 35% 34% 20%; rotate: -9deg; }
+.keeper-beard { inset: auto 4% 0; height: 36%; border-radius: 24% 24% 55% 55%; }
+.keeper-kit {
+  inset: 43% 18% auto;
+  height: 39%;
+  display: grid;
+  place-items: center;
+  border-radius: 25% 25% 20% 20%;
+  background: repeating-linear-gradient(90deg, #d7f1ff 0 22%, #fdfcff 22% 42%, #84c9ef 42% 62%);
+  box-shadow: inset -5px -5px 9px #233b674a;
+  color: #17223b;
+  font: 800 clamp(.64rem, 2vw, .9rem)/1 system-ui, sans-serif;
+}
+.keeper-glove {
+  inset: 51% 3% auto;
+  height: 15%;
+  border-radius: 50%;
+  background: linear-gradient(90deg, #fff 0 18%, transparent 19% 80%, #fff 81%);
+}
+.keeper-boots {
+  inset: 76% 22% 4%;
+  border-radius: 14% 14% 25% 25%;
+  background: linear-gradient(90deg,#26324d 0 39%,transparent 40% 58%,#26324d 59%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .play-keeper { transition: none; }
+}
+
+#loader.voice-ready .play-scoreboard {
+  top: max(.5rem, env(safe-area-inset-top));
+  width: min(90vw, 27rem);
+}
+#loader.voice-ready .play-feedback {
+  background: #ffffffd9;
+  border-radius: .6rem;
+  padding-inline: .4em;
+}
+#loader.voice-ready .play-feedback:empty { display: none; }

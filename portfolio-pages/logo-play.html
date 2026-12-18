@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play with the logo | Jimson Baro</title>
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="logo-play.css">
+<link rel="stylesheet" href="logo-goalkeeper.css">
+</head>
+<body>
+<a class="play-back" href="../#home" aria-label="Back to portfolio">&larr;</a>
+<main id="loader" aria-label="Logo football">
+  <div class="pastel" aria-hidden="true">
+    <div class="blob b1"></div><div class="blob b2"></div>
+    <div class="blob b3"></div><div class="blob b4"></div>
+  </div>
+  <div class="logo"><img class="l-ring" alt="" src="play-logo-ring.png"><div class="l-body"><img alt="" src="play-logo-body.png"><img class="l-eyes" alt="" src="play-logo-eyes.png"></div><img class="l-word" alt="Jimson Baro" src="play-logo-wordmark.png"></div>
+</main>
+<script src="logo-play.js"></script>
+<script src="logo-goalkeeper.js"></script>
+<script>
+const playCanvas = document.querySelector('#loader');
+const playReducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+enableLogoPlay(playCanvas, playReducedMotion, createGoalkeeper(playCanvas, playReducedMotion));
+document.querySelector('.play-back').addEventListener('click', event => {
+  if (!document.referrer || new URL(document.referrer).origin !== location.origin || history.length < 2) return;
+  event.preventDefault();
+  history.back();
+});
+</script>
+</body>
+</html>
