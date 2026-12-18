@@ -118,3 +118,36 @@ body[data-case-background="studio"] { background:linear-gradient(155deg,#f2f5f3,
   .case-study-bar .case-project-chevron { width: 1.5rem; }
   .case-study-bar .case-project-next-name { max-width: 20vw; padding-inline: .45rem; }
 }
+
+/* Match the Ingage reading layout on wide case study pages. */
+@media (min-width: 1280px) {
+  main > .layout {
+    max-inline-size: 104rem;
+    margin-inline: auto;
+    grid-template-columns: minmax(13rem, 1fr) minmax(0, min(68rem, calc(100% - 30rem))) minmax(13rem, 1fr);
+    gap: clamp(1.25rem, 2vw, 2.5rem);
+  }
+  main > .layout > article { grid-column: 2; min-width: 0; }
+  main > .layout > nav[aria-label="Case study contents"] {
+    grid-column: 1;
+    align-self: start;
+    justify-self: start;
+    margin-inline: 0;
+    position: sticky;
+    top: 4.25rem;
+    width: min(100%, 16rem);
+    max-height: calc(100vh - 5.5rem);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #8c7ba98c transparent;
+  }
+  main > .layout > nav[aria-label="Case study contents"] a {
+    min-height: 2.25rem;
+    padding: .45rem .55rem;
+    border-radius: .5rem;
+    line-height: 1.35;
+  }
+  main > .layout > nav[aria-label="Case study contents"] a[aria-current="location"] {
+    background: color-mix(in srgb, var(--accent) 11%, transparent);
+  }
+}
