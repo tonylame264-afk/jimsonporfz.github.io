@@ -79,14 +79,7 @@ function createGoalkeeper(canvas, reducedMotion, {showOnDrag = false} = {}) {
   }
 
   return {
-    hintText: showOnDrag ? 'Drag the logo to play Messi' : undefined,
-    prepare(net) {
-      if (!showOnDrag) return;
-      goal = net;
-      net.hidden = false;
-      keeper.hidden = false;
-      guard(0);
-    },
+    hintText: showOnDrag ? 'Drag me to play with Messi' : undefined,
     grab(net) {
       scoreboard.hidden = false;
       clearTimeout(retrieveTimer);

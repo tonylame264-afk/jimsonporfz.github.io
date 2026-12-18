@@ -14,7 +14,6 @@ function enableLogoPlay(loader, reduceMotion, game) {
   const listeners = new AbortController();
   const options = {signal:listeners.signal};
   const hintTimer = game?.hintText ? undefined : setTimeout(() => { hint.hidden = true; }, 10000);
-  game?.prepare?.(goal);
   let x = 0, y = 0, vx = 0, vy = 0;
   let drag = null, frame = 0, lastFrame = 0;
   let keeperThrow = false;
@@ -89,6 +88,7 @@ function enableLogoPlay(loader, reduceMotion, game) {
   logo.addEventListener('pointerdown', event => {
     if (drag || event.button !== 0) return;
     event.preventDefault();
+    if (game?.hintText) hint.hidden = true;
     cancelAnimationFrame(frame);
     goal.hidden = false;
     goal.classList.remove('is-scored');
