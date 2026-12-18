@@ -584,6 +584,109 @@ html[data-project-source="all"] .next-project-grid[data-project-source="all"] { 
 <script defer src="/jimsonporfz.github.io/portfolio-pages/image-wire.js?v=1"></script>
 <link rel="stylesheet" href="/jimsonporfz.github.io/work/portfolio-case-scroll.css?v=1">
 <script src="/jimsonporfz.github.io/work/portfolio-motion.js?v=3" defer></script>
+<style id="kickcharge-white-card-surfaces">
+.portfolio-wide-main > dl.evos-project-details.case-study-details[aria-label] > div,
+.portfolio-wide-main .portfolio-editorial :is(
+  .portfolio-chapter-intro, .portfolio-editorial-panel, .portfolio-reasoning,
+  .portfolio-reflection-panel, .case-reading-opening, .case-reading-group,
+  .point-card, .point-cards > li, .decision-card, .journey > li,
+  .workflow-steps > li, .portfolio-chapter-steps, .callout, .image-slot
+),
+.portfolio-wide-main .next-project {
+  border-inline-start: 3px solid transparent;
+  background: linear-gradient(180deg, #f3bc42, #58bce5, #56c494) left / 3px 100% no-repeat border-box, #fff;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.portfolio-wide-main .portfolio-editorial .decision-card {
+  border-block-start: 1px solid var(--line);
+}
+</style>
+<style id="kickcharge-service-request-layout">
+.kickcharge-service-request .kickcharge-request-quote blockquote {
+  margin: .5rem 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: clamp(1.35rem, 3vw, 2.05rem);
+  font-weight: 650;
+  line-height: 1.2;
+}
+.kickcharge-request-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .85rem;
+  margin-block: 1rem;
+}
+.kickcharge-request-grid .point-card h3 {
+  margin: 0 0 .6rem;
+  font-size: 1.05rem;
+}
+.kickcharge-request-grid .point-card ul {
+  margin: 0;
+  padding-inline-start: 1.2rem;
+}
+.kickcharge-request-grid li + li { margin-block-start: .45rem; }
+@media (max-width: 760px) {
+  .kickcharge-request-grid { grid-template-columns: 1fr; }
+}
+</style>
+<style id="kickcharge-considerations-and-takeaways">
+.portfolio-editorial :is(.kickcharge-considerations, .kickcharge-takeaway) > h4 {
+  margin: 0 0 .55rem;
+  font-size: 1rem;
+}
+.kickcharge-considerations > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: .45rem 1.6rem;
+  margin: 0;
+  padding-inline-start: 1.25rem;
+}
+.kickcharge-considerations li::marker { color: #427a6c; }
+.kickcharge-takeaway > p {
+  max-inline-size: 68ch;
+  margin: 0;
+  line-height: 1.65;
+}
+</style>
+<style id="kickcharge-tool-intros">
+.kickcharge-brief-categories,
+.kickcharge-spark-grid {
+  display: grid;
+  gap: .85rem;
+  margin-block: 1rem 1.75rem;
+}
+.kickcharge-brief-categories {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+}
+.kickcharge-brief-categories > li > strong { margin: 0; }
+.kickcharge-spark-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}
+.kickcharge-spark-grid h3 { margin: 0 0 .65rem; font-size: 1.05rem; }
+.kickcharge-spark-grid p { margin-block-end: 0; }
+.kickcharge-score-scale {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .65rem;
+  max-width: 17rem;
+  color: var(--ink);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.kickcharge-score-scale::before {
+  content: "";
+  order: 1;
+  flex: 1;
+  height: .4rem;
+  border-radius: 1rem;
+  background: linear-gradient(90deg, #f3bc42, #58bce5, #56c494);
+}
+.kickcharge-score-scale > :last-child { order: 2; }
+</style>
 </head>
 <body>
 <div class="site-bar case-study-bar"><a href="/jimsonporfz.github.io/#work" class="case-study-back" aria-label="Back to Work" title="Back to Work"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14"/></svg></a><nav class="site-nav" aria-label="Primary"><a href="/jimsonporfz.github.io/#home" target="_top">Home</a><a href="/jimsonporfz.github.io/#work" aria-current="page">Work</a><a href="/jimsonporfz.github.io/#about">About</a><a href="https://drive.google.com/drive/folders/15TbAgBKS2jZ3Fmdu9SKzccxnXqNCxXb5?usp=sharing" target="_blank" rel="noopener">Resume</a><a href="https://www.linkedin.com/in/jimson-baro-07339016a/" target="_blank" rel="noopener">Let’s connect</a><div class="nav-tools"><button class="theme-switch" type="button" aria-label="Change background color" title="Change background color"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.1a1.6 1.6 0 0 0 1.1-2.8 1.4 1.4 0 0 1 1-2.4H17a4 4 0 0 0 4-4c0-4.9-4-8.8-9-8.8Z"/><circle cx="7.5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="9" cy="7.7" r="1" fill="currentColor" stroke="none"/><circle cx="13.4" cy="7" r="1" fill="currentColor" stroke="none"/><circle cx="17" cy="10" r="1" fill="currentColor" stroke="none"/></svg></button><div class="accessibility">
@@ -671,19 +774,39 @@ html[data-project-source="all"] .next-project-grid[data-project-source="all"] { 
 </div>
 </section>
 <section class="chapter portfolio-chapter-context" aria-labelledby="understanding-the-problem"><h2 id="understanding-the-problem"><span class="chapter-number">02.</span>Understanding the Problem</h2>
-<h2>The complexity behind a seemingly simple service request</h2>
-<p>A customer might approach a creative agency with a broad request: <em>"We need help with our brand."</em></p>
-<p>That statement leaves several important questions unanswered:</p>
-<ul>
-<li>What services does the business need?</li>
-<li>What is included in the selected plan?</li>
-<li>Are additional services required?</li>
-<li>What does the business currently look like?</li>
-<li>Who are its competitors?</li>
-<li>What kind of creative direction does the client expect?</li>
-<li>What does the client believe is working — or not working — about its brand?</li>
-</ul>
-<p>These questions represent different types of information. Trying to collect everything in one interaction could make the process unnecessarily complicated.</p>
+<section class="kickcharge-service-request" aria-labelledby="kickcharge-service-request-title">
+  <h2 id="kickcharge-service-request-title">The complexity behind a seemingly simple service request</h2>
+  <div class="portfolio-chapter-intro kickcharge-request-quote">
+    <p>A customer might approach a creative agency with a broad request.</p>
+    <blockquote>&ldquo;We need help with our brand.&rdquo;</blockquote>
+  </div>
+  <p>That statement leaves several important questions unanswered.</p>
+  <div class="kickcharge-request-grid">
+    <div class="point-card">
+      <h3>Services and scope</h3>
+      <ul>
+        <li>What services does the business need?</li>
+        <li>What is included in the selected plan?</li>
+        <li>Are additional services required?</li>
+      </ul>
+    </div>
+    <div class="point-card">
+      <h3>Business context</h3>
+      <ul>
+        <li>What does the business currently look like?</li>
+        <li>Who are its competitors?</li>
+      </ul>
+    </div>
+    <div class="point-card">
+      <h3>Brand direction</h3>
+      <ul>
+        <li>What kind of creative direction does the client expect?</li>
+        <li>What does the client believe is working &mdash; or not working &mdash; about its brand?</li>
+      </ul>
+    </div>
+  </div>
+  <p>These questions represent different types of information. Trying to collect everything in one interaction could make the process unnecessarily complicated.</p>
+</section>
 <h3>Three distinct problems</h3>
 <div class="module-decisions">
   <div class="decision-card"><p><strong>Problem 01 — Service selection</strong></p><p>Customers need a clear way to understand and configure what they want to purchase.</p></div>
@@ -732,6 +855,7 @@ html[data-project-source="all"] .next-project-grid[data-project-source="all"] { 
 <div class="portfolio-reasoning">
 <p>A plan-selection interface should make the options understandable and comparable. The information hierarchy needs to help customers recognise what they are selecting without requiring them to interpret a large amount of unstructured text.</p>
 </div>
+<div class="portfolio-editorial-panel kickcharge-considerations">
 <h4>Key considerations</h4>
 <ul>
 <li>Clear plan names.</li>
@@ -740,8 +864,11 @@ html[data-project-source="all"] .next-project-grid[data-project-source="all"] { 
 <li>Logical grouping of included items.</li>
 <li>A clear action to continue.</li>
 </ul>
+</div>
+<div class="portfolio-editorial-panel kickcharge-takeaway">
 <h4>Design takeaway</h4>
 <p>A good plan-selection experience helps users make a decision rather than simply displaying packages.</p>
+</div>
 </section>
 <section class="case-module" aria-labelledby="pb-area-02-items-add-ons"><h3 id="pb-area-02-items-add-ons">Design Area 02 — Items and Add-ons</h3>
 <div class="portfolio-editorial-panel portfolio-panel-problem">
@@ -752,6 +879,7 @@ html[data-project-source="all"] .next-project-grid[data-project-source="all"] { 
 <div class="portfolio-reasoning">
 <p>I considered the relationship between the base plan and optional additions. The experience should make these distinctions clear so customers can understand their configuration.</p>
 </div>
+<div class="portfolio-editorial-panel kickcharge-considerations">
 <h4>Key considerations</h4>
 <ul>
 <li>Distinguishing included services from optional additions.</li>
@@ -760,8 +888,11 @@ html[data-project-source="all"] .next-project-grid[data-project-source="all"] { 
 <li>Consistent presentation of items.</li>
 <li>Understandable configuration summaries.</li>
 </ul>
+</div>
+<div class="portfolio-editorial-panel kickcharge-takeaway">
 <h4>Design takeaway</h4>
 <p>Optional services should feel like an extension of the customer's selection, not an unrelated purchasing process.</p>
+</div>
 </section>
 <section class="case-module" aria-labelledby="pb-area-03-proposal-review"><h3 id="pb-area-03-proposal-review">Design Area 03 — Proposal Review</h3>
 <div class="portfolio-editorial-panel portfolio-panel-problem">
@@ -772,6 +903,7 @@ html[data-project-source="all"] .next-project-grid[data-project-source="all"] { 
 <div class="portfolio-reasoning">
 <p>The review stage should bring the configuration together in a form that is easy to check. This is an important transition from exploration to commitment.</p>
 </div>
+<div class="portfolio-editorial-panel kickcharge-considerations">
 <h4>Key considerations</h4>
 <ul>
 <li>Selected plan.</li>
@@ -780,8 +912,11 @@ html[data-project-source="all"] .next-project-grid[data-project-source="all"] { 
 <li>Relevant pricing information.</li>
 <li>Clear next action.</li>
 </ul>
+</div>
+<div class="portfolio-editorial-panel kickcharge-takeaway">
 <h4>Design takeaway</h4>
 <p>A review experience helps users confirm that the service configuration matches their intentions.</p>
+</div>
 </section>
 <section class="case-module" aria-labelledby="pb-area-04-payment"><h3 id="pb-area-04-payment">Design Area 04 — Payment and Getting Started</h3>
 <div class="portfolio-editorial-panel portfolio-panel-problem">
@@ -792,8 +927,10 @@ html[data-project-source="all"] .next-project-grid[data-project-source="all"] { 
 <div class="portfolio-reasoning">
 <p>The purchasing journey should communicate when the customer is moving from selection into payment. Afterwards, the experience needs to support the next stage of the relationship.</p>
 </div>
+<div class="portfolio-editorial-panel kickcharge-takeaway">
 <h4>Design takeaway</h4>
 <p>The final step of a purchasing workflow should connect the commercial action with what happens next.</p>
+</div>
 </section>
 <section class="case-module" aria-labelledby="pb-area-05-agency-review"><h3 id="pb-area-05-agency-review">Design Area 05 — Agency Proposal Review</h3>
 <div class="portfolio-editorial-panel portfolio-panel-problem">
@@ -804,28 +941,26 @@ html[data-project-source="all"] .next-project-grid[data-project-source="all"] { 
 <div class="portfolio-reasoning">
 <p>I considered the agency's need to review the proposal as part of the broader experience. A customer-facing configuration becomes useful operational information for the team.</p>
 </div>
+<div class="portfolio-editorial-panel kickcharge-takeaway">
 <h4>Design takeaway</h4>
 <p>A successful service-selection experience should create clarity for both the customer and the people delivering the service.</p>
+</div>
 </section>
 </section>
 <section class="chapter portfolio-chapter-design" aria-labelledby="tool-two-client-brief"><h2 id="tool-two-client-brief"><span class="chapter-number">05.</span>Tool Two — Client Brief</h2>
 <h2>Turning client expectations into structured creative requirements</h2>
+<div class="portfolio-chapter-intro">
 <p class="portfolio-editorial-lead">Once a client has initiated an engagement, the creative team needs to understand the business and its expectations.</p>
 <p>A request for design services may include information about the company, its brand, competitors, and desired creative direction. Without a structured brief, important context can be scattered across different conversations.</p>
 <p>The Client Brief was designed to collect this information in an organised way.</p>
-<div class="legacy-modules">
-  <figure class="image-slot">
-    <div class="image-slot-frame">
-      <ul class="legacy-module-grid">
-        <li>Company information</li>
-        <li>Company overview</li>
-        <li>Logo and branding</li>
-        <li>Competition</li>
-        <li>Project requirements</li>
-      </ul>
-    </div>
-  </figure>
 </div>
+<ul class="point-cards kickcharge-brief-categories" aria-label="Client Brief categories">
+  <li><strong>Company information</strong></li>
+  <li><strong>Company overview</strong></li>
+  <li><strong>Logo and branding</strong></li>
+  <li><strong>Competition</strong></li>
+  <li><strong>Project requirements</strong></li>
+</ul>
 <section class="case-module" aria-labelledby="cb-area-01-company-information"><h3 id="cb-area-01-company-information">Design Area 01 — Company Information</h3>
 <div class="portfolio-editorial-panel portfolio-panel-problem">
 <h4>The problem</h4>
@@ -835,8 +970,10 @@ html[data-project-source="all"] .next-project-grid[data-project-source="all"] { 
 <div class="portfolio-reasoning">
 <p>I considered company information as the starting point for the brief. The experience should establish the client's identity before asking more detailed questions about branding and creative requirements.</p>
 </div>
+<div class="portfolio-editorial-panel kickcharge-takeaway">
 <h4>Design takeaway</h4>
 <p>The order of questions can help users understand why information is being requested.</p>
+</div>
 </section>
 <section class="case-module" aria-labelledby="cb-area-02-brand-information"><h3 id="cb-area-02-brand-information">Design Area 02 — Brand Information</h3>
 <div class="portfolio-editorial-panel portfolio-panel-problem">
@@ -847,8 +984,10 @@ html[data-project-source="all"] .next-project-grid[data-project-source="all"] { 
 <div class="portfolio-reasoning">
 <p>The brief should distinguish the business itself from its visual identity. This makes it easier to understand the difference between what the company does and how it currently presents itself.</p>
 </div>
+<div class="portfolio-editorial-panel kickcharge-takeaway">
 <h4>Design takeaway</h4>
 <p>Separating business context from brand identity creates a clearer information structure.</p>
+</div>
 </section>
 <section class="case-module" aria-labelledby="cb-area-03-competitor-information"><h3 id="cb-area-03-competitor-information">Design Area 03 — Competitor Information</h3>
 <div class="portfolio-editorial-panel portfolio-panel-problem">
@@ -859,8 +998,10 @@ html[data-project-source="all"] .next-project-grid[data-project-source="all"] { 
 <div class="portfolio-reasoning">
 <p>Competitor information should be collected as a distinct part of the brief rather than mixed into general company details.</p>
 </div>
+<div class="portfolio-editorial-panel kickcharge-takeaway">
 <h4>Design takeaway</h4>
 <p>A structured brief should capture not only the client's identity but also the environment in which the brand operates.</p>
+</div>
 </section>
 <section class="case-module" aria-labelledby="cb-area-04-creative-requirements"><h3 id="cb-area-04-creative-requirements">Design Area 04 — Creative Requirements</h3>
 <div class="portfolio-editorial-panel portfolio-panel-problem">
@@ -871,8 +1012,10 @@ html[data-project-source="all"] .next-project-grid[data-project-source="all"] { 
 <div class="portfolio-reasoning">
 <p>The brief should help customers communicate their expectations in a way the creative team can understand. This involves organising the questions around the project rather than presenting one large, unstructured text field.</p>
 </div>
+<div class="portfolio-editorial-panel kickcharge-takeaway">
 <h4>Design takeaway</h4>
 <p>Good form design helps users articulate their needs.</p>
+</div>
 </section>
 <section class="case-module" aria-labelledby="cb-area-05-structured-information"><h3 id="cb-area-05-structured-information">Design Area 05 — Structured Information for the Agency</h3>
 <div class="portfolio-editorial-panel portfolio-panel-problem">
@@ -883,15 +1026,28 @@ html[data-project-source="all"] .next-project-grid[data-project-source="all"] { 
 <div class="portfolio-reasoning">
 <p>I considered the relationship between the customer's responses and the agency's need to interpret them. The structure of the brief should make different categories of information recognisable.</p>
 </div>
+<div class="portfolio-editorial-panel kickcharge-takeaway">
 <h4>Design takeaway</h4>
 <p>A client brief is a communication tool between two parties, not simply a form.</p>
+</div>
 </section>
 </section>
 <section class="chapter portfolio-chapter-design" aria-labelledby="tool-three-spark-test"><h2 id="tool-three-spark-test"><span class="chapter-number">06.</span>Tool Three — Spark Test</h2>
 <h2>Helping businesses evaluate the strength of their branding</h2>
+<div class="portfolio-chapter-intro">
 <p class="portfolio-editorial-lead">Businesses may find it difficult to evaluate their own brand objectively. They may recognise their logo, colours, and messaging, but still struggle to determine whether their overall branding is effective.</p>
-<p>Spark Test approached this problem through a self-assessment experience. Users evaluate their brand across different categories using scores from 0 to 10.</p>
-<p>The resulting assessment helps explain whether the brand is meaningfully differentiated or feels generic — described in the product as being <strong>"branded"</strong> or <strong>"blanded."</strong></p>
+</div>
+<div class="kickcharge-spark-grid">
+  <div class="point-card">
+    <h3>Score each category</h3>
+    <div class="kickcharge-score-scale" aria-hidden="true"><span>0</span><span>10</span></div>
+    <p>Spark Test approached this problem through a self-assessment experience. Users evaluate their brand across different categories using scores from 0 to 10.</p>
+  </div>
+  <div class="point-card">
+    <h3>Interpret the result</h3>
+    <p>The resulting assessment helps explain whether the brand is meaningfully differentiated or feels generic — described in the product as being <strong>"branded"</strong> or <strong>"blanded."</strong></p>
+  </div>
+</div>
 <h3>The core workflow</h3>
 <ol class="workflow-steps" role="list">
 <li><strong>Begin the brand assessment</strong><p>The user enters the experience.</p></li>
@@ -909,8 +1065,10 @@ html[data-project-source="all"] .next-project-grid[data-project-source="all"] { 
 <div class="portfolio-reasoning">
 <p>The introduction should communicate what the assessment is about and what users can expect from completing it.</p>
 </div>
+<div class="portfolio-editorial-panel kickcharge-takeaway">
 <h4>Design takeaway</h4>
 <p>A self-assessment experience should establish expectations before requesting input.</p>
+</div>
 </section>
 <section class="case-module" aria-labelledby="st-area-02-scoring"><h3 id="st-area-02-scoring">Design Area 02 — Scoring Interaction</h3>
 <div class="portfolio-editorial-panel portfolio-panel-problem">
@@ -921,6 +1079,7 @@ html[data-project-source="all"] .next-project-grid[data-project-source="all"] { 
 <div class="portfolio-reasoning">
 <p>A 0–10 scale should communicate its range clearly. Users should be able to recognise their selection and understand how to provide an answer.</p>
 </div>
+<div class="portfolio-editorial-panel kickcharge-considerations">
 <h4>Key considerations</h4>
 <ul>
 <li>Clear category labels.</li>
@@ -929,8 +1088,11 @@ html[data-project-source="all"] .next-project-grid[data-project-source="all"] { 
 <li>Visible selected value.</li>
 <li>Consistent scoring interaction.</li>
 </ul>
+</div>
+<div class="portfolio-editorial-panel kickcharge-takeaway">
 <h4>Design takeaway</h4>
 <p>An assessment interface should make the act of answering feel simple, even when the underlying question requires reflection.</p>
+</div>
 </section>
 <section class="case-module" aria-labelledby="st-area-03-categories"><h3 id="st-area-03-categories">Design Area 03 — Moving Through Categories</h3>
 <div class="portfolio-editorial-panel portfolio-panel-problem">
@@ -941,8 +1103,10 @@ html[data-project-source="all"] .next-project-grid[data-project-source="all"] { 
 <div class="portfolio-reasoning">
 <p>I considered the importance of keeping the assessment organised. Each category should feel like part of a coherent evaluation rather than an unrelated question.</p>
 </div>
+<div class="portfolio-editorial-panel kickcharge-takeaway">
 <h4>Design takeaway</h4>
 <p>Consistency and clear progression help users stay oriented in multi-question experiences.</p>
+</div>
 </section>
 <section class="case-module" aria-labelledby="st-area-04-results"><h3 id="st-area-04-results">Design Area 04 — Assessment Results</h3>
 <div class="portfolio-editorial-panel portfolio-panel-problem">
@@ -956,8 +1120,10 @@ html[data-project-source="all"] .next-project-grid[data-project-source="all"] { 
 <h4>The branded vs. blanded concept</h4>
 <p>This distinction gives the assessment a memorable personality. A brand can be presented as having a recognisable identity — or as lacking differentiation.</p>
 <p>The challenge is to communicate this in a way that is engaging without making the result difficult to understand.</p>
+<div class="portfolio-editorial-panel kickcharge-takeaway">
 <h4>Design takeaway</h4>
 <p>An assessment becomes more useful when its result communicates meaning, not merely a score.</p>
+</div>
 </section>
 </section>
 <section class="chapter portfolio-chapter-design" aria-labelledby="connecting-the-experiences"><h2 id="connecting-the-experiences"><span class="chapter-number">07.</span>Connecting the Three Experiences</h2>
