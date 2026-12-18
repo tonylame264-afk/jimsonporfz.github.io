@@ -107,6 +107,9 @@
     max-width: min(136px, 31vw, 21svh);
     transition: scale .16s ease-out;
   }
+  #loader.voice-ready .logo {
+    max-width: min(146px, 34vw, 23svh);
+  }
   #loader .logo.is-dragging {
     scale: .86;
   }

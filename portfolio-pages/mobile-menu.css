@@ -1,0 +1,59 @@
+.portfolio-mobile-menu-toggle,
+.portfolio-mobile-menu[hidden] { display: none; }
+
+@media (max-width: 760px) {
+  nav.has-portfolio-mobile-menu {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    gap: .15rem;
+    flex-shrink: 0;
+  }
+  nav.has-portfolio-mobile-menu > .nav-tools { margin-inline-start: 0; }
+  .portfolio-mobile-menu-toggle {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: .65rem;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+  .portfolio-mobile-menu-toggle[aria-expanded="true"] {
+    border-color: currentColor;
+  }
+  .portfolio-mobile-menu {
+    position: absolute;
+    z-index: 40;
+    inset: calc(100% + .45rem) 0 auto auto;
+    display: grid;
+    width: min(13rem, calc(100vw - 2rem));
+    padding: .4rem;
+    border: 1px solid #e5dce9;
+    border-radius: .9rem;
+    background: #fff;
+    color: #252230;
+    box-shadow: 0 .6rem 1.6rem #34234226;
+  }
+  nav.has-portfolio-mobile-menu .portfolio-mobile-menu > a {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 2.75rem;
+    padding: .45rem .7rem;
+    border-radius: .5rem;
+    color: #252230;
+    font-size: .95rem;
+    text-decoration: none;
+  }
+  nav.has-portfolio-mobile-menu .portfolio-mobile-menu > a:is(:hover, :focus-visible, [aria-current]) {
+    background: #f1eaf7;
+    color: #302040;
+  }
+}
