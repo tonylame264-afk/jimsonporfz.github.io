@@ -2,7 +2,7 @@ function enableLogoPlay(loader, reduceMotion, game) {
   const logo = loader.querySelector('.logo');
   const hint = document.createElement('span');
   hint.className = 'logo-drag-hint';
-  hint.textContent = 'Drag me to goal';
+  hint.textContent = game?.hintText ?? 'Drag me to goal';
   logo.append(hint);
   const goal = document.createElement('div');
   goal.className = 'logo-goal';
@@ -13,7 +13,8 @@ function enableLogoPlay(loader, reduceMotion, game) {
 
   const listeners = new AbortController();
   const options = {signal:listeners.signal};
-  const hintTimer = setTimeout(() => { hint.hidden = true; }, 10000);
+  const hintTimer = game?.hintText ? undefined : setTimeout(() => { hint.hidden = true; }, 10000);
+  game?.prepare?.(goal);
   let x = 0, y = 0, vx = 0, vy = 0;
   let drag = null, frame = 0, lastFrame = 0;
   let keeperThrow = false;
