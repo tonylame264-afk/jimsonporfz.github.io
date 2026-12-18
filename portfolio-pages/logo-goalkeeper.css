@@ -100,3 +100,14 @@
   padding-inline: .4em;
 }
 #loader.voice-ready .play-feedback:empty { display: none; }
+
+/* Keep the logo compact on phones before and during play. */
+@media (max-width: 600px), (max-height: 500px) and (pointer: coarse) {
+  #loader .logo {
+    max-width: min(136px, 31vw, 21svh);
+    transition: scale .16s ease-out;
+  }
+  #loader .logo.is-dragging {
+    scale: .86;
+  }
+}
